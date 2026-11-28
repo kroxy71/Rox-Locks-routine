@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 2072.12,
+ "bankroll": 1967.67,
  "at_risk": 225,
- "updated": "2026-11-27T16:20:53Z",
+ "updated": "2026-11-28T16:21:55Z",
  "record": {
-  "w": 53,
-  "l": 67,
+  "w": 55,
+  "l": 73,
   "p": 0
  },
  "public_record": {
-  "w": 59,
-  "l": 30,
+  "w": 61,
+  "l": 32,
   "p": 0
  },
- "public_bankroll": 881.72,
+ "public_bankroll": 850.02,
  "kingcap_record": {
   "w": 5,
   "l": 4,
   "p": 0
  },
  "kingcap_profit": -3.27,
- "note": "Graded 7: own 0-6 -$175 (Lions, Chiefs, Texas Tech+Cowboys parlay, D.J. Moore, Jameson Williams TDs and Worthy longshot all lost), KingCap 0-1 -$25 (KC/BUF over 45.5, game ended 13-10), public 2-2 -$30.50. Placed 8 bets, $225 at risk on Black Friday: Knicks ML is the only side that cleared every bar (+2.2%, sharp money); Steelers ML is a lean (ESPN 51% vs market 33%). Two NBA parlays (Knicks+Spurs, Spurs+Blazers). Props: Tuch and Gauthier anytime goals (NHL model edges 9-10%), Germie Bernard TD +600 (Covers parsed for DEN@PIT, the only NFL game). Longshot: Freiermuth TD +650. SharpAPI filled moneylines games.json lacked; DraftKings DEN@PIT price from ESPN. Noon college games were skipped as too close to kickoff. Public shadow on the 4 ML games.",
+ "note": "Graded 8 (2-6, -$104.45): Steelers +196 and the Spurs+Blazers parlay won; Knicks, Knicks+Spurs parlay, Freiermuth longshot, Bernard TD, Tuch and Gauthier goals lost. KingCap had nothing pending. Public 2-2 -$31.70. Placed 7 bets, $225 at risk on rivalry Saturday (no NFL today, so no TD props): North Texas ML is the only side that cleared every bar; UCLA ML is a lean (ESPN 51%, sharp money). Both parlays are leans - sharp money on Michigan, ASU, UTEP and Sacramento State knocked Ohio State, Arizona, NIU and Hawaii out of the leg pool, leaving only Penn State qualified. Props: Kyle Connor ($50) and Cutter Gauthier anytime goals (NHL model edges 12-13%). Longshot: Syracuse +1400 over Notre Dame (Georgia Tech +3500 skipped: no Georgia price). gather.py ran but missed most college/NBA moneylines, so SharpAPI was called directly. Public shadow on the 7 college games.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -5240,8 +5240,8 @@
      "book": "FanDuel",
      "model_p": 0.6574,
      "implied_p": 0.635,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Heat 108-105"
     }
    ],
    "odds": -174,
@@ -5252,9 +5252,9 @@
    "edge": 0.0224,
    "sources": "Market 61%, Kalshi/Polymarket 61%, ESPN 77%, OddsShark 115-111, BettingPros 63%; money 82% vs bets 72% (sharp on NY)",
    "why": "Model 65.7% vs FanDuel -174 (63.5%): every source has New York, ESPN strongly, and the money is heavier than the tickets on the Knicks.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Heat 108-105"
   },
   {
    "id": "2026-11-27-2",
@@ -5275,8 +5275,8 @@
      "book": "DraftKings",
      "model_p": 0.3745,
      "implied_p": 0.3378,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Steelers 27-5"
     }
    ],
    "odds": 196,
@@ -5287,9 +5287,9 @@
    "edge": 0.0367,
    "sources": "Market 33%, Kalshi/Polymarket/ProphetX 31-32%, ESPN 51%, OddsShark DEN 19-17, BettingPros 32%; 89% of bets on Denver",
    "why": "Lean: model 37.5% vs DraftKings +196 (33.8%), driven mostly by ESPN rating it a coin flip; the prediction markets agree with the line, so this is the second-single fill.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 49.0,
+   "result": "Steelers 27-5"
   },
   {
    "id": "2026-11-27-3",
@@ -5310,8 +5310,8 @@
      "book": "FanDuel",
      "model_p": 0.6574,
      "implied_p": 0.635,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Heat 108-105"
     },
     {
      "sp": "NBA",
@@ -5325,8 +5325,8 @@
      "book": "FanDuel",
      "model_p": 0.6756,
      "implied_p": 0.6875,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Spurs 99-96"
     }
    ],
    "odds": 129,
@@ -5337,9 +5337,9 @@
    "edge": 0.0076,
    "sources": "Knicks model 67% (FD -174); Spurs model 68% (FD -220), ESPN 72%, OddsShark 115-109, Lakers without Reaves",
    "why": "Two home favorites the model rates at or above their price; joint model 44.4% vs about 43.6% implied.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Heat 108-105; Spurs 99-96"
   },
   {
    "id": "2026-11-27-4",
@@ -5360,8 +5360,8 @@
      "book": "FanDuel",
      "model_p": 0.6756,
      "implied_p": 0.6875,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Spurs 99-96"
     },
     {
      "sp": "NBA",
@@ -5375,8 +5375,8 @@
      "book": "FanDuel",
      "model_p": 0.7749,
      "implied_p": 0.7826,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Trail Blazers 116-94"
     }
    ],
    "odds": -116,
@@ -5387,9 +5387,9 @@
    "edge": -0.0145,
    "sources": "Spurs model 68% (FD -220); Blazers model 77.5% (FD -360), ESPN 81%, OddsShark 116-107, Warriors without Curry, Butler, Porzingis, Moody",
    "why": "Spurs plus a Portland side facing a badly short-handed Warriors team; both legs within a point of fair price.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 21.55,
+   "result": "Spurs 99-96; Trail Blazers 116-94"
   },
   {
    "id": "2026-11-27-5",
@@ -5412,8 +5412,8 @@
      "book": "DraftKings",
      "model_p": 0.225,
      "implied_p": 0.1333,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 TD (1 rec, 1 yd)"
     }
    ],
    "odds": 650,
@@ -5424,9 +5424,9 @@
    "edge": 0.0917,
    "sources": "Covers 0.16 TDs (14.8%); nflverse 6 TDs in 10 games, 2 in last 4 (season 40.6%); model 22.5% vs DK +650 (13.3%); FanDuel +600",
    "why": "Highest expected return of any long shot today (0.225 x 7.5 = 1.69): Freiermuth has six touchdowns this year and Pittsburgh should be throwing as an underdog.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "0 TD (1 rec, 1 yd)"
   },
   {
    "id": "2026-11-27-6",
@@ -5448,8 +5448,8 @@
      "book": "FanDuel",
      "model_p": 0.4356,
      "implied_p": 0.339,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals (2 shots)"
     }
    ],
    "odds": 195,
@@ -5460,9 +5460,9 @@
    "edge": 0.0966,
    "sources": "2.6 shots/G, 15 G in 22 GP, PP1; model 43.6% vs FanDuel +195 (33.9%)",
    "why": "Tuch is scoring on a big share of his shots and plays the top power play; the price assumes about one goal in three games.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 goals (2 shots)"
   },
   {
    "id": "2026-11-27-7",
@@ -5484,8 +5484,8 @@
      "book": "FanDuel",
      "model_p": 0.5683,
      "implied_p": 0.4762,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals (5 shots)"
     }
    ],
    "odds": 110,
@@ -5496,9 +5496,9 @@
    "edge": 0.0921,
    "sources": "4.2 shots/G, 23 G in 25 GP, PP1; model 56.8% vs FanDuel +110 (47.6%)",
    "why": "The NHL goal leader at plus money: 4.2 shots a game makes him a better-than-even scorer by the model.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 goals (5 shots)"
   },
   {
    "id": "2026-11-27-8",
@@ -5520,8 +5520,8 @@
      "book": "FanDuel",
      "model_p": 0.183,
      "implied_p": 0.1429,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 TD (1 rec, 58 yds)"
     }
    ],
    "odds": 600,
@@ -5532,6 +5532,284 @@
    "edge": 0.0401,
    "sources": "Covers 0.25 TDs (22.1%); nflverse 1 TD in 9 games (9.5%); model 18.3% vs FanDuel +600 (14.3%)",
    "why": "Covers projects a quarter of a touchdown for Pittsburgh's starting receiver, enough to beat +600 even after blending in his thin season rate.",
+   "status": "lost",
+   "profit": -25,
+   "result": "0 TD (1 rec, 58 yds)"
+  },
+  {
+   "id": "2026-11-28-1",
+   "date": "2026-11-28",
+   "placed": "2026-11-28T16:21:45Z",
+   "cat": "ml",
+   "title": "North Texas ML",
+   "legs": [
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "UAB Blazers @ North Texas Mean Green",
+     "start": "2026-11-28T21:00Z",
+     "sel": "North Texas Mean Green ML",
+     "team": "North Texas Mean Green",
+     "opp": "UAB Blazers",
+     "odds": -132,
+     "book": "FanDuel",
+     "model_p": 0.6222,
+     "implied_p": 0.569,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": -132,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 18.94,
+   "model_p": 0.6222,
+   "edge": 0.0532,
+   "sources": "Market 54.8%, Kalshi/Polymarket/ProphetX 55%, ESPN 86.5%, OddsShark favors UNT (61.7%); public 95% bets / 99% money on UNT",
+   "why": "Model 62.2% vs FanDuel -132 (56.9%): every source has North Texas ahead and ESPN is far above the market (stake cut to $25 to fit the daily cap).",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-2",
+   "date": "2026-11-28",
+   "placed": "2026-11-28T16:21:45Z",
+   "cat": "ml",
+   "title": "UCLA ML",
+   "legs": [
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "USC Trojans @ UCLA Bruins",
+     "start": "2026-11-28T20:30Z",
+     "sel": "UCLA Bruins ML",
+     "team": "UCLA Bruins",
+     "opp": "USC Trojans",
+     "odds": 164,
+     "book": "DraftKings",
+     "model_p": 0.4148,
+     "implied_p": 0.3788,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 164,
+   "book": "DraftKings",
+   "stake": 25,
+   "to_win": 41.0,
+   "model_p": 0.4148,
+   "edge": 0.036,
+   "sources": "Market 36.8%, Kalshi/Polymarket 36.8%, ESPN 50.7%, OddsShark 39.5%; sharp money on UCLA (24% of bets, 65% of money)",
+   "why": "Lean: model 41.5% vs DraftKings +164 (37.9%), driven by ESPN at 51% and sharp money on UCLA, but the market and prediction markets still favor USC.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-3",
+   "date": "2026-11-28",
+   "placed": "2026-11-28T16:21:45Z",
+   "cat": "parlay",
+   "title": "2-leg ML parlay: Penn State + Tennessee",
+   "legs": [
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "Penn State Nittany Lions @ Maryland Terrapins",
+     "start": "2026-11-28T20:30Z",
+     "sel": "Penn State Nittany Lions ML",
+     "team": "Penn State Nittany Lions",
+     "opp": "Maryland Terrapins",
+     "odds": -285,
+     "book": "FanDuel",
+     "model_p": 0.7362,
+     "implied_p": 0.7403,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "Tennessee Volunteers @ Vanderbilt Commodores",
+     "start": "2026-11-29T00:00Z",
+     "sel": "Tennessee Volunteers ML",
+     "team": "Tennessee Volunteers",
+     "opp": "Vanderbilt Commodores",
+     "odds": -580,
+     "book": "FanDuel",
+     "model_p": 0.8355,
+     "implied_p": 0.8529,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": -171,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 14.59,
+   "model_p": 0.6151,
+   "edge": -0.0163,
+   "sources": "Penn State model 73.6% (ESPN 81.8%, market 71.3%); Tennessee model 83.6% (ESPN 87.2%, market 81.5%)",
+   "why": "Lean: Penn State is the only side that met the parlay bar today (sharp money knocked Ohio State, Arizona, NIU and Hawaii out), so Tennessee, the next-closest leg (edge -1.7%), fills it.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-4",
+   "date": "2026-11-28",
+   "placed": "2026-11-28T16:21:45Z",
+   "cat": "parlay",
+   "title": "2-leg ML parlay: Oregon + Pittsburgh",
+   "legs": [
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "Washington Huskies @ Oregon Ducks",
+     "start": "2026-11-29T00:30Z",
+     "sel": "Oregon Ducks ML",
+     "team": "Oregon Ducks",
+     "opp": "Washington Huskies",
+     "odds": -550,
+     "book": "FanDuel",
+     "model_p": 0.836,
+     "implied_p": 0.8462,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "Pittsburgh Panthers @ California Golden Bears",
+     "start": "2026-11-29T00:30Z",
+     "sel": "Pittsburgh Panthers ML",
+     "team": "Pittsburgh Panthers",
+     "opp": "California Golden Bears",
+     "odds": -350,
+     "book": "FanDuel",
+     "model_p": 0.7605,
+     "implied_p": 0.7778,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": -193,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 12.99,
+   "model_p": 0.6358,
+   "edge": -0.0223,
+   "sources": "Oregon model 83.6% (ESPN 87.4%, market 81.9%); Pittsburgh model 76.0% (market 74.7%, OddsShark 28.6-19.5)",
+   "why": "Lean: no second set of legs cleared the -1.5% edge bar, so this pairs two of the strongest remaining favorites in separate games (edges about -2%).",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-5",
+   "date": "2026-11-28",
+   "placed": "2026-11-28T16:21:45Z",
+   "cat": "longshot",
+   "title": "Syracuse ML (longshot)",
+   "call": "Going for it: Syracuse upsets Notre Dame (+1400) - $50 pays $700.00",
+   "legs": [
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "Notre Dame Fighting Irish @ Syracuse Orange",
+     "start": "2026-11-28T17:00Z",
+     "sel": "Syracuse Orange ML",
+     "team": "Syracuse Orange",
+     "opp": "Notre Dame Fighting Irish",
+     "odds": 1400,
+     "book": "FanDuel",
+     "model_p": 0.0714,
+     "implied_p": 0.0667,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 1400,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 700.0,
+   "model_p": 0.0714,
+   "edge": 0.0047,
+   "sources": "Market 6.9%, Kalshi/Polymarket/ProphetX 4.6%, ESPN 4.8%, OddsShark 15% (clipped floor; predicted ND 38.9-14.6)",
+   "why": "Model 7.1% x 15.0 decimal = 1.07 expected return, the best long shot with a full market price (Georgia Tech +3500 scored higher but has no Georgia price for a no-vig market and FanDuel is far off DraftKings +2200).",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-6",
+   "date": "2026-11-28",
+   "placed": "2026-11-28T16:21:45Z",
+   "cat": "prop",
+   "title": "Kyle Connor anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Winnipeg Jets @ New Jersey Devils",
+     "start": "2026-11-29T00:00Z",
+     "sel": "Kyle Connor anytime goal",
+     "team": "Winnipeg Jets",
+     "opp": "New Jersey Devils",
+     "odds": 150,
+     "book": "FanDuel",
+     "model_p": 0.531,
+     "implied_p": 0.4,
+     "status": "pending",
+     "result": "",
+     "player": "Kyle Connor"
+    }
+   ],
+   "odds": 150,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 75.0,
+   "model_p": 0.531,
+   "edge": 0.131,
+   "sources": "NHL model: 4.2 shots/G, 22 G in 27 GP, model 53% vs FanDuel +150 (40%); DraftKings +125",
+   "why": "Model 53% vs FanDuel +150 (40%); on the top power-play unit per RotoWire.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-7",
+   "date": "2026-11-28",
+   "placed": "2026-11-28T16:21:45Z",
+   "cat": "prop",
+   "title": "Cutter Gauthier anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Anaheim Ducks @ Los Angeles Kings",
+     "start": "2026-11-29T02:00Z",
+     "sel": "Cutter Gauthier anytime goal",
+     "team": "Anaheim Ducks",
+     "opp": "Los Angeles Kings",
+     "odds": 130,
+     "book": "FanDuel",
+     "model_p": 0.557,
+     "implied_p": 0.4348,
+     "status": "pending",
+     "result": "",
+     "player": "Cutter Gauthier"
+    }
+   ],
+   "odds": 130,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 32.5,
+   "model_p": 0.557,
+   "edge": 0.1222,
+   "sources": "NHL model: 4.2 shots/G, 23 G in 26 GP, model 56% vs FanDuel +130 (43%); DraftKings +105",
+   "why": "Model 56% vs FanDuel +130 (43%); on the top power-play unit per RotoWire.",
    "status": "pending",
    "profit": null,
    "result": ""
@@ -7064,9 +7342,9 @@
    "pct_bets": 72,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Heat 108-105"
   },
   {
    "id": "2026-11-27-p2",
@@ -7081,9 +7359,9 @@
    "pct_bets": 89,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Steelers 27-5"
   },
   {
    "id": "2026-11-27-p3",
@@ -7098,9 +7376,9 @@
    "pct_bets": 67,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 11.36,
+   "result": "Spurs 99-96"
   },
   {
    "id": "2026-11-27-p4",
@@ -7113,6 +7391,125 @@
    "opp": "Golden State Warriors",
    "odds": -360,
    "pct_bets": 89,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "won",
+   "profit": 6.94,
+   "result": "Trail Blazers 116-94"
+  },
+  {
+   "id": "2026-11-28-p1",
+   "date": "2026-11-28",
+   "sp": "NCAAF",
+   "game": "UAB Blazers @ North Texas Mean Green",
+   "start": "2026-11-28T21:00Z",
+   "sel": "North Texas Mean Green ML",
+   "team": "North Texas Mean Green",
+   "opp": "UAB Blazers",
+   "odds": -132,
+   "pct_bets": 95,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-p2",
+   "date": "2026-11-28",
+   "sp": "NCAAF",
+   "game": "USC Trojans @ UCLA Bruins",
+   "start": "2026-11-28T20:30Z",
+   "sel": "USC Trojans ML",
+   "team": "USC Trojans",
+   "opp": "UCLA Bruins",
+   "odds": -188,
+   "pct_bets": 76,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-p3",
+   "date": "2026-11-28",
+   "sp": "NCAAF",
+   "game": "Penn State Nittany Lions @ Maryland Terrapins",
+   "start": "2026-11-28T20:30Z",
+   "sel": "Penn State Nittany Lions ML",
+   "team": "Penn State Nittany Lions",
+   "opp": "Maryland Terrapins",
+   "odds": -285,
+   "pct_bets": 98,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-p4",
+   "date": "2026-11-28",
+   "sp": "NCAAF",
+   "game": "Tennessee Volunteers @ Vanderbilt Commodores",
+   "start": "2026-11-29T00:00Z",
+   "sel": "Tennessee Volunteers ML",
+   "team": "Tennessee Volunteers",
+   "opp": "Vanderbilt Commodores",
+   "odds": -580,
+   "pct_bets": 99,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-p5",
+   "date": "2026-11-28",
+   "sp": "NCAAF",
+   "game": "Washington Huskies @ Oregon Ducks",
+   "start": "2026-11-29T00:30Z",
+   "sel": "Oregon Ducks ML",
+   "team": "Oregon Ducks",
+   "opp": "Washington Huskies",
+   "odds": -550,
+   "pct_bets": 98,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-p6",
+   "date": "2026-11-28",
+   "sp": "NCAAF",
+   "game": "Pittsburgh Panthers @ California Golden Bears",
+   "start": "2026-11-29T00:30Z",
+   "sel": "Pittsburgh Panthers ML",
+   "team": "Pittsburgh Panthers",
+   "opp": "California Golden Bears",
+   "odds": -350,
+   "pct_bets": 98,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-28-p7",
+   "date": "2026-11-28",
+   "sp": "NCAAF",
+   "game": "Notre Dame Fighting Irish @ Syracuse Orange",
+   "start": "2026-11-28T17:00Z",
+   "sel": "Notre Dame Fighting Irish ML",
+   "team": "Notre Dame Fighting Irish",
+   "opp": "Syracuse Orange",
+   "odds": -3500,
+   "pct_bets": 97,
    "source": "ScoresAndOdds",
    "stake": 25,
    "status": "pending",
@@ -7557,6 +7954,29 @@
    },
    "bankroll": 2072.12,
    "public_bankroll": 881.72
+  },
+  {
+   "date": "2026-11-27",
+   "bot": {
+    "w": 2,
+    "l": 6,
+    "p": 0,
+    "profit": -104.45
+   },
+   "public": {
+    "w": 2,
+    "l": 2,
+    "p": 0,
+    "profit": -31.7
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 1967.67,
+   "public_bankroll": 850.02
   }
  ]
 }

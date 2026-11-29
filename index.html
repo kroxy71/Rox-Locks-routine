@@ -427,7 +427,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-11-29f";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-11-29g";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1148,6 +1148,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       return { res: fin && (found.length === names.length || !open) ? "miss" : "live", val: best + " TD" + tag };
     }
     const v = capStat(found[0].p, s.stat);
+    if (s.k === "pu") return { res: v > s.line ? "miss" : fin ? (v === s.line ? "push" : "hit") : "live", val: v + tag };
     return { res: v >= s.min ? "hit" : fin ? "miss" : "live", val: v + tag };
   }
   async function capRefresh(){

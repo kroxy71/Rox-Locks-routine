@@ -3547,7 +3547,65 @@
    "res": "pending",
    "profit": null,
    "live": true
+  },
+  {
+   "capper": "cody",
+   "post": "DgVyWODG7zw",
+   "date": "2026-11-29",
+   "title": "SNF unders SGP (Raiders @ Browns)",
+   "odds": "+566",
+   "stake": 20,
+   "legs": [
+    {
+     "text": "Deshaun Watson under 206.5 pass yds",
+     "spec": {
+      "k": "pu",
+      "sp": "NFL",
+      "player": "Deshaun Watson",
+      "stat": "passyds",
+      "line": 206.5
+     },
+     "res": "pending"
+    },
+    {
+     "text": "Fernando Mendoza under 185.5 pass yds",
+     "spec": {
+      "k": "pu",
+      "sp": "NFL",
+      "player": "Fernando Mendoza",
+      "stat": "passyds",
+      "line": 185.5
+     },
+     "res": "pending"
+    },
+    {
+     "text": "Tre Tucker under 30.5 rec yds",
+     "spec": {
+      "k": "pu",
+      "sp": "NFL",
+      "player": "Tre Tucker",
+      "stat": "recyds",
+      "line": 30.5
+     },
+     "res": "pending"
+    },
+    {
+     "text": "KC Concepcion under 46.5 rec yds",
+     "spec": {
+      "k": "pu",
+      "sp": "NFL",
+      "player": "KC Concepcion",
+      "stat": "recyds",
+      "line": 46.5
+     },
+     "res": "pending"
+    }
+   ],
+   "note": "",
+   "res": "pending",
+   "profit": null,
+   "live": true
   }
  ],
- "fine": "How this is graded: legs are checked against ESPN final scores and box scores. A player who did not play voids that leg, as the sportsbook would. Legs that need quarter-by-quarter or soccer stats can't be checked here (marked ?); a bet is still a loss if any other leg missed. Two of Parlay Bae's ladder bets are counted as wins because her own recap posts say they won; on Nov 29, Cody's 1st-quarter ladder and first-TD lotto are graded from his own follow-up posts. Only bets shown in their feed posts are counted; picks posted only in Instagram stories, or deleted, are missed. Some posts only appear after a bet wins, which makes a capper look better than they are. Open bets update live from ESPN while this page is open; ladder bets only count the base bet. Parlay Bae's Nov 29 NBA parlay is left out because its slip hides the legs. Open bets update live from ESPN while this page is open; ladder bets only count the base bet. Parlay Bae's Nov 29 NBA parlay is left out because its slip hides the legs. Not betting advice."
+ "fine": "How this is graded: legs are checked against ESPN final scores and box scores. A player who did not play voids that leg, as the sportsbook would. Legs that need quarter-by-quarter or soccer stats can't be checked here (marked ?); a bet is still a loss if any other leg missed. Two of Parlay Bae's ladder bets are counted as wins because her own recap posts say they won; on Nov 29, Cody's 1st-quarter ladder and first-TD lotto are graded from his own follow-up posts. Only bets shown in their feed posts are counted; picks posted only in Instagram stories, or deleted, are missed. Some posts only appear after a bet wins, which makes a capper look better than they are. Open bets update live from ESPN while this page is open; ladder bets only count the base bet. Parlay Bae's Nov 29 NBA parlay is left out because its slip hides the legs. Open bets update live from ESPN while this page is open; ladder bets only count the base bet. Parlay Bae's Nov 29 NBA parlay is left out because its slip hides the legs. Open bets update live from ESPN while this page is open; ladder bets only count the base bet. Parlay Bae's Nov 29 NBA parlay is left out because its slip hides the legs. Not betting advice."
 }

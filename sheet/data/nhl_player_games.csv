@@ -15052,7 +15052,7 @@ nhl,401892798,2026-11-27T19:00Z,St. Louis Blues,Dallas Stars,3069341,Colton Para
 nhl,401892798,2026-11-27T19:00Z,St. Louis Blues,Dallas Stars,4587909,Joel Hofer,G,60.0,0,0,0,0,0,0,0,25.0,28.0,3.0
 nhl,401892799,2026-11-27T20:00Z,Ottawa Senators,Tampa Bay Lightning,3149829,Michael Amadio,RW,15.3,0.3,1.0,2.0,3.0,0.0,0.0,4.0,0,0,0
 nhl,401892799,2026-11-27T20:00Z,Ottawa Senators,Tampa Bay Lightning,4271734,Drake Batherson,RW,16.7,3.1,0.0,0.0,2.0,3.0,0.0,0.0,0,0,0
-nhl,401892799,2026-11-27T20:00Z,Ottawa Senators,Tampa Bay Lightning,3042044,Andre Burakovsky,LW,10.9,1.8,0.0,0.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892799,2026-11-27T20:00Z,Ottawa Senators,Tampa Bay Lightning,3042044,Andre Burakovsky,LW,10.9,1.8,0.0,1.0,1.0,0.0,1.0,0.0,0,0,0
 nhl,401892799,2026-11-27T20:00Z,Ottawa Senators,Tampa Bay Lightning,2563027,Nick Cousins,C,10.9,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0,0,0
 nhl,401892799,2026-11-27T20:00Z,Ottawa Senators,Tampa Bay Lightning,4565228,Dylan Cozens,C,17.1,1.8,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0
 nhl,401892799,2026-11-27T20:00Z,Ottawa Senators,Tampa Bay Lightning,3775,Claude Giroux,RW,15.8,2.2,1.0,1.0,2.0,0.0,1.0,3.0,0,0,0
@@ -15470,3 +15470,497 @@ nhl,401892809,2026-11-28T01:00Z,Edmonton Oilers,Seattle Kraken,2562618,Connor Mu
 nhl,401892809,2026-11-28T01:00Z,Edmonton Oilers,Seattle Kraken,3942033,Ryan Shea,D,23.5,2.4,0.0,0.0,1.0,1.0,2.0,0.0,0,0,0
 nhl,401892809,2026-11-28T01:00Z,Edmonton Oilers,Seattle Kraken,3151136,Jake Walman,D,13.4,2.2,0.0,0.0,4.0,0.0,1.0,0.0,0,0,0
 nhl,401892809,2026-11-28T01:00Z,Edmonton Oilers,Seattle Kraken,3042020,Tristan Jarry,G,57.7,0,0,0,0,0,0,0,28.0,31.0,3.0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,5080202,Owen Beck,C,9.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4874734,Zack Bolduc,RW,13.3,1.2,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4565236,Cole Caufield,RW,18.3,3.9,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,2562602,Phillip Danault,C,16.1,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4393049,Jake Evans,C,15.4,0.0,0.0,1.0,0.0,1.0,1.0,1.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4874943,Oliver Kapanen,C,12.3,0.9,0.0,0.0,1.0,3.0,1.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,3114755,Dylan Larkin,C,18.2,3.9,0.0,1.0,2.0,1.0,3.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4565237,Alex Newhook,C,17.4,1.2,0.0,0.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4915349,Juraj Slafkovsky,LW,17.6,4.0,1.0,0.0,3.0,2.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4233594,Nick Suzuki,C,17.7,3.9,1.0,0.0,4.0,3.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4233880,Alexandre Texier,LW,11.1,1.2,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,5188457,Florian Xhekaj,LW,8.6,0.0,0.0,0.0,1.0,4.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,3942064,Alexandre Carrier,D,19.1,0.0,0.0,1.0,0.0,1.0,0.0,2.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4352732,Noah Dobson,D,20.4,1.1,0.0,0.0,4.0,1.0,4.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,5188450,Adam Engstrom,D,19.3,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,5080230,Lane Hutson,D,22.6,4.1,0.0,0.0,2.0,0.0,3.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,5149157,David Reinbacher,D,18.3,0.0,0.0,0.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4893969,Arber Xhekaj,D,15.9,0.3,0.0,0.0,1.0,7.0,1.0,2.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Montreal Canadiens,Vegas Golden Knights,4697686,Jakub Dobes,G,59.9,0,0,0,0,0,0,0,14.0,19.0,5.0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,3114985,Ivan Barbashev,LW,17.3,1.1,0.0,1.0,0.0,4.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,5272307,Braeden Bowman,RW,12.4,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,5216887,Trevor Connelly,LW,14.0,0.9,1.0,1.0,4.0,0.0,2.0,1.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,3025616,Nic Dowd,C,10.4,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,3648002,Jack Eichel,C,21.1,5.6,0.0,3.0,4.0,0.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,5103547,Marc Gatcomb,C,10.1,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,2976844,Tomas Hertl,C,15.7,5.5,1.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,4024989,Brett Howden,C,13.0,0.1,0.0,0.0,0.0,1.0,1.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,2563057,William Karlsson,C,18.7,1.3,3.0,0.0,5.0,0.0,0.0,3.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,4565261,Raphael Lavoie,C,9.7,0.0,0.0,0.0,1.0,4.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,3899937,Mitch Marner,RW,20.0,5.5,0.0,2.0,0.0,1.0,0.0,2.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,3151096,Victor Olofsson,LW,15.8,5.3,1.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,3904186,Rasmus Andersson,D,17.5,1.2,0.0,2.0,1.0,1.0,2.0,1.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,4063606,Dylan Coghlan,D,13.7,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,3904185,Jeremy Lauzon,D,15.4,0.1,0.0,0.0,0.0,5.0,0.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,5202,Brayden McNabb,D,23.7,0.0,0.0,1.0,1.0,2.0,2.0,1.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,3042055,Shea Theodore,D,24.7,5.4,0.0,1.0,0.0,0.0,2.0,0.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,3942638,Parker Wotherspoon,D,18.8,0.2,0.0,0.0,0.0,0.0,1.0,1.0,0,0,0
+nhl,401892810,2026-11-28T21:00Z,Vegas Golden Knights,Montreal Canadiens,3939714,Adin Hill,G,60.0,0,0,0,0,0,0,0,22.0,24.0,2.0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,3941973,Anthony Cirelli,C,20.1,3.0,0.0,0.0,2.0,1.0,1.0,1.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,2968829,Zemgus Girgensons,C,17.9,0.3,0.0,0.0,2.0,4.0,1.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,4697470,Gage Goncalves,C,15.4,2.2,1.0,0.0,3.0,3.0,0.0,1.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,3094261,Yanni Gourde,C,13.3,1.4,0.0,0.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,3042083,Jake Guentzel,C,22.2,5.7,0.0,1.0,3.0,1.0,0.0,1.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,2563060,Nikita Kucherov,RW,11.0,4.0,0.0,0.0,0.0,2.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,4997078,Lucas Mercuri,C,7.9,0.0,0.0,0.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,4422415,Ilya Mikheyev,RW,17.4,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,5216901,Sam O'Reilly,RW,14.5,3.6,1.0,0.0,1.0,1.0,1.0,1.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,3151187,Brayden Point,C,16.5,5.0,0.0,1.0,0.0,0.0,1.0,1.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,3067840,Scott Sabourin,RW,7.0,0.0,0.0,0.0,1.0,3.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,4588188,Jeffrey Viel,LW,9.9,0.8,0.0,0.0,1.0,6.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,5118,John Carlson,D,17.9,4.5,0.0,0.0,1.0,1.0,1.0,1.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,5104716,Max Crozier,D,20.8,1.0,0.0,0.0,3.0,0.0,2.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,4588175,Charle-Edouard D'Astous,D,15.3,2.3,0.0,0.0,1.0,2.0,2.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,5146599,Emil Lilleberg,D,15.7,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,4954,Ryan McDonagh,D,20.2,0.0,0.0,1.0,0.0,0.0,2.0,1.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,4874929,JJ Moser,D,25.1,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Tampa Bay Lightning,Florida Panthers,2976847,Andrei Vasilevskiy,G,60.0,0,0,0,0,0,0,0,16.0,17.0,1.0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3041970,Aleksander Barkov,C,21.2,5.2,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3114732,Sam Bennett,C,14.8,3.6,0.0,1.0,1.0,3.0,0.0,1.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3946,Lars Eller,C,13.1,0.0,0.0,0.0,2.0,2.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3939856,Bokondji Imama,LW,4.9,0.0,0.0,0.0,0.0,4.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,4697395,Anton Lundell,C,16.5,3.3,0.0,0.0,0.0,3.0,2.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,4233877,Eetu Luostarinen,C,15.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3852,Brad Marchand,LW,14.6,3.6,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3114722,Sam Reinhart,C,21.5,5.2,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,4024854,Matthew Tkachuk,LW,18.0,5.5,0.0,0.0,0.0,4.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,4319858,Brady Tkachuk,LW,18.4,5.4,0.0,0.0,5.0,5.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3042088,Carter Verhaeghe,C,17.4,3.2,1.0,0.0,1.0,1.0,0.0,1.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,5103599,Sandis Vilmanis,LW,9.3,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,5142461,Uvis Balinskis,D,13.7,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3114717,Aaron Ekblad,D,19.4,3.0,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3151784,Gustav Forsling,D,20.7,0.1,0.0,0.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3041992,Seth Jones,D,23.8,5.8,0.0,0.0,1.0,1.0,2.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,5328,Dmitry Kulikov,D,13.9,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,3942354,Niko Mikkola,D,16.4,0.1,0.0,0.0,0.0,1.0,2.0,0.0,0,0,0
+nhl,401892811,2026-11-28T23:00Z,Florida Panthers,Tampa Bay Lightning,4587845,Akira Schmid,G,57.1,0,0,0,0,0,0,0,19.0,21.0,2.0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,4697413,Mavrik Bourque,C,15.6,0.5,0.0,0.0,3.0,0.0,1.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,4392471,Ross Colton,C,16.0,0.0,0.0,0.0,0.0,5.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,4378671,Jack Drury,C,16.2,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,4894222,Adam Edstrom,C,15.9,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,2968772,Filip Forsberg,LW,18.1,1.6,1.0,1.0,2.0,2.0,0.0,1.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,4565263,Nils Hoglander,LW,11.4,0.0,1.0,0.0,2.0,0.0,0.0,2.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,3069394,Alexander Kerfoot,C,13.7,0.9,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,2967072,Jonathan Marchessault,C,14.2,1.6,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,5208,Ryan O'Reilly,C,18.8,1.1,0.0,0.0,0.0,0.0,1.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,5346852,Vitali Pinchuk,C,10.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,5037,Steven Stamkos,C,18.5,1.6,1.0,0.0,2.0,0.0,2.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,5080144,Shane Wright,C,12.4,0.5,0.0,0.0,0.0,1.0,1.0,2.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,4233870,Nicolas Hague,D,18.9,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,5436,Roman Josi,D,21.3,1.6,0.0,1.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,4419638,Nick Perbix,D,19.4,0.5,0.0,0.0,2.0,1.0,2.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,2976856,Brady Skjei,D,19.6,0.5,0.0,0.0,1.0,1.0,3.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,4565269,Jayden Struble,D,20.2,0.0,0.0,0.0,1.0,2.0,1.0,2.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,4697765,Adam Wilsby,D,19.2,0.0,0.0,1.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Nashville Predators,Detroit Red Wings,4393408,Justus Annunen,G,60.0,0,0,0,0,0,0,0,32.0,34.0,2.0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,3942043,Mason Appleton,C,11.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,3120307,Viktor Arvidsson,LW,16.8,0.0,0.0,0.0,4.0,0.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,5216883,Michael Brandsegg-Nygard,RW,12.8,0.0,0.0,0.0,2.0,9.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,3041995,J.T. Compher,LW,15.7,0.0,0.0,0.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,3042114,Andrew Copp,C,18.6,0.0,1.0,0.0,2.0,0.0,0.0,1.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,4565224,Kirby Dach,C,14.5,0.0,0.0,0.0,0.0,2.0,3.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,4063433,Alex DeBrincat,RW,19.1,0.0,0.0,0.0,2.0,1.0,0.0,1.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,5188599,Emmitt Finnie,C,18.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,5080152,Marco Kasper,C,13.2,0.0,0.0,0.0,2.0,1.0,1.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,3941546,Keegan Kolesar,RW,11.2,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,4233576,Michael Rasmussen,C,10.6,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,4697385,Lucas Raymond,LW,19.1,0.0,1.0,1.0,3.0,0.0,0.0,1.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,5246,Ben Chiarot,D,24.6,0.0,0.0,1.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,3114997,Andreas Englund,D,12.4,0.0,0.0,0.0,0.0,4.0,1.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,5746,Justin Faulk,D,22.6,0.0,0.0,0.0,3.0,2.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,4565282,Albert Johansson,D,22.2,0.0,0.0,0.0,2.0,0.0,2.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,5188582,Anton Johansson,D,11.9,0.0,0.0,0.0,2.0,2.0,0.0,0.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,4565227,Moritz Seider,D,25.8,0.0,0.0,0.0,2.0,2.0,3.0,1.0,0,0,0
+nhl,401892812,2026-11-29T00:00Z,Detroit Red Wings,Nashville Predators,2590824,John Gibson,G,57.9,0,0,0,0,0,0,0,18.0,21.0,3.0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,4316970,Morgan Barron,C,15.9,0.0,0.0,0.0,6.0,3.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,5361711,Viggo Bjorck,C,13.8,0.9,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,3899952,Kyle Connor,LW,22.3,1.1,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,3652598,Alex Iafallo,LW,14.0,0.8,0.0,0.0,1.0,2.0,1.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,4419679,Cole Koepke,LW,9.3,0.0,0.0,0.0,1.0,3.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,2563066,Adam Lowry,C,11.3,0.0,0.0,1.0,1.0,2.0,0.0,1.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,4697401,Dawson Mercer,C,14.8,0.8,0.0,0.0,0.0,0.0,0.0,1.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,5511,Nino Niederreiter,RW,9.3,0.0,0.0,0.0,3.0,2.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,4697392,Cole Perfetti,C,16.5,1.2,1.0,0.0,4.0,2.0,0.0,1.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,2562632,Mark Scheifele,C,22.6,1.2,0.0,0.0,2.0,0.0,2.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,4233583,Gabriel Vilardi,C,21.4,1.2,0.0,0.0,0.0,0.0,2.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,5149188,Brayden Yager,C,10.8,0.8,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,4233884,Mario Ferraro,D,20.9,0.0,0.0,0.0,2.0,1.0,2.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,3114735,Haydn Fleury,D,13.2,0.0,0.0,0.0,2.0,7.0,3.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,3988847,Neal Pionk,D,23.9,1.4,0.0,0.0,2.0,3.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,5080223,Elias Salomonsson,D,20.3,0.7,0.0,0.0,0.0,1.0,0.0,1.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,4233878,Dylan Samberg,D,25.1,0.0,0.0,0.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,4997138,Henry Thrun,D,14.5,0.0,0.0,0.0,2.0,2.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,Winnipeg Jets,New Jersey Devils,4697683,Nico Daws,G,58.2,0,0,0,0,0,0,0,28.0,30.0,2.0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,4233872,Jesper Boqvist,C,9.8,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,4268771,Jesper Bratt,LW,15.4,0.8,0.0,0.0,1.0,1.0,0.0,1.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,3067951,Connor Brown,RW,18.1,0.8,0.0,1.0,0.0,1.0,0.0,1.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,4697446,Luke Evangelista,RW,15.0,1.2,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,4233568,Cody Glass,C,11.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,4915855,Arseny Gritsyuk,RW,15.8,0.8,1.0,0.0,3.0,2.0,2.0,1.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,4233555,Nico Hischier,C,17.0,0.6,0.0,1.0,3.0,2.0,0.0,1.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,4565222,Jack Hughes,C,20.1,0.9,1.0,0.0,7.0,0.0,1.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,5173500,Amadeus Lombardi,C,10.7,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,3899978,Timo Meier,RW,16.5,1.1,0.0,0.0,3.0,4.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,2562623,Stefan Noesen,RW,13.2,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,3648008,Evan Rodrigues,C,16.3,1.2,0.0,0.0,4.0,0.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,4587929,Declan Chisholm,D,14.3,0.0,0.0,0.0,1.0,0.0,1.0,1.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,2562605,Dougie Hamilton,D,19.4,1.2,0.0,0.0,2.0,0.0,2.0,1.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,4874719,Luke Hughes,D,26.9,1.2,0.0,1.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,3025535,Brett Pesce,D,25.0,0.1,0.0,0.0,0.0,0.0,4.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,3904190,Jonas Siegenthaler,D,19.4,0.0,0.0,1.0,1.0,2.0,1.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,5216879,Anton Silaev,D,13.6,0.0,0.0,0.0,3.0,1.0,1.0,0.0,0,0,0
+nhl,401892813,2026-11-29T00:00Z,New Jersey Devils,Winnipeg Jets,3020225,Connor Hellebuyck,G,60.0,0,0,0,0,0,0,0,30.0,31.0,1.0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,3797,Mikael Backlund,C,20.6,0.1,0.0,0.0,3.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,5188608,Jonathan Castagna,C,13.7,0.1,0.0,0.0,0.0,2.0,3.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,4874730,Matt Coronato,RW,21.0,2.9,0.0,0.0,4.0,0.0,1.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,4352750,Joel Farabee,LW,20.1,2.8,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,4233685,Morgan Frost,C,14.1,2.7,0.0,0.0,3.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,5216897,Matvei Gridin,RW,13.8,2.7,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,5073306,Adam Klapka,RW,11.6,0.1,0.0,0.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,4392883,Martin Pospisil,C,14.6,0.0,0.0,0.0,0.0,9.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,4587843,Yegor Sharangovich,C,17.9,0.1,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,2562636,Ryan Strome,C,11.5,0.0,0.0,0.0,3.0,2.0,1.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,5188613,Aydar Suniev,LW,9.2,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,5212753,Maxim Tsyplakov,RW,8.1,0.0,0.0,0.0,0.0,2.0,2.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,3149612,Joel Hanley,D,16.3,0.1,0.0,0.0,0.0,0.0,1.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,4697453,Yan Kuznetsov,D,18.8,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,3149839,Jake Middleton,D,19.7,0.0,0.0,0.0,1.0,0.0,3.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,4915344,Simon Nemec,D,20.8,0.7,0.0,0.0,3.0,0.0,2.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,5216878,Zayne Parekh,D,19.9,2.1,0.0,0.0,5.0,0.0,1.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,4312877,Zach Whitecloud,D,21.9,0.1,0.0,0.0,0.0,1.0,1.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,Calgary Flames,New York Rangers,4587952,Dustin Wolf,G,58.2,0,0,0,0,0,0,0,28.0,29.0,1.0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,5188348,Jaroslav Chmelar,RW,11.1,0.0,0.0,0.0,0.0,5.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4697468,Will Cuylle,LW,18.6,1.2,0.0,0.0,4.0,2.0,0.0,1.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,3942352,Glenn Gawdin,C,8.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4588750,Tye Kartye,LW,21.6,5.5,0.0,0.0,1.0,2.0,1.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,5188370,Noah Laba,C,14.4,0.1,1.0,0.0,5.0,1.0,1.0,1.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4697382,Alexis Lafreniere,LW,17.9,5.7,0.0,0.0,2.0,1.0,1.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,2590852,J.T. Miller,LW,24.6,6.0,0.0,0.0,5.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4063502,Taylor Raddysh,RW,9.3,1.1,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4697820,Matt Rempe,C,7.3,0.0,0.0,0.0,1.0,3.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4996099,Max Sasson,C,13.0,0.1,0.0,0.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4233720,Eeli Tolvanen,RW,12.3,0.9,0.0,0.0,1.0,4.0,0.0,1.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,2562637,Mika Zibanejad,C,23.8,5.9,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4378683,Sean Durzi,D,20.7,1.1,0.0,0.0,0.0,2.0,1.0,1.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4197146,Adam Fox,D,25.6,5.9,0.0,0.0,1.0,0.0,2.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,3942292,Vladislav Gavrikov,D,20.2,0.1,0.0,0.0,0.0,1.0,2.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4874882,Scott Morrow,D,10.8,0.7,0.0,0.0,5.0,0.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,3114995,Marcus Pettersson,D,22.1,0.1,0.0,0.0,0.0,0.0,0.0,1.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,4697402,Braden Schneider,D,15.3,0.0,0.0,0.0,3.0,4.0,0.0,0.0,0,0,0
+nhl,401892814,2026-11-29T00:00Z,New York Rangers,Calgary Flames,3069266,Joonas Korpisalo,G,59.7,0,0,0,0,0,0,0,30.0,30.0,0.0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,3024916,Teddy Blueger,C,12.6,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,5149211,Easton Cowan,RW,17.5,0.0,0.0,0.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,4197009,Brandon Duhaime,LW,9.1,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,4587996,Kirill Marchenko,RW,18.5,2.0,0.0,1.0,2.0,2.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,4024123,Auston Matthews,C,22.2,2.0,0.0,0.0,4.0,1.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,5342529,Gavin McKenna,LW,12.8,2.0,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,3114736,William Nylander,RW,19.6,0.0,0.0,0.0,3.0,0.0,2.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,3042111,Nick Paul,LW,16.9,0.0,0.0,0.0,1.0,4.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,4874912,Aatu Raty,C,9.8,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,3904098,Jack Roslovic,C,17.4,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,2993474,Colton Sissons,C,15.3,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,5160,John Tavares,C,15.2,2.0,1.0,1.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,5488,Oliver Ekman-Larsson,D,19.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,3020803,Jake McCabe,D,19.9,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,3069273,Dakota Mermis,D,16.8,0.0,0.0,0.0,0.0,4.0,1.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,3149843,Darren Raddysh,D,24.7,2.0,1.0,1.0,2.0,3.0,1.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,2976833,Morgan Rielly,D,22.3,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,3096102,Troy Stecher,D,18.3,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Toronto Maple Leafs,Pittsburgh Penguins,5571,Sergei Bobrovsky,G,63.6,0,0,0,0,0,0,0,38.0,41.0,3.0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,4063605,Justin Brazeau,RW,10.4,0.2,0.0,0.0,0.0,0.0,1.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,5237802,Atley Calvert,C,11.6,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,3114,Sidney Crosby,C,22.0,1.6,0.0,1.0,3.0,0.0,0.0,1.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,4588004,Connor Dewar,C,16.2,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,5172806,Avery Hayes,RW,13.9,0.0,0.0,0.0,3.0,1.0,1.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,5291947,Ben Kindel,C,18.6,1.6,0.0,1.0,4.0,0.0,0.0,1.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,4874911,Ville Koivunen,RW,14.5,0.3,0.0,1.0,2.0,2.0,0.0,2.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,4697405,Hendrix Lapierre,C,13.0,0.3,1.0,1.0,4.0,1.0,0.0,2.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,4316983,Blake Lizotte,C,15.4,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,3124,Evgeni Malkin,C,19.0,1.6,0.0,0.0,6.0,0.0,1.0,1.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,5080158,Rutger McGroarty,RW,13.9,0.3,0.0,1.0,1.0,2.0,1.0,1.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,3942061,Tommy Novak,C,19.7,1.6,1.0,0.0,4.0,0.0,0.0,1.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,5103825,Declan Carlile,D,17.3,0.1,0.0,0.0,1.0,1.0,0.0,1.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,4063401,Samuel Girard,D,21.6,0.0,0.0,0.0,0.0,2.0,1.0,1.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,5164,Erik Karlsson,D,22.2,1.6,0.0,1.0,2.0,0.0,1.0,2.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,4565264,Kaedan Korczak,D,18.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,3539,Kris Letang,D,21.9,0.3,1.0,0.0,3.0,1.0,1.0,1.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,3025524,Trevor van Riemsdyk,D,20.8,0.0,0.0,0.0,3.0,0.0,3.0,0.0,0,0,0
+nhl,401892815,2026-11-29T00:00Z,Pittsburgh Penguins,Toronto Maple Leafs,4576894,Arturs Silovs,G,62.2,0,0,0,0,0,0,0,15.0,17.0,2.0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,3149829,Michael Amadio,RW,16.9,0.1,0.0,0.0,0.0,2.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4271734,Drake Batherson,RW,18.0,2.2,0.0,0.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,3042044,Andre Burakovsky,LW,11.2,1.2,0.0,0.0,0.0,0.0,0.0,1.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,2563027,Nick Cousins,C,9.0,0.1,0.0,0.0,1.0,3.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4565228,Dylan Cozens,C,16.7,2.7,0.0,0.0,3.0,2.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,3775,Claude Giroux,RW,16.1,1.7,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4697411,Ridly Greig,C,16.4,0.1,0.0,0.0,2.0,1.0,1.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,5136706,Stephen Halliday,C,12.3,1.2,1.0,0.0,2.0,1.0,1.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,3150479,Hayden Hodgson,RW,4.9,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4565255,Shane Pinto,C,21.9,2.2,1.0,0.0,3.0,2.0,1.0,1.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4697384,Tim Stutzle,C,20.4,2.7,0.0,0.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4587837,Fabian Zetterlund,LW,13.8,1.7,0.0,0.0,3.0,2.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,3900219,Thomas Chabot,D,25.1,1.3,0.0,1.0,1.0,0.0,2.0,1.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4697448,Tyler Kleven,D,13.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,5174232,Nikolas Matinpalo,D,11.2,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4697386,Jake Sanderson,D,26.5,2.7,0.0,0.0,4.0,1.0,3.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4588190,Jordan Spence,D,19.0,0.1,0.0,2.0,2.0,0.0,0.0,2.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4712021,Artem Zub,D,19.2,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Ottawa Senators,Carolina Hurricanes,4587815,Samuel Ersson,G,58.4,0,0,0,0,0,0,0,34.0,37.0,3.0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,3904173,Sebastian Aho,C,20.4,7.5,1.0,0.0,6.0,2.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,5103645,Jackson Blake,RW,21.5,7.5,0.0,1.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,3042054,William Carrier,LW,11.8,0.0,0.0,1.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,5193,Nicolas Deslauriers,LW,5.5,0.0,1.0,0.0,2.0,3.0,1.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,5428,Taylor Hall,LW,15.0,2.5,0.0,1.0,2.0,3.0,1.0,1.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,2976849,Mark Jankowski,C,11.5,2.6,0.0,0.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,4697396,Seth Jarvis,C,21.4,7.2,0.0,0.0,5.0,1.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,2989376,Jordan Martinook,RW,15.8,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,4319879,Eric Robinson,LW,8.9,0.0,0.0,0.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,3541,Jordan Staal,C,16.0,0.1,0.0,0.0,1.0,1.0,1.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,4874899,Logan Stankoven,C,16.9,2.8,0.0,0.0,3.0,0.0,1.0,1.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,4352683,Andrei Svechnikov,LW,18.4,7.3,0.0,1.0,2.0,1.0,2.0,1.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,4063449,Jalen Chatfield,D,20.7,0.0,0.0,0.0,3.0,0.0,1.0,1.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,3025662,Shayne Gostisbehere,D,18.1,6.4,0.0,1.0,1.0,1.0,1.0,1.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,4352770,K'Andre Miller,D,18.7,0.6,0.0,0.0,0.0,2.0,1.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,4915850,Alexander Nikishin,D,15.0,3.0,0.0,1.0,2.0,2.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,3069836,Jaccob Slavin,D,20.1,0.0,1.0,0.0,2.0,0.0,1.0,1.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,4272905,Sean Walker,D,20.3,2.5,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892816,2026-11-29T00:00Z,Carolina Hurricanes,Ottawa Senators,4565259,Pyotr Kochetkov,G,60.0,0,0,0,0,0,0,0,23.0,25.0,2.0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,3904107,Anthony Beauvillier,LW,12.8,0.0,1.0,0.0,2.0,3.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,4024833,Pierre-Luc Dubois,LW,15.1,2.3,1.0,0.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,2563054,Boone Jenner,C,15.8,0.0,1.0,0.0,3.0,0.0,1.0,1.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,5149172,Ryan Leonard,RW,14.9,2.2,0.0,2.0,3.0,0.0,1.0,1.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,5080168,Ivan Miroshnichenko,LW,11.2,0.0,0.0,0.0,2.0,1.0,0.0,1.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,3101,Alex Ovechkin,LW,10.5,0.8,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,4587943,Aliaksei Protas,C,16.9,0.0,0.0,0.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,5229146,Ilya Protas,LW,15.5,2.3,1.0,0.0,1.0,0.0,0.0,1.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,4697783,Justin Sourdif,RW,16.1,0.8,0.0,0.0,4.0,1.0,0.0,1.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,3899933,Dylan Strome,C,13.7,0.8,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,3114766,Alex Tuch,RW,18.1,2.2,0.0,0.0,1.0,1.0,0.0,1.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,2970615,Tom Wilson,RW,18.5,0.7,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,4024950,Jakob Chychrun,D,8.4,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,4378677,Martin Fehervary,D,22.3,0.0,0.0,1.0,3.0,0.0,1.0,1.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,5216918,Cole Hutson,D,21.7,3.0,0.0,1.0,2.0,1.0,1.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,4233618,Timothy Liljegren,D,19.2,0.0,0.0,0.0,2.0,0.0,0.0,1.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,3942924,Matt Roy,D,25.3,0.0,0.0,1.0,3.0,0.0,2.0,1.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,4755690,Jack St. Ivany,D,20.1,0.0,0.0,0.0,1.0,4.0,1.0,1.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,Washington Capitals,St. Louis Blues,5104602,Clay Stevenson,G,60.0,0,0,0,0,0,0,0,14.0,15.0,1.0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4378660,Jonatan Berggren,RW,15.8,1.6,0.0,1.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,3042081,Pavel Buchnevich,LW,14.7,0.8,1.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4697397,Dylan Holloway,LW,18.5,2.4,0.0,0.0,0.0,6.0,2.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,3067822,Ross Johnston,LW,10.2,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,5188510,Aleksanteri Kaskimaki,C,15.4,0.1,0.0,1.0,0.0,1.0,2.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4565246,Connor McMichael,LW,14.5,1.5,0.0,0.0,0.0,2.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4874718,Mason McTavish,C,14.5,2.5,0.0,0.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4697409,Jake Neighbours,LW,17.4,2.4,0.0,0.0,2.0,3.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,5149208,Otto Stenberg,C,12.9,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4271732,Pius Suter,C,14.0,0.8,0.0,0.0,0.0,3.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4233637,Robert Thomas,C,19.4,2.4,0.0,0.0,1.0,1.0,1.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4392454,Alexey Toropchenko,RW,11.8,0.1,0.0,0.0,0.0,4.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4697408,Justin Barron,D,19.1,1.6,0.0,0.0,2.0,1.0,1.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4565229,Philip Broberg,D,23.7,2.6,0.0,0.0,0.0,1.0,1.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,5495,Cam Fowler,D,21.6,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,5216884,Adam Jiricek,D,13.7,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,4874748,Logan Mailloux,D,18.3,1.4,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,3069341,Colton Parayko,D,21.5,0.0,0.0,0.0,5.0,0.0,2.0,0.0,0,0,0
+nhl,401892817,2026-11-29T00:00Z,St. Louis Blues,Washington Capitals,2590874,Jordan Binnington,G,59.8,0,0,0,0,0,0,0,29.0,33.0,4.0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,3899946,Mathew Barzal,C,18.8,1.3,0.0,1.0,3.0,2.0,0.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,5262,Casey Cizikas,C,12.8,0.0,0.0,0.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,3042086,Anthony Duclair,LW,3.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,5291952,Victor Eklund,RW,14.0,1.0,0.0,0.0,0.0,6.0,1.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,4697447,Emil Heineman,LW,16.6,1.0,0.0,1.0,0.0,3.0,1.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,4565244,Simon Holmstrom,RW,16.6,0.7,0.0,1.0,3.0,0.0,0.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,3042002,Bo Horvat,C,20.9,1.2,0.0,0.0,3.0,3.0,1.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,4587580,Matias Maccelli,LW,15.6,1.0,1.0,0.0,4.0,1.0,0.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,2593131,Jean-Gabriel Pageau,C,16.5,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,2590389,Ondrej Palat,LW,13.0,0.0,0.0,0.0,1.0,3.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,5149210,Calum Ritchie,C,10.4,0.8,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,5219,Brayden Schenn,C,16.4,1.0,1.0,0.0,3.0,0.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,3114769,Tony DeAngelo,D,17.3,0.8,0.0,0.0,1.0,0.0,0.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,3571762,Ben Hutton,D,14.7,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,4697719,Matthew Kessel,D,17.4,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,3069621,Adam Pelech,D,21.7,0.0,0.0,0.0,1.0,0.0,3.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,5291933,Matthew Schaefer,D,24.0,1.2,0.0,0.0,2.0,2.0,1.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,4024968,Logan Stanley,D,23.6,0.0,0.0,0.0,0.0,2.0,5.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,New York Islanders,Philadelphia Flyers,3151981,Ilya Sorokin,G,60.0,0,0,0,0,0,0,0,21.0,22.0,1.0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,3096237,Noel Acciari,C,10.4,0.0,0.0,0.0,1.0,3.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,5173105,Denver Barkey,C,19.3,2.9,0.0,1.0,2.0,0.0,0.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,3149603,Michael Bunting,LW,13.4,1.9,0.0,0.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,4419682,Noah Cates,LW,14.0,0.1,0.0,0.0,1.0,3.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,2562601,Sean Couturier,C,14.5,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,3115035,Christian Dvorak,C,22.9,4.1,0.0,0.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,4697406,Tyson Foerster,RW,22.6,4.1,0.0,0.0,2.0,7.0,1.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,5188341,Cole Knuble,RW,12.2,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,3900169,Travis Konecny,RW,23.4,4.1,0.0,0.0,2.0,3.0,1.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,5291941,Porter Martone,RW,13.5,1.9,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,4565230,Trevor Zegras,C,21.3,4.3,0.0,1.0,1.0,1.0,0.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,4392642,Simon Benoit,D,5.8,0.0,0.0,0.0,0.0,4.0,1.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,5149199,Oliver Bonk,D,13.2,1.3,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,4697387,Jamie Drysdale,D,21.9,4.1,0.0,0.0,2.0,0.0,1.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,3041999,Rasmus Ristolainen,D,20.6,0.2,0.0,0.0,1.0,1.0,1.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,3114757,Travis Sanheim,D,19.6,0.1,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,2564164,Nick Seeler,D,12.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,4565235,Cam York,D,19.0,0.8,1.0,0.0,2.0,0.0,3.0,1.0,0,0,0
+nhl,401892818,2026-11-29T00:30Z,Philadelphia Flyers,New York Islanders,4271575,Joseph Woll,G,57.9,0,0,0,0,0,0,0,24.0,26.0,2.0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,5310524,Yegor Borikov,RW,11.8,0.0,1.0,0.0,3.0,2.0,2.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,5149183,Daniil But,LW,13.1,0.0,0.0,0.0,6.0,1.0,2.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,5080143,Logan Cooley,C,17.8,2.0,2.0,0.0,4.0,2.0,2.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,3899951,Lawson Crouse,LW,15.6,0.0,0.0,0.0,1.0,5.0,2.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,4874723,Dylan Guenther,RW,15.7,2.0,0.0,1.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,4352699,Barrett Hayton,C,15.4,0.0,0.0,1.0,4.0,0.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,4024857,Clayton Keller,RW,18.3,2.0,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,5793,Anders Lee,LW,16.1,0.0,0.0,1.0,5.0,4.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,4755695,Jack McBain,C,12.9,0.0,1.0,0.0,2.0,2.0,0.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,3904191,Kevin Stenlund,C,13.2,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,2563036,Vincent Trocheck,C,17.3,1.9,0.0,0.0,4.0,3.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,4233648,Kailer Yamamoto,RW,14.4,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,5310523,Gregor Biber,D,16.7,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,4781635,Zac Jones,D,22.3,2.0,0.0,1.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,4064936,Andrew Peeke,D,23.8,0.0,0.0,1.0,1.0,2.0,0.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,4024868,Mikhail Sergachev,D,8.3,0.0,0.0,1.0,2.0,0.0,0.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,5149158,Dmitri Simashev,D,22.7,0.0,0.0,1.0,1.0,3.0,2.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,3042269,MacKenzie Weegar,D,23.5,0.1,0.0,0.0,2.0,6.0,4.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Utah Mammoth,Dallas Stars,4874732,Sebastian Cossa,G,59.2,0,0,0,0,0,0,0,21.0,27.0,6.0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,4894398,Oskar Back,C,13.8,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,3998,Jamie Benn,LW,14.7,1.2,1.0,1.0,3.0,0.0,0.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,2590857,Colin Blackwell,C,12.9,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,2976842,Radek Faksa,C,12.6,0.0,0.0,1.0,3.0,2.0,0.0,2.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,3904183,Roope Hintz,C,7.2,0.7,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,5229176,Justin Hryckowian,C,14.1,0.0,0.0,1.0,0.0,3.0,1.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,5209793,Arttu Hyry,RW,16.1,0.0,0.0,0.0,0.0,4.0,0.0,2.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,4874740,Wyatt Johnston,C,18.0,1.9,0.0,0.0,2.0,1.0,1.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,3899938,Mikko Rantanen,RW,19.6,1.9,2.0,0.0,3.0,1.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,4233875,Jason Robertson,LW,19.5,1.9,2.0,2.0,5.0,2.0,0.0,2.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,5430,Tyler Seguin,C,16.7,0.0,1.0,1.0,2.0,2.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,4024998,Sam Steel,C,14.7,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,3042255,Kyle Burroughs,D,10.1,0.0,0.0,0.0,0.0,3.0,1.0,1.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,4565239,Thomas Harley,D,24.9,0.0,0.0,0.0,1.0,0.0,3.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,4233536,Miro Heiskanen,D,24.1,1.9,1.0,4.0,3.0,0.0,0.0,3.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,3069352,Esa Lindell,D,23.1,0.0,0.0,1.0,1.0,0.0,0.0,2.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,4352800,Nils Lundkvist,D,22.2,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,5052,Tyler Myers,D,13.8,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892819,2026-11-29T01:00Z,Dallas Stars,Utah Mammoth,4196914,Jake Oettinger,G,60.0,0,0,0,0,0,0,0,35.0,39.0,4.0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,5206628,Macklin Celebrini,C,20.5,2.5,1.0,1.0,6.0,1.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,4352747,Ty Dellandrea,C,12.4,0.0,0.0,1.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,3942868,Adam Gaudette,RW,15.6,1.4,0.0,1.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,3069411,Barclay Goodrow,C,13.5,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,5136607,Collin Graf,RW,16.1,0.0,0.0,1.0,3.0,2.0,0.0,1.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,4272192,Mason Marchment,LW,14.4,1.9,0.0,1.0,1.0,1.0,1.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,5291934,Michael Misa,C,15.7,1.8,0.0,0.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,4874881,Zack Ostapchuk,C,11.2,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,5149155,Will Smith,C,10.0,1.8,1.0,0.0,3.0,0.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,5361709,Ivar Stenberg,LW,17.6,2.2,1.0,0.0,2.0,2.0,0.0,1.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,5550,Tyler Toffoli,C,13.2,2.2,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,3042017,Alexander Wennberg,C,19.1,2.1,0.0,0.0,0.0,0.0,1.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,4874749,Nolan Allan,D,18.3,0.0,0.0,0.0,0.0,3.0,2.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,5188591,Luca Cagnoni,D,18.9,1.8,0.0,0.0,3.0,0.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,5216880,Sam Dickinson,D,14.9,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,4331604,Michael Kesselring,D,21.5,0.0,0.0,1.0,2.0,0.0,2.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,3041997,Darnell Nurse,D,20.8,0.0,0.0,0.0,0.0,4.0,0.0,2.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,5646,Dmitry Orlov,D,19.6,2.2,0.0,0.0,3.0,4.0,1.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,San Jose Sharks,Colorado Avalanche,3114994,Alex Nedeljkovic,G,58.5,0,0,0,0,0,0,0,22.0,27.0,5.0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,4894056,Adam Beckman,LW,13.7,4.3,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,5136616,T.J. Hughes,RW,16.7,3.7,0.0,2.0,1.0,1.0,1.0,1.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,5349,Nazem Kadri,C,18.8,5.5,0.0,0.0,1.0,0.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,4392309,Parker Kelly,C,11.8,0.0,1.0,1.0,2.0,2.0,0.0,2.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,2562609,Gabriel Landeskog,LW,18.5,4.3,0.0,1.0,1.0,0.0,2.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,3042050,Artturi Lehkonen,LW,20.0,3.7,1.0,1.0,4.0,0.0,0.0,3.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,4997080,Taylor Makar,LW,6.6,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,5798,Brock Nelson,C,22.3,3.6,3.0,1.0,4.0,1.0,1.0,3.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,3988782,Logan O'Connor,RW,12.6,0.0,0.0,1.0,1.0,2.0,1.0,2.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,3943996,Nicolas Roy,C,15.2,4.3,0.0,0.0,2.0,3.0,1.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,5835,Jaden Schwartz,C,17.4,2.4,1.0,0.0,2.0,2.0,1.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,4874736,Fedor Svechkov,C,10.3,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,2300,Brent Burns,D,13.9,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,3900504,Noah Juulsen,D,11.9,0.0,0.0,1.0,0.0,5.0,1.0,1.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,3068665,Brett Kulak,D,20.7,0.0,0.0,0.0,0.0,1.0,3.0,2.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,4233563,Cale Makar,D,24.2,4.4,0.0,0.0,4.0,0.0,1.0,0.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,5136735,Sam Malinski,D,18.7,0.0,0.0,1.0,1.0,1.0,2.0,2.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,3096249,Devon Toews,D,23.0,3.7,0.0,0.0,3.0,1.0,1.0,1.0,0,0,0
+nhl,401892820,2026-11-29T02:00Z,Colorado Avalanche,San Jose Sharks,5622,Scott Wedgewood,G,59.8,0,0,0,0,0,0,0,27.0,30.0,3.0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4755684,Judd Caulfield,RW,15.3,0.0,0.0,0.0,2.0,7.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4697441,Sam Colangelo,RW,10.6,0.0,0.0,0.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,5080145,Cutter Gauthier,LW,18.1,2.1,1.0,0.0,4.0,1.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,5831,Mikael Granlund,C,21.8,2.1,0.0,2.0,3.0,0.0,1.0,1.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4968,Alex Killorn,LW,20.3,2.1,0.0,0.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4895214,Jeff Malott,LW,11.8,0.0,0.0,0.0,1.0,4.0,0.0,1.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,5291946,Roger McQueen,C,11.6,0.0,0.0,0.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4755696,Nikita Nesterenko,C,10.6,0.0,1.0,0.0,3.0,1.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4233668,Ryan Poehling,C,14.7,0.0,0.0,0.0,2.0,0.0,2.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,5216858,Beckett Sennecke,RW,21.3,2.0,1.0,1.0,3.0,0.0,0.0,2.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,3942905,Troy Terry,RW,10.4,0.0,0.0,0.0,4.0,0.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4996085,Tim Washe,C,13.5,0.0,0.0,0.0,1.0,4.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4565270,Drew Helleson,D,13.0,0.1,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4565262,Jackson LaCombe,D,28.2,2.1,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,5080220,Tristan Luneau,D,22.1,0.1,1.0,2.0,1.0,0.0,1.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,5080154,Pavel Mintyukov,D,15.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4997137,Ian Moore,D,21.2,0.0,0.0,1.0,3.0,1.0,1.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,5216891,Stian Solberg,D,18.7,0.0,0.0,1.0,0.0,0.0,2.0,1.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Anaheim Ducks,Los Angeles Kings,4588165,Lukas Dostal,G,57.5,0,0,0,0,0,0,0,27.0,31.0,5.0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,2562596,Joel Armia,RW,13.8,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,4697383,Quinton Byfield,RW,16.8,2.5,0.0,0.0,2.0,3.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,3114743,Kevin Fiala,LW,16.9,1.7,1.0,0.0,4.0,1.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,2593311,Erik Haula,LW,18.2,0.0,1.0,0.0,2.0,4.0,1.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,3114802,Adrian Kempe,RW,14.4,1.0,0.0,1.0,5.0,0.0,0.0,2.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,4697725,Alex Laferriere,RW,18.4,1.0,1.0,3.0,3.0,2.0,0.0,2.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,4997131,Andre Lee,LW,10.3,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,3096186,Trevor Moore,LW,17.0,0.4,0.0,1.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,3891952,Artemi Panarin,LW,17.0,2.8,2.0,1.0,4.0,0.0,0.0,1.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,2273,Corey Perry,RW,9.0,0.0,0.0,0.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,4565226,Alex Turcotte,C,9.4,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,5560,Mats Zuccarello,RW,18.3,1.8,0.0,0.0,2.0,2.0,1.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,4588178,Mikey Anderson,D,26.2,0.0,0.0,0.0,1.0,3.0,6.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,2976843,Cody Ceci,D,12.6,0.0,0.0,1.0,0.0,0.0,3.0,3.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,4874722,Brandt Clarke,D,20.9,2.8,0.0,0.0,3.0,0.0,1.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,3995,Drew Doughty,D,24.3,0.0,0.0,1.0,0.0,0.0,4.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,5738,Brian Dumoulin,D,19.5,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,2563034,Joel Edmundson,D,13.7,0.0,0.0,0.0,0.0,4.0,1.0,2.0,0,0,0
+nhl,401892821,2026-11-29T02:00Z,Los Angeles Kings,Anaheim Ducks,3036851,Anton Forsberg,G,60.0,0,0,0,0,0,0,0,30.0,34.0,4.0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,3042062,Jason Dickinson,C,12.5,0.1,0.0,0.0,1.0,1.0,1.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,3114727,Leon Draisaitl,C,27.2,3.6,1.0,1.0,2.0,0.0,0.0,3.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,4233882,Alex Formenton,LW,12.1,0.0,0.0,0.0,1.0,2.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,4024997,Trent Frederic,C,5.6,0.2,0.0,0.0,0.0,4.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,5080179,Isaac Howard,LW,10.5,0.4,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,4024980,Max Jones,LW,4.3,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,3941965,Mathieu Joseph,RW,12.5,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,3114775,Kasperi Kapanen,RW,18.5,2.7,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,3895074,Connor McDavid,C,26.6,3.6,1.0,1.0,2.0,1.0,0.0,3.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,5206840,Owen Michaels,C,8.9,0.9,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,2562624,Ryan Nugent-Hopkins,C,18.0,2.7,0.0,0.0,2.0,0.0,0.0,1.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,4565231,Vasily Podkolzin,RW,23.4,1.3,0.0,0.0,3.0,2.0,1.0,2.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,4352722,Evan Bouchard,D,26.6,3.6,1.0,2.0,4.0,2.0,0.0,2.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,2558631,Mattias Ekholm,D,20.7,0.4,0.0,1.0,3.0,1.0,2.0,1.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,4587566,Ty Emberson,D,13.9,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,4697403,Shakir Mukhamadullin,D,14.5,0.0,0.0,0.0,2.0,1.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,2562618,Connor Murphy,D,16.6,0.0,0.0,0.0,3.0,0.0,6.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,3942033,Ryan Shea,D,24.6,0.4,0.0,0.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Edmonton Oilers,Seattle Kraken,4894487,Devon Levi,G,58.2,0,0,0,0,0,0,0,19.0,21.0,2.0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,4781552,Matty Beniers,C,22.7,3.5,0.0,0.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,5216877,Berkly Catton,C,6.7,1.0,0.0,0.0,0.0,1.0,1.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,5032,Jordan Eberle,RW,18.4,3.3,0.0,0.0,2.0,2.0,1.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,3149649,Frederick Gaudreau,C,17.6,1.6,0.0,1.0,2.0,0.0,1.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,4565223,Kaapo Kakko,RW,19.9,2.5,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,5048894,Bobby McMann,C,8.5,2.6,0.0,0.0,1.0,0.0,0.0,1.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,4894747,Jacob Melanson,RW,7.2,0.1,0.0,0.0,2.0,5.0,0.0,1.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,4755729,Ben Meyers,C,12.9,0.1,0.0,0.0,1.0,1.0,0.0,1.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,4874741,Mackie Samoskevich,RW,19.2,2.7,0.0,0.0,1.0,1.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,3067858,Chandler Stephenson,C,21.2,3.2,0.0,0.0,2.0,0.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,4894928,Ryan Winterton,C,13.5,0.1,0.0,0.0,0.0,2.0,0.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,5149189,Matthew Wood,RW,14.1,1.8,1.0,0.0,1.0,1.0,0.0,1.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,3904189,Vince Dunn,D,23.1,3.5,0.0,0.0,0.0,0.0,1.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,4874864,Ryker Evans,D,22.9,1.3,1.0,0.0,2.0,2.0,1.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,2562610,Adam Larsson,D,22.3,0.0,0.0,0.0,1.0,2.0,3.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,4271998,Ryan Lindgren,D,11.8,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,4063504,Joshua Mahura,D,11.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,3115032,Brandon Montour,D,25.0,2.5,0.0,0.0,1.0,2.0,1.0,0.0,0,0,0
+nhl,401892822,2026-11-29T03:00Z,Seattle Kraken,Edmonton Oilers,3942073,Joey Daccord,G,59.5,0,0,0,0,0,0,0,25.0,28.0,3.0

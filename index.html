@@ -385,7 +385,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     bot:    { name: "Accuracy Tracker", empty: "" },
     stats:  { name: "SharpSheet", empty: "" }
   };
-  const BUILD = "2026-11-27a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-11-29a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -607,7 +607,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const rows = c.rows.map(r => {
         let status = { hit: "HIT", miss: "MISS", push: "PUSH", live: "PENDING", pending: "PENDING", none: "NORESULT" }[r.res];
         if (r.res === "pending" && /\d:\d\d\s*[AP]M/.test(r.sub)) status = "UPCOMING";
-        const note = r.res === "none" ? (r.text ? r.text.replace(" (no line stated)", "") + " · no line stated, so it can't be graded" : "No line stated, so it can't be graded") : [r.text, r.sub].filter(Boolean).join(" · ") || "Waiting for the game";
+        const note = r.res === "none" ? (r.text ? r.text.replace(/ \((no line stated|no line found yet)\)/, "") + " · no line found yet, still checking" : "No line found yet, still checking") : [r.text, r.sub].filter(Boolean).join(" · ") || "Waiting for the game";
         return { r, status, note };
       });
       const n = s => rows.filter(x => s.includes(x.status)).length;
@@ -748,7 +748,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     switch (h.t) {
       case "ml": return { sp, k: "ml", team: h.team };
       case "spread": return h.line == null ? null : { sp, k: "spread", team: h.team, line: +h.line };
-      case "total": return h.teams && h.teams.length === 2 && h.line != null ? { sp, k: "total", a: h.teams[0], b: h.teams[1], ou: h.ou, line: +h.line } : null;
+      case "total": return h.teams && h.teams.length === 2 && h.ou ? { sp, k: "total", a: h.teams[0], b: h.teams[1], ou: h.ou, line: h.line == null ? null : +h.line } : null;
       case "atd": case "atg": return { sp, k: h.t, player: h.player };
       case "prop": return HIST_STAT[h.stat] ? { sp, k: "prop", player: h.player, stat: HIST_STAT[h.stat], sname: h.stat, ou: h.ou, line: h.line == null ? null : +h.line } : null;
     }
@@ -777,7 +777,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (st.histBusy || !st.hist0 || !st.hist0.length) return;
     st.histBusy = true;
     try {
-      let cache = {}; try { cache = JSON.parse(localStorage.getItem("rlHist1") || "{}") || {}; } catch (e) {}
+      let cache = {}; try { cache = JSON.parse(localStorage.getItem("rlHist2") || "{}") || {}; } catch (e) {}
       const rows = [], byDay = {};
       const G = st.graded && Array.isArray(st.graded.picks) ? st.graded.picks.filter(x => x.t !== "parlay") : null;
       if (G) {
@@ -809,10 +809,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
           const p = histPick(x.h); let res = "none";
           if (p) { try { const r = await gradePick(p, games[p.sp]); res = r.res; if (r.live) res = "live"; } catch (e) { res = "pending"; } }
           rows.push({ h: x.h, res });
-          if (settled && (res === "hit" || res === "miss" || res === "push" || res === "none") && (games[String(x.h.sp).toUpperCase()] || []).length) cache[x.key] = res;
+          if (settled && (res === "hit" || res === "miss" || res === "push") && (games[String(x.h.sp).toUpperCase()] || []).length) cache[x.key] = res;
         }));
       }
-      try { localStorage.setItem("rlHist1", JSON.stringify(cache)); } catch (e) {}
+      try { localStorage.setItem("rlHist2", JSON.stringify(cache)); } catch (e) {}
       st.hist = histAgg(rows); st.histAt = new Date(); render();
     } finally { st.histBusy = false; }
   }
@@ -898,7 +898,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (st.parlBusy || !st.parl0 || !st.parl0.length) return;
     st.parlBusy = true;
     try {
-      let cache = {}; try { cache = JSON.parse(localStorage.getItem("rlParl1") || "{}") || {}; } catch (e) {}
+      let cache = {}; try { cache = JSON.parse(localStorage.getItem("rlParl2") || "{}") || {}; } catch (e) {}
       const gamesBy = {};
       const games = (sp, d) => gamesBy[sp + d] || (gamesBy[sp + d] = getGames(sp, d).catch(() => null));
       const out = await Promise.all(st.parl0.map(async x => {
@@ -921,10 +921,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         else if (legs.every(r => r === "push")) res = "push";
         else res = "hit";
         const settled = Date.now() > new Date(x.d + "T00:00:00-05:00").getTime() + 40 * 3600e3;
-        if (settled && res !== "pending" && res !== "live") cache[key] = { res, legs };
+        if (settled && res !== "pending" && res !== "live" && res !== "none") cache[key] = { res, legs };
         return { h: x, res, legs };
       }));
-      try { localStorage.setItem("rlParl1", JSON.stringify(cache)); } catch (e) {}
+      try { localStorage.setItem("rlParl2", JSON.stringify(cache)); } catch (e) {}
       st.parl = out; render();
     } finally { st.parlBusy = false; }
   }
@@ -1947,6 +1947,20 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     } catch (e) { }
     return null;
   }
+  // Game total when KingCap gives no number: DraftKings' line from ESPN's pick center (kept after the game), else ESPN's core odds
+  const gameLineCache = {};
+  async function gameTotal(g){
+    if (gameLineCache[g.id] != null) return gameLineCache[g.id];
+    const L = LEAGUES[g.sp]; if (!L) return null;
+    const pick = arr => { arr = (arr || []).filter(o => o && o.overUnder != null && isFinite(parseFloat(o.overUnder)));
+      const dk = arr.find(o => /draftkings/i.test((o.provider && o.provider.name) || "")) || arr[0];
+      return dk ? { line: parseFloat(dk.overUnder), book: (dk.provider && dk.provider.name) || "ESPN" } : null; };
+    let r = null;
+    try { r = pick((await espnJSON(ESPN + L[0] + "/summary?event=" + g.id)).pickcenter); } catch (e) {}
+    if (!r) try { r = pick((await espnJSON("https://sports.core.api.espn.com/v2/sports/" + L[0].replace("/", "/leagues/") + "/events/" + g.id + "/competitions/" + g.id + "/odds")).items); } catch (e) {}
+    if (r) gameLineCache[g.id] = r;   // only remember a hit, so a missing line is looked for again next refresh
+    return r;
+  }
   // When a pick has no number, take it from the bet slip he showed that day ("Cole Caufield 3+ shots on goal" -> over 2.5)
   let slipDay = null;
   function slipLine(player, stat){
@@ -2080,11 +2094,13 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         if (!done) row.text = diff > 0 ? "Covering" : "Not covering";
       } else {
         const tot = g.comps.reduce((s, c) => s + c.score, 0);
-        row.text = p.line == null ? "Total " + tot + " (no line stated)" : "Total " + tot + " vs " + p.line;
-        if (p.line == null) row.res = done ? "none" : "live";
-        else if (done) row.res = tot === p.line ? "push" : (tot > p.line) === (p.ou === "over") ? "hit" : "miss";
-        else if (p.ou === "over" && tot > p.line) row.res = "hit";
-        else if (p.ou === "under" && tot > p.line) row.res = "miss";
+        let line = p.line, src = "";
+        if (line == null) { const gl = await gameTotal(g); if (gl) { line = gl.line; src = " (" + gl.book + " line, none stated)"; } }
+        row.text = line == null ? "Total " + tot + " (no line found yet)" : "Total " + tot + " vs " + p.ou + " " + line + src;
+        if (line == null) row.res = done ? "none" : "live";
+        else if (done) row.res = tot === line ? "push" : (tot > line) === (p.ou === "over") ? "hit" : "miss";
+        else if (p.ou === "over" && tot > line) row.res = "hit";
+        else if (p.ou === "under" && tot > line) row.res = "miss";
         else row.res = "live";
       }
       return row;
@@ -2131,7 +2147,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const c = { at: new Date(), rows,
       live: all.some(g => g.state === "in"),
       soon: all.some(g => g.state === "pre" && g.start - now < 45 * 60 * 1000),
-      done: all.length > 0 && all.every(g => g.state === "post"),
+      done: all.length > 0 && all.every(g => g.state === "post") && !rows.some(r => r.res === "none" && r.p.k !== "other"),
       err: sports.some(sp => !games[sp]) };
     liveCache[day] = c; st.liveAt = c.at; if (!c.err) st.scoresAt = c.at; stamp(); freshness(); return c;
   }

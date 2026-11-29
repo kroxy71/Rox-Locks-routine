@@ -97,6 +97,8 @@ body[data-tab="cappers"] #bot,body[data-tab="cappers"] #side{display:none}
 .cap-day{margin:14px 0 6px;font:800 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .cap-bets{display:grid;gap:8px}
 .cap-bet{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:10px;background:var(--surface);min-width:0}
+.cap-live{margin:0 0 12px;font:700 14px var(--f-body);color:var(--accent)}
+.cap-bet.r-live{border-left-color:var(--accent)} .cap-bet.r-live .res{color:var(--accent)} .cap-legs .l-live span:first-child{color:var(--accent)} .cap-legs .l-pending{color:var(--muted)}
 .cap-bet.r-win{border-left-color:var(--good)} .cap-bet.r-loss{border-left-color:var(--bad)} .cap-bet.r-push,.cap-bet.r-unknown{border-left-color:var(--mid)}
 .cap-bet summary{list-style:none;cursor:pointer;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
 .cap-bet summary::-webkit-details-marker{display:none}
@@ -425,7 +427,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-11-29c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-11-29d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1086,10 +1088,96 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     return { stake, profit, payout: stake + profit, incomplete };
   }
   // ---------- Cappers: other Instagram cappers' posted bets, graded leg by leg (data/cappers.json) ----------
+  // Open capper bets (live: true in cappers.json) are graded here from ESPN while the page is open, like KingCap's picks
+  function capStat(p, s){
+    switch (s) {
+      case "passtd": return num(p, "passing", "TD");
+      case "rushrecyds": return num(p, "rushing", "YDS") + num(p, "receiving", "YDS");
+      case "passrushyds": return num(p, "passing", "YDS") + num(p, "rushing", "YDS");
+      case "longrec": return num(p, "receiving", "LONG");
+      case "pa": return num(p, "", "PTS") + num(p, "", "AST");
+      case "ra": return num(p, "", "REB") + num(p, "", "AST");
+      case "td": return statValue(p, "atd");
+    }
+    return statValue(p, s);
+  }
+  const capDays = (sp, d) => {
+    if (sp !== "NFL" && sp !== "NCAAF") return [d];
+    const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + 1);
+    return [d, t.toISOString().slice(0, 10)];   // Monday night games ride on Sunday's NFL parlays
+  };
+  async function capLeg(L, day, cyc){
+    const s = L.spec; if (!s) return { res: L.res || "nograde", val: L.val || "" };
+    const gk = s.sp + day;
+    const games = await (cyc.g[gk] || (cyc.g[gk] = Promise.all(capDays(s.sp, day).map(d => getGames(s.sp, d).catch(() => []))).then(a => a.flat())));
+    const boxOf = g => cyc.b[g.id] || (cyc.b[g.id] = getBox(g).catch(() => ({ players: [] })));
+    if (s.k === "ml" || s.k === "spread" || s.k === "total") {
+      const g = s.k === "total" ? games.find(x => x.comps.some(c => teamHit(s.a, c.team)) && x.comps.some(c => teamHit(s.b, c.team)))
+        : games.find(x => x.comps.some(c => teamHit(s.team, c.team)));
+      if (!g) return { res: "pending", val: "game not found yet" };
+      if (g.state === "pre") return { res: "pending", val: "starts " + fmtTime(g.start) + " ET" };
+      const done = g.state === "post", tag = done ? "" : " (" + g.detail + ")";
+      if (s.k === "total") {
+        const tot = g.comps.reduce((a, c) => a + c.score, 0), over = s.ou === "over";
+        if (over && tot > s.line) return { res: "hit", val: "total " + tot + tag };
+        if (!over && tot > s.line) return { res: "miss", val: "total " + tot + tag };
+        return { res: done ? (tot === s.line ? "push" : over ? "miss" : "hit") : "live", val: "total " + tot + tag };
+      }
+      const me = g.comps.find(c => teamHit(s.team, c.team)), op = g.comps.find(c => c !== me);
+      const diff = me.score - op.score + (s.k === "spread" ? s.line : 0), val = abbr(me) + " " + me.score + "-" + op.score + tag;
+      return { res: done ? (diff > 0 ? "hit" : diff < 0 ? "miss" : "push") : "live", val };
+    }
+    const names = s.k === "td" ? s.players : [s.player], found = [], open = games.some(g => g.state !== "post");
+    for (const g of games) {
+      if (g.state === "pre") continue;
+      const bx = await boxOf(g);
+      names.forEach(n => { const p = (bx.players || []).find(q => sameName(n, q.name)); if (p && !found.some(f => f.p.name === p.name)) found.push({ p, g }); });
+    }
+    if (!found.length) return open ? { res: "pending", val: "not started" } : { res: "void", val: "did not play (leg voided)" };
+    const fin = found.every(f => f.g.state === "post"), tag = fin ? "" : " (" + found[0].g.detail + ")";
+    if (s.k === "td") {
+      const best = Math.max(...found.map(f => capStat(f.p, "td")));
+      if (best >= s.need) return { res: "hit", val: best + " TD" + tag };
+      // an either-player leg whose other name hasn't shown up yet stays open until all its games are over
+      return { res: fin && (found.length === names.length || !open) ? "miss" : "live", val: best + " TD" + tag };
+    }
+    const v = capStat(found[0].p, s.stat);
+    return { res: v >= s.min ? "hit" : fin ? "miss" : "live", val: v + tag };
+  }
+  async function capRefresh(){
+    if (!st.cap || !Array.isArray(st.cap.bets) || st.capBusy) return;
+    const open = st.cap.bets.filter(b => b.live && (b.res === "pending" || b.res === "live")); if (!open.length) return;
+    st.capBusy = true;
+    const cyc = { g: {}, b: {} };
+    try {
+      for (const b of open) {
+        const legs = [];
+        for (const L of b.legs) { let r; try { r = await capLeg(L, b.date, cyc); } catch (e) { r = { res: L.res, val: L.val || "" }; } legs.push(Object.assign({}, L, r)); }
+        const rs = legs.map(l => l.res);
+        let res;
+        if (rs.includes("miss")) res = "loss";
+        else if (rs.some(r => r === "live" || r === "pending")) res = rs.some(r => r === "live" || r === "hit") ? "live" : "pending";
+        else if (rs.includes("nograde")) res = b.override || "unknown";
+        else if (rs.every(r => r === "push" || r === "void")) res = "push";
+        else res = "win";
+        if (res === "unknown" && b.override) res = b.override;
+        const o = parseInt(b.odds, 10);
+        let profit = null;
+        if (b.stake && res === "loss") profit = -b.stake;
+        else if (b.stake && res === "win" && o && !rs.includes("void")) profit = Math.round(b.stake * (o > 0 ? o / 100 : 100 / -o) * 100) / 100;
+        else if (b.stake && res === "push") profit = 0;
+        b.legs = legs; b.res = res; b.profit = profit;
+      }
+      st.capChecked = new Date();
+    } finally { st.capBusy = false; }
+    if (st.tab === "cappers") render();
+  }
+  setInterval(() => { if (st.tab === "cappers" && document.visibilityState === "visible") capRefresh(); }, 90000);
+
   function renderCappers(view){
     if (st.cap === undefined) {
       st.cap = null;
-      getJSON("data/cappers.json").then(j => { st.cap = j; if (st.tab === "cappers") render(); })
+      getJSON("data/cappers.json").then(j => { st.cap = j; if (st.tab === "cappers") render(); capRefresh(); })
         .catch(() => { st.cap = { err: true }; if (st.tab === "cappers") render(); });
     }
     if (!st.cap) { view.append(el("div","skel"), el("div","skel")); return; }
@@ -1100,6 +1188,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const pct = (a, b) => a + b ? Math.round(100 * a / (a + b)) + "%" : "—";
     view.append(el("h2", "cap-title", "Cappers"));
     view.append(el("p", "cap-intro", "Every bet these Instagram cappers posted for games " + md(C.from) + " – " + md(C.to) + ", graded leg by leg from ESPN box scores. Profit uses the stake and odds on each posted slip."));
+    const openN = B.filter(b => b.res === "live" || b.res === "pending").length;
+    if (openN || st.capBusy) view.append(el("p", "cap-live", (openN ? openN + " bet" + (openN > 1 ? "s" : "") + " still open, updating live from ESPN" : "Checking ESPN…") + (st.capChecked ? " · last checked " + fmtTime(st.capChecked) : "")));
     const rows = Object.keys(C.cappers).map(k => {
       const bs = B.filter(b => b.capper === k), n = r => bs.filter(b => b.res === r).length;
       const legs = bs.flatMap(b => b.legs.map(l => l.res)), lh = legs.filter(r => r === "hit").length, lm = legs.filter(r => r === "miss").length;
@@ -1128,7 +1218,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       nums.append(cell(r.w + "-" + r.l, "bets won-lost"), cell(money(r.profit), "on $" + Math.round(r.staked) + " staked", r.profit >= 0 ? "pos" : "neg"),
         cell(pct(r.lh, r.lm), "legs hit (" + r.lh + "/" + (r.lh + r.lm) + ")"));
       card.append(nm, nums);
-      const notes = [r.info.style, r.u ? r.u + " bet" + (r.u > 1 ? "s" : "") + " couldn't be graded" : ""].filter(Boolean).join(" · ");
+      const op = B.filter(b => b.capper === r.k && (b.res === "live" || b.res === "pending")).length;
+      const notes = [r.info.style, r.u ? r.u + " bet" + (r.u > 1 ? "s" : "") + " couldn't be graded" : "", op ? op + " still open" : ""].filter(Boolean).join(" · ");
       if (notes) card.append(el("p","cap-note", notes));
       board.append(card);
     });
@@ -1139,8 +1230,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       b.addEventListener("click", () => { st.capSel = k; render(); }); f.append(b);
     });
     view.append(f);
-    const RES = { win: "WON", loss: "LOST", push: "PUSH", unknown: "NOT GRADED", pending: "PENDING" };
-    const MARK = { hit: "✓", miss: "✗", push: "–", void: "–", nograde: "?" };
+    const RES = { win: "WON", loss: "LOST", push: "PUSH", unknown: "NOT GRADED", pending: "PENDING", live: "LIVE" };
+    const MARK = { hit: "✓", miss: "✗", push: "–", void: "–", nograde: "?", live: "●", pending: "·" };
     Array.from(new Set(B.map(b => b.date))).sort().reverse().forEach(d => {
       const list = B.filter(b => b.date === d && (sel === "all" || b.capper === sel)); if (!list.length) return;
       view.append(el("h3","cap-day", md(d)));

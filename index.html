@@ -75,7 +75,45 @@ header .wrap{padding-block:12px 0;display:grid;gap:10px}
 body.stats-mode #stats{display:block}
 body.stats-mode main,body.stats-mode footer{display:none}
 body.stats-mode .brand,body.stats-mode .tabs{margin-left:auto;margin-right:auto}
-body[data-tab="bot"] main .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:1020px}
+body[data-tab="bot"] main .wrap,body[data-tab="cappers"] main .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:1020px}
+body[data-tab="cappers"] #bot,body[data-tab="cappers"] #side{display:none}
+.cap-title{margin:0 0 4px;font:800 26px var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+.cap-intro{margin:0 0 12px;font-size:15px}
+.cap-board{display:grid;gap:10px;margin-bottom:16px}
+@media (min-width:700px){.cap-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cap-card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--edge,var(--accent));border-radius:12px;padding:12px 14px;display:grid;gap:8px;min-width:0;align-content:start}
+.cap-card.kc{--edge:var(--gold)}
+.cap-name{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.cap-name b{font:800 21px var(--f-display);letter-spacing:.03em}.cap-name a{color:var(--accent);font-size:14px}
+.cap-rank{font:800 13px var(--f-display);letter-spacing:.06em;color:var(--muted);margin-left:auto}
+.cap-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cap-nums div{background:color-mix(in srgb,var(--line) 35%,var(--surface));border-radius:8px;padding:7px 8px;display:grid;gap:1px;min-width:0}
+.cap-nums b{font:800 22px/1.05 var(--f-display);font-variant-numeric:tabular-nums}
+.cap-nums span{font:700 11px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cap-nums .pos{color:var(--good)} .cap-nums .neg{color:var(--bad)}
+.cap-note{margin:0;font-size:13px;color:var(--muted)}
+.cap-filter{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.cap-filter button{font:700 14px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.cap-filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.cap-day{margin:14px 0 6px;font:800 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cap-bets{display:grid;gap:8px}
+.cap-bet{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:10px;background:var(--surface);min-width:0}
+.cap-bet.r-win{border-left-color:var(--good)} .cap-bet.r-loss{border-left-color:var(--bad)} .cap-bet.r-push,.cap-bet.r-unknown{border-left-color:var(--mid)}
+.cap-bet summary{list-style:none;cursor:pointer;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.cap-bet summary::-webkit-details-marker{display:none}
+.cap-bet summary b{font-size:15px;overflow-wrap:anywhere}
+.cap-bet .who{font-size:13px;color:var(--muted);grid-column:1}
+.cap-bet .res{grid-row:1 / span 2;grid-column:2;text-align:right;font:800 15px var(--f-display);letter-spacing:.05em;line-height:1.2}
+.cap-bet.r-win .res{color:var(--good)} .cap-bet.r-loss .res{color:var(--bad)} .cap-bet.r-push .res,.cap-bet.r-unknown .res{color:var(--mid)}
+.cap-bet .res small{display:block;font:600 12px var(--f-body);letter-spacing:0;color:var(--muted)}
+.cap-legs{margin:0;padding:6px 12px 8px;list-style:none;display:grid;gap:3px;font-size:14px;border-top:1px solid var(--line)}
+.cap-legs li{display:flex;gap:8px;align-items:baseline;min-width:0}
+.cap-legs li span:first-child{flex:none;width:16px;font-weight:800;text-align:center}
+.cap-legs li span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.cap-legs li em{font-style:normal;color:var(--muted);font-size:13px;text-align:right}
+.cap-legs .l-hit span:first-child{color:var(--good)} .cap-legs .l-miss span:first-child{color:var(--bad)}
+.cap-legs .l-nograde,.cap-legs .l-void{color:var(--muted)}
+.cap-meta{padding:0 12px 10px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+.cap-meta a{color:var(--accent)}
 @media (min-width:1340px){body[data-tab="bot"] .brand,body[data-tab="bot"] .tabs{margin-left:auto;margin-right:auto}}
 body[data-tab="bot"] #view .bcol{display:grid;gap:16px;align-content:start;min-width:0}
 body[data-tab="bot"] #view{display:grid;gap:16px}
@@ -360,6 +398,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       <button class="tab" role="tab" id="tab-bot" data-tab="bot" aria-selected="false">Accuracy Tracker</button>
       <button class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false">SharpSheet</button>
       <button class="tab" role="tab" id="tab-slip" data-tab="slip" aria-selected="false">Bet Slip</button>
+      <button class="tab" role="tab" id="tab-cappers" data-tab="cappers" aria-selected="false">Cappers</button>
     </div>
   </div>
 </header>
@@ -383,9 +422,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     results:{ name: "Results", empty: "No results updates yet." },
     slip:   { name: "Bet Slip", empty: "" },
     bot:    { name: "Accuracy Tracker", empty: "" },
-    stats:  { name: "SharpSheet", empty: "" }
+    stats:  { name: "SharpSheet", empty: "" },
+    cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-11-29a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-11-29b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -498,6 +538,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (st.err) { view.append(stateBox(st.err)); return; }
     if (!st.loaded) { view.append(el("div","skel"), el("div","skel")); return; }
     if (t === "slip") { renderBetSlip(view); return; }
+    if (t === "cappers") { renderCappers(view); return; }
     if (t === "results") { renderResults(view); return; }
     if (t === "bot") {
       const col = (...xs) => { const c = el("div","bcol"); xs.filter(Boolean).forEach(x => c.append(x)); return c; };
@@ -975,7 +1016,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   }
   function renderSide(){
     const side = $("side"); side.replaceChildren();
-    const bk = st.tab === "bot" ? null : breakdown();
+    const bk = st.tab === "bot" || st.tab === "cappers" ? null : breakdown();
     if (!bk) { side.hidden = true; return; }
     side.hidden = false;
     if (st.tpOpen == null) st.tpOpen = matchMedia("(min-width:1000px)").matches;
@@ -1043,6 +1084,86 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (okStake && p != null) profit += p; else incomplete++;
     });
     return { stake, profit, payout: stake + profit, incomplete };
+  }
+  // ---------- Cappers: other Instagram cappers' posted bets, graded leg by leg (data/cappers.json) ----------
+  function renderCappers(view){
+    if (st.cap === undefined) {
+      st.cap = null;
+      getJSON("data/cappers.json").then(j => { st.cap = j; if (st.tab === "cappers") render(); })
+        .catch(() => { st.cap = { err: true }; if (st.tab === "cappers") render(); });
+    }
+    if (!st.cap) { view.append(el("div","skel"), el("div","skel")); return; }
+    if (st.cap.err || !Array.isArray(st.cap.bets)) { view.append(stateBox({ h: "Couldn't load the cappers", p: "Try again in a minute.", retry: true })); return; }
+    const C = st.cap, B = C.bets, money = v => (v < 0 ? "−$" : "+$") + Math.abs(v).toFixed(0);
+    const md = d => fmtDay(new Date(d + "T12:00:00-05:00"));
+    const cell = (b, s, cls) => { const d = el("div"); d.append(el("b", cls || null, b), el("span", null, s)); return d; };
+    const pct = (a, b) => a + b ? Math.round(100 * a / (a + b)) + "%" : "—";
+    view.append(el("h2", "cap-title", "Cappers"));
+    view.append(el("p", "cap-intro", "Every bet these Instagram cappers posted for games " + md(C.from) + " – " + md(C.to) + ", graded leg by leg from ESPN box scores. Profit uses the stake and odds on each posted slip."));
+    const rows = Object.keys(C.cappers).map(k => {
+      const bs = B.filter(b => b.capper === k), n = r => bs.filter(b => b.res === r).length;
+      const legs = bs.flatMap(b => b.legs.map(l => l.res)), lh = legs.filter(r => r === "hit").length, lm = legs.filter(r => r === "miss").length;
+      const priced = bs.filter(b => b.profit != null && b.stake), staked = priced.reduce((a, b) => a + b.stake, 0), profit = priced.reduce((a, b) => a + b.profit, 0);
+      return { k, info: C.cappers[k], w: n("win"), l: n("loss"), u: n("unknown"), lh, lm, staked, profit };
+    }).sort((a, b) => (b.profit / (b.staked || 1)) - (a.profit / (a.staked || 1)));
+    const board = el("div","cap-board");
+    // KingCap: his single picks, graded the same way as the Results tab
+    const kc = el("div","cap-card kc"), kn = el("div","cap-name");
+    kn.append(el("b", null, "KingCap"), el("span","cap-rank","PICKS, NO STAKES"));
+    kc.append(kn);
+    const h = st.hist;
+    if (h && h.byDay) {
+      let w = 0, l = 0;
+      Object.keys(h.byDay).forEach(d => { if (d >= C.from && d <= C.to) { w += h.byDay[d].w; l += h.byDay[d].l; } });
+      const nums = el("div","cap-nums");
+      nums.append(cell(w + "-" + l, "picks same days"), cell(pct(w, l), "hit rate", w >= l ? "pos" : "neg"), cell(pct(h.w, h.l), "season (" + (h.w + h.l) + " picks)"));
+      kc.append(nums, el("p","cap-note","He calls single picks on stream instead of posting priced slips, so compare his hit rate with the others' “legs hit”."));
+    } else { kc.append(el("p","cap-note","Grading KingCap's picks from ESPN…")); if (typeof histRun === "function") histRun().then(() => { if (st.tab === "cappers") render(); }).catch(() => {}); }
+    board.append(kc);
+    rows.forEach((r, i) => {
+      const card = el("div","cap-card"), nm = el("div","cap-name"), a = el("a", null, "@" + r.info.handle);
+      a.href = "https://www.instagram.com/" + r.info.handle + "/"; a.target = "_blank"; a.rel = "noopener";
+      nm.append(el("b", null, r.info.name), a, el("span","cap-rank", "#" + (i + 1) + " BY ROI"));
+      const nums = el("div","cap-nums");
+      nums.append(cell(r.w + "-" + r.l, "bets won-lost"), cell(money(r.profit), "on $" + Math.round(r.staked) + " staked", r.profit >= 0 ? "pos" : "neg"),
+        cell(pct(r.lh, r.lm), "legs hit (" + r.lh + "/" + (r.lh + r.lm) + ")"));
+      card.append(nm, nums);
+      const notes = [r.info.style, r.u ? r.u + " bet" + (r.u > 1 ? "s" : "") + " couldn't be graded" : ""].filter(Boolean).join(" · ");
+      if (notes) card.append(el("p","cap-note", notes));
+      board.append(card);
+    });
+    view.append(board);
+    const f = el("div","cap-filter"), sel = st.capSel || "all";
+    [["all","All"]].concat(Object.keys(C.cappers).map(k => [k, C.cappers[k].name])).forEach(([k, label]) => {
+      const b = el("button", null, label); b.type = "button"; b.setAttribute("aria-pressed", String(k === sel));
+      b.addEventListener("click", () => { st.capSel = k; render(); }); f.append(b);
+    });
+    view.append(f);
+    const RES = { win: "WON", loss: "LOST", push: "PUSH", unknown: "NOT GRADED", pending: "PENDING" };
+    const MARK = { hit: "✓", miss: "✗", push: "–", void: "–", nograde: "?" };
+    Array.from(new Set(B.map(b => b.date))).sort().reverse().forEach(d => {
+      const list = B.filter(b => b.date === d && (sel === "all" || b.capper === sel)); if (!list.length) return;
+      view.append(el("h3","cap-day", md(d)));
+      const wrap = el("div","cap-bets");
+      list.forEach(b => {
+        const det = el("details","cap-bet r-" + b.res), sm = el("summary");
+        const hit = b.legs.filter(l => l.res === "hit").length;
+        sm.append(el("b", null, b.title), el("span","who", C.cappers[b.capper].name + (b.odds ? " · " + b.odds : "") + (b.stake ? " · $" + (b.stake % 1 ? (+b.stake).toFixed(2) : b.stake) : "") + " · " + hit + " of " + b.legs.length + " legs hit"));
+        const res = el("span","res", RES[b.res] || b.res);
+        if (b.profit != null && b.res !== "push") res.append(el("small", null, money(b.profit)));
+        else if (b.res === "win") res.append(el("small", null, "payout cut by a void leg"));
+        sm.append(res); det.append(sm);
+        const ul = el("ul","cap-legs");
+        b.legs.forEach(l => { const li = el("li","l-" + l.res); li.append(el("span", null, MARK[l.res] || "·"), el("span", null, l.text), el("em", null, l.val || "")); ul.append(li); });
+        det.append(ul);
+        const meta = el("div","cap-meta"), a = el("a", null, "See the post");
+        a.href = "https://www.instagram.com/p/" + b.post + "/"; a.target = "_blank"; a.rel = "noopener";
+        meta.append(a); if (b.note) meta.append(el("span", null, b.note));
+        det.append(meta); wrap.append(det);
+      });
+      view.append(wrap);
+    });
+    if (C.fine) view.append(el("p","fine", C.fine));
   }
   function renderBetSlip(view){
     view.replaceChildren();
@@ -1792,7 +1913,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     wrap.append(svg, tip, lg);
     return wrap;
   }
-  function renderBotSide(){ const a = $("bot"); a.replaceChildren(); if (st.tab !== "bot") a.append(botPanel(false)); }
+  function renderBotSide(){ const a = $("bot"); a.replaceChildren(); if (st.tab !== "bot" && st.tab !== "cappers") a.append(botPanel(false)); }
 
   // ---------- live scores: the browser asks ESPN directly (its API allows that), so no email is needed ----------
   const ESPN = "https://site.api.espn.com/apis/site/v2/sports/";

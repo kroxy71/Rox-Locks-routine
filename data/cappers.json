@@ -1,0 +1,1924 @@
+{
+ "updated": "2026-11-29",
+ "from": "2026-11-25",
+ "to": "2026-11-28",
+ "cappers": {
+  "dan": {
+   "name": "Dan's Free Picks",
+   "handle": "dangambleai",
+   "style": "Mostly long-shot lottos and same-game parlays"
+  },
+  "cody": {
+   "name": "Cody Brown",
+   "handle": "codybrownpicks",
+   "style": "Same-game parlays and 2-leg 'double ups', with written reasoning"
+  },
+  "bae": {
+   "name": "Parlay Bae",
+   "handle": "parlaybaex",
+   "style": "SGPs, a Thanksgiving ladder challenge and daily single bets"
+  }
+ },
+ "bets": [
+  {
+   "capper": "dan",
+   "post": "DgSoyQCiBgq",
+   "date": "2026-11-28",
+   "title": "CFB Pick of the Day: Tennessee -13.5",
+   "odds": null,
+   "stake": null,
+   "note": "",
+   "legs": [
+    {
+     "text": "Tennessee -13.5",
+     "res": "hit",
+     "val": "TENN 26-12"
+    }
+   ],
+   "res": "win",
+   "profit": null
+  },
+  {
+   "capper": "dan",
+   "post": "DgSgGYeCJr9",
+   "date": "2026-11-28",
+   "title": "+328 CFB parlay",
+   "odds": "+328",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "South Carolina ML",
+     "res": "miss",
+     "val": "SC 17-21"
+    },
+    {
+     "text": "USC ML",
+     "res": "hit",
+     "val": "USC 45-10"
+    },
+    {
+     "text": "SMU/Stanford over 49.5",
+     "res": "hit",
+     "val": "total 69"
+    },
+    {
+     "text": "Indiana -20.5",
+     "res": "hit",
+     "val": "IU 41-14"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "dan",
+   "post": "DgQ4l_Oo0hi",
+   "date": "2026-11-28",
+   "title": "CFB 50+ points lotto",
+   "odds": "+23790",
+   "stake": 10,
+   "note": "",
+   "legs": [
+    {
+     "text": "Georgia 50+ points",
+     "res": "hit",
+     "val": "63"
+    },
+    {
+     "text": "Wake Forest 50+ points",
+     "res": "miss",
+     "val": "31"
+    },
+    {
+     "text": "Boise State 50+ points",
+     "res": "miss",
+     "val": "49"
+    },
+    {
+     "text": "Indiana 50+ points",
+     "res": "miss",
+     "val": "41"
+    }
+   ],
+   "res": "loss",
+   "profit": -10
+  },
+  {
+   "capper": "dan",
+   "post": "DgQyD5-CCGT",
+   "date": "2026-11-27",
+   "title": "NBA 100+ points in 3 quarters lotto",
+   "odds": "+43265",
+   "stake": 10,
+   "note": "",
+   "legs": [
+    {
+     "text": "Celtics 100+ points in first 3 quarters",
+     "res": "miss",
+     "val": "69"
+    },
+    {
+     "text": "Nuggets 100+ points in first 3 quarters",
+     "res": "miss",
+     "val": "85"
+    },
+    {
+     "text": "Trail Blazers 100+ points in first 3 quarters",
+     "res": "miss",
+     "val": "91"
+    }
+   ],
+   "res": "loss",
+   "profit": -10
+  },
+  {
+   "capper": "dan",
+   "post": "DgQloRoCP1Q",
+   "date": "2026-11-27",
+   "title": "+410 NBA parlay",
+   "odds": "+410",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Tyrese Maxey 25+ pts",
+     "res": "miss",
+     "val": "14"
+    },
+    {
+     "text": "Cooper Flagg 35+ pts+reb+ast",
+     "res": "hit",
+     "val": "49"
+    },
+    {
+     "text": "Luka Doncic 30+ pts",
+     "res": "hit",
+     "val": "31"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "dan",
+   "post": "DgQRcjsiBts",
+   "date": "2026-11-28",
+   "title": "8-leg college football lotto",
+   "odds": "+2551",
+   "stake": 20,
+   "note": "",
+   "legs": [
+    {
+     "text": "Appalachian State/South Alabama under 61.5",
+     "res": "hit",
+     "val": "total 33"
+    },
+    {
+     "text": "Memphis -13.5",
+     "res": "miss",
+     "val": "MEM 31-35"
+    },
+    {
+     "text": "North Dakota State -2.5",
+     "res": "hit",
+     "val": "NDSU 38-31"
+    },
+    {
+     "text": "Florida Gators/Florida State over 47.5",
+     "res": "miss",
+     "val": "total 36"
+    },
+    {
+     "text": "New Mexico ML",
+     "res": "hit",
+     "val": "UNM 42-19"
+    },
+    {
+     "text": "Texas Longhorns -6.5",
+     "res": "hit",
+     "val": "TEX 16-6"
+    },
+    {
+     "text": "Minnesota/Wisconsin under 44.5",
+     "res": "hit",
+     "val": "total 33"
+    },
+    {
+     "text": "West Virginia/Utah over 59.5",
+     "res": "hit",
+     "val": "total 80"
+    }
+   ],
+   "res": "loss",
+   "profit": -20
+  },
+  {
+   "capper": "dan",
+   "post": "DgQFvGRCFkk",
+   "date": "2026-11-27",
+   "title": "Broncos @ Steelers SGP",
+   "odds": "+299",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Bo Nix 200+ pass yds",
+     "res": "miss",
+     "val": "169"
+    },
+    {
+     "text": "Pat Freiermuth 15+ rec yds",
+     "res": "miss",
+     "val": "1"
+    },
+    {
+     "text": "Jonah Coleman 3+ rec",
+     "res": "hit",
+     "val": "8"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "dan",
+   "post": "DgP9qeQiNsB",
+   "date": "2026-11-27",
+   "title": "15-leg cross-sport lotto",
+   "odds": "+7027",
+   "stake": 10,
+   "note": "",
+   "legs": [
+    {
+     "text": "Michael Pittman 1+ rec",
+     "res": "hit",
+     "val": "1"
+    },
+    {
+     "text": "Rico Dowdle 15+ rush yds",
+     "res": "hit",
+     "val": "71"
+    },
+    {
+     "text": "Pat Bryant 5+ rec yds",
+     "res": "hit",
+     "val": "42"
+    },
+    {
+     "text": "Nott'm Forest v Chelsea over 2.5 goals",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    },
+    {
+     "text": "Liam Delap 2+ shots",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    },
+    {
+     "text": "Morgan Rogers 1+ shot",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    },
+    {
+     "text": "Florida Gators +10.5",
+     "res": "hit",
+     "val": "FLA 26-10"
+    },
+    {
+     "text": "Texas Longhorns ML",
+     "res": "hit",
+     "val": "TEX 76-73"
+    },
+    {
+     "text": "Kansas ML",
+     "res": "hit",
+     "val": "KU 65-50"
+    },
+    {
+     "text": "North Carolina ML",
+     "res": "miss",
+     "val": "UNC 59-72"
+    },
+    {
+     "text": "Texas Longhorns ML",
+     "res": "hit",
+     "val": "TEX 16-6"
+    },
+    {
+     "text": "Wisconsin ML",
+     "res": "hit",
+     "val": "WIS 28-5"
+    },
+    {
+     "text": "Pascal Siakam 20+ pts",
+     "res": "miss",
+     "val": "11"
+    },
+    {
+     "text": "Zion Williamson 25+ pts+reb+ast",
+     "res": "hit",
+     "val": "37"
+    },
+    {
+     "text": "Luka Doncic 40+ pts+reb+ast",
+     "res": "hit",
+     "val": "45"
+    }
+   ],
+   "res": "loss",
+   "profit": -10
+  },
+  {
+   "capper": "dan",
+   "post": "DgOF98dCDIg",
+   "date": "2026-11-26",
+   "title": "Chiefs @ Bills SGP",
+   "odds": "+918",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Josh Allen 2+ pass TD",
+     "res": "miss",
+     "val": "0"
+    },
+    {
+     "text": "D.J. Moore 3+ rec",
+     "res": "miss",
+     "val": "2"
+    },
+    {
+     "text": "Patrick Mahomes 20+ rush yds",
+     "res": "miss",
+     "val": "2"
+    },
+    {
+     "text": "Emmett Johnson anytime TD",
+     "res": "hit",
+     "val": "1 TD"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "dan",
+   "post": "DgN1wtxCPxN",
+   "date": "2026-11-26",
+   "title": "Eagles @ Cowboys 1st-quarter SGP",
+   "odds": "+459",
+   "stake": 20,
+   "note": "",
+   "legs": [
+    {
+     "text": "Dallas Goedert 5+ rec yds in 1st quarter",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    },
+    {
+     "text": "CeeDee Lamb 10+ rec yds in 1st quarter",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    },
+    {
+     "text": "Javonte Williams 15+ rush yds in 1st quarter",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    },
+    {
+     "text": "Saquon Barkley 10+ rush yds in 1st quarter",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    }
+   ],
+   "res": "unknown",
+   "profit": null
+  },
+  {
+   "capper": "dan",
+   "post": "DgNe-apCADY",
+   "date": "2026-11-26",
+   "title": "Bears @ Lions TD parlay",
+   "odds": "+1991",
+   "stake": 10,
+   "note": "",
+   "legs": [
+    {
+     "text": "D'Andre Swift anytime TD",
+     "res": "hit",
+     "val": "1 TD"
+    },
+    {
+     "text": "Luther Burden anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Jahmyr Gibbs anytime TD",
+     "res": "hit",
+     "val": "3 TD"
+    },
+    {
+     "text": "Jameson Williams anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    }
+   ],
+   "res": "loss",
+   "profit": -10
+  },
+  {
+   "capper": "dan",
+   "post": "DgNVXr0iMEN",
+   "date": "2026-11-26",
+   "title": "Thanksgiving TD lotto",
+   "odds": "+2596",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Josh Allen anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Travis Kelce anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Jahmyr Gibbs anytime TD",
+     "res": "hit",
+     "val": "3 TD"
+    },
+    {
+     "text": "Amon-Ra St. Brown or Luther Burden anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Javonte Williams anytime TD",
+     "res": "hit",
+     "val": "3 TD"
+    },
+    {
+     "text": "CeeDee Lamb or DeVonta Smith anytime TD",
+     "res": "hit",
+     "val": "2 TD"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "dan",
+   "post": "DgLqaYtiNuA",
+   "date": "2026-11-26",
+   "title": "80+ Club Thanksgiving parlay",
+   "odds": "+3361",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Caleb Williams 225+ pass yds",
+     "res": "hit",
+     "val": "345"
+    },
+    {
+     "text": "Rome Odunze 25+ rec yds",
+     "res": "hit",
+     "val": "87"
+    },
+    {
+     "text": "Jameson Williams 20+ longest rec",
+     "res": "hit",
+     "val": "39"
+    },
+    {
+     "text": "Saquon Barkley anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Javonte Williams 60+ rush yds",
+     "res": "hit",
+     "val": "101"
+    },
+    {
+     "text": "Dak Prescott 2+ pass TD",
+     "res": "hit",
+     "val": "2"
+    },
+    {
+     "text": "Patrick Mahomes 2+ pass TD",
+     "res": "miss",
+     "val": "0"
+    },
+    {
+     "text": "Khalil Shakir 25+ rec yds",
+     "res": "hit",
+     "val": "33"
+    },
+    {
+     "text": "Travis Kelce 30+ rec yds",
+     "res": "hit",
+     "val": "71"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "dan",
+   "post": "DgLFDLkCFVc",
+   "date": "2026-11-25",
+   "title": "Packers @ Rams SGP",
+   "odds": "+414",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Jordan Love 250+ pass yds",
+     "res": "miss",
+     "val": "198"
+    },
+    {
+     "text": "Christian Watson 4+ rec",
+     "res": "hit",
+     "val": "4"
+    },
+    {
+     "text": "Blake Corum 2+ rec",
+     "res": "hit",
+     "val": "2"
+    },
+    {
+     "text": "Tutu Atwell 20+ rec yds",
+     "res": "void",
+     "val": "did not play (leg voided)"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "dan",
+   "post": "DgK-BMviGpO",
+   "date": "2026-11-25",
+   "title": "Bank Builder bet 1 (Packers @ Rams)",
+   "odds": "-158",
+   "stake": 50,
+   "note": "",
+   "legs": [
+    {
+     "text": "Matthew Golden 50+ rec yds",
+     "res": "miss",
+     "val": "39"
+    },
+    {
+     "text": "Blake Corum 40+ rush yds",
+     "res": "hit",
+     "val": "184"
+    }
+   ],
+   "res": "loss",
+   "profit": -50
+  },
+  {
+   "capper": "cody",
+   "post": "DgSlqmxkYXY",
+   "date": "2026-11-28",
+   "title": "NBA Double Up",
+   "odds": "+100",
+   "stake": 50,
+   "note": "",
+   "legs": [
+    {
+     "text": "Jaime Jaquez 15+ pts+ast",
+     "res": "void",
+     "val": "did not play (leg voided)"
+    },
+    {
+     "text": "Amen Thompson 20+ pts+reb",
+     "res": "hit",
+     "val": "25"
+    }
+   ],
+   "res": "win",
+   "profit": null
+  },
+  {
+   "capper": "cody",
+   "post": "DgQ0hq3kX-4",
+   "date": "2026-11-27",
+   "title": "NBA Double Up",
+   "odds": "+101",
+   "stake": 50,
+   "note": "",
+   "legs": [
+    {
+     "text": "Mikal Bridges 5+ reb+ast",
+     "res": "hit",
+     "val": "8"
+    },
+    {
+     "text": "Daniss Jenkins 4+ reb",
+     "res": "miss",
+     "val": "2"
+    }
+   ],
+   "res": "loss",
+   "profit": -50
+  },
+  {
+   "capper": "cody",
+   "post": "DgQmPkykfvR",
+   "date": "2026-11-27",
+   "title": "Lakers @ Spurs SGP",
+   "odds": "+316",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Luka Doncic 30+ pts",
+     "res": "hit",
+     "val": "31"
+    },
+    {
+     "text": "Victor Wembanyama 30+ pts+ast",
+     "res": "miss",
+     "val": "27"
+    },
+    {
+     "text": "Stephon Castle 20+ pts+reb",
+     "res": "hit",
+     "val": "30"
+    },
+    {
+     "text": "Quentin Grimes 15+ pts+reb+ast",
+     "res": "miss",
+     "val": "10"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "cody",
+   "post": "DgQYr4rESFZ",
+   "date": "2026-11-27",
+   "title": "+1458 one leg per game flyer",
+   "odds": "+1458",
+   "stake": 20,
+   "note": "",
+   "legs": [
+    {
+     "text": "Karl-Anthony Towns 10+ reb",
+     "res": "hit",
+     "val": "10"
+    },
+    {
+     "text": "Scottie Barnes 6+ reb",
+     "res": "miss",
+     "val": "1"
+    },
+    {
+     "text": "Tyrese Maxey 20+ pts",
+     "res": "miss",
+     "val": "14"
+    },
+    {
+     "text": "Ausar Thompson 4+ ast",
+     "res": "hit",
+     "val": "4"
+    },
+    {
+     "text": "Jayson Tatum 35+ pts+reb+ast",
+     "res": "miss",
+     "val": "34"
+    },
+    {
+     "text": "Rudy Gobert 8+ reb",
+     "res": "miss",
+     "val": "5"
+    },
+    {
+     "text": "Devin Booker 25+ pts+ast",
+     "res": "hit",
+     "val": "36"
+    },
+    {
+     "text": "Donovan Clingan 8+ reb",
+     "res": "hit",
+     "val": "12"
+    },
+    {
+     "text": "Jamal Murray 20+ pts",
+     "res": "hit",
+     "val": "36"
+    },
+    {
+     "text": "Luka Doncic 30+ pts",
+     "res": "hit",
+     "val": "31"
+    },
+    {
+     "text": "Zion Williamson 20+ pts+ast",
+     "res": "hit",
+     "val": "30"
+    }
+   ],
+   "res": "loss",
+   "profit": -20
+  },
+  {
+   "capper": "cody",
+   "post": "DgQM7BOkTfS",
+   "date": "2026-11-27",
+   "title": "Broncos @ Steelers SGP",
+   "odds": "+146",
+   "stake": 40,
+   "note": "",
+   "legs": [
+    {
+     "text": "Jaylen Warren 70+ rush+rec yds",
+     "res": "miss",
+     "val": "46"
+    },
+    {
+     "text": "Pat Freiermuth 2+ rec",
+     "res": "miss",
+     "val": "1"
+    },
+    {
+     "text": "Jonah Coleman 70+ rush+rec yds",
+     "res": "hit",
+     "val": "72"
+    }
+   ],
+   "res": "loss",
+   "profit": -40
+  },
+  {
+   "capper": "cody",
+   "post": "DgQFINykcsh",
+   "date": "2026-11-27",
+   "title": "+805 Broncos @ Steelers flyer",
+   "odds": "+805",
+   "stake": 10,
+   "note": "",
+   "legs": [
+    {
+     "text": "Jonah Coleman 50+ rush yds",
+     "res": "miss",
+     "val": "26"
+    },
+    {
+     "text": "Jaylen Warren 50+ rush yds",
+     "res": "miss",
+     "val": "46"
+    },
+    {
+     "text": "Jonah Coleman anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Jaylen Warren anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    }
+   ],
+   "res": "loss",
+   "profit": -10
+  },
+  {
+   "capper": "cody",
+   "post": "DgOQPu1EcB1",
+   "date": "2026-11-26",
+   "title": "+3766 Chiefs @ Bills flyer",
+   "odds": "+3766",
+   "stake": 10,
+   "note": "",
+   "legs": [
+    {
+     "text": "James Cook anytime TD",
+     "res": "hit",
+     "val": "1 TD"
+    },
+    {
+     "text": "Emmett Johnson anytime TD",
+     "res": "hit",
+     "val": "1 TD"
+    },
+    {
+     "text": "Khalil Shakir 4+ rec",
+     "res": "miss",
+     "val": "3"
+    },
+    {
+     "text": "Emmett Johnson 4+ rec",
+     "res": "hit",
+     "val": "4"
+    },
+    {
+     "text": "Josh Allen 40+ rush yds",
+     "res": "hit",
+     "val": "43"
+    },
+    {
+     "text": "Patrick Mahomes 10+ rush yds",
+     "res": "miss",
+     "val": "2"
+    }
+   ],
+   "res": "loss",
+   "profit": -10
+  },
+  {
+   "capper": "cody",
+   "post": "DgOKjBREZhZ",
+   "date": "2026-11-26",
+   "title": "$1000 ladder bet 2 (Chiefs @ Bills)",
+   "odds": "-160",
+   "stake": 66.56,
+   "note": "",
+   "legs": [
+    {
+     "text": "Josh Downs 20+ rec yds",
+     "res": "miss",
+     "val": "13"
+    },
+    {
+     "text": "Josh Allen or James Cook anytime TD",
+     "res": "hit",
+     "val": "1 TD"
+    }
+   ],
+   "res": "loss",
+   "profit": -66.56
+  },
+  {
+   "capper": "cody",
+   "post": "DgN1dZlEQFd",
+   "date": "2026-11-26",
+   "title": "+4015 Eagles @ Cowboys flyer",
+   "odds": "+4015",
+   "stake": 10,
+   "note": "",
+   "legs": [
+    {
+     "text": "CeeDee Lamb 100+ rec yds",
+     "res": "hit",
+     "val": "134"
+    },
+    {
+     "text": "Saquon Barkley 80+ rush yds",
+     "res": "miss",
+     "val": "7"
+    },
+    {
+     "text": "DeVonta Smith 60+ rec yds",
+     "res": "hit",
+     "val": "200"
+    },
+    {
+     "text": "George Pickens anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Saquon Barkley anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    }
+   ],
+   "res": "loss",
+   "profit": -10
+  },
+  {
+   "capper": "cody",
+   "post": "DgN1dZlEQFd",
+   "date": "2026-11-26",
+   "title": "Eagles @ Cowboys SGP",
+   "odds": "+169",
+   "stake": 40,
+   "note": "",
+   "legs": [
+    {
+     "text": "Dak Prescott 250+ pass yds",
+     "res": "hit",
+     "val": "291"
+    },
+    {
+     "text": "George Pickens 50+ rec yds",
+     "res": "hit",
+     "val": "67"
+    },
+    {
+     "text": "Dallas Goedert 20+ rec yds",
+     "res": "miss",
+     "val": "9"
+    }
+   ],
+   "res": "loss",
+   "profit": -40
+  },
+  {
+   "capper": "cody",
+   "post": "DgNiG_AkX8B",
+   "date": "2026-11-26",
+   "title": "Bears @ Lions SGP",
+   "odds": "+163",
+   "stake": 40,
+   "note": "",
+   "legs": [
+    {
+     "text": "Caleb Williams 2+ pass TD",
+     "res": "hit",
+     "val": "2"
+    },
+    {
+     "text": "Luther Burden 40+ rec yds",
+     "res": "hit",
+     "val": "44"
+    },
+    {
+     "text": "Jameson Williams or D'Andre Swift anytime TD",
+     "res": "hit",
+     "val": "1 TD"
+    }
+   ],
+   "res": "win",
+   "profit": 65.2
+  },
+  {
+   "capper": "cody",
+   "post": "DgNQQg3ESMp",
+   "date": "2026-11-26",
+   "title": "$1000 ladder bet 1 (Bears @ Lions)",
+   "odds": "-165",
+   "stake": 50,
+   "note": "",
+   "legs": [
+    {
+     "text": "Colston Loveland 30+ rec yds",
+     "res": "miss",
+     "val": "5"
+    },
+    {
+     "text": "Amon-Ra St. Brown 60+ rec yds",
+     "res": "hit",
+     "val": "146"
+    }
+   ],
+   "res": "loss",
+   "profit": -50
+  },
+  {
+   "capper": "cody",
+   "post": "DgNZhZzkRsA",
+   "date": "2026-11-26",
+   "title": "+3257 Bears @ Lions TD parlay",
+   "odds": "+3257",
+   "stake": 10,
+   "note": "",
+   "legs": [
+    {
+     "text": "Colston Loveland anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Jameson Williams anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Kyle Monangai anytime TD",
+     "res": "hit",
+     "val": "2 TD"
+    },
+    {
+     "text": "Jahmyr Gibbs anytime TD",
+     "res": "hit",
+     "val": "3 TD"
+    }
+   ],
+   "res": "loss",
+   "profit": -10
+  },
+  {
+   "capper": "cody",
+   "post": "DgLjwUVEb8K",
+   "date": "2026-11-26",
+   "title": "+631 two legs per Thanksgiving game",
+   "odds": "+631",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Jahmyr Gibbs 60+ rush yds",
+     "res": "hit",
+     "val": "205"
+    },
+    {
+     "text": "Luther Burden 40+ rec yds",
+     "res": "hit",
+     "val": "44"
+    },
+    {
+     "text": "Dak Prescott 225+ pass yds",
+     "res": "hit",
+     "val": "291"
+    },
+    {
+     "text": "Joe Milton 25+ rush yds",
+     "res": "miss",
+     "val": "15"
+    },
+    {
+     "text": "James Cook 60+ rush yds",
+     "res": "hit",
+     "val": "117"
+    },
+    {
+     "text": "Khalil Shakir 30+ rec yds",
+     "res": "hit",
+     "val": "33"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "cody",
+   "post": "DgLPaKakVHR",
+   "date": "2026-11-25",
+   "title": "+962 one leg per game flyer",
+   "odds": "+962",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Tyrese Maxey 20+ pts",
+     "res": "hit",
+     "val": "30"
+    },
+    {
+     "text": "Moussa Diabate 8+ reb",
+     "res": "hit",
+     "val": "14"
+    },
+    {
+     "text": "Jaden McDaniels 20+ pts+reb",
+     "res": "hit",
+     "val": "42"
+    },
+    {
+     "text": "Donovan Mitchell 20+ pts",
+     "res": "hit",
+     "val": "30"
+    },
+    {
+     "text": "Kel'el Ware 10+ pts+reb",
+     "res": "hit",
+     "val": "27"
+    },
+    {
+     "text": "Ty Jerome 25+ pts+ast",
+     "res": "miss",
+     "val": "24"
+    },
+    {
+     "text": "Amen Thompson 20+ pts+reb+ast",
+     "res": "hit",
+     "val": "32"
+    },
+    {
+     "text": "Stephon Castle 15+ pts",
+     "res": "hit",
+     "val": "20"
+    },
+    {
+     "text": "Domantas Sabonis 10+ reb",
+     "res": "hit",
+     "val": "10"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "cody",
+   "post": "DgLHR3tEbHX",
+   "date": "2026-11-25",
+   "title": "Packers @ Rams SGP",
+   "odds": "+151",
+   "stake": 30,
+   "note": "",
+   "legs": [
+    {
+     "text": "Kyren Williams 15+ rec yds",
+     "res": "hit",
+     "val": "19"
+    },
+    {
+     "text": "Matthew Golden 50+ rec yds",
+     "res": "miss",
+     "val": "39"
+    },
+    {
+     "text": "Blake Corum 40+ rush yds",
+     "res": "hit",
+     "val": "184"
+    }
+   ],
+   "res": "loss",
+   "profit": -30
+  },
+  {
+   "capper": "cody",
+   "post": "DgK_BG1EQEv",
+   "date": "2026-11-25",
+   "title": "+1201 Packers @ Rams flyer",
+   "odds": "+1201",
+   "stake": 20,
+   "note": "",
+   "legs": [
+    {
+     "text": "Blake Corum anytime TD",
+     "res": "hit",
+     "val": "1 TD"
+    },
+    {
+     "text": "Christian Watson anytime TD",
+     "res": "hit",
+     "val": "1 TD"
+    },
+    {
+     "text": "Matthew Stafford 225+ pass yds",
+     "res": "miss",
+     "val": "140"
+    },
+    {
+     "text": "Jordan Love 225+ pass yds",
+     "res": "miss",
+     "val": "198"
+    }
+   ],
+   "res": "loss",
+   "profit": -20
+  },
+  {
+   "capper": "bae",
+   "post": "DgTNuHdt5Bj",
+   "date": "2026-11-28",
+   "title": "CFB Parlay of the Day",
+   "odds": "+143",
+   "stake": 50,
+   "note": "Only posted after it won (no pick post before the games).",
+   "legs": [
+    {
+     "text": "Louisville +6.5",
+     "res": "hit",
+     "val": "LOU 21-24"
+    },
+    {
+     "text": "Miami Hurricanes -16.5",
+     "res": "hit",
+     "val": "MIA 45-11"
+    },
+    {
+     "text": "LSU -7.5",
+     "res": "hit",
+     "val": "LSU 25-10"
+    }
+   ],
+   "res": "win",
+   "profit": 71.5
+  },
+  {
+   "capper": "bae",
+   "post": "DgS35TeBXjE",
+   "date": "2026-11-28",
+   "title": "NBA Bet of the Day: AJ Dybantsa over 10.5 reb + ast",
+   "odds": null,
+   "stake": null,
+   "note": "",
+   "legs": [
+    {
+     "text": "AJ Dybantsa 11+ reb+ast",
+     "res": "miss",
+     "val": "9"
+    }
+   ],
+   "res": "loss",
+   "profit": null
+  },
+  {
+   "capper": "bae",
+   "post": "DgQ5C4ih3UY",
+   "date": "2026-11-28",
+   "title": "Rivalry week ranked matchups parlay",
+   "odds": "+2290",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "UCLA +6.5",
+     "res": "miss",
+     "val": "UCLA 10-45"
+    },
+    {
+     "text": "USC/UCLA over 39.5",
+     "res": "hit",
+     "val": "total 55"
+    },
+    {
+     "text": "Oklahoma +1.5",
+     "res": "hit",
+     "val": "OU 34-31"
+    },
+    {
+     "text": "Oklahoma/Missouri over 34.5",
+     "res": "hit",
+     "val": "total 65"
+    },
+    {
+     "text": "Oregon -14.5",
+     "res": "miss",
+     "val": "ORE 27-33"
+    },
+    {
+     "text": "Washington/Oregon over 44.5",
+     "res": "hit",
+     "val": "total 60"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "bae",
+   "post": "DgQq-8MBHbE",
+   "date": "2026-11-27",
+   "title": "Luka vs Wemby SGP",
+   "odds": "+322",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Luka Doncic 35+ pts",
+     "res": "miss",
+     "val": "31"
+    },
+    {
+     "text": "Victor Wembanyama 35+ pts",
+     "res": "miss",
+     "val": "25"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "bae",
+   "post": "DgQhmTUBAmX",
+   "date": "2026-11-27",
+   "title": "NBA Bet of the Day: Josh Hart over 23.5 PRA",
+   "odds": null,
+   "stake": null,
+   "note": "",
+   "legs": [
+    {
+     "text": "Josh Hart 24+ pts+reb+ast",
+     "res": "miss",
+     "val": "23"
+    }
+   ],
+   "res": "loss",
+   "profit": null
+  },
+  {
+   "capper": "bae",
+   "post": "DgQVoktFS0l",
+   "date": "2026-11-27",
+   "title": "+12950 NBA one leg per team lotto",
+   "odds": "+12950",
+   "stake": 10,
+   "note": "",
+   "legs": [
+    {
+     "text": "Giannis Antetokounmpo 30+ pts+reb",
+     "res": "hit",
+     "val": "45"
+    },
+    {
+     "text": "Jalen Brunson 30+ pts+reb+ast",
+     "res": "hit",
+     "val": "38"
+    },
+    {
+     "text": "Tyler Herro 20+ pts+reb+ast",
+     "res": "hit",
+     "val": "27"
+    },
+    {
+     "text": "Daniss Jenkins 20+ pts+ast",
+     "res": "miss",
+     "val": "16"
+    },
+    {
+     "text": "Tyrese Maxey 25+ pts+ast",
+     "res": "miss",
+     "val": "20"
+    },
+    {
+     "text": "Kelly Oubre 15+ pts+reb",
+     "res": "miss",
+     "val": "11"
+    },
+    {
+     "text": "Julius Randle 25+ pts+reb+ast",
+     "res": "hit",
+     "val": "31"
+    },
+    {
+     "text": "Scottie Barnes 30+ pts+reb+ast",
+     "res": "hit",
+     "val": "40"
+    },
+    {
+     "text": "Nickeil Alexander-Walker 20+ pts+reb+ast",
+     "res": "hit",
+     "val": "27"
+    },
+    {
+     "text": "Paul George 20+ pts+reb+ast",
+     "res": "miss",
+     "val": "12"
+    },
+    {
+     "text": "Cedric Coward 20+ pts+reb+ast",
+     "res": "hit",
+     "val": "28"
+    },
+    {
+     "text": "Jaden McDaniels 20+ pts+reb",
+     "res": "hit",
+     "val": "21"
+    },
+    {
+     "text": "Caleb Martin 10+ pts+reb+ast",
+     "res": "hit",
+     "val": "12"
+    },
+    {
+     "text": "Devin Booker 25+ pts+ast",
+     "res": "hit",
+     "val": "36"
+    },
+    {
+     "text": "Nikola Jokic double-double",
+     "res": "hit",
+     "val": "yes"
+    },
+    {
+     "text": "Darryn Peterson 20+ pts+reb+ast",
+     "res": "hit",
+     "val": "28"
+    },
+    {
+     "text": "Yaxel Lendeborg 4+ reb",
+     "res": "hit",
+     "val": "7"
+    },
+    {
+     "text": "Deni Avdija 30+ pts+reb+ast",
+     "res": "hit",
+     "val": "40"
+    },
+    {
+     "text": "Trey Murphy 20+ pts+reb+ast",
+     "res": "hit",
+     "val": "27"
+    },
+    {
+     "text": "Brandon Ingram 20+ pts+reb+ast",
+     "res": "hit",
+     "val": "23"
+    },
+    {
+     "text": "Quentin Grimes 10+ pts+ast",
+     "res": "hit",
+     "val": "10"
+    },
+    {
+     "text": "Stephon Castle 25+ pts+reb+ast",
+     "res": "hit",
+     "val": "39"
+    }
+   ],
+   "res": "loss",
+   "profit": -10
+  },
+  {
+   "capper": "bae",
+   "post": "DgQCxFFhsOQ",
+   "date": "2026-11-27",
+   "title": "Black Friday Broncos @ Steelers SGP",
+   "odds": "+450",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Jonah Coleman anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Jonah Coleman 50+ rush yds",
+     "res": "miss",
+     "val": "26"
+    },
+    {
+     "text": "Jaylen Warren 2+ rec",
+     "res": "miss",
+     "val": "1"
+    },
+    {
+     "text": "Pat Freiermuth 20+ rec yds",
+     "res": "miss",
+     "val": "1"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "bae",
+   "post": "DgP8Q9qhQr5",
+   "date": "2026-11-28",
+   "title": "CFB Parlay of the Day",
+   "odds": "+141",
+   "stake": 50,
+   "note": "",
+   "legs": [
+    {
+     "text": "Ole Miss -7.5",
+     "res": "hit",
+     "val": "MISS 41-17"
+    },
+    {
+     "text": "Iowa +3.5",
+     "res": "hit",
+     "val": "ISU 38-20"
+    },
+    {
+     "text": "Florida State +13.5",
+     "res": "miss",
+     "val": "FSU 10-26"
+    }
+   ],
+   "res": "loss",
+   "profit": -50
+  },
+  {
+   "capper": "bae",
+   "post": "DgOc19YtPAY",
+   "date": "2026-11-26",
+   "title": "Chiefs @ Bills SGP",
+   "odds": "+407",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Rashee Rice 4+ rec",
+     "res": "miss",
+     "val": "2"
+    },
+    {
+     "text": "Travis Kelce 30+ rec yds",
+     "res": "hit",
+     "val": "71"
+    },
+    {
+     "text": "Josh Allen 30+ rush yds",
+     "res": "hit",
+     "val": "43"
+    },
+    {
+     "text": "Ty Johnson 2+ rec",
+     "res": "hit",
+     "val": "2"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "bae",
+   "post": "DgOZu_Lhlyw",
+   "date": "2026-11-26",
+   "title": "+3654 ground and pound SGP",
+   "odds": "+3654",
+   "stake": 20,
+   "note": "",
+   "legs": [
+    {
+     "text": "Emmett Johnson 70+ rush yds",
+     "res": "hit",
+     "val": "72"
+    },
+    {
+     "text": "Patrick Mahomes 30+ rush yds",
+     "res": "miss",
+     "val": "2"
+    },
+    {
+     "text": "Josh Allen 40+ rush yds",
+     "res": "hit",
+     "val": "43"
+    },
+    {
+     "text": "James Cook 80+ rush yds",
+     "res": "hit",
+     "val": "117"
+    }
+   ],
+   "res": "loss",
+   "profit": -20
+  },
+  {
+   "capper": "bae",
+   "post": "DgOTU4-hlzv",
+   "date": "2026-11-26",
+   "title": "Turkey Day ladder bet 4 (Chiefs @ Bills)",
+   "odds": "-177",
+   "stake": 189.43,
+   "note": "",
+   "legs": [
+    {
+     "text": "Josh Allen 200+ pass+rush yds",
+     "res": "miss",
+     "val": "124"
+    },
+    {
+     "text": "Patrick Mahomes 175+ pass+rush yds",
+     "res": "hit",
+     "val": "176"
+    },
+    {
+     "text": "Bills over 16.5",
+     "res": "miss",
+     "val": "13"
+    }
+   ],
+   "res": "loss",
+   "profit": -189.43
+  },
+  {
+   "capper": "bae",
+   "post": "DgN98s8Bkse",
+   "date": "2026-11-26",
+   "title": "Eagles @ Cowboys SGP",
+   "odds": "+372",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Dak Prescott 250+ pass yds",
+     "res": "hit",
+     "val": "291"
+    },
+    {
+     "text": "George Pickens 4+ rec",
+     "res": "hit",
+     "val": "5"
+    },
+    {
+     "text": "DeVonta Smith 5+ rec",
+     "res": "hit",
+     "val": "11"
+    },
+    {
+     "text": "Saquon Barkley 50+ rush yds",
+     "res": "miss",
+     "val": "7"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "bae",
+   "post": "DgN49maFVFQ",
+   "date": "2026-11-26",
+   "title": "Turkey Day ladder bet 3 (Eagles @ Cowboys)",
+   "odds": "-207",
+   "stake": 127.7,
+   "note": "Her recap post says this one won.",
+   "legs": [
+    {
+     "text": "Dak Prescott 40+ pass yds in 1st quarter",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    },
+    {
+     "text": "CeeDee Lamb 5+ rec yds in 1st quarter",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    },
+    {
+     "text": "Cowboys over 6.5 in 1st half",
+     "res": "hit",
+     "val": "28"
+    }
+   ],
+   "res": "win",
+   "profit": 61.69
+  },
+  {
+   "capper": "bae",
+   "post": "DgNm8Mkhqej",
+   "date": "2026-11-26",
+   "title": "Thanksgiving special parlay",
+   "odds": "+8810",
+   "stake": 5,
+   "note": "",
+   "legs": [
+    {
+     "text": "St. Brown and Burden each 20+ rec yds in each half",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    },
+    {
+     "text": "CeeDee Lamb and DeVonta Smith each 20+ rec yds in each half",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    },
+    {
+     "text": "D.J. Moore and Rashee Rice each 20+ rec yds in each half",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    }
+   ],
+   "res": "unknown",
+   "profit": null
+  },
+  {
+   "capper": "bae",
+   "post": "DgNfeabBZWq",
+   "date": "2026-11-26",
+   "title": "Bears @ Lions SGP",
+   "odds": "+257",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Colston Loveland 40+ rec yds",
+     "res": "miss",
+     "val": "5"
+    },
+    {
+     "text": "Rome Odunze 30+ rec yds",
+     "res": "hit",
+     "val": "87"
+    },
+    {
+     "text": "Jameson Williams 40+ rec yds",
+     "res": "hit",
+     "val": "68"
+    },
+    {
+     "text": "Jared Goff 225+ pass yds",
+     "res": "hit",
+     "val": "313"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "bae",
+   "post": "DgNYA32FRWy",
+   "date": "2026-11-26",
+   "title": "Turkey Day ladder bet 2 (Bears @ Lions)",
+   "odds": "-146",
+   "stake": 75.76,
+   "note": "Her recap post says this one won.",
+   "legs": [
+    {
+     "text": "Bears over 6.5 in 1st half",
+     "res": "hit",
+     "val": "10"
+    },
+    {
+     "text": "Lions over 6.5 in 1st half",
+     "res": "hit",
+     "val": "19"
+    },
+    {
+     "text": "D'Andre Swift 10+ rush + rec yds in 1st quarter",
+     "res": "nograde",
+     "val": "needs quarter-by-quarter or soccer data"
+    }
+   ],
+   "res": "win",
+   "profit": 51.89
+  },
+  {
+   "capper": "bae",
+   "post": "DgNP7kaBlhX",
+   "date": "2026-11-26",
+   "title": "Thanksgiving all-day parlay",
+   "odds": "+11300",
+   "stake": 10,
+   "note": "",
+   "legs": [
+    {
+     "text": "Caleb Williams 250+ pass yds",
+     "res": "hit",
+     "val": "345"
+    },
+    {
+     "text": "Amon-Ra St. Brown 7+ rec",
+     "res": "hit",
+     "val": "7"
+    },
+    {
+     "text": "Jared Goff 2+ pass TD",
+     "res": "miss",
+     "val": "1"
+    },
+    {
+     "text": "Dak Prescott 250+ pass yds",
+     "res": "hit",
+     "val": "291"
+    },
+    {
+     "text": "CeeDee Lamb anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Saquon Barkley anytime TD",
+     "res": "miss",
+     "val": "0 TD"
+    },
+    {
+     "text": "Rashee Rice 5+ rec",
+     "res": "miss",
+     "val": "2"
+    },
+    {
+     "text": "Patrick Mahomes 2+ pass TD",
+     "res": "miss",
+     "val": "0"
+    },
+    {
+     "text": "Josh Allen 225+ pass yds",
+     "res": "miss",
+     "val": "81"
+    }
+   ],
+   "res": "loss",
+   "profit": -10
+  },
+  {
+   "capper": "bae",
+   "post": "DgLrZPqBbDm",
+   "date": "2026-11-25",
+   "title": "Blake Corum 2+ touchdowns",
+   "odds": "+1000",
+   "stake": 20,
+   "note": "",
+   "legs": [
+    {
+     "text": "Blake Corum 2+ TDs",
+     "res": "miss",
+     "val": "1 TD"
+    }
+   ],
+   "res": "loss",
+   "profit": -20
+  },
+  {
+   "capper": "bae",
+   "post": "DgLgwmHFQDV",
+   "date": "2026-11-25",
+   "title": "Turkey Day ladder bet 1 (Packers @ Rams)",
+   "odds": "-195",
+   "stake": 50,
+   "note": "",
+   "legs": [
+    {
+     "text": "Blake Corum 30+ rush yds",
+     "res": "hit",
+     "val": "184"
+    },
+    {
+     "text": "Christian Watson 3+ rec",
+     "res": "hit",
+     "val": "4"
+    },
+    {
+     "text": "Blake Corum 1+ rec",
+     "res": "hit",
+     "val": "2"
+    }
+   ],
+   "res": "win",
+   "profit": 25.64
+  },
+  {
+   "capper": "bae",
+   "post": "DgLNADbB5zn",
+   "date": "2026-11-25",
+   "title": "Boosted Packers @ Rams SGP",
+   "odds": "+303",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Matthew Golden 60+ rec yds",
+     "res": "miss",
+     "val": "39"
+    },
+    {
+     "text": "MarShawn Lloyd 2+ rec",
+     "res": "miss",
+     "val": "1"
+    },
+    {
+     "text": "Colby Parkinson 2+ rec",
+     "res": "hit",
+     "val": "2"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  },
+  {
+   "capper": "bae",
+   "post": "DgK1YzFBsTf",
+   "date": "2026-11-25",
+   "title": "+836 NBA one leg per game",
+   "odds": "+836",
+   "stake": 25,
+   "note": "",
+   "legs": [
+    {
+     "text": "Tyrese Maxey 25+ pts+ast",
+     "res": "hit",
+     "val": "36"
+    },
+    {
+     "text": "Moussa Diabate 15+ pts+reb",
+     "res": "hit",
+     "val": "28"
+    },
+    {
+     "text": "Donovan Mitchell 20+ pts",
+     "res": "hit",
+     "val": "30"
+    },
+    {
+     "text": "Shai Gilgeous-Alexander 35+ pts+reb+ast",
+     "res": "hit",
+     "val": "40"
+    },
+    {
+     "text": "Brayden Burries 15+ pts+reb+ast",
+     "res": "miss",
+     "val": "9"
+    },
+    {
+     "text": "Ty Jerome 25+ pts+reb+ast",
+     "res": "hit",
+     "val": "29"
+    },
+    {
+     "text": "Kevin Durant 25+ pts+reb+ast",
+     "res": "hit",
+     "val": "32"
+    },
+    {
+     "text": "Stephon Castle 25+ pts+reb+ast",
+     "res": "hit",
+     "val": "35"
+    },
+    {
+     "text": "Domantas Sabonis 12+ reb",
+     "res": "miss",
+     "val": "10"
+    }
+   ],
+   "res": "loss",
+   "profit": -25
+  }
+ ],
+ "fine": "How this is graded: legs are checked against ESPN final scores and box scores. A player who did not play voids that leg, as the sportsbook would. Legs that need quarter-by-quarter or soccer stats can't be checked here (marked ?); a bet is still a loss if any other leg missed. Two of Parlay Bae's ladder bets are counted as wins because her own recap posts say they won. Only bets shown in their feed posts are counted; picks posted only in Instagram stories, or deleted, are missed. Some posts only appear after a bet wins, which makes a capper look better than they are. Not betting advice."
+}

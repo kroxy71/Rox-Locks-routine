@@ -425,7 +425,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-11-29b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-11-29c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1151,7 +1151,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         sm.append(el("b", null, b.title), el("span","who", C.cappers[b.capper].name + (b.odds ? " · " + b.odds : "") + (b.stake ? " · $" + (b.stake % 1 ? (+b.stake).toFixed(2) : b.stake) : "") + " · " + hit + " of " + b.legs.length + " legs hit"));
         const res = el("span","res", RES[b.res] || b.res);
         if (b.profit != null && b.res !== "push") res.append(el("small", null, money(b.profit)));
-        else if (b.res === "win") res.append(el("small", null, "payout cut by a void leg"));
+        else if (b.res === "win" && b.legs.some(l => l.res === "void")) res.append(el("small", null, "payout cut by a void leg"));
         sm.append(res); det.append(sm);
         const ul = el("ul","cap-legs");
         b.legs.forEach(l => { const li = el("li","l-" + l.res); li.append(el("span", null, MARK[l.res] || "·"), el("span", null, l.text), el("em", null, l.val || "")); ul.append(li); });

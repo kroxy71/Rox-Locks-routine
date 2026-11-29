@@ -3605,6 +3605,111 @@
    "res": "pending",
    "profit": null,
    "live": true
+  },
+  {
+   "capper": "cody",
+   "post": "DgV7K4PkTM_",
+   "date": "2026-11-29",
+   "title": "SNF 'safer play' SGP (Raiders @ Browns)",
+   "odds": "+181",
+   "stake": 30,
+   "legs": [
+    {
+     "text": "Fernando Mendoza 10+ rush yds",
+     "spec": {
+      "k": "p",
+      "sp": "NFL",
+      "player": "Fernando Mendoza",
+      "stat": "rushyds",
+      "min": 10
+     },
+     "res": "pending"
+    },
+    {
+     "text": "Quinshon Judkins 40+ rush yds",
+     "spec": {
+      "k": "p",
+      "sp": "NFL",
+      "player": "Quinshon Judkins",
+      "stat": "rushyds",
+      "min": 40
+     },
+     "res": "pending"
+    },
+    {
+     "text": "Ashton Jeanty 3+ rec",
+     "spec": {
+      "k": "p",
+      "sp": "NFL",
+      "player": "Ashton Jeanty",
+      "stat": "rec",
+      "min": 3
+     },
+     "res": "pending"
+    }
+   ],
+   "note": "",
+   "res": "pending",
+   "profit": null,
+   "live": true
+  },
+  {
+   "capper": "bae",
+   "post": "DgV7LfQhgGo",
+   "date": "2026-11-29",
+   "title": "Week 12 SNF SGP (Raiders @ Browns)",
+   "odds": "+369",
+   "stake": 25,
+   "legs": [
+    {
+     "text": "Ashton Jeanty 3+ rec",
+     "spec": {
+      "k": "p",
+      "sp": "NFL",
+      "player": "Ashton Jeanty",
+      "stat": "rec",
+      "min": 3
+     },
+     "res": "pending"
+    },
+    {
+     "text": "Quinshon Judkins 40+ rush yds",
+     "spec": {
+      "k": "p",
+      "sp": "NFL",
+      "player": "Quinshon Judkins",
+      "stat": "rushyds",
+      "min": 40
+     },
+     "res": "pending"
+    },
+    {
+     "text": "Mike Washington 25+ rush yds",
+     "spec": {
+      "k": "p",
+      "sp": "NFL",
+      "player": "Mike Washington",
+      "stat": "rushyds",
+      "min": 25
+     },
+     "res": "pending"
+    },
+    {
+     "text": "Deshaun Watson 15+ rush yds",
+     "spec": {
+      "k": "p",
+      "sp": "NFL",
+      "player": "Deshaun Watson",
+      "stat": "rushyds",
+      "min": 15
+     },
+     "res": "pending"
+    }
+   ],
+   "note": "",
+   "res": "pending",
+   "profit": null,
+   "live": true
   }
  ],
  "fine": "How this is graded: legs are checked against ESPN final scores and box scores. A player who did not play voids that leg, as the sportsbook would. Legs that need quarter-by-quarter or soccer stats can't be checked here (marked ?); a bet is still a loss if any other leg missed. Two of Parlay Bae's ladder bets are counted as wins because her own recap posts say they won; on Nov 29, Cody's 1st-quarter ladder and first-TD lotto are graded from his own follow-up posts. Only bets shown in their feed posts are counted; picks posted only in Instagram stories, or deleted, are missed. Some posts only appear after a bet wins, which makes a capper look better than they are. Open bets update live from ESPN while this page is open; ladder bets only count the base bet. Parlay Bae's Nov 29 NBA parlay is left out because its slip hides the legs. Not betting advice."

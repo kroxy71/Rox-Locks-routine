@@ -427,7 +427,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-11-29d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-11-29e";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1106,6 +1106,12 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + 1);
     return [d, t.toISOString().slice(0, 10)];   // Monday night games ride on Sunday's NFL parlays
   };
+  // capper slips spell names in full, so match strictly (same last name, first name off by a letter at most)
+  function capName(a, b){
+    a = fold(a); b = fold(b); if (a === b) return true;
+    const A = a.split(" "), B = b.split(" ");
+    return A.length > 1 && B.length > 1 && A[A.length-1] === B[B.length-1] && lev(A[0], B[0]) <= 1;
+  }
   async function capLeg(L, day, cyc){
     const s = L.spec; if (!s) return { res: L.res || "nograde", val: L.val || "" };
     const gk = s.sp + day;
@@ -1131,7 +1137,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     for (const g of games) {
       if (g.state === "pre") continue;
       const bx = await boxOf(g);
-      names.forEach(n => { const p = (bx.players || []).find(q => sameName(n, q.name)); if (p && !found.some(f => f.p.name === p.name)) found.push({ p, g }); });
+      names.forEach(n => { const p = (bx.players || []).find(q => capName(n, q.name)); if (p && !found.some(f => f.p.name === p.name)) found.push({ p, g }); });
     }
     if (!found.length) return open ? { res: "pending", val: "not started" } : { res: "void", val: "did not play (leg voided)" };
     const fin = found.every(f => f.g.state === "post"), tag = fin ? "" : " (" + found[0].g.detail + ")";

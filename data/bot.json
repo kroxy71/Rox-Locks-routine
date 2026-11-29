@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1808.7,
- "at_risk": 225,
- "updated": "2026-11-29T16:18:37Z",
+ "at_risk": 250,
+ "updated": "2026-11-29T18:10:51Z",
  "record": {
   "w": 58,
   "l": 77,
@@ -6235,6 +6235,41 @@
    "edge": 0.077,
    "sources": "Covers projects 0.15 TDs (14%); nflverse 1 rush/rec TD in 2 G, 1 in last 2 (30%); model 19% vs FanDuel +800 (11%); expected return 1.69 (best long shot today, ahead of Cousins +1200 at 1.55 and Cam Ward +750 at 1.44)",
    "why": "McCord has a rushing TD in his 2 starts since Malik Willis went on IR and both Covers and the season model rate him well above the 11% FanDuel implies.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-29-k9",
+   "date": "2026-11-29",
+   "placed": "2026-11-29T18:10:51Z",
+   "cat": "kingcap",
+   "title": "KingCap: San Francisco 49ers ML",
+   "legs": [
+    {
+     "sp": "NFL",
+     "game": "Seattle Seahawks @ San Francisco 49ers",
+     "start": "2026-11-29T21:25Z",
+     "status": "pending",
+     "result": "",
+     "kind": "ml",
+     "sel": "San Francisco 49ers ML",
+     "team": "San Francisco 49ers",
+     "opp": "Seattle Seahawks",
+     "odds": 101,
+     "book": "DraftKings",
+     "model_p": 0.4693,
+     "implied_p": 0.4975
+    }
+   ],
+   "odds": 101,
+   "book": "DraftKings",
+   "stake": 25,
+   "to_win": 25.25,
+   "model_p": 0.4693,
+   "edge": -0.0282,
+   "sources": "Market 48%, Kalshi/Polymarket 47%, ESPN 45% | KingCap Medium, 1 sites agree, 2 disagree",
+   "why": "Model 47% vs DraftKings +101 (50%); KingCap confidence Medium.",
    "status": "pending",
    "profit": null,
    "result": ""

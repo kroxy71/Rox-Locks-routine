@@ -28,7 +28,7 @@ img{max-width:100%}
 :root{
   --bg:#F3F5F4; --surface:#FFFFFF; --ink:#13202B; --muted:#5B6873; --line:#D9DFE1;
   --accent:#C2185B; --accent-ink:#FFFFFF; --head:#13202B; --head-ink:#F3F5F4; --gold:#FFC21A;
-  --good:#2E7D32; --mid:#A87700; --bad:#C62828;
+  --good:#2E7D32; --mid:#A87700; --bad:#C62828; --live:#0066FF; --live-bg:#E6F0FF;
   --nfl:#1A3C8C; --nhl:#00838F; --nba:#E65100; --mlb:#6A1B9A; --ncaaf:#6D4C41; --other:#546E7A;
   --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
   --f-body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
@@ -38,12 +38,12 @@ img{max-width:100%}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0E1519; --surface:#172127; --ink:#E6ECEE; --muted:#9AA8B1; --line:#2A3740;
   --accent:#F06292; --accent-ink:#1A0710; --head:#0A1014; --head-ink:#E6ECEE;
-  --good:#66BB6A; --mid:#E0B03A; --bad:#EF5350;
+  --good:#66BB6A; --mid:#E0B03A; --bad:#EF5350; --live:#38B6FF; --live-bg:#0F2A3D;
   --nfl:#5C7FD6; --nhl:#26A6B4; --nba:#FF8A3D; --mlb:#AB6BD6; --ncaaf:#B08463; --other:#8DA2AE; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E1519; --surface:#172127; --ink:#E6ECEE; --muted:#9AA8B1; --line:#2A3740;
   --accent:#F06292; --accent-ink:#1A0710; --head:#0A1014; --head-ink:#E6ECEE;
-  --good:#66BB6A; --mid:#E0B03A; --bad:#EF5350;
+  --good:#66BB6A; --mid:#E0B03A; --bad:#EF5350; --live:#38B6FF; --live-bg:#0F2A3D;
   --nfl:#5C7FD6; --nhl:#26A6B4; --nba:#FF8A3D; --mlb:#AB6BD6; --ncaaf:#B08463; --other:#8DA2AE; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45}
@@ -97,8 +97,15 @@ body[data-tab="cappers"] #bot,body[data-tab="cappers"] #side{display:none}
 .cap-day{margin:14px 0 6px;font:800 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .cap-bets{display:grid;gap:8px}
 .cap-bet{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:10px;background:var(--surface);min-width:0}
-.cap-live{margin:0 0 12px;font:700 14px var(--f-body);color:var(--accent)}
-.cap-bet.r-live{border-left-color:var(--accent)} .cap-bet.r-live .res{color:var(--accent)} .cap-legs .l-live span:first-child{color:var(--accent)} .cap-legs .l-pending{color:var(--muted)}
+.cap-live{margin:0 0 12px;font:700 14px var(--f-body);color:var(--live);display:flex;align-items:center;gap:8px}
+.cap-live::before,.cap-filter .live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 var(--live);animation:capPulse 1.6s infinite;flex:none}
+@keyframes capPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 60%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.cap-live::before,.cap-filter .live::before{animation:none}}
+.cap-bet.r-live{border-color:var(--live);border-left:6px solid var(--live);background:var(--live-bg);box-shadow:0 0 0 1px var(--live)}
+.cap-bet.r-live .res{color:var(--live)} .cap-legs .l-live span:first-child{color:var(--live)} .cap-legs .l-live em{color:var(--live);font-weight:700} .cap-legs .l-pending{color:var(--muted)}
+.cap-filter .live{display:inline-flex;align-items:center;gap:7px;border-color:var(--live);color:var(--live)}
+.cap-filter .live[aria-pressed="true"]{background:var(--live);border-color:var(--live);color:#fff}
+.cap-filter .live[aria-pressed="true"]::before{background:#fff}
 .cap-bet.r-win{border-left-color:var(--good)} .cap-bet.r-loss{border-left-color:var(--bad)} .cap-bet.r-push,.cap-bet.r-unknown{border-left-color:var(--mid)}
 .cap-bet summary{list-style:none;cursor:pointer;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
 .cap-bet summary::-webkit-details-marker{display:none}
@@ -427,7 +434,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-11-29g";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-11-29h";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1231,16 +1238,19 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       board.append(card);
     });
     view.append(board);
-    const f = el("div","cap-filter"), sel = st.capSel || "all";
-    [["all","All"]].concat(Object.keys(C.cappers).map(k => [k, C.cappers[k].name])).forEach(([k, label]) => {
-      const b = el("button", null, label); b.type = "button"; b.setAttribute("aria-pressed", String(k === sel));
-      b.addEventListener("click", () => { st.capSel = k; render(); }); f.append(b);
-    });
+    // filter row: All · Live (open bets, combines with a capper) · each capper
+    const f = el("div","cap-filter"), sel = st.capSel || "all", liveOnly = !!st.capLiveOnly;
+    const isOpen = b => b.res === "live" || b.res === "pending";
+    const btn = (label, on, fn, cls) => { const b = el("button", cls || null, label); b.type = "button"; b.setAttribute("aria-pressed", String(on)); b.addEventListener("click", fn); f.append(b); };
+    btn("All", sel === "all" && !liveOnly, () => { st.capSel = "all"; st.capLiveOnly = false; render(); });
+    btn("Live (" + B.filter(b => isOpen(b) && (sel === "all" || b.capper === sel)).length + ")", liveOnly, () => { st.capLiveOnly = !liveOnly; render(); }, "live");
+    Object.keys(C.cappers).forEach(k => btn(C.cappers[k].name, k === sel, () => { st.capSel = k === sel ? "all" : k; render(); }));
     view.append(f);
     const RES = { win: "WON", loss: "LOST", push: "PUSH", unknown: "NOT GRADED", pending: "PENDING", live: "LIVE" };
     const MARK = { hit: "✓", miss: "✗", push: "–", void: "–", nograde: "?", live: "●", pending: "·" };
     Array.from(new Set(B.map(b => b.date))).sort().reverse().forEach(d => {
-      const list = B.filter(b => b.date === d && (sel === "all" || b.capper === sel)); if (!list.length) return;
+      const list = B.filter(b => b.date === d && (sel === "all" || b.capper === sel) && (!liveOnly || isOpen(b)))
+        .sort((a, b) => (b.res === "live") - (a.res === "live")); if (!list.length) return;
       view.append(el("h3","cap-day", md(d)));
       const wrap = el("div","cap-bets");
       list.forEach(b => {

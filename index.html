@@ -427,7 +427,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-11-29e";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-11-29f";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1139,7 +1139,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const bx = await boxOf(g);
       names.forEach(n => { const p = (bx.players || []).find(q => capName(n, q.name)); if (p && !found.some(f => f.p.name === p.name)) found.push({ p, g }); });
     }
-    if (!found.length) return open ? { res: "pending", val: "not started" } : { res: "void", val: "did not play (leg voided)" };
+    if (!found.length) return open ? { res: "pending", val: "no stats yet" } : { res: "void", val: "did not play (leg voided)" };
     const fin = found.every(f => f.g.state === "post"), tag = fin ? "" : " (" + found[0].g.detail + ")";
     if (s.k === "td") {
       const best = Math.max(...found.map(f => capStat(f.p, "td")));

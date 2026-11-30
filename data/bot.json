@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1808.7,
- "at_risk": 250,
- "updated": "2026-11-29T18:10:51Z",
+ "bankroll": 1778.34,
+ "at_risk": 200,
+ "updated": "2026-11-30T16:19:37Z",
  "record": {
-  "w": 58,
-  "l": 77,
+  "w": 60,
+  "l": 83,
   "p": 0
  },
  "public_record": {
-  "w": 66,
-  "l": 34,
+  "w": 70,
+  "l": 35,
   "p": 0
  },
- "public_bankroll": 846.05,
+ "public_bankroll": 870.55,
  "kingcap_record": {
-  "w": 5,
+  "w": 6,
   "l": 7,
   "p": 0
  },
- "kingcap_profit": -78.27,
- "note": "Graded 7 (3-4, -$83.97): North Texas, the Penn State+Tennessee parlay and Gauthier's goal won; UCLA, Oregon+Pitt parlay, Syracuse longshot and Kyle Connor lost. KingCap 0-3 -$75.00. Public 5-2 -$3.97. Placed 8 bets, $225 at risk on NFL Sunday: Seahawks ML is the only single that cleared every bar (Purdy out, sharp money on Seattle); Colts +200 is a lean (ESPN and OddsShark favor Indy, market does not). Only Texans, Blazers and Knicks qualified as parlay legs, so both parlays share Portland. Props: Deshaun Watson and Joe Burrow anytime TDs, Blake Coleman anytime goal. Longshot: Kyle McCord anytime TD +800. gather.py ran but missed most moneylines, so SharpAPI was called directly; Brock Bowers (Q) had no price and was skipped. Public shadow on the 5 ML games.",
+ "kingcap_profit": -53.02,
+ "note": "Graded 8 own bets (2-6, -$55.61): Texans+Blazers parlay and Joe Burrow's TD (+410) won; Seahawks, Colts, Knicks+Blazers parlay, Watson, Coleman and the McCord longshot lost. KingCap 1-0 +$25.25. Public 4-1 +$24.50. Placed 7 bets, $200 at risk on MNF, 7 NBA and 6 NHL games: no ML side cleared the 1.5-point edge bar, so Wizards +138 (sharp money) and Celtics -142 are leans; no side met the 65% parlay bar, so Spurs+Thunder and Spurs+Jets are lean parlays. Props: Roman Kantserov anytime goal +220 (model 35.5%), Darren Waller TD lean +400. Longshot: Ted Hurst anytime TD +425 (expected return 1.48). nflverse stats only run through week 11. Public shadow on the 5 ML games.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -5943,8 +5943,8 @@
      "book": "FanDuel",
      "model_p": 0.556,
      "implied_p": 0.537,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Seahawks 17-20"
     }
    ],
    "odds": -116,
@@ -5955,9 +5955,9 @@
    "edge": 0.019,
    "sources": "Market 52.5%, Kalshi/Polymarket/ProphetX 52.6%, ESPN 54.3%, OddsShark SEA 21.2-17.7; sharp money on Seattle (50% of money vs 24% of bets); Purdy out for SF",
    "why": "Model 55.6% vs FanDuel -116 (53.7%): every source leans Seattle with Brock Purdy out, and the money is on Seattle while 76% of tickets back the 49ers.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Seattle Seahawks: Seahawks 17-20"
   },
   {
    "id": "2026-11-29-2",
@@ -5978,8 +5978,8 @@
      "book": "FanDuel",
      "model_p": 0.387,
      "implied_p": 0.333,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Colts 30-34"
     }
    ],
    "odds": 200,
@@ -5990,9 +5990,9 @@
    "edge": 0.054,
    "sources": "Market 31.5%, Kalshi/Polymarket/ProphetX 31.7%, ESPN 52.5%, OddsShark IND 21.2-19.6, BettingPros 33.6% (3/5); 94% of bets on Giants",
    "why": "Lean: model 38.7% vs FanDuel +200 (33.3%) because ESPN and OddsShark both have Indianapolis winning, though the market and prediction markets side firmly with the Giants (Richardson starts for Indy).",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Indianapolis Colts: Colts 30-34"
   },
   {
    "id": "2026-11-29-3",
@@ -6013,8 +6013,8 @@
      "book": "FanDuel",
      "model_p": 0.743,
      "implied_p": 0.744,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Texans 26-23"
     },
     {
      "sp": "NBA",
@@ -6028,8 +6028,8 @@
      "book": "FanDuel",
      "model_p": 0.792,
      "implied_p": 0.802,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Trail Blazers 112-109"
     }
    ],
    "odds": -148,
@@ -6040,9 +6040,9 @@
    "edge": -0.008,
    "sources": "Texans model 74.3% (market 72.1%, ESPN 83.4%, OddsShark HOU 28-21); Blazers model 79.2% (market 77.9%, ESPN 83%, OddsShark POR 118-109)",
    "why": "Both legs clear the 65% bar with near-zero edge loss; combined model 58.8% at FanDuel -148.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 16.89,
+   "result": "Houston Texans: Texans 26-23; Portland Trail Blazers: Trail Blazers 112-109"
   },
   {
    "id": "2026-11-29-4",
@@ -6063,8 +6063,8 @@
      "book": "FanDuel",
      "model_p": 0.666,
      "implied_p": 0.677,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Knicks 108-132"
     },
     {
      "sp": "NBA",
@@ -6078,8 +6078,8 @@
      "book": "FanDuel",
      "model_p": 0.792,
      "implied_p": 0.802,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Trail Blazers 112-109"
     }
    ],
    "odds": -119,
@@ -6090,9 +6090,9 @@
    "edge": -0.016,
    "sources": "Knicks model 66.6% (market 65.7%, Kalshi/Polymarket 66%, ESPN 68.6%, OddsShark NYK 112-106); Blazers model 79.2%",
    "why": "Knicks are the third qualifying leg today (66.6%, edge -1.1%), paired with the strongest leg Portland; combined model 52.7% at FanDuel -119.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "New York Knicks: Knicks 108-132; Portland Trail Blazers: Trail Blazers 112-109"
   },
   {
    "id": "2026-11-29-5",
@@ -6114,8 +6114,8 @@
      "book": "FanDuel",
      "model_p": 0.269,
      "implied_p": 0.2,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 TD"
     }
    ],
    "odds": 400,
@@ -6126,9 +6126,9 @@
    "edge": 0.069,
    "sources": "Covers projects 0.34 TDs (29%); nflverse 2 rush/rec TD in 9 G, 2 in last 4 (22%); model 27% vs FanDuel +400 (20%)",
    "why": "Watson has run in 2 TDs in his last 4 games and Covers projects 0.34 TDs against a weak Raiders defense, so +400 underprices him.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Deshaun Watson: 0 TD"
   },
   {
    "id": "2026-11-29-6",
@@ -6150,8 +6150,8 @@
      "book": "FanDuel",
      "model_p": 0.256,
      "implied_p": 0.196,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "1 TD"
     }
    ],
    "odds": 410,
@@ -6162,9 +6162,9 @@
    "edge": 0.06,
    "sources": "Covers projects 0.29 TDs (25%); nflverse 3 rush/rec TD in 10 G, 2 in last 4 (26%); model 26% vs FanDuel +410 (20%)",
    "why": "Burrow has 2 rushing TDs in his last 4 and the Bengals are 9.5-point home favorites; model 25.6% vs +410 (19.6%).",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 102.5,
+   "result": "Joe Burrow: 1 TD"
   },
   {
    "id": "2026-11-29-7",
@@ -6186,8 +6186,8 @@
      "book": "FanDuel",
      "model_p": 0.294,
      "implied_p": 0.238,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 G"
     }
    ],
    "odds": 320,
@@ -6198,9 +6198,9 @@
    "edge": 0.056,
    "sources": "2.14 shots/G, 11 G in 28 GP; model 29% vs FanDuel +320 (24%); on Wild PP2 (RotoWire); OddsShark MIN 3.7-2.5",
    "why": "Coleman shoots over 2 times a game and has 11 goals in 28, and Minnesota is projected for nearly 4 goals against Chicago, so +320 is too long.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Blake Coleman: 0 G"
   },
   {
    "id": "2026-11-29-8",
@@ -6223,8 +6223,8 @@
      "book": "FanDuel",
      "model_p": 0.188,
      "implied_p": 0.111,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 TD"
     }
    ],
    "odds": 800,
@@ -6235,9 +6235,9 @@
    "edge": 0.077,
    "sources": "Covers projects 0.15 TDs (14%); nflverse 1 rush/rec TD in 2 G, 1 in last 2 (30%); model 19% vs FanDuel +800 (11%); expected return 1.69 (best long shot today, ahead of Cousins +1200 at 1.55 and Cam Ward +750 at 1.44)",
    "why": "McCord has a rushing TD in his 2 starts since Malik Willis went on IR and both Covers and the season model rate him well above the 11% FanDuel implies.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "Kyle McCord: 0 TD"
   },
   {
    "id": "2026-11-29-k9",
@@ -6250,8 +6250,8 @@
      "sp": "NFL",
      "game": "Seattle Seahawks @ San Francisco 49ers",
      "start": "2026-11-29T21:25Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "49ers 20-17",
      "kind": "ml",
      "sel": "San Francisco 49ers ML",
      "team": "San Francisco 49ers",
@@ -6270,6 +6270,276 @@
    "edge": -0.0282,
    "sources": "Market 48%, Kalshi/Polymarket 47%, ESPN 45% | KingCap Medium, 1 sites agree, 2 disagree",
    "why": "Model 47% vs DraftKings +101 (50%); KingCap confidence Medium.",
+   "status": "won",
+   "profit": 25.25,
+   "result": "San Francisco 49ers: 49ers 20-17"
+  },
+  {
+   "id": "2026-11-30-1",
+   "date": "2026-11-30",
+   "placed": "2026-11-30T16:19:37Z",
+   "cat": "ml",
+   "title": "Wizards ML",
+   "legs": [
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Washington Wizards @ Charlotte Hornets",
+     "start": "2026-12-01T00:00:00Z",
+     "sel": "Washington Wizards ML",
+     "team": "Washington Wizards",
+     "opp": "Charlotte Hornets",
+     "odds": 138,
+     "book": "FanDuel",
+     "model_p": 0.4266,
+     "implied_p": 0.4202,
+     "status": "pending"
+    }
+   ],
+   "odds": 138,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 34.5,
+   "model_p": 0.4266,
+   "edge": 0.0064,
+   "sources": "Market 40.3%, Kalshi/Polymarket 40.5%, ESPN 46.9%, OddsShark WAS 105.8-109.7 (38%), BettingPros 39%; sharp money on Washington (67% of money on 52% of bets)",
+   "why": "Lean: model 42.7% vs FanDuel +138 (42.0%), a thin edge helped by sharp money on Washington and ESPN at 47%.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-30-2",
+   "date": "2026-11-30",
+   "placed": "2026-11-30T16:19:37Z",
+   "cat": "ml",
+   "title": "Celtics ML",
+   "legs": [
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Boston Celtics @ Dallas Mavericks",
+     "start": "2026-12-01T01:00:00Z",
+     "sel": "Boston Celtics ML",
+     "team": "Boston Celtics",
+     "opp": "Dallas Mavericks",
+     "odds": -142,
+     "book": "DraftKings",
+     "model_p": 0.5923,
+     "implied_p": 0.5868,
+     "status": "pending"
+    }
+   ],
+   "odds": -142,
+   "book": "DraftKings",
+   "stake": 25,
+   "to_win": 17.61,
+   "model_p": 0.5923,
+   "edge": 0.0055,
+   "sources": "Market 57.5%, Kalshi/Polymarket 57.2%, ESPN 62.3%, OddsShark BOS 108.9-104.4 (63%); DraftKings -142 vs FanDuel -156",
+   "why": "Lean: model 59.2% vs DraftKings -142 (58.7%); ESPN and OddsShark both have Boston above 62% and DraftKings is the softer price.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-30-3",
+   "date": "2026-11-30",
+   "placed": "2026-11-30T16:19:37Z",
+   "cat": "parlay",
+   "title": "2-leg ML parlay: Spurs + Thunder",
+   "legs": [
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "San Antonio Spurs @ Milwaukee Bucks",
+     "start": "2026-12-01T01:00:00Z",
+     "sel": "San Antonio Spurs ML",
+     "team": "San Antonio Spurs",
+     "opp": "Milwaukee Bucks",
+     "odds": -670,
+     "book": "FanDuel",
+     "model_p": 0.8542,
+     "implied_p": 0.8701,
+     "status": "pending"
+    },
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Oklahoma City Thunder @ Brooklyn Nets",
+     "start": "2026-12-01T00:30:00Z",
+     "sel": "Oklahoma City Thunder ML",
+     "team": "Oklahoma City Thunder",
+     "opp": "Brooklyn Nets",
+     "odds": -335,
+     "book": "FanDuel",
+     "model_p": 0.7422,
+     "implied_p": 0.7701,
+     "status": "pending"
+    }
+   ],
+   "odds": -203,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 12.32,
+   "model_p": 0.634,
+   "edge": -0.036,
+   "sources": "Spurs: market 83.9%, Kalshi 84.7%, ESPN 89.8%, OddsShark 120-105; Thunder: market 74%, Kalshi 73.8%, ESPN 80.5%, OddsShark 118-108 (Holmgren out, priced in)",
+   "why": "Lean: no side cleared the 65%/edge bar today, so this pairs the two highest-probability sides, Spurs 85% and Thunder 74% (model 63% vs FanDuel price 67%).",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-30-4",
+   "date": "2026-11-30",
+   "placed": "2026-11-30T16:19:37Z",
+   "cat": "parlay",
+   "title": "2-leg ML parlay: Spurs + Jets",
+   "legs": [
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "San Antonio Spurs @ Milwaukee Bucks",
+     "start": "2026-12-01T01:00:00Z",
+     "sel": "San Antonio Spurs ML",
+     "team": "San Antonio Spurs",
+     "opp": "Milwaukee Bucks",
+     "odds": -670,
+     "book": "FanDuel",
+     "model_p": 0.8542,
+     "implied_p": 0.8701,
+     "status": "pending"
+    },
+    {
+     "sp": "NHL",
+     "kind": "ml",
+     "game": "Chicago Blackhawks @ Winnipeg Jets",
+     "start": "2026-12-01T00:30:00Z",
+     "sel": "Winnipeg Jets ML",
+     "team": "Winnipeg Jets",
+     "opp": "Chicago Blackhawks",
+     "odds": -275,
+     "book": "FanDuel",
+     "model_p": 0.7088,
+     "implied_p": 0.7333,
+     "status": "pending"
+    }
+   ],
+   "odds": -176,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 14.2,
+   "model_p": 0.6055,
+   "edge": -0.0322,
+   "sources": "Spurs: market 83.9%, ESPN 89.8%; Jets: market 70.5%, Kalshi 71.5%, Polymarket 70.5%, OddsShark WPG 4.07-2.27, 87% of bets on Winnipeg",
+   "why": "Lean: second parlay pairs the Spurs (85%) with the Jets (71% vs a Bedard-less Chicago); model 60.5% vs FanDuel price 64%.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-30-5",
+   "date": "2026-11-30",
+   "placed": "2026-11-30T16:19:37Z",
+   "cat": "prop",
+   "title": "Darren Waller anytime TD",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "atd",
+     "game": "Carolina Panthers @ Tampa Bay Buccaneers",
+     "start": "2026-12-01T01:15:00Z",
+     "sel": "Darren Waller anytime TD",
+     "team": "Carolina Panthers",
+     "opp": "Tampa Bay Buccaneers",
+     "player": "Darren Waller",
+     "odds": 400,
+     "book": "FanDuel",
+     "model_p": 0.2196,
+     "implied_p": 0.2,
+     "status": "pending"
+    }
+   ],
+   "odds": 400,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 100.0,
+   "model_p": 0.2196,
+   "edge": 0.0196,
+   "sources": "Covers projection 0.21 TDs (19%); nflverse 4 TDs in 10 games (season model 29%); model 22.0% vs FanDuel +400 (20%); Hubbard close behind (52% vs +100)",
+   "why": "Lean: Waller has 4 TDs in 10 games and the model puts him a touch above the +400 price, the best TD edge left after the Hurst longshot, but under the 4-point bar.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-30-6",
+   "date": "2026-11-30",
+   "placed": "2026-11-30T16:19:37Z",
+   "cat": "prop",
+   "title": "Roman Kantserov anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Chicago Blackhawks @ Winnipeg Jets",
+     "start": "2026-12-01T00:30:00Z",
+     "sel": "Roman Kantserov anytime goal",
+     "team": "Chicago Blackhawks",
+     "opp": "Winnipeg Jets",
+     "player": "Roman Kantserov",
+     "odds": 220,
+     "book": "FanDuel",
+     "model_p": 0.355,
+     "implied_p": 0.3125,
+     "status": "pending"
+    }
+   ],
+   "odds": 220,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 55.0,
+   "model_p": 0.355,
+   "edge": 0.0425,
+   "sources": "NHL stats: 15 G in 27 GP, 1.7 shots/G; regressed xG model 35.5% vs FanDuel +220 (31.2%); healthy (not on RotoWire injury list)",
+   "why": "Model 36% vs FanDuel +220 (31%): Chicago's top goal scorer with Bedard on IR, priced like a depth shooter.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-30-7",
+   "date": "2026-11-30",
+   "placed": "2026-11-30T16:19:37Z",
+   "cat": "longshot",
+   "title": "Ted Hurst anytime TD (longshot)",
+   "call": "Going for it: Ted Hurst scores a TD on Monday Night Football (+425) - $50 pays $212.50",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "atd",
+     "game": "Carolina Panthers @ Tampa Bay Buccaneers",
+     "start": "2026-12-01T01:15:00Z",
+     "sel": "Ted Hurst anytime TD",
+     "team": "Tampa Bay Buccaneers",
+     "opp": "Carolina Panthers",
+     "player": "Ted Hurst",
+     "odds": 425,
+     "book": "DraftKings",
+     "model_p": 0.2816,
+     "implied_p": 0.1905,
+     "status": "pending"
+    }
+   ],
+   "odds": 425,
+   "book": "DraftKings",
+   "stake": 50,
+   "to_win": 212.5,
+   "model_p": 0.2816,
+   "edge": 0.0912,
+   "sources": "nflverse: 3 TDs in 9 games, 2 in his last 4, 22.6% target share last game; season model 28.2% vs DraftKings +425 (19.0%); no Covers projection; RotoWire lists him as a starter",
+   "why": "Highest expected return of any +400 shot today (1.48): model 28% vs 19% implied for a starting receiver who has scored in two of his last four.",
    "status": "pending",
    "profit": null,
    "result": ""
@@ -7989,9 +8259,9 @@
    "pct_bets": 76,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 24.51,
+   "result": "49ers 20-17"
   },
   {
    "id": "2026-11-29-p2",
@@ -8006,9 +8276,9 @@
    "pct_bets": 94,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 10.2,
+   "result": "Giants 34-30"
   },
   {
    "id": "2026-11-29-p3",
@@ -8023,9 +8293,9 @@
    "pct_bets": 92,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 8.62,
+   "result": "Texans 26-23"
   },
   {
    "id": "2026-11-29-p4",
@@ -8040,9 +8310,9 @@
    "pct_bets": 95,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 6.17,
+   "result": "Trail Blazers 112-109"
   },
   {
    "id": "2026-11-29-p5",
@@ -8055,6 +8325,91 @@
    "opp": "Atlanta Hawks",
    "odds": -210,
    "pct_bets": 80,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "lost",
+   "profit": -25,
+   "result": "Knicks 108-132"
+  },
+  {
+   "id": "2026-11-30-p1",
+   "date": "2026-11-30",
+   "sp": "NBA",
+   "game": "Washington Wizards @ Charlotte Hornets",
+   "start": "2026-12-01T00:00:00Z",
+   "sel": "Washington Wizards ML",
+   "team": "Washington Wizards",
+   "opp": "Charlotte Hornets",
+   "odds": 138,
+   "pct_bets": 52,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-30-p2",
+   "date": "2026-11-30",
+   "sp": "NBA",
+   "game": "Boston Celtics @ Dallas Mavericks",
+   "start": "2026-12-01T01:00:00Z",
+   "sel": "Boston Celtics ML",
+   "team": "Boston Celtics",
+   "opp": "Dallas Mavericks",
+   "odds": -156,
+   "pct_bets": 69,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-30-p3",
+   "date": "2026-11-30",
+   "sp": "NBA",
+   "game": "San Antonio Spurs @ Milwaukee Bucks",
+   "start": "2026-12-01T01:00:00Z",
+   "sel": "San Antonio Spurs ML",
+   "team": "San Antonio Spurs",
+   "opp": "Milwaukee Bucks",
+   "odds": -670,
+   "pct_bets": 92,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-30-p4",
+   "date": "2026-11-30",
+   "sp": "NBA",
+   "game": "Oklahoma City Thunder @ Brooklyn Nets",
+   "start": "2026-12-01T00:30:00Z",
+   "sel": "Oklahoma City Thunder ML",
+   "team": "Oklahoma City Thunder",
+   "opp": "Brooklyn Nets",
+   "odds": -335,
+   "pct_bets": 83,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-11-30-p5",
+   "date": "2026-11-30",
+   "sp": "NHL",
+   "game": "Chicago Blackhawks @ Winnipeg Jets",
+   "start": "2026-12-01T00:30:00Z",
+   "sel": "Winnipeg Jets ML",
+   "team": "Winnipeg Jets",
+   "opp": "Chicago Blackhawks",
+   "odds": -275,
+   "pct_bets": 87,
    "source": "ScoresAndOdds",
    "stake": 25,
    "status": "pending",
@@ -8545,6 +8900,29 @@
    },
    "bankroll": 1808.7,
    "public_bankroll": 846.05
+  },
+  {
+   "date": "2026-11-29",
+   "bot": {
+    "w": 2,
+    "l": 6,
+    "p": 0,
+    "profit": -55.61
+   },
+   "public": {
+    "w": 4,
+    "l": 1,
+    "p": 0,
+    "profit": 24.5
+   },
+   "kingcap": {
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "profit": 25.25
+   },
+   "bankroll": 1778.34,
+   "public_bankroll": 870.55
   }
  ]
 }

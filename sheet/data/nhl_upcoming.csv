@@ -1,19 +1,13 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nhl,401892825,2026-11-30T18:00Z,Nashville Predators,Ottawa Senators,OTT -135,5.5,+114,-135
-nhl,401892826,2026-12-01T00:00Z,New York Rangers,Carolina Hurricanes,CAR -205,6.5,+170,-205
-nhl,401892827,2026-12-01T00:00Z,Pittsburgh Penguins,Columbus Blue Jackets,PIT -118,6.5,-118,-102
-nhl,401892828,2026-12-01T00:30Z,Toronto Maple Leafs,Philadelphia Flyers,TOR -135,6.5,-135,+114
-nhl,401892829,2026-12-01T00:30Z,Winnipeg Jets,Chicago Blackhawks,WPG -285,6.5,-285,+230
-nhl,401892830,2026-12-01T02:30Z,Utah Mammoth,Montreal Canadiens,UTAH -110,6.5,-110,-110
-nhl,401892831,2026-12-02T00:00Z,Detroit Red Wings,Calgary Flames,,,,
-nhl,401892833,2026-12-02T00:00Z,New York Islanders,Florida Panthers,,,,
-nhl,401892834,2026-12-02T00:00Z,Washington Capitals,Vancouver Canucks,,,,
-nhl,401892832,2026-12-02T00:30Z,New Jersey Devils,San Jose Sharks,,,,
-nhl,401892835,2026-12-02T01:00Z,Boston Bruins,Colorado Avalanche,,,,
-nhl,401892836,2026-12-02T01:00Z,Edmonton Oilers,Buffalo Sabres,,,,
-nhl,401892837,2026-12-02T02:40Z,Seattle Kraken,Dallas Stars,,,,
-nhl,401892838,2026-12-02T03:00Z,Anaheim Ducks,Minnesota Wild,,,,
-nhl,401892839,2026-12-02T03:00Z,Los Angeles Kings,Vegas Golden Knights,,,,
+nhl,401892831,2026-12-02T00:00Z,Detroit Red Wings,Calgary Flames,DET -162,5.5,-162,+136
+nhl,401892833,2026-12-02T00:00Z,New York Islanders,Florida Panthers,FLA -135,5.5,+114,-135
+nhl,401892834,2026-12-02T00:00Z,Washington Capitals,Vancouver Canucks,WSH -325,6.5,-325,+260
+nhl,401892832,2026-12-02T00:30Z,New Jersey Devils,San Jose Sharks,NJ -265,6.5,-265,+215
+nhl,401892835,2026-12-02T01:00Z,Boston Bruins,Colorado Avalanche,COL -118,6.5,-102,-118
+nhl,401892836,2026-12-02T01:00Z,Edmonton Oilers,Buffalo Sabres,EDM -148,6.5,-148,+124
+nhl,401892837,2026-12-02T02:40Z,Seattle Kraken,Dallas Stars,DAL -170,5.5,+142,-170
+nhl,401892838,2026-12-02T03:00Z,Anaheim Ducks,Minnesota Wild,MIN -155,6.5,+130,-155
+nhl,401892839,2026-12-02T03:00Z,Los Angeles Kings,Vegas Golden Knights,VGK -125,6.5,+105,-125
 nhl,401892840,2026-12-03T00:30Z,Montreal Canadiens,Tampa Bay Lightning,,,,
 nhl,401892841,2026-12-03T01:00Z,St. Louis Blues,Pittsburgh Penguins,,,,
 nhl,401892842,2026-12-03T02:30Z,Utah Mammoth,Winnipeg Jets,,,,
@@ -65,3 +59,6 @@ nhl,401892886,2026-12-09T01:00Z,St. Louis Blues,Colorado Avalanche,,,,
 nhl,401892888,2026-12-09T01:00Z,Calgary Flames,Nashville Predators,,,,
 nhl,401892889,2026-12-09T01:00Z,Minnesota Wild,Edmonton Oilers,,,,
 nhl,401892890,2026-12-09T03:00Z,San Jose Sharks,Seattle Kraken,,,,
+nhl,401892891,2026-12-10T00:00Z,New Jersey Devils,Detroit Red Wings,,,,
+nhl,401892892,2026-12-10T00:30Z,Dallas Stars,Toronto Maple Leafs,,,,
+nhl,401892893,2026-12-10T02:30Z,Los Angeles Kings,San Jose Sharks,,,,

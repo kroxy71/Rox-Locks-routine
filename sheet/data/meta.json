@@ -1,21 +1,21 @@
 {
- "built_utc": "2026-12-01T11:14:18.345369+00:00",
+ "built_utc": "2026-12-02T11:14:14.488309+00:00",
  "source": "ESPN public JSON (site.api.espn.com)",
  "nfl": {
   "games": 179,
   "team_rows": 358,
   "player_rows": 3853,
-  "upcoming": 14,
+  "upcoming": 15,
   "first": "2026-09-10",
   "last": "2026-12-01"
  },
  "nhl": {
-  "games": 427,
-  "team_rows": 854,
-  "player_rows": 16269,
-  "upcoming": 63,
+  "games": 436,
+  "team_rows": 872,
+  "player_rows": 16612,
+  "upcoming": 65,
   "first": "2026-10-01",
-  "last": "2026-12-01"
+  "last": "2026-12-02"
  },
  "ncaaf": {
   "games": 891,

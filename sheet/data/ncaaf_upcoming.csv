@@ -1,11 +1,11 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-ncaaf,401869535,2026-12-04T23:00Z,Liberty Flames,Jacksonville State Gamecocks,LIB -13.5,51.5,-550,+410
+ncaaf,401869535,2026-12-04T23:00Z,Liberty Flames,Jacksonville State Gamecocks,LIB -13.5,50.5,-550,+410
 ncaaf,401869546,2026-12-05T00:00Z,Georgia Southern Eagles,Louisiana Tech Bulldogs,GASO -2.5,52.5,-142,+120
-ncaaf,401869533,2026-12-05T01:00Z,Utah Utes,Texas Tech Red Raiders,UTAH -2.5,61.5,-142,+120
+ncaaf,401869533,2026-12-05T01:00Z,Utah Utes,Texas Tech Red Raiders,UTAH -2.5,61.5,-148,+124
 ncaaf,401869542,2026-12-05T01:00Z,Boise State Broncos,San Diego State Aztecs,BOIS -16.5,57.5,-800,+550
-ncaaf,401874049,2026-12-05T02:00Z,New Mexico Lobos,North Dakota State Bison,UNM -7,39.5,-270,+220
-ncaaf,401858318,2026-12-05T17:00Z,Miami Hurricanes,Wake Forest Demon Deacons,MIA -3.5,57.5,-166,+140
+ncaaf,401874049,2026-12-05T02:00Z,New Mexico Lobos,North Dakota State Bison,UNM -7,39.5,-285,+230
+ncaaf,401858318,2026-12-05T17:00Z,Miami Hurricanes,Wake Forest Demon Deacons,MIA -3.5,56.5,-166,+140
 ncaaf,401869536,2026-12-05T17:00Z,Buffalo Bulls,Toledo Rockets,TOL -7.5,49.5,+235,-290
-ncaaf,401869545,2026-12-05T21:00Z,Georgia Bulldogs,Texas Longhorns,UGA -9.5,44.5,-375,+295
-ncaaf,401869534,2026-12-06T01:00Z,UCLA Bruins,Indiana Hoosiers,IU -14,38.5,+455,-625
-ncaaf,401869532,2026-12-06T01:00Z,UTSA Roadrunners,North Texas Mean Green,UTSA -7.5,54.5,-305,+245
+ncaaf,401869545,2026-12-05T21:00Z,Georgia Bulldogs,Texas Longhorns,UGA -9.5,44.5,-345,+275
+ncaaf,401869534,2026-12-06T01:00Z,Indiana Hoosiers,UCLA Bruins,IU -14,38.5,-700,+500
+ncaaf,401869532,2026-12-06T01:00Z,UTSA Roadrunners,North Texas Mean Green,UTSA -7,54.5,-278,+225

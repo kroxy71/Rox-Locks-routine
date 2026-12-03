@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1557.08,
- "at_risk": 250,
- "updated": "2026-12-03T01:22:06Z",
+ "bankroll": 1517.61,
+ "at_risk": 225,
+ "updated": "2026-12-03T16:20:27Z",
  "record": {
-  "w": 64,
-  "l": 94,
+  "w": 66,
+  "l": 98,
   "p": 0
  },
  "public_record": {
-  "w": 74,
-  "l": 41,
+  "w": 79,
+  "l": 42,
   "p": 0
  },
- "public_bankroll": 759.97,
+ "public_bankroll": 809.12,
  "kingcap_record": {
-  "w": 7,
-  "l": 9,
+  "w": 9,
+  "l": 10,
   "p": 0
  },
- "kingcap_profit": -84.36,
- "note": "Graded 8 own bets (3-5, -$32.53): Jazz ML, Capitals+Devils parlay and Olofsson goal won; Cavaliers, Capitals+Knicks parlay, Gauthier, Lehkonen and the Toews longshot lost. No KingCap bets pending. Public 2-3 -$59.07. Placed 6 bets, $175 at risk on 11 NBA and 3 NHL games (no NFL, so no TD props): no ML side cleared the edge and source rules, so 76ers +200 (ESPN 59%) and Grizzlies +205 (sharp money) are leans; only the Knicks met the 65% parlay bar, so Spurs+Celtics and Thunder+Suns are lean parlays. Prop: John Carlson anytime goal +440 (model 23%). Longshot: Philip Broberg anytime goal +500 (expected return 1.43). Connor +110 (model 51%) fell short of the 4-point prop bar. ESPN has no NHL predictor; previews found by web search were all for older games. Public shadow on 6 ML games (ScoresAndOdds).",
+ "kingcap_profit": -57.35,
+ "note": "Graded 6 own bets (2-4, -$66.48): 76ers ML and Spurs+Celtics parlay won; Grizzlies, Thunder+Suns parlay, Carlson goal and the Broberg longshot lost. KingCap 2-1 +$27.01 (Nembhard assists and Jets/Mammoth over won, Jets ML lost). Public 5-1 +$49.15. Placed 8 bets, $225 at risk on 1 NFL, 3 NBA and 12 NHL games (no college games tonight): no ML side cleared the 1.5-point edge bar and none met the 65% parlay bar, so Sharks +146 and Maple Leafs +130 singles and the Blazers+Heat and Blazers+Hurricanes parlays are leans. Props: Boone Jenner goal +440 and Luke Hughes goal +550 (both above 10-point edges, held to $25 by the daily limit); Kyren Williams TD +140 is a lean (Covers' Chiefs-Rams projections all priced below market; Emmett Johnson +330 passed because his season rate came while Kenneth Walker was out). Longshot: Ben Hutton goal +1500 (expected return 2.40; players with almost no role set aside). ESPN has no NHL predictor; NFL lines from FanDuel plus ESPN's DraftKings. Public shadow on 5 ML games (ScoresAndOdds).",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -6994,8 +6994,8 @@
      "book": "FanDuel",
      "model_p": 0.3661,
      "implied_p": 0.3333,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "76ers 119-103"
     }
    ],
    "odds": 200,
@@ -7006,9 +7006,9 @@
    "edge": 0.0328,
    "sources": "Market 32.2%, Kalshi/Polymarket/ProphetX 32.2%, ESPN 59.4%, OddsShark DEN 117-110, BettingPros 30.5% (2/5); public 62% of bets on PHI; Jaylen Brown questionable",
    "why": "Lean: model 36.6% vs FanDuel +200 (33.3%), the biggest edge on the board but driven mostly by ESPN's 59% while the market, prediction markets and OddsShark all side with Denver.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 50.0,
+   "result": "76ers 119-103"
   },
   {
    "id": "2026-12-02-2",
@@ -7029,8 +7029,8 @@
      "book": "FanDuel",
      "model_p": 0.3334,
      "implied_p": 0.3279,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Pistons 97-89"
     }
    ],
    "odds": 205,
@@ -7041,9 +7041,9 @@
    "edge": 0.0055,
    "sources": "Market 31.5%, Kalshi/Polymarket/ProphetX 31.5%, ESPN 40.5%, OddsShark DET 113-104; sharp money on Memphis (28% of bets, 57% of money); Cunningham questionable for DET, Edey questionable for MEM",
    "why": "Lean: model 33.3% vs FanDuel +205 (32.8%), with sharp money and ESPN leaning toward Memphis as Detroit waits on Cade Cunningham.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Pistons 97-89"
   },
   {
    "id": "2026-12-02-3",
@@ -7064,8 +7064,8 @@
      "book": "FanDuel",
      "model_p": 0.8418,
      "implied_p": 0.8701,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Spurs 120-109"
     },
     {
      "sp": "NBA",
@@ -7079,8 +7079,8 @@
      "book": "FanDuel",
      "model_p": 0.836,
      "implied_p": 0.8571,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Celtics 105-99"
     }
    ],
    "odds": -293,
@@ -7091,9 +7091,9 @@
    "edge": -0.0421,
    "sources": "Spurs: market 83.9%, prediction markets 84.2%, ESPN 84.1%, OddsShark SA 114-101; Celtics: market 82.5%, prediction markets 82.7%, ESPN 85.9%, OddsShark BOS 110-98; Hornets without Knueppel and Schroder",
    "why": "Lean: only the Knicks met the 65%/edge bar, so this pairs the two highest-probability sides on the board (84% and 84%) at FanDuel.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 8.52,
+   "result": "Spurs 120-109; Celtics 105-99"
   },
   {
    "id": "2026-12-02-4",
@@ -7114,8 +7114,8 @@
      "book": "FanDuel",
      "model_p": 0.8137,
      "implied_p": 0.8485,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Nets 119-111"
     },
     {
      "sp": "NBA",
@@ -7129,8 +7129,8 @@
      "book": "FanDuel",
      "model_p": 0.7806,
      "implied_p": 0.8,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Suns 116-101"
     }
    ],
    "odds": -211,
@@ -7141,9 +7141,9 @@
    "edge": -0.0436,
    "sources": "Thunder: market 82.1%, prediction markets 82.1%, ESPN 86.3%, OddsShark OKC 118-106, sharp money on Brooklyn; Suns: market 76.6%, prediction markets 77.1%, ESPN 80.6%, OddsShark PHX 117-107",
    "why": "Lean: the next two strongest sides in different games (81% and 78%), kept separate from the first parlay.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Nets 119-111; Suns 116-101"
   },
   {
    "id": "2026-12-02-5",
@@ -7165,8 +7165,8 @@
      "book": "FanDuel",
      "model_p": 0.229,
      "implied_p": 0.1852,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals (Lightning 2-1)"
     }
    ],
    "odds": 440,
@@ -7177,9 +7177,9 @@
    "edge": 0.0438,
    "sources": "2.35 shots/G, 7 G in 26 GP, PP1 with Hagel and Kucherov out; model 22.9% vs FanDuel +440 (18.5%)",
    "why": "The model gives the Lightning defenseman, on the top power play with two top forwards out, a 23% chance to score at +440.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 goals (Lightning 2-1)"
   },
   {
    "id": "2026-12-02-6",
@@ -7202,8 +7202,8 @@
      "book": "FanDuel",
      "model_p": 0.239,
      "implied_p": 0.1667,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals (Penguins 3-2)"
     }
    ],
    "odds": 500,
@@ -7214,9 +7214,9 @@
    "edge": 0.0723,
    "sources": "2.07 shots/G, 8 G in 27 GP for a defenseman, PP1; model 23.9% vs FanDuel +500 (16.7%); expected return 1.43",
    "why": "The best expected return of any +400 or longer option (1.43): the model gives the Blues defenseman a 24% chance to score at +500.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "0 goals (Penguins 3-2)"
   },
   {
    "id": "2026-12-02-k7",
@@ -7229,8 +7229,8 @@
      "sp": "NBA",
      "game": "Indiana Pacers @ Atlanta Hawks",
      "start": "2026-12-03T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "12 assists",
      "kind": "prop",
      "sel": "Andrew Nembhard assists over 7.5",
      "player": "Andrew Nembhard",
@@ -7252,9 +7252,9 @@
    "edge": -0.0302,
    "sources": "Prop no-vig 47% | KingCap Low, 0 sites agree, 0 disagree",
    "why": "Model 47% vs FanDuel -102 (50%); KingCap confidence Low.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 24.51,
+   "result": "12 assists"
   },
   {
    "id": "2026-12-02-k8",
@@ -7267,8 +7267,8 @@
      "sp": "NHL",
      "game": "Winnipeg Jets @ Utah Mammoth",
      "start": "2026-12-03T02:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Mammoth 6-5 (11 goals)",
      "kind": "total",
      "sel": "Winnipeg Jets/Utah Mammoth over 6.5",
      "ou": "over",
@@ -7289,9 +7289,9 @@
    "edge": -0.0094,
    "sources": "Total no-vig 47% | KingCap Medium, 0 sites agree, 1 disagree",
    "why": "Model 47% vs DraftKings +110 (48%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 27.5,
+   "result": "Mammoth 6-5 (11 goals)"
   },
   {
    "id": "2026-12-02-k9",
@@ -7304,8 +7304,8 @@
      "sp": "NHL",
      "game": "Winnipeg Jets @ Utah Mammoth",
      "start": "2026-12-03T02:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Mammoth 6-5",
      "kind": "ml",
      "sel": "Winnipeg Jets ML",
      "team": "Winnipeg Jets",
@@ -7324,6 +7324,321 @@
    "edge": -0.021,
    "sources": "Market 47%, Kalshi/Polymarket 46% | KingCap Medium, 1 sites agree, 1 disagree",
    "why": "Model 46% vs FanDuel +106 (49%); KingCap confidence Medium.",
+   "status": "lost",
+   "profit": -25,
+   "result": "Mammoth 6-5"
+  },
+  {
+   "id": "2026-12-03-1",
+   "date": "2026-12-03",
+   "placed": "2026-12-03T16:20:17Z",
+   "cat": "ml",
+   "title": "Sharks ML",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "ml",
+     "game": "San Jose Sharks @ New York Rangers",
+     "start": "2026-12-04T00:00:00Z",
+     "sel": "San Jose Sharks ML",
+     "team": "San Jose Sharks",
+     "opp": "New York Rangers",
+     "odds": 146,
+     "book": "FanDuel",
+     "model_p": 0.4099,
+     "implied_p": 0.4065,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 146,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 36.5,
+   "model_p": 0.4099,
+   "edge": 0.0034,
+   "sources": "Market 39%, Kalshi/Poly 39%, OddsShark 42%, BettingPros 39%, public 12% bets/24% money",
+   "why": "Lean: no side cleared the 1.5-point edge bar today; model 41.0% vs FanDuel +146 (40.7%) is the best remaining edge, with sharp money on San Jose (24% of money vs 12% of bets).",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-2",
+   "date": "2026-12-03",
+   "placed": "2026-12-03T16:20:17Z",
+   "cat": "ml",
+   "title": "Maple Leafs ML",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "ml",
+     "game": "Florida Panthers @ Toronto Maple Leafs",
+     "start": "2026-12-04T00:00:00Z",
+     "sel": "Toronto Maple Leafs ML",
+     "team": "Toronto Maple Leafs",
+     "opp": "Florida Panthers",
+     "odds": 130,
+     "book": "FanDuel",
+     "model_p": 0.4362,
+     "implied_p": 0.4348,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 130,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 32.5,
+   "model_p": 0.4362,
+   "edge": 0.0014,
+   "sources": "Market 42%, Kalshi/Poly 42%, OddsShark 44%, public 12% bets/98% money",
+   "why": "Lean: no side cleared the 1.5-point edge bar today; model 43.6% vs FanDuel +130 (43.5%) is the best remaining edge, with ScoresAndOdds shows 98% of money on Toronto vs 12% of bets.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-3",
+   "date": "2026-12-03",
+   "placed": "2026-12-03T16:20:17Z",
+   "cat": "parlay",
+   "title": "2-leg ML parlay: Trail Blazers + Heat",
+   "legs": [
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Utah Jazz @ Portland Trail Blazers",
+     "start": "2026-12-04T03:00:00Z",
+     "sel": "Portland Trail Blazers ML",
+     "team": "Portland Trail Blazers",
+     "opp": "Utah Jazz",
+     "odds": -430,
+     "book": "FanDuel",
+     "model_p": 0.7738,
+     "implied_p": 0.8113,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Washington Wizards @ Miami Heat",
+     "start": "2026-12-04T00:30:00Z",
+     "sel": "Miami Heat ML",
+     "team": "Miami Heat",
+     "opp": "Washington Wizards",
+     "odds": -460,
+     "book": "FanDuel",
+     "model_p": 0.77,
+     "implied_p": 0.8214,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": -200,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 12.5,
+   "model_p": 0.5958,
+   "edge": -0.0708,
+   "sources": "Trail Blazers 77%; Heat 77% (model)",
+   "why": "Lean: no side met the 65% and -1.5-point edge parlay bar, so this pairs the model's most likely winners (Trail Blazers and Heat), 60% combined.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-4",
+   "date": "2026-12-03",
+   "placed": "2026-12-03T16:20:17Z",
+   "cat": "parlay",
+   "title": "2-leg ML parlay: Trail Blazers + Hurricanes",
+   "legs": [
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Utah Jazz @ Portland Trail Blazers",
+     "start": "2026-12-04T03:00:00Z",
+     "sel": "Portland Trail Blazers ML",
+     "team": "Portland Trail Blazers",
+     "opp": "Utah Jazz",
+     "odds": -430,
+     "book": "FanDuel",
+     "model_p": 0.7738,
+     "implied_p": 0.8113,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NHL",
+     "kind": "ml",
+     "game": "Columbus Blue Jackets @ Carolina Hurricanes",
+     "start": "2026-12-04T00:00:00Z",
+     "sel": "Carolina Hurricanes ML",
+     "team": "Carolina Hurricanes",
+     "opp": "Columbus Blue Jackets",
+     "odds": -285,
+     "book": "FanDuel",
+     "model_p": 0.7183,
+     "implied_p": 0.7403,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": -150,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 16.67,
+   "model_p": 0.5558,
+   "edge": -0.0442,
+   "sources": "Trail Blazers 77%; Hurricanes 72% (model)",
+   "why": "Lean: no side met the 65% and -1.5-point edge parlay bar, so this pairs the model's most likely winners (Trail Blazers and Hurricanes), 56% combined.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-5",
+   "date": "2026-12-03",
+   "placed": "2026-12-03T16:20:17Z",
+   "cat": "prop",
+   "title": "Boone Jenner anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Washington Capitals @ Edmonton Oilers",
+     "start": "2026-12-04T01:00:00Z",
+     "sel": "Boone Jenner anytime goal",
+     "team": "Washington Capitals",
+     "opp": "Edmonton Oilers",
+     "player": "Boone Jenner",
+     "odds": 440,
+     "book": "FanDuel",
+     "model_p": 0.298,
+     "implied_p": 0.1852,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 440,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 110.0,
+   "model_p": 0.298,
+   "edge": 0.1128,
+   "sources": "2.24 shots/G, 10 G in 25 GP, model 29.8% vs FanDuel +440 (18.5%)",
+   "why": "Model 30% vs FanDuel +440 (19%): Jenner has 10 goals in 25 games on 2.2 shots a night (stake held at $25 for the daily limit).",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-6",
+   "date": "2026-12-03",
+   "placed": "2026-12-03T16:20:17Z",
+   "cat": "prop",
+   "title": "Luke Hughes anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "New Jersey Devils @ Ottawa Senators",
+     "start": "2026-12-04T00:00:00Z",
+     "sel": "Luke Hughes anytime goal",
+     "team": "New Jersey Devils",
+     "opp": "Ottawa Senators",
+     "player": "Luke Hughes",
+     "odds": 550,
+     "book": "FanDuel",
+     "model_p": 0.256,
+     "implied_p": 0.1538,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 550,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 137.5,
+   "model_p": 0.256,
+   "edge": 0.1022,
+   "sources": "2.18 shots/G, 9 G in 28 GP, first power-play unit (RotoWire), model 25.6% vs FanDuel +550 (15.4%)",
+   "why": "Model 26% vs FanDuel +550 (15%): Hughes has 9 goals in 28 games and quarterbacks New Jersey's top power play with Jesper Bratt out (stake held at $25 for the daily limit).",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-7",
+   "date": "2026-12-03",
+   "placed": "2026-12-03T16:20:17Z",
+   "cat": "prop",
+   "title": "Kyren Williams anytime TD",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "atd",
+     "game": "Kansas City Chiefs @ Los Angeles Rams",
+     "start": "2026-12-04T01:15:00Z",
+     "sel": "Kyren Williams anytime TD",
+     "team": "Los Angeles Rams",
+     "opp": "Kansas City Chiefs",
+     "player": "Kyren Williams",
+     "odds": 140,
+     "book": "FanDuel",
+     "model_p": 0.462,
+     "implied_p": 0.4167,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 140,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 35.0,
+   "model_p": 0.462,
+   "edge": 0.0453,
+   "sources": "nflverse: 8 TD in 11 games (2 in last 4), 18.8 touches/G; season model 46% vs FanDuel +140 (41.7%); no Covers projection",
+   "why": "Lean: no TD prop cleared its bar (Covers' Walker, Corum and Kelce projections price below the market); Williams' 46% season rate vs +140 (42%) is the best remaining edge, but Covers has no projection so it misses the 6-point bar.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-8",
+   "date": "2026-12-03",
+   "placed": "2026-12-03T16:20:17Z",
+   "cat": "longshot",
+   "title": "Ben Hutton anytime goal (longshot)",
+   "call": "Going for it: Ben Hutton scores for the Islanders in Philadelphia (+1500) - $50 pays $750.00",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "New York Islanders @ Philadelphia Flyers",
+     "start": "2026-12-04T00:30:00Z",
+     "sel": "Ben Hutton anytime goal",
+     "team": "New York Islanders",
+     "opp": "Philadelphia Flyers",
+     "player": "Ben Hutton",
+     "odds": 1500,
+     "book": "FanDuel",
+     "model_p": 0.15,
+     "implied_p": 0.0625,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 1500,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 750.0,
+   "model_p": 0.15,
+   "edge": 0.0875,
+   "sources": "1.58 shots/G, 2 G in 12 GP, model 15.0% vs FanDuel +1500 (6.3%), expected return 2.40",
+   "why": "Highest expected return (2.40) among long shots once players with a bare-minimum role (under 1.5 shots or 3 touches a game) are set aside; Hutton gets more ice time with Ryan Pulock out.",
    "status": "pending",
    "profit": null,
    "result": ""
@@ -9298,9 +9613,9 @@
    "pct_bets": 62,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 50.0,
+   "result": "76ers 119-103"
   },
   {
    "id": "2026-12-02-p2",
@@ -9315,9 +9630,9 @@
    "pct_bets": 72,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 10.0,
+   "result": "Pistons 97-89"
   },
   {
    "id": "2026-12-02-p3",
@@ -9332,9 +9647,9 @@
    "pct_bets": 91,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 4.17,
+   "result": "Celtics 105-99"
   },
   {
    "id": "2026-12-02-p4",
@@ -9349,9 +9664,9 @@
    "pct_bets": 89,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 3.73,
+   "result": "Spurs 120-109"
   },
   {
    "id": "2026-12-02-p5",
@@ -9366,9 +9681,9 @@
    "pct_bets": 88,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Nets 119-111"
   },
   {
    "id": "2026-12-02-p6",
@@ -9381,6 +9696,91 @@
    "opp": "Sacramento Kings",
    "odds": -400,
    "pct_bets": 87,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "won",
+   "profit": 6.25,
+   "result": "Suns 116-101"
+  },
+  {
+   "id": "2026-12-03-p1",
+   "date": "2026-12-03",
+   "sp": "NHL",
+   "game": "San Jose Sharks @ New York Rangers",
+   "start": "2026-12-04T00:00:00Z",
+   "sel": "New York Rangers ML",
+   "team": "New York Rangers",
+   "opp": "San Jose Sharks",
+   "odds": -178,
+   "pct_bets": 88,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-p2",
+   "date": "2026-12-03",
+   "sp": "NHL",
+   "game": "Florida Panthers @ Toronto Maple Leafs",
+   "start": "2026-12-04T00:00:00Z",
+   "sel": "Florida Panthers ML",
+   "team": "Florida Panthers",
+   "opp": "Toronto Maple Leafs",
+   "odds": -156,
+   "pct_bets": 88,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-p3",
+   "date": "2026-12-03",
+   "sp": "NBA",
+   "game": "Utah Jazz @ Portland Trail Blazers",
+   "start": "2026-12-04T03:00:00Z",
+   "sel": "Portland Trail Blazers ML",
+   "team": "Portland Trail Blazers",
+   "opp": "Utah Jazz",
+   "odds": -430,
+   "pct_bets": 85,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-p4",
+   "date": "2026-12-03",
+   "sp": "NBA",
+   "game": "Washington Wizards @ Miami Heat",
+   "start": "2026-12-04T00:30:00Z",
+   "sel": "Miami Heat ML",
+   "team": "Miami Heat",
+   "opp": "Washington Wizards",
+   "odds": -460,
+   "pct_bets": 89,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-03-p5",
+   "date": "2026-12-03",
+   "sp": "NHL",
+   "game": "Columbus Blue Jackets @ Carolina Hurricanes",
+   "start": "2026-12-04T00:00:00Z",
+   "sel": "Carolina Hurricanes ML",
+   "team": "Carolina Hurricanes",
+   "opp": "Columbus Blue Jackets",
+   "odds": -285,
+   "pct_bets": 97,
    "source": "ScoresAndOdds",
    "stake": 25,
    "status": "pending",
@@ -9940,6 +10340,29 @@
    },
    "bankroll": 1557.08,
    "public_bankroll": 759.97
+  },
+  {
+   "date": "2026-12-02",
+   "bot": {
+    "w": 2,
+    "l": 4,
+    "p": 0,
+    "profit": -66.48
+   },
+   "public": {
+    "w": 5,
+    "l": 1,
+    "p": 0,
+    "profit": 49.15
+   },
+   "kingcap": {
+    "w": 2,
+    "l": 1,
+    "p": 0,
+    "profit": 27.01
+   },
+   "bankroll": 1517.61,
+   "public_bankroll": 809.12
   }
  ]
 }

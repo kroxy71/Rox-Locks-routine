@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1517.61,
- "at_risk": 275,
- "updated": "2026-12-04T00:09:12Z",
+ "bankroll": 1328.7,
+ "at_risk": 175,
+ "updated": "2026-12-04T16:16:44Z",
  "record": {
-  "w": 66,
-  "l": 98,
+  "w": 67,
+  "l": 105,
   "p": 0
  },
  "public_record": {
-  "w": 79,
-  "l": 42,
+  "w": 83,
+  "l": 43,
   "p": 0
  },
- "public_bankroll": 809.12,
+ "public_bankroll": 825.43,
  "kingcap_record": {
-  "w": 9,
-  "l": 10,
+  "w": 10,
+  "l": 11,
   "p": 0
  },
- "kingcap_profit": -57.35,
- "note": "Graded 6 own bets (2-4, -$66.48): 76ers ML and Spurs+Celtics parlay won; Grizzlies, Thunder+Suns parlay, Carlson goal and the Broberg longshot lost. KingCap 2-1 +$27.01 (Nembhard assists and Jets/Mammoth over won, Jets ML lost). Public 5-1 +$49.15. Placed 8 bets, $225 at risk on 1 NFL, 3 NBA and 12 NHL games (no college games tonight): no ML side cleared the 1.5-point edge bar and none met the 65% parlay bar, so Sharks +146 and Maple Leafs +130 singles and the Blazers+Heat and Blazers+Hurricanes parlays are leans. Props: Boone Jenner goal +440 and Luke Hughes goal +550 (both above 10-point edges, held to $25 by the daily limit); Kyren Williams TD +140 is a lean (Covers' Chiefs-Rams projections all priced below market; Emmett Johnson +330 passed because his season rate came while Kenneth Walker was out). Longshot: Ben Hutton goal +1500 (expected return 2.40; players with almost no role set aside). ESPN has no NHL predictor; NFL lines from FanDuel plus ESPN's DraftKings. Public shadow on 5 ML games (ScoresAndOdds).",
+ "kingcap_profit": -58.77,
+ "note": "Graded 8 own bets (1-7, -$187.49): only the Trail Blazers+Heat parlay won; Sharks and Maple Leafs, Blazers+Hurricanes parlay, Jenner, Hughes, Kyren Williams and the Hutton longshot lost. KingCap 1-1 -$1.42 (Mammoth/Vegas over won, Buzelis rebounds lost). Public 4-1 +$16.31. Placed 6 bets, $175 at risk on 5 college, 2 NBA and 4 NHL games (no NFL, so no TD prop): no ML side cleared the 1.5-point edge bar and none met the 65% parlay bar, so Sharks +145 and Georgia Southern -170 singles (both with sharp money) and the Boise State+Liberty and Boise State+New Mexico parlays are leans. Prop: Roman Kantserov goal +240 (34% vs 29%). Longshot: Liam Ohgren goal +480 (expected return 1.16). ESPN has no NHL predictor; college moneylines pulled from SharpAPI directly (gather script missed them). Public shadow on 5 ML games (ScoresAndOdds).",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -7347,8 +7347,8 @@
      "book": "FanDuel",
      "model_p": 0.4099,
      "implied_p": 0.4065,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Rangers 10-3 Sharks"
     }
    ],
    "odds": 146,
@@ -7359,9 +7359,9 @@
    "edge": 0.0034,
    "sources": "Market 39%, Kalshi/Poly 39%, OddsShark 42%, BettingPros 39%, public 12% bets/24% money",
    "why": "Lean: no side cleared the 1.5-point edge bar today; model 41.0% vs FanDuel +146 (40.7%) is the best remaining edge, with sharp money on San Jose (24% of money vs 12% of bets).",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Rangers 10-3 Sharks"
   },
   {
    "id": "2026-12-03-2",
@@ -7382,8 +7382,8 @@
      "book": "FanDuel",
      "model_p": 0.4362,
      "implied_p": 0.4348,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Panthers 2-1 Maple Leafs"
     }
    ],
    "odds": 130,
@@ -7394,9 +7394,9 @@
    "edge": 0.0014,
    "sources": "Market 42%, Kalshi/Poly 42%, OddsShark 44%, public 12% bets/98% money",
    "why": "Lean: no side cleared the 1.5-point edge bar today; model 43.6% vs FanDuel +130 (43.5%) is the best remaining edge, with ScoresAndOdds shows 98% of money on Toronto vs 12% of bets.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Panthers 2-1 Maple Leafs"
   },
   {
    "id": "2026-12-03-3",
@@ -7417,8 +7417,8 @@
      "book": "FanDuel",
      "model_p": 0.7738,
      "implied_p": 0.8113,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Trail Blazers 118-109 Jazz"
     },
     {
      "sp": "NBA",
@@ -7432,8 +7432,8 @@
      "book": "FanDuel",
      "model_p": 0.77,
      "implied_p": 0.8214,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Heat 125-121 Wizards"
     }
    ],
    "odds": -200,
@@ -7444,9 +7444,9 @@
    "edge": -0.0708,
    "sources": "Trail Blazers 77%; Heat 77% (model)",
    "why": "Lean: no side met the 65% and -1.5-point edge parlay bar, so this pairs the model's most likely winners (Trail Blazers and Heat), 60% combined.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 12.51,
+   "result": "Trail Blazers 118-109 Jazz; Heat 125-121 Wizards"
   },
   {
    "id": "2026-12-03-4",
@@ -7467,8 +7467,8 @@
      "book": "FanDuel",
      "model_p": 0.7738,
      "implied_p": 0.8113,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Trail Blazers 118-109 Jazz"
     },
     {
      "sp": "NHL",
@@ -7482,8 +7482,8 @@
      "book": "FanDuel",
      "model_p": 0.7183,
      "implied_p": 0.7403,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Blue Jackets 3-2 Hurricanes"
     }
    ],
    "odds": -150,
@@ -7494,9 +7494,9 @@
    "edge": -0.0442,
    "sources": "Trail Blazers 77%; Hurricanes 72% (model)",
    "why": "Lean: no side met the 65% and -1.5-point edge parlay bar, so this pairs the model's most likely winners (Trail Blazers and Hurricanes), 56% combined.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Trail Blazers 118-109 Jazz; Blue Jackets 3-2 Hurricanes"
   },
   {
    "id": "2026-12-03-5",
@@ -7518,8 +7518,8 @@
      "book": "FanDuel",
      "model_p": 0.298,
      "implied_p": 0.1852,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 G (Oilers 4-2 Capitals)"
     }
    ],
    "odds": 440,
@@ -7530,9 +7530,9 @@
    "edge": 0.1128,
    "sources": "2.24 shots/G, 10 G in 25 GP, model 29.8% vs FanDuel +440 (18.5%)",
    "why": "Model 30% vs FanDuel +440 (19%): Jenner has 10 goals in 25 games on 2.2 shots a night (stake held at $25 for the daily limit).",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 G (Oilers 4-2 Capitals)"
   },
   {
    "id": "2026-12-03-6",
@@ -7554,8 +7554,8 @@
      "book": "FanDuel",
      "model_p": 0.256,
      "implied_p": 0.1538,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 G (Devils 5-1 Senators)"
     }
    ],
    "odds": 550,
@@ -7566,9 +7566,9 @@
    "edge": 0.1022,
    "sources": "2.18 shots/G, 9 G in 28 GP, first power-play unit (RotoWire), model 25.6% vs FanDuel +550 (15.4%)",
    "why": "Model 26% vs FanDuel +550 (15%): Hughes has 9 goals in 28 games and quarterbacks New Jersey's top power play with Jesper Bratt out (stake held at $25 for the daily limit).",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 G (Devils 5-1 Senators)"
   },
   {
    "id": "2026-12-03-7",
@@ -7590,8 +7590,8 @@
      "book": "FanDuel",
      "model_p": 0.462,
      "implied_p": 0.4167,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 TD (Chiefs 17-10 Rams)"
     }
    ],
    "odds": 140,
@@ -7602,9 +7602,9 @@
    "edge": 0.0453,
    "sources": "nflverse: 8 TD in 11 games (2 in last 4), 18.8 touches/G; season model 46% vs FanDuel +140 (41.7%); no Covers projection",
    "why": "Lean: no TD prop cleared its bar (Covers' Walker, Corum and Kelce projections price below the market); Williams' 46% season rate vs +140 (42%) is the best remaining edge, but Covers has no projection so it misses the 6-point bar.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 TD (Chiefs 17-10 Rams)"
   },
   {
    "id": "2026-12-03-8",
@@ -7627,8 +7627,8 @@
      "book": "FanDuel",
      "model_p": 0.15,
      "implied_p": 0.0625,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 G (Islanders 3-2 Flyers)"
     }
    ],
    "odds": 1500,
@@ -7639,9 +7639,9 @@
    "edge": 0.0875,
    "sources": "1.58 shots/G, 2 G in 12 GP, model 15.0% vs FanDuel +1500 (6.3%), expected return 2.40",
    "why": "Highest expected return (2.40) among long shots once players with a bare-minimum role (under 1.5 shots or 3 touches a game) are set aside; Hutton gets more ice time with Ryan Pulock out.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "0 G (Islanders 3-2 Flyers)"
   },
   {
    "id": "2026-12-03-k9",
@@ -7654,8 +7654,8 @@
      "sp": "NBA",
      "game": "Cleveland Cavaliers @ Chicago Bulls",
      "start": "2026-12-04T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Matas Buzelis 4 rebounds",
      "kind": "prop",
      "sel": "Matas Buzelis rebounds over 5.5",
      "player": "Matas Buzelis",
@@ -7677,9 +7677,9 @@
    "edge": -0.0296,
    "sources": "Prop no-vig 44% | KingCap High, 0 sites agree, 0 disagree",
    "why": "Model 44% vs DraftKings +112 (47%); KingCap confidence High.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Matas Buzelis 4 rebounds"
   },
   {
    "id": "2026-12-03-k10",
@@ -7692,8 +7692,8 @@
      "sp": "NHL",
      "game": "Utah Mammoth @ Vegas Golden Knights",
      "start": "2026-12-04T03:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Golden Knights 6-1 Mammoth (total 7)",
      "kind": "total",
      "sel": "Utah Mammoth/Vegas Golden Knights over 6.5",
      "ou": "over",
@@ -7714,6 +7714,249 @@
    "edge": -0.0232,
    "sources": "Total no-vig 49% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 49% vs FanDuel -106 (51%); KingCap confidence Medium.",
+   "status": "won",
+   "profit": 23.58,
+   "result": "Golden Knights 6-1 Mammoth (total 7)"
+  },
+  {
+   "id": "2026-12-04-1",
+   "date": "2026-12-04",
+   "placed": "2026-12-04T16:16:26Z",
+   "cat": "ml",
+   "title": "Sharks ML",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "ml",
+     "game": "San Jose Sharks @ New York Islanders",
+     "start": "2026-12-05T00:00:00Z",
+     "sel": "San Jose Sharks ML",
+     "team": "San Jose Sharks",
+     "opp": "New York Islanders",
+     "odds": 145,
+     "book": "DraftKings",
+     "model_p": 0.4148,
+     "implied_p": 0.4082,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 145,
+   "book": "DraftKings",
+   "stake": 25,
+   "to_win": 36.25,
+   "model_p": 0.4148,
+   "edge": 0.0066,
+   "sources": "Market 39% (FD +140/DK +145), Kalshi/Polymarket 40%, OddsShark 2.98-3.60, BettingPros 39%; sharp money on San Jose (23% of money vs 10% of bets)",
+   "why": "Lean: no side cleared the 1.5-point edge bar today; the model has San Jose at 41.5% vs DraftKings +145 (40.8%), helped by sharp money on the Sharks.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-04-2",
+   "date": "2026-12-04",
+   "placed": "2026-12-04T16:16:26Z",
+   "cat": "ml",
+   "title": "Georgia Southern ML",
+   "legs": [
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "Louisiana Tech Bulldogs @ Georgia Southern Eagles",
+     "start": "2026-12-05T00:00:00Z",
+     "sel": "Georgia Southern Eagles ML",
+     "team": "Georgia Southern Eagles",
+     "opp": "Louisiana Tech Bulldogs",
+     "odds": -170,
+     "book": "DraftKings",
+     "model_p": 0.6316,
+     "implied_p": 0.6296,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": -170,
+   "book": "DraftKings",
+   "stake": 25,
+   "to_win": 14.71,
+   "model_p": 0.6316,
+   "edge": 0.002,
+   "sources": "Market 60% (FD -172/DK -170), Kalshi/Polymarket 62%, ESPN 65%, OddsShark 27.6-24.1; sharp money on Georgia Southern (95% of money vs 85% of bets)",
+   "why": "Lean: model 63.2% vs DraftKings -170 (63.0%), with ESPN at 65% and sharp money backing the Eagles.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-04-3",
+   "date": "2026-12-04",
+   "placed": "2026-12-04T16:16:26Z",
+   "cat": "parlay",
+   "title": "2-leg ML parlay: Boise State + Liberty",
+   "legs": [
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "San Diego State Aztecs @ Boise State Broncos",
+     "start": "2026-12-05T01:00:00Z",
+     "sel": "Boise State Broncos ML",
+     "team": "Boise State Broncos",
+     "opp": "San Diego State Aztecs",
+     "odds": -800,
+     "book": "FanDuel",
+     "model_p": 0.8696,
+     "implied_p": 0.8889,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "Jacksonville State Gamecocks @ Liberty Flames",
+     "start": "2026-12-04T23:00:00Z",
+     "sel": "Liberty Flames ML",
+     "team": "Liberty Flames",
+     "opp": "Jacksonville State Gamecocks",
+     "odds": -500,
+     "book": "FanDuel",
+     "model_p": 0.7929,
+     "implied_p": 0.8333,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": -286,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 8.75,
+   "model_p": 0.6895,
+   "edge": -0.0512,
+   "sources": "Boise State 87%; Liberty 79% (model; market, Kalshi/Polymarket, ESPN and OddsShark all agree)",
+   "why": "Lean: no side met the 65% and -1.5-point edge parlay bar, so this pairs the model's most likely winners (Boise State and Liberty), 69% combined.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-04-4",
+   "date": "2026-12-04",
+   "placed": "2026-12-04T16:16:26Z",
+   "cat": "parlay",
+   "title": "2-leg ML parlay: Boise State + New Mexico",
+   "legs": [
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "San Diego State Aztecs @ Boise State Broncos",
+     "start": "2026-12-05T01:00:00Z",
+     "sel": "Boise State Broncos ML",
+     "team": "Boise State Broncos",
+     "opp": "San Diego State Aztecs",
+     "odds": -800,
+     "book": "FanDuel",
+     "model_p": 0.8696,
+     "implied_p": 0.8889,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NCAAF",
+     "kind": "ml",
+     "game": "North Dakota State Bison @ New Mexico Lobos",
+     "start": "2026-12-05T02:00:00Z",
+     "sel": "New Mexico Lobos ML",
+     "team": "New Mexico Lobos",
+     "opp": "North Dakota State Bison",
+     "odds": -385,
+     "book": "FanDuel",
+     "model_p": 0.7452,
+     "implied_p": 0.7938,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": -240,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 10.43,
+   "model_p": 0.648,
+   "edge": -0.0576,
+   "sources": "Boise State 87%; New Mexico 75% (model; market, Kalshi/Polymarket, ESPN and OddsShark all agree)",
+   "why": "Lean: no side met the 65% and -1.5-point edge parlay bar, so this pairs the model's most likely winners (Boise State and New Mexico), 65% combined.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-04-5",
+   "date": "2026-12-04",
+   "placed": "2026-12-04T16:16:26Z",
+   "cat": "prop",
+   "title": "Roman Kantserov anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Chicago Blackhawks @ St. Louis Blues",
+     "start": "2026-12-05T01:00:00Z",
+     "sel": "Roman Kantserov anytime goal",
+     "team": "Chicago Blackhawks",
+     "opp": "St. Louis Blues",
+     "player": "Roman Kantserov",
+     "odds": 240,
+     "book": "FanDuel",
+     "model_p": 0.3388,
+     "implied_p": 0.2941,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 240,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 60.0,
+   "model_p": 0.3388,
+   "edge": 0.0447,
+   "sources": "1.66 shots/G, 15 G in 29 GP, PP1 center with Bedard out (RotoWire); model 34% vs FanDuel +240 (29%)",
+   "why": "Model 33.9% vs FanDuel +240 (29.4%), a 4.5-point edge for Chicago's top power-play forward.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-04-6",
+   "date": "2026-12-04",
+   "placed": "2026-12-04T16:16:26Z",
+   "cat": "longshot",
+   "title": "Liam Ohgren anytime goal (longshot)",
+   "call": "Going for it: Liam Ohgren scores for Vancouver (+480) - $50 pays $240.00",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Buffalo Sabres @ Vancouver Canucks",
+     "start": "2026-12-05T02:00:00Z",
+     "sel": "Liam Ohgren anytime goal",
+     "team": "Vancouver Canucks",
+     "opp": "Buffalo Sabres",
+     "player": "Liam Ohgren",
+     "odds": 480,
+     "book": "FanDuel",
+     "model_p": 0.1993,
+     "implied_p": 0.1724,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 480,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 240.0,
+   "model_p": 0.1993,
+   "edge": 0.0269,
+   "sources": "1.72 shots/G, 7 G in 29 GP, second power-play unit (RotoWire); model 19.9% vs FanDuel +480 (17.2%); DraftKings +425",
+   "why": "Highest expected return of the day's long shots (1.16 per dollar), ahead of the Sharks + Georgia Southern + North Dakota State parlay (1.05) and San Diego State +575 (0.88).",
    "status": "pending",
    "profit": null,
    "result": ""
@@ -9790,9 +10033,9 @@
    "pct_bets": 88,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 14.04,
+   "result": "Rangers 10-3 Sharks"
   },
   {
    "id": "2026-12-03-p2",
@@ -9807,9 +10050,9 @@
    "pct_bets": 88,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 16.03,
+   "result": "Panthers 2-1 Maple Leafs"
   },
   {
    "id": "2026-12-03-p3",
@@ -9824,9 +10067,9 @@
    "pct_bets": 85,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 5.81,
+   "result": "Trail Blazers 118-109 Jazz"
   },
   {
    "id": "2026-12-03-p4",
@@ -9841,9 +10084,9 @@
    "pct_bets": 89,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 5.43,
+   "result": "Heat 125-121 Wizards"
   },
   {
    "id": "2026-12-03-p5",
@@ -9856,6 +10099,91 @@
    "opp": "Columbus Blue Jackets",
    "odds": -285,
    "pct_bets": 97,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "lost",
+   "profit": -25,
+   "result": "Blue Jackets 3-2 Hurricanes"
+  },
+  {
+   "id": "2026-12-04-p1",
+   "date": "2026-12-04",
+   "sp": "NHL",
+   "game": "San Jose Sharks @ New York Islanders",
+   "start": "2026-12-05T00:00:00Z",
+   "sel": "New York Islanders ML",
+   "team": "New York Islanders",
+   "opp": "San Jose Sharks",
+   "odds": -170,
+   "pct_bets": 90,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-04-p2",
+   "date": "2026-12-04",
+   "sp": "NCAAF",
+   "game": "Louisiana Tech Bulldogs @ Georgia Southern Eagles",
+   "start": "2026-12-05T00:00:00Z",
+   "sel": "Georgia Southern Eagles ML",
+   "team": "Georgia Southern Eagles",
+   "opp": "Louisiana Tech Bulldogs",
+   "odds": -172,
+   "pct_bets": 85,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-04-p3",
+   "date": "2026-12-04",
+   "sp": "NCAAF",
+   "game": "San Diego State Aztecs @ Boise State Broncos",
+   "start": "2026-12-05T01:00:00Z",
+   "sel": "Boise State Broncos ML",
+   "team": "Boise State Broncos",
+   "opp": "San Diego State Aztecs",
+   "odds": -800,
+   "pct_bets": 97,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-04-p4",
+   "date": "2026-12-04",
+   "sp": "NCAAF",
+   "game": "Jacksonville State Gamecocks @ Liberty Flames",
+   "start": "2026-12-04T23:00:00Z",
+   "sel": "Liberty Flames ML",
+   "team": "Liberty Flames",
+   "opp": "Jacksonville State Gamecocks",
+   "odds": -500,
+   "pct_bets": 95,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-04-p5",
+   "date": "2026-12-04",
+   "sp": "NCAAF",
+   "game": "North Dakota State Bison @ New Mexico Lobos",
+   "start": "2026-12-05T02:00:00Z",
+   "sel": "New Mexico Lobos ML",
+   "team": "New Mexico Lobos",
+   "opp": "North Dakota State Bison",
+   "odds": -385,
+   "pct_bets": 92,
    "source": "ScoresAndOdds",
    "stake": 25,
    "status": "pending",
@@ -10438,6 +10766,29 @@
    },
    "bankroll": 1517.61,
    "public_bankroll": 809.12
+  },
+  {
+   "date": "2026-12-03",
+   "bot": {
+    "w": 1,
+    "l": 7,
+    "p": 0,
+    "profit": -187.49
+   },
+   "public": {
+    "w": 4,
+    "l": 1,
+    "p": 0,
+    "profit": 16.31
+   },
+   "kingcap": {
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "profit": -1.42
+   },
+   "bankroll": 1328.7,
+   "public_bankroll": 825.43
   }
  ]
 }

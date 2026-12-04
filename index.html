@@ -110,110 +110,7 @@ body[data-tab="cappers"] #bot,body[data-tab="cappers"] #side{display:none}
 .cap-bet summary{list-style:none;cursor:pointer;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
 .cap-bet summary::-webkit-details-marker{display:none}
 .cap-bet summary b{font-size:15px;overflow-wrap:anywhere}
-.cap-bet .who{font-size:13px;color:var(--muted);grid-column:1}
-.cap-bet .res{grid-row:1 / span 2;grid-column:2;text-align:right;font:800 15px var(--f-display);letter-spacing:.05em;line-height:1.2}
-.cap-bet.r-win .res{color:var(--good)} .cap-bet.r-loss .res{color:var(--bad)} .cap-bet.r-push .res,.cap-bet.r-unknown .res{color:var(--mid)}
-.cap-bet .res small{display:block;font:600 12px var(--f-body);letter-spacing:0;color:var(--muted)}
-.cap-legs{margin:0;padding:6px 12px 8px;list-style:none;display:grid;gap:3px;font-size:14px;border-top:1px solid var(--line)}
-.cap-legs li{display:flex;gap:8px;align-items:baseline;min-width:0}
-.cap-legs li span:first-child{flex:none;width:16px;font-weight:800;text-align:center}
-.cap-legs li span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
-.cap-legs li em{font-style:normal;color:var(--muted);font-size:13px;text-align:right}
-.cap-legs .l-hit span:first-child{color:var(--good)} .cap-legs .l-miss span:first-child{color:var(--bad)}
-.cap-legs .l-nograde,.cap-legs .l-void{color:var(--muted)}
-.cap-meta{padding:0 12px 10px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
-.cap-meta a{color:var(--accent)}
-@media (min-width:1340px){body[data-tab="bot"] .brand,body[data-tab="bot"] .tabs{margin-left:auto;margin-right:auto}}
-body[data-tab="bot"] #view .bcol{display:grid;gap:16px;align-content:start;min-width:0}
-body[data-tab="bot"] #view{display:grid;gap:16px}
-body[data-tab="bot"] #view .tp{margin-bottom:0!important}
-@media (min-width:860px){body[data-tab="bot"] #view{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}}
-#stats iframe{display:block;width:100%;border:0;background:var(--bg);height:calc(100vh - 120px)}
-.tab{font:700 17px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--head-ink) 60%,transparent);background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px 9px;cursor:pointer;min-height:44px}
-.tab{line-height:1.05}
-.tab[aria-selected="true"]{color:var(--head-ink);border-bottom-color:var(--accent)}
-main .wrap{padding-block:14px 40px;display:grid;gap:14px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.days::-webkit-scrollbar{display:none}
-.day{flex:none;font:600 14px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px;white-space:nowrap}
-.day[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.slip-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.slip-head h2{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
-.when{font-size:13px;color:var(--muted)}
-.state{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px}
-.state h3{margin:0;font:800 20px var(--f-display);text-transform:uppercase}
-.state p{margin:0;color:var(--muted)}
-.btn{justify-self:start;font:700 15px var(--f-body);background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
-.skel{height:84px;border-radius:12px;background:linear-gradient(90deg,var(--surface),color-mix(in srgb,var(--line) 60%,var(--surface)),var(--surface));background-size:200% 100%;animation:sh 1.4s infinite linear}
-@keyframes sh{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.skel{animation:none}}
-.mail{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
-.mail p{margin:0}
-.mail h3.sec{--h:var(--ink);margin:10px 0 0;font:800 19px var(--f-display);letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--h) 75%,var(--ink));display:flex;align-items:center;gap:8px}
-.mail h3.sec::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--h) 35%,transparent)}
-.card{--edge:var(--other);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--edge);border-radius:10px;padding:12px 14px;display:block;font-size:15px;min-width:0;scroll-margin-top:130px}
-.card b:first-of-type{font-family:var(--f-display);font-size:19px;font-weight:700;letter-spacing:.02em}
-.card > div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
-.card > div:first-child b{flex:1 1 auto;min-width:0}
-.card > div:first-child .badge{order:3;margin-left:auto}
-.card > div:first-child .cat{order:2}
-.kv .v li .badge{margin-left:auto}
-.parlay{--edge:var(--accent)}
-.parlay b:first-of-type{color:var(--accent)}
-.chip{display:inline-block;font:700 12px/1.6 var(--f-body);letter-spacing:.04em;color:#fff;background:var(--sp,var(--other));border-radius:4px;padding:0 7px;vertical-align:2px;white-space:nowrap}
-.badge{display:inline-block;font:700 12px/1.7 var(--f-body);letter-spacing:.05em;color:#fff;border-radius:999px;padding:0 9px;vertical-align:2px;background:var(--muted)}
-.badge.shown{background:var(--accent)} .badge.high{background:var(--good)} .badge.medium{background:var(--mid)} .badge.low{background:var(--bad)}
-.cat{display:inline-block;font:600 12px/1.6 var(--f-body);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;vertical-align:2px}
-.meta{color:var(--muted);font-size:14px}
-.fine{color:var(--muted);font-size:13px}
-.hit{color:var(--good)} .miss{color:var(--bad)}
-.agree{color:var(--good);font-weight:600} .disagree{color:var(--bad);font-weight:600}
-.notice{background:color-mix(in srgb,var(--mid) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--mid) 45%,transparent);border-radius:8px;padding:8px 12px;font-size:14px}
-.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.scroll table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
-.scroll td,.scroll th{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
-.scroll tr:last-child td{border-bottom:0}
-.mail ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
-.mail a{color:var(--accent)}
-.odds{font-family:var(--f-mono);font-size:.92em}
-.favs{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0}
-.favs .fav{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--ink)}
-.favs .fav b{font-weight:700;margin-left:4px}
-.field-row{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.field-row label{font:700 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.field-row input{font:600 16px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:40px;width:100%}
-.quickadd{display:flex;gap:8px}
-.quickadd select{flex:1;min-width:0;font:600 15px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:40px}
-.quickadd button{flex:none}
-.addform{display:grid;grid-template-columns:1fr;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.addform .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.addform input{font:600 15px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:40px;width:100%}
-.addform input::placeholder{color:var(--muted)}
-.addform-btn{font:700 15px var(--f-body);background:var(--gold);color:var(--head);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
-.addform-btn:disabled{opacity:.45;cursor:not-allowed}
-.bs-tool{display:grid;gap:14px}
-.bs-intro{color:var(--muted);font-size:14px;margin:0}
-.bs-list{display:grid;gap:10px}
-.bs-row{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
-.bs-row .top{display:flex;align-items:baseline;gap:8px}
-.bs-row .ttl{flex:1;font:700 16px var(--f-body)}
-.bs-row .rm{flex:none;background:none;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 6px}
-.bs-row .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bs-row .calc{font-size:13px;color:var(--muted)}
-.bs-summary{display:grid;gap:10px}
-.flag{border-radius:10px;padding:10px 14px;display:grid;gap:2px;font-size:14px}
-.flag b{font:800 13px var(--f-display);text-transform:uppercase;letter-spacing:.04em}
-.flag.good{background:color-mix(in srgb,var(--good) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--good) 45%,transparent)}
-.flag.warn{background:color-mix(in srgb,var(--mid) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--mid) 45%,transparent)}
-.flag.bad{background:color-mix(in srgb,var(--bad) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 45%,transparent)}
-.who{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(360px,calc(100% - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:14px 16px}
-.who b{display:block;font:700 17px var(--f-body);margin-bottom:8px}
-.who form{display:flex;gap:8px}
-.who input{flex:1;min-width:0;font:16px var(--f-body);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.who small{display:block;margin-top:8px;color:var(--muted);font-size:12px}
-.who .skip{background:none;border:0;color:var(--muted);font:600 13px var(--f-body);cursor:pointer;padding:4px 0;margin-top:4px;text-decoration:underline}
-.linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
-.addbtn{margin-top:8px;font:700 13px var(--f-body);background:none;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:6px 10px;cursor:pointer}
+.cap-bet .addbtn{margin-top:8px;font:700 13px var(--f-body);background:none;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:6px 10px;cursor:pointer}
 .glance{display:grid;gap:8px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tile{background:var(--head);color:var(--head-ink);border-radius:10px;padding:10px 10px 9px;display:grid;align-content:start;gap:1px;min-width:0}
@@ -429,7 +326,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   </div>
 </main>
 <div id="stats"></div>
-<footer class="wrap">KingCap stream picks, checked against the betting sites · updates on its own · for fun, not betting advice · 21+, gamble responsibly<span id="whoLink" hidden> · <button type="button" class="linkbtn" id="whoBtn">change name</button></span></footer>
+<footer class="wrap">KingCap stream picks, checked against the betting sites · updates on its own · for fun, not betting advice · 21+, gamble responsibly</footer>
 
 <script>
 (function(){
@@ -441,7 +338,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-04b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-04c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -469,60 +366,50 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     box.textContent = "";
     out.forEach(([t, old]) => { const s = el("span", old ? "old" : "", t); if (old) s.title = "Overdue: this normally updates daily"; box.append(s); });
   }
-  // ---- visitor counts (GoatCounter): tab views and time per tab, by the first name a visitor gives once per device ----
-  const GC_CODE = "";   // the GoatCounter site code; empty = counting off
-  const gcOn = !!GC_CODE && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]nocount\b/.test(location.search);
-  const gcQ = [];
-  function gcSend(o){ if (!gcOn) return; if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count(o); } catch (e) {} } else gcQ.push(o); }
-  if (gcOn) {
-    window.goatcounter = { no_onload: true };
-    const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
-    sc.dataset.goatcounter = "https://" + GC_CODE + ".goatcounter.com/count";
-    sc.onload = () => { while (gcQ.length) gcSend(gcQ.shift()); };
-    document.head.append(sc);
+  // ---- visit counter (Keith's Cloudflare Worker): tab views and time per tab, per device ----
+  // personal links: ?u=Jenn tags this device as Jenn (remembered; the tag is removed from the address bar)
+  // ?nocount turns counting off on this device for good, ?count turns it back on
+  const COUNTER_URL = "";   // the Worker address, e.g. https://roxlocks-counter.<name>.workers.dev ; empty = counting off
+  const qs = new URLSearchParams(location.search);
+  const lsGet = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+  const lsSet = (k, v) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} };
+  if (qs.has("nocount")) lsSet("rl-nocount", "1");
+  if (qs.has("count")) lsSet("rl-nocount", "");
+  const tagName = String(qs.get("u") || "").trim().replace(/[^A-Za-z' -]/g, "").slice(0, 24);
+  if (tagName) lsSet("rl-who", tagName[0].toUpperCase() + tagName.slice(1));
+  if (qs.has("u") || qs.has("nocount") || qs.has("count")) {
+    ["u", "nocount", "count"].forEach(k => qs.delete(k));
+    try { history.replaceState(null, "", location.pathname + (qs.toString() ? "?" + qs : "") + location.hash); } catch (e) {}
   }
-  const cleanName = v => { const w = String(v || "").trim().split(/\s+/)[0].replace(/[^A-Za-z'-]/g, "").slice(0, 20); return w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : ""; };
-  let who = ""; try { who = localStorage.getItem("rl-who") || ""; } catch (e) {}
-  const whoName = () => who || "guest";
-  function askWho(){
-    if (document.querySelector(".who")) return;
-    const box = el("div","who"), f = document.createElement("form"), inp = document.createElement("input"), ok = el("button","addform-btn","OK"), skip = el("button","skip","Skip");
-    inp.placeholder = "First name"; inp.autocomplete = "given-name"; inp.maxLength = 20; inp.setAttribute("aria-label","First name");
-    ok.type = "submit"; skip.type = "button";
-    f.append(inp, ok);
-    box.append(el("b",null,"Who's checking the picks?"), f, skip, el("small",null,"Only used so Keith can see who uses the site. Saved on this device."));
-    const done = v => { who = v; try { localStorage.setItem("rl-who", v); } catch (e) {} box.remove(); if (tabClock.tab && !whoSent) { whoSent = true; gcSend({ path: "/who/" + v + "/" + tabClock.tab, title: v + " opened " + tabClock.tab, event: true }); } };
-    f.addEventListener("submit", e => { e.preventDefault(); const v = cleanName(inp.value); if (v) done(v); else inp.focus(); });
-    skip.addEventListener("click", () => done("guest"));
-    document.body.append(box);
-  }
-  if (gcOn) {
-    $("whoLink").hidden = false;
-    $("whoBtn").addEventListener("click", askWho);
-    if (!who) setTimeout(askWho, 2500);
+  const cntOn = !!COUNTER_URL && location.hostname === "kroxy71.github.io" && !lsGet("rl-nocount");
+  let devId = lsGet("rl-dev");
+  if (cntOn && !devId) { devId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, "").slice(0, 24); lsSet("rl-dev", devId); }
+  const siteKind = /\/Rox-Locks-uat\//.test(location.pathname) ? "uat" : "live";
+  function cnt(kind, tab, secs){
+    if (!cntOn) return;
+    const body = JSON.stringify({ d: devId, u: lsGet("rl-who"), k: kind, t: tab, s: secs || 0, w: siteKind });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(COUNTER_URL + "/hit", body)) return; } catch (e) {}
+    try { fetch(COUNTER_URL + "/hit", { method: "POST", body, keepalive: true, mode: "no-cors" }); } catch (e) {}
   }
   // time on a tab only counts while the page is on screen
   const tabClock = { tab: null, ms: 0, since: 0 };
-  let whoSent = false;   // the first tab view waits for the name box
-  const bucket = s => s < 30 ? "under-30s" : s < 120 ? "30s-2m" : s < 300 ? "2-5m" : s < 900 ? "5-15m" : "15m-plus";
   function tabFlush(){
     if (!tabClock.tab) return;
     if (tabClock.since) { tabClock.ms += Date.now() - tabClock.since; tabClock.since = 0; }
     const sec = Math.round(tabClock.ms / 1000); tabClock.ms = 0;
-    if (sec >= 3) gcSend({ path: "/time/" + whoName() + "/" + tabClock.tab + "/" + bucket(sec), title: whoName() + " · " + tabClock.tab + " · " + sec + "s", event: true });
+    if (sec >= 2) cnt("time", tabClock.tab, sec);
   }
   function trackTab(t){
-    if (!gcOn || t === tabClock.tab) return;
+    if (!cntOn || t === tabClock.tab) return;
     tabFlush();
-    tabClock.tab = t; tabClock.ms = 0; tabClock.since = document.visibilityState === "visible" ? Date.now() : 0;
-    gcSend({ path: "/tab/" + t, title: TABS[t] ? TABS[t].name : t });
-    if (who) { whoSent = true; gcSend({ path: "/who/" + who + "/" + t, title: who + " opened " + t, event: true }); }
+    tabClock.tab = t; tabClock.since = document.visibilityState === "visible" ? Date.now() : 0;
+    cnt("view", t);
   }
   document.addEventListener("visibilitychange", () => {
-    if (!gcOn || !tabClock.tab) return;
+    if (!cntOn || !tabClock.tab) return;
     if (document.visibilityState === "hidden") tabFlush(); else tabClock.since = Date.now();
   });
-  window.addEventListener("pagehide", () => { if (gcOn && tabClock.since) tabFlush(); });
+  window.addEventListener("pagehide", () => { if (cntOn && tabClock.since) tabFlush(); });
   function setTab(t, push){
     if (!TABS[t]) t = "picks";
     st.tab = t;

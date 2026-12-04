@@ -434,7 +434,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-04e";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-04f";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1246,7 +1246,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const cell = (b, s, cls) => { const d = el("div"); d.append(el("b", cls || null, b), el("span", null, s)); return d; };
     const pct = (a, b) => a + b ? Math.round(100 * a / (a + b)) + "%" : "—";
     view.append(el("h2", "cap-title", "Cappers"));
-    view.append(el("p", "cap-intro", "Every bet these Instagram cappers posted for games " + md(C.from) + " – " + md(C.to) + ", graded leg by leg from ESPN box scores. Profit uses the stake and odds on each posted slip."));
+    view.append(el("p", "cap-intro", "Every bet these Instagram and X cappers posted for games " + md(C.from) + " – " + md(C.to) + ", graded leg by leg from ESPN box scores. Profit uses the stake and odds on each posted slip."));
     const openN = B.filter(b => b.res === "live" || b.res === "pending").length;
     if (openN || st.capBusy) view.append(el("p", "cap-live", (openN ? openN + " bet" + (openN > 1 ? "s" : "") + " still open, updating live from ESPN" : "Checking ESPN…") + (st.capChecked ? " · last checked " + fmtTime(st.capChecked) : "")));
     const rows = Object.keys(C.cappers).map(k => {
@@ -1254,7 +1254,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const legs = bs.flatMap(b => b.legs.map(l => l.res)), lh = legs.filter(r => r === "hit").length, lm = legs.filter(r => r === "miss").length;
       const priced = bs.filter(b => b.profit != null && b.stake), staked = priced.reduce((a, b) => a + b.stake, 0), profit = priced.reduce((a, b) => a + b.profit, 0);
       return { k, info: C.cappers[k], w: n("win"), l: n("loss"), u: n("unknown"), lh, lm, staked, profit };
-    }).sort((a, b) => (b.profit / (b.staked || 1)) - (a.profit / (a.staked || 1)));
+    }).sort((a, b) => (!a.staked - !b.staked) || (b.profit / (b.staked || 1)) - (a.profit / (a.staked || 1)));   // no settled money yet: last
     const board = el("div","cap-board");
     // KingCap: his single picks, graded the same way as the Results tab
     const kc = el("div","cap-card kc"), kn = el("div","cap-name");
@@ -1271,8 +1271,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     board.append(kc);
     rows.forEach((r, i) => {
       const card = el("div","cap-card"), nm = el("div","cap-name"), a = el("a", null, "@" + r.info.handle);
-      a.href = "https://www.instagram.com/" + r.info.handle + "/"; a.target = "_blank"; a.rel = "noopener";
-      nm.append(el("b", null, r.info.name), a, el("span","cap-rank", "#" + (i + 1) + " BY ROI"));
+      a.href = r.info.site === "x" ? "https://x.com/" + r.info.handle : "https://www.instagram.com/" + r.info.handle + "/"; a.target = "_blank"; a.rel = "noopener";
+      nm.append(el("b", null, r.info.name), a, el("span","cap-rank", r.staked ? "#" + (i + 1) + " BY ROI" : "NEW"));
       const nums = el("div","cap-nums");
       nums.append(cell(r.w + "-" + r.l, "bets won-lost"), cell(money(r.profit), "on $" + Math.round(r.staked) + " staked", r.profit >= 0 ? "pos" : "neg"),
         cell(pct(r.lh, r.lm), "legs hit (" + r.lh + "/" + (r.lh + r.lm) + ")"));
@@ -1310,7 +1310,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         b.legs.forEach(l => { const li = el("li","l-" + l.res); li.append(el("span", null, MARK[l.res] || "·"), el("span", null, l.text), el("em", null, l.val || "")); ul.append(li); });
         det.append(ul);
         const meta = el("div","cap-meta"), a = el("a", null, "See the post");
-        a.href = "https://www.instagram.com/p/" + b.post + "/"; a.target = "_blank"; a.rel = "noopener";
+        a.href = C.cappers[b.capper] && C.cappers[b.capper].site === "x" ? "https://x.com/" + C.cappers[b.capper].handle + "/status/" + b.post : "https://www.instagram.com/p/" + b.post + "/"; a.target = "_blank"; a.rel = "noopener";
         meta.append(a); if (b.note) meta.append(el("span", null, b.note));
         det.append(meta); wrap.append(det);
       });

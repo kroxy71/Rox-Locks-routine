@@ -82,7 +82,13 @@ def model_ml(g, side):
     if not parts:
         return None, 0, ''
     tw = sum(w for w, _ in parts)
-    return sum(w * p for w, p in parts) / tw, len(parts), ', '.join(txt)
+    p = sum(w * p for w, p in parts) / tw
+    if g.get('sp') == 'nhl':
+        d, gt = G.goalie_adj(g, side)
+        if d:
+            p = min(0.97, max(0.03, p + d))
+            txt.append(gt)
+    return p, len(parts), ', '.join(txt)
 
 
 def prop_price(player, sp, stat, ou, line):
@@ -189,10 +195,14 @@ def candidate(p, games):
         mp = novig_pair(g, 'tot_' + kc['ou'], 'tot_' + ('under' if kc['ou'] == 'over' else 'over'))
         if mp is None:
             return None
+        gd, gt = G.goalie_total_adj(g, kc['ou']) if sp == 'nhl' else (0.0, '')
         leg.update(kind='total', sel='%s/%s %s %g' % (g['away'], g['home'], kc['ou'], float(line)), ou=kc['ou'], line=float(line),
                    team=g['away'], opp=g['home'])
-        srcs = 'Total no-vig %d%%' % round(mp * 100)
+        srcs = 'Total no-vig %d%%' % round(mp * 100) + ('; ' + gt if gd else '')
+        mp += gd
     elif t in ('prop', 'atd', 'atg') and kc.get('player'):
+        if G.is_out(G.injury_status(games, sp, kc['player'])):
+            return None          # listed Out/Doubtful/IR/suspended on ESPN: never bet his prop
         stat = t if t != 'prop' else kc.get('stat')
         pr = prop_price(kc['player'], sp, stat, kc.get('ou', 'over'), kc.get('line'))
         if not pr:

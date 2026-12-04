@@ -338,7 +338,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-04c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-04d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1772,6 +1772,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     row.append(top);
     const parts = [am(b.odds), money(b.stake) + " to win " + money(b.to_win)];
     if (b.model_p) parts.push("model " + pc(b.model_p));
+    if (legs.length === 1 && legs[0].close && legs[0].clv) {
+      const c = legs[0].close, ln = c.line != null && legs[0].kind !== "ml" ? (legs[0].kind === "spread" && c.line > 0 ? "+" : "") + c.line + " " : "";
+      parts.push("closed " + ln + am(c.odds) + (legs[0].clv === "beat" ? ", beat the close" : legs[0].clv === "missed" ? ", missed the close" : ", same as close"));
+    } else if (b.clv) parts.push(b.clv === "beat" ? "beat the close" : b.clv === "missed" ? "missed the close" : "even with the close");
     row.append(el("div","bb-odds", parts.filter(Boolean).join(" · ")));
     if (legs.length > 1) {
       const ul = el("ul","bb-legs");
@@ -1915,6 +1919,19 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         tr.append(el("td",null,name), el("td",null,recTxt(a)), el("td","mut",money0(a.staked)), el("td",tone(a.profit),signed0(a.profit)), el("td",tone(a.profit),roiTxt(a)));
         t.append(tr); });
       more.append(t);
+    }
+    // 2b. closing line value: did the bet get a better number than the line at game time? (best early sign of real skill)
+    const clvGroups = [["Computer", b => b.cat !== "kingcap" && b.cat !== "smart"], ["KingCap picks", b => b.cat === "kingcap"], ["Smart bets", b => b.cat === "smart"]];
+    const clvRows = clvGroups.map(([name, f]) => { const l = d.bets.filter(b => f(b) && b.clv); return [name, l.filter(b => b.clv === "beat").length, l.filter(b => b.clv === "even").length, l.filter(b => b.clv === "missed").length]; }).filter(r => r[1] + r[2] + r[3]);
+    if (clvRows.length) {
+      more.append(el("div","bot-sec","Beat the closing line"));
+      const t = el("table","bot-days"), hr = el("tr");
+      ["Who","Beat","Same","Missed","Beat %"].forEach(x => hr.append(el("th",null,x))); t.append(hr);
+      clvRows.forEach(([name, w, e, m]) => { const tr = el("tr"), pct = w + m ? Math.round(w / (w + m) * 100) : null;
+        tr.append(el("td",null,name), el("td",null,String(w)), el("td","mut",String(e)), el("td",null,String(m)), el("td", pct == null ? "mut" : pct > 50 ? "up" : pct < 50 ? "down" : "", pct == null ? "-" : pct + "%"));
+        t.append(tr); });
+      more.append(t);
+      more.append(el("div","bot-meta","Compared with DraftKings' line when the game started (from ESPN). Beating the close more than half the time is the best early sign the picks are sharp, even before wins and losses even out. Props are not included."));
     }
     // 3. computer (own bets) vs KingCap's picks, on days that had settled KingCap bets
     const kcDays = Array.from(new Set(d.bets.filter(b => b.cat === "kingcap" && b.status && b.status !== "pending").map(b => b.date))).sort().reverse();

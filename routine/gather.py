@@ -395,6 +395,116 @@ def attach_predictor(g):
         g['injuries'] = inj[:12]
 
 
+# ---------------------------------------------------------------- injuries (ESPN, league-wide) and NHL starting goalies (DailyFaceoff)
+INJ_OUT = ('out', 'doubtful', 'injured reserve', 'suspension', 'suspended')
+
+
+def attach_injuries(games, sp):
+    """g['src']['injuries'] = {'home': [{name, status, pos}], 'away': [...]} from ESPN's league injury report"""
+    if sp not in PATH:
+        return
+    raw = cached('espn_inj_%s.json' % sp, lambda: http('%s%s/injuries' % (ESPN, PATH[sp])))
+    if not raw:
+        return
+    try:
+        teams = json.loads(raw).get('injuries', [])
+    except Exception:
+        return
+    by = {}
+    for t in teams:
+        for a in t.get('injuries', []):
+            ath = a.get('athlete') or {}
+            if not a.get('status') or a.get('status') == 'Active':
+                continue
+            by.setdefault(norm(t.get('displayName') or ''), []).append(
+                {'name': ath.get('displayName', ''), 'status': a.get('status', ''), 'pos': (ath.get('position') or {}).get('abbreviation', '')})
+    for g in games:
+        inj = {side: by[norm(g[side])] for side in ('home', 'away') if norm(g[side]) in by}
+        if inj:
+            g['src']['injuries'] = inj
+
+
+def injury_status(games, sp, player):
+    """ESPN injury status for a player in this sport's games ('' = not listed)"""
+    n = norm(player)
+    for g in games:
+        if g['sp'] != sp:
+            continue
+        for lst in (g['src'].get('injuries') or {}).values():
+            for a in lst:
+                if norm(a['name']) == n:
+                    return a['status']
+    return ''
+
+
+def is_out(status):
+    return bool(status) and status.lower().startswith(INJ_OUT)
+
+
+def attach_goalies(games, date):
+    """g['src']['goalies'] = {'home': {name, status: Confirmed|Likely|Unconfirmed, sv, gaa, gp}, 'away': ...} for NHL games"""
+    nhl = [g for g in games if g['sp'] == 'nhl']
+    if not nhl:
+        return
+    for d in (date, date + datetime.timedelta(days=1)):
+        raw = cached('dfo_goalies_%s.html' % d.isoformat(), lambda d=d: http('https://www.dailyfaceoff.com/starting-goalies/%s' % d.isoformat()))
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', raw or '', re.S)
+        if not m:
+            continue
+        try:
+            rows = json.loads(m.group(1))['props']['pageProps'].get('data') or []
+        except Exception:
+            continue
+        for r in rows:
+            for g in nhl:
+                if g['src'].get('goalies') or team_match(r.get('homeTeamName') or '', g['home']) < 2 or team_match(r.get('awayTeamName') or '', g['away']) < 2:
+                    continue
+                gl = {}
+                for side in ('home', 'away'):
+                    if not r.get(side + 'GoalieName'):
+                        continue
+                    try:
+                        sv = float(r.get(side + 'GoalieSavePercentage'))
+                    except (TypeError, ValueError):
+                        sv = None
+                    gp = sum(int(r.get(side + k) or 0) for k in ('GoalieWins', 'GoalieLosses', 'GoalieOvertimeLosses'))
+                    gl[side] = {'name': r[side + 'GoalieName'], 'status': r.get(side + 'NewsStrengthName') or 'Unconfirmed',
+                                'sv': sv, 'gaa': r.get(side + 'GoalieGoalsAgainstAvg'), 'gp': gp}
+                if gl:
+                    g['src']['goalies'] = gl
+
+
+LEAGUE_SV, SV_PRIOR = 0.900, 8   # a goalie's save % is pulled toward league average as if he had 8 more average games
+
+
+def _sv(x):
+    return (x['sv'] * x['gp'] + LEAGUE_SV * SV_PRIOR) / (x['gp'] + SV_PRIOR)
+
+
+def goalie_adj(g, side):
+    """NHL win-chance nudge for `side` from the two starting goalies (Confirmed/Likely only), capped at 3 points; (delta, text)"""
+    gl = g['src'].get('goalies') or {}
+    a, b = gl.get(side), gl.get('away' if side == 'home' else 'home')
+    if not a or not b or a.get('sv') is None or b.get('sv') is None:
+        return 0.0, ''
+    if a['status'] not in ('Confirmed', 'Likely') or b['status'] not in ('Confirmed', 'Likely'):
+        return 0.0, ''
+    d = max(-0.03, min(0.03, 1.5 * (_sv(a) - _sv(b))))
+    return d, 'goalies %s %.3f (%s) vs %s %.3f (%s) %+.1f pts' % (a['name'].split()[-1], a['sv'], a['status'], b['name'].split()[-1], b['sv'], b['status'], d * 100)
+
+
+def goalie_total_adj(g, ou):
+    """NHL over/under nudge from the two starters' save %, capped at 3 points; (delta for `ou`, text)"""
+    gl = g['src'].get('goalies') or {}
+    a, b = gl.get('home'), gl.get('away')
+    if not a or not b or a.get('sv') is None or b.get('sv') is None or a['status'] not in ('Confirmed', 'Likely') or b['status'] not in ('Confirmed', 'Likely'):
+        return 0.0, ''
+    d = max(-0.03, min(0.03, 1.5 * (LEAGUE_SV - (_sv(a) + _sv(b)) / 2)))
+    if ou == 'under':
+        d = -d
+    return d, 'goalies %s/%s %+.1f pts' % (a['name'].split()[-1], b['name'].split()[-1], d * 100)
+
+
 PAGES = {
     'oddsshark': lambda sp: 'https://www.oddsshark.com/%s/computer-picks' % sp if sp in SAO else None,
     'scoresandodds': lambda sp: 'https://www.scoresandodds.com/%s' % SAO[sp] if sp in SAO else None,
@@ -461,6 +571,9 @@ def fetch(sports, date):
         attach_kalshi(games, sp)
         attach_prophetx(games, sp)
         attach_bettingpros(games, sp)
+        attach_injuries(games, sp)
+        if sp == 'nhl':
+            attach_goalies(games, date)
         for name in PAGES:
             txt = page_text(name, sp)
             if not txt:
@@ -602,6 +715,10 @@ def show(path):
         s = sites_for(p, g)
         if s and not p.get('sites'):
             p['sites'] = s
+        if kc.get('player') and kc.get('t') in ('prop', 'atd', 'atg'):
+            stt = injury_status(games, sp, kc['player'])
+            if stt:
+                print('INJURY: %s is listed %s on ESPN%s' % (kc['player'], stt, ' - do not bet this prop' if is_out(stt) else ''))
         if g['id'] in seen:
             continue
         seen.add(g['id'])
@@ -621,6 +738,9 @@ def show(path):
                 print('  %s (away/home): %s/%s' % (k, g['src'][k].get('away'), g['src'][k].get('home')))
         if g.get('injuries'):
             print('  injuries: ' + '; '.join(g['injuries']))
+        gl = g['src'].get('goalies')
+        if gl:
+            print('  goalies: ' + '; '.join('%s %s %s (sv %s)' % (k, v['name'], v['status'], v['sv']) for k, v in gl.items()))
         for k, v in (g['src'].get('pages') or {}).items():
             print('  [%s] %s' % (k, v[:330]))
     json.dump(picks, open(path, 'w', encoding='utf-8'), ensure_ascii=False)

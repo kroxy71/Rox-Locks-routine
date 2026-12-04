@@ -206,6 +206,13 @@ main .wrap{padding-block:14px 40px;display:grid;gap:14px}
 .flag.good{background:color-mix(in srgb,var(--good) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--good) 45%,transparent)}
 .flag.warn{background:color-mix(in srgb,var(--mid) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--mid) 45%,transparent)}
 .flag.bad{background:color-mix(in srgb,var(--bad) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 45%,transparent)}
+.who{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(360px,calc(100% - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:14px 16px}
+.who b{display:block;font:700 17px var(--f-body);margin-bottom:8px}
+.who form{display:flex;gap:8px}
+.who input{flex:1;min-width:0;font:16px var(--f-body);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.who small{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+.who .skip{background:none;border:0;color:var(--muted);font:600 13px var(--f-body);cursor:pointer;padding:4px 0;margin-top:4px;text-decoration:underline}
+.linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .addbtn{margin-top:8px;font:700 13px var(--f-body);background:none;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:6px 10px;cursor:pointer}
 .glance{display:grid;gap:8px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -422,7 +429,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   </div>
 </main>
 <div id="stats"></div>
-<footer class="wrap">KingCap stream picks, checked against the betting sites · updates on its own · for fun, not betting advice · 21+, gamble responsibly</footer>
+<footer class="wrap">KingCap stream picks, checked against the betting sites · updates on its own · for fun, not betting advice · 21+, gamble responsibly<span id="whoLink" hidden> · <button type="button" class="linkbtn" id="whoBtn">change name</button></span></footer>
 
 <script>
 (function(){
@@ -434,7 +441,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-11-29h";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-04b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -462,9 +469,64 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     box.textContent = "";
     out.forEach(([t, old]) => { const s = el("span", old ? "old" : "", t); if (old) s.title = "Overdue: this normally updates daily"; box.append(s); });
   }
+  // ---- visitor counts (GoatCounter): tab views and time per tab, by the first name a visitor gives once per device ----
+  const GC_CODE = "";   // the GoatCounter site code; empty = counting off
+  const gcOn = !!GC_CODE && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]nocount\b/.test(location.search);
+  const gcQ = [];
+  function gcSend(o){ if (!gcOn) return; if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count(o); } catch (e) {} } else gcQ.push(o); }
+  if (gcOn) {
+    window.goatcounter = { no_onload: true };
+    const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter = "https://" + GC_CODE + ".goatcounter.com/count";
+    sc.onload = () => { while (gcQ.length) gcSend(gcQ.shift()); };
+    document.head.append(sc);
+  }
+  const cleanName = v => { const w = String(v || "").trim().split(/\s+/)[0].replace(/[^A-Za-z'-]/g, "").slice(0, 20); return w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : ""; };
+  let who = ""; try { who = localStorage.getItem("rl-who") || ""; } catch (e) {}
+  const whoName = () => who || "guest";
+  function askWho(){
+    if (document.querySelector(".who")) return;
+    const box = el("div","who"), f = document.createElement("form"), inp = document.createElement("input"), ok = el("button","addform-btn","OK"), skip = el("button","skip","Skip");
+    inp.placeholder = "First name"; inp.autocomplete = "given-name"; inp.maxLength = 20; inp.setAttribute("aria-label","First name");
+    ok.type = "submit"; skip.type = "button";
+    f.append(inp, ok);
+    box.append(el("b",null,"Who's checking the picks?"), f, skip, el("small",null,"Only used so Keith can see who uses the site. Saved on this device."));
+    const done = v => { who = v; try { localStorage.setItem("rl-who", v); } catch (e) {} box.remove(); if (tabClock.tab && !whoSent) { whoSent = true; gcSend({ path: "/who/" + v + "/" + tabClock.tab, title: v + " opened " + tabClock.tab, event: true }); } };
+    f.addEventListener("submit", e => { e.preventDefault(); const v = cleanName(inp.value); if (v) done(v); else inp.focus(); });
+    skip.addEventListener("click", () => done("guest"));
+    document.body.append(box);
+  }
+  if (gcOn) {
+    $("whoLink").hidden = false;
+    $("whoBtn").addEventListener("click", askWho);
+    if (!who) setTimeout(askWho, 2500);
+  }
+  // time on a tab only counts while the page is on screen
+  const tabClock = { tab: null, ms: 0, since: 0 };
+  let whoSent = false;   // the first tab view waits for the name box
+  const bucket = s => s < 30 ? "under-30s" : s < 120 ? "30s-2m" : s < 300 ? "2-5m" : s < 900 ? "5-15m" : "15m-plus";
+  function tabFlush(){
+    if (!tabClock.tab) return;
+    if (tabClock.since) { tabClock.ms += Date.now() - tabClock.since; tabClock.since = 0; }
+    const sec = Math.round(tabClock.ms / 1000); tabClock.ms = 0;
+    if (sec >= 3) gcSend({ path: "/time/" + whoName() + "/" + tabClock.tab + "/" + bucket(sec), title: whoName() + " · " + tabClock.tab + " · " + sec + "s", event: true });
+  }
+  function trackTab(t){
+    if (!gcOn || t === tabClock.tab) return;
+    tabFlush();
+    tabClock.tab = t; tabClock.ms = 0; tabClock.since = document.visibilityState === "visible" ? Date.now() : 0;
+    gcSend({ path: "/tab/" + t, title: TABS[t] ? TABS[t].name : t });
+    if (who) { whoSent = true; gcSend({ path: "/who/" + who + "/" + t, title: who + " opened " + t, event: true }); }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!gcOn || !tabClock.tab) return;
+    if (document.visibilityState === "hidden") tabFlush(); else tabClock.since = Date.now();
+  });
+  window.addEventListener("pagehide", () => { if (gcOn && tabClock.since) tabFlush(); });
   function setTab(t, push){
     if (!TABS[t]) t = "picks";
     st.tab = t;
+    trackTab(t);
     try { localStorage.setItem("rlTab", t); } catch (e) {}
     document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
     if (push) { try { history.replaceState(null, "", "#" + t); } catch(e) { location.hash = t; } }
@@ -1860,6 +1922,11 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       kcAll.forEach(b => { if (b.status === "won") kr.w++; else if (b.status === "lost") kr.l++; else if (b.status === "push") kr.p++; if (b.status && b.status !== "pending") kp += Number(b.profit) || 0; });
       vs.append(el("span","n","KingCap bets"), el("span", tone(kp), signed(kp)), el("span","r", recTxt(kr)));
     }
+    const smAll = d.bets.filter(b => b.cat === "smart");
+    if (smAll.length) {
+      const sa = betAgg(smAll);
+      vs.append(el("span","n","Smart bets"), el("span", tone(sa.profit), signed(sa.profit)), el("span","r", recTxt(sa)));
+    }
     box.append(vs);
     const diff = bank - pub;
     box.append(el("div","bot-lead " + tone(diff), Math.abs(diff) < 0.005 ? "Even with the public so far" : (diff > 0 ? "Computer leads the public by " : "Public leads the computer by ") + money(Math.abs(diff))));
@@ -1892,10 +1959,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (full && shot.why) g.append(el("div","bb-why", String(shot.why)));
       more.append(g);
     }
-    const order = { ml: 0, parlay: 1, prop: 2, longshot: 3, kingcap: 4 };
+    const order = { ml: 0, parlay: 1, prop: 2, longshot: 3, kingcap: 4, smart: 5 };
     function daySection(label, list){
-      const rest = list.filter(b => b !== shot && b.cat !== "kingcap");
-      const kcs = list.filter(b => b.cat === "kingcap");
+      const rest = list.filter(b => b !== shot && b.cat !== "kingcap" && b.cat !== "smart");
+      const kcs = list.filter(b => b.cat === "kingcap"), sms = list.filter(b => b.cat === "smart");
       if (rest.length) {
         more.append(el("div","bot-day-head", label + " (" + rest.length + ")"));
         rest.sort((a,b) => (order[a.cat] ?? 9) - (order[b.cat] ?? 9)).forEach(b => more.append(betRow(b)));
@@ -1903,6 +1970,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (kcs.length) {
         more.append(el("div","bot-day-head", label.replace(" bets", " KingCap bets") + " (" + kcs.length + ")"));
         kcs.forEach(b => more.append(betRow(b)));
+      }
+      if (sms.length) {
+        more.append(el("div","bot-day-head", label.replace(" bets", " Smart bets") + " (" + sms.length + ")"));
+        sms.sort((a,b) => a.legs.length - b.legs.length).forEach(b => more.append(betRow(b)));
       }
     }
     daySection("Today's bets", todays);
@@ -1924,7 +1995,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const older = bets.filter(b => b.date !== todayKey && b.date !== ydayKey);
       if (older.length) { more.append(el("div","bot-sec","Earlier bets")); older.slice(0, 80).forEach(b => more.append(betRow(b))); }
     }
-    more.append(el("div","bot-meta","KingCap bets = the 5 KingCap picks the computer's model likes best each day, placed right after the picks email. Public = $25 on whichever side most bettors took, on the computer's own games. Paper money only; not betting advice."));
+    more.append(el("div","bot-meta","KingCap bets = the 5 KingCap picks the computer's model likes best each day, placed right after the picks email. Smart bets = after the picks email the computer blends KingCap's picks with its own model: up to 3 singles and 2 parlays (no two legs from one game), $25 each. Public = $25 on whichever side most bettors took, on the computer's own games. Paper money only; not betting advice."));
     box.append(tog, more);
     return box;
   }
@@ -1947,7 +2018,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       more.append(bankChart(days, start));
     }
     // 2. by bet type
-    const cats = [["ml","Single MLs"],["parlay","Parlays"],["prop","Props"],["longshot","Long shots"],["kingcap","KingCap picks"]];
+    const cats = [["ml","Single MLs"],["parlay","Parlays"],["prop","Props"],["longshot","Long shots"],["kingcap","KingCap picks"],["smart","Smart bets"]];
     const rows = cats.map(([k, name]) => [name, betAgg(d.bets.filter(b => b.cat === k))]).filter(([, a]) => a.n);
     if (rows.length) {
       more.append(el("div","bot-sec","By bet type"));
@@ -1966,7 +2037,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       ["Day","Computer","KingCap"].forEach(x => hr.append(el("th",null,x))); t.append(hr);
       const cAll = [], kAll = [];
       kcDays.forEach(day => {
-        const c = d.bets.filter(b => b.date === day && b.cat !== "kingcap"), k = d.bets.filter(b => b.date === day && b.cat === "kingcap");
+        const c = d.bets.filter(b => b.date === day && b.cat !== "kingcap" && b.cat !== "smart"), k = d.bets.filter(b => b.date === day && b.cat === "kingcap");
         cAll.push(...c); kAll.push(...k);
         const ca = betAgg(c), ka = betAgg(k), tr = el("tr");
         tr.append(el("td",null, fmtDay(new Date(day + "T12:00:00"))), el("td", tone(ca.profit), signed(ca.profit) + " (" + recTxt(ca) + ")"), el("td", tone(ka.profit), signed(ka.profit) + " (" + recTxt(ka) + ")"));

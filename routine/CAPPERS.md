@@ -13,6 +13,9 @@ Aim to finish in about 20 minutes.
 | cody | Cody Brown | instagram.com/codybrownpicks |
 | dan | Dan's Free Picks | instagram.com/dangambleai |
 | ps | ParlayScience | x.com/ParlayScience (site "x") |
+| jd | JDGoldboys | x.com/JDGoldboys (site "x"; added Dec 5, fill in name/style from the profile) |
+| matty | mattycoverss | x.com/mattycoverss (site "x"; added Dec 5) |
+| debt | InDebtBet | x.com/InDebtBet (site "x"; added Dec 5) |
 
 A new capper needs an entry in `cappers` in `data/cappers.json` (name, handle, style, and `"site": "x"` for X).
 

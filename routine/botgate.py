@@ -56,8 +56,8 @@ def to_et(s):
 
 
 def slot_of(now):
-    """the hour's :00 slot, up to 20 minutes after it (cloud starts can lag a few minutes)"""
-    return '%02d:00' % now.hour if now.minute <= 20 else None
+    """the hour's :00 slot, up to 45 minutes after it (the scheduler adds a fixed offset, 7 minutes for this routine)"""
+    return '%02d:00' % now.hour if now.minute <= 45 else None
 
 
 def state(repo, now):

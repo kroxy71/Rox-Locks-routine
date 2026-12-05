@@ -63,6 +63,8 @@ header .wrap{padding-block:12px 0;display:grid;gap:10px}
 .refresh:hover{background:color-mix(in srgb,var(--head-ink) 10%,transparent)}
 .refresh:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .refresh svg{width:20px;height:20px}
+.refresh.bell.on{background:var(--gold);border-color:var(--gold);color:#13202B}.refresh.bell.on svg{fill:currentColor}
+.alert-tip{margin:6px 0 0;padding:8px 12px;border-radius:8px;font-size:14px;background:color-mix(in srgb,var(--gold) 22%,var(--head));color:var(--head-ink);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
 .refresh.spin svg{animation:rspin .8s linear infinite}
 @keyframes rspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.refresh.spin svg{animation:none;opacity:.5}}
@@ -137,6 +139,8 @@ main .wrap{padding-block:14px 40px;display:grid;gap:14px}
 .days::-webkit-scrollbar{display:none}
 .day{flex:none;font:600 14px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px;white-space:nowrap}
 .day[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select.day.older{appearance:auto;padding:6px 10px}select.day.older.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sport-bar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.sport-bar .day{min-height:32px;padding:4px 11px;font-size:13px}
 .slip-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .slip-head h2{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
 .when{font-size:13px;color:var(--muted)}
@@ -373,6 +377,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .lv-res{font:800 13px var(--f-display);letter-spacing:.06em;color:var(--muted);white-space:nowrap}
 .r-hit .lv-res{color:var(--good)} .r-miss .lv-res{color:var(--bad)} .r-live .lv-res{color:var(--mid)} .r-push .lv-res{color:var(--mid)}
 .lv-sub{font-size:13px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.lv-move{font-size:13px;margin-top:2px;font-weight:600;color:var(--muted)}.lv-move.up{color:var(--good)}.lv-move.lo{color:var(--bad)}
+.lv-next{margin:2px 0 0;font-size:14px;font-weight:700}
+.wo{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.wo h3{margin:0 0 2px;font:800 18px var(--f-display)}.wo .fine{margin:0 0 8px}
+.wo-game{padding:8px 0;border-top:1px solid var(--line)}.wo-game:first-of-type{border-top:0}
+.wo-top{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.wo-top b{font-size:15px}.wo-top span{font-size:13px;color:var(--muted)}
+.wo-side{font-size:14px;margin-top:3px;overflow-wrap:anywhere}.wo-side b{font-weight:700}.wo-side .n{color:var(--muted)}
+.wo-tally{font-size:13px;font-weight:700;margin-top:3px}.wo-players{font-size:13px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
 .fresh{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:6px 0 0;font:600 12px/1.3 "Source Sans 3",system-ui,sans-serif;color:var(--head-ink);opacity:.85}.fresh span.old{color:var(--gold);opacity:1}.fresh span.old::before{content:"⚠ "}
 .score{display:grid;gap:6px;margin-bottom:12px}.score .fine{margin:0;font-size:12px;color:var(--muted)}
 .rl-site-link,p:has(> a[href*="tinyurl.com/RoxLocks"]){display:none!important}.brk[hidden]{display:none}.brk{display:grid;gap:14px;padding:12px 14px 14px;border-top:1px solid var(--line)}.brk h4{margin:0 0 6px;font:800 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -398,9 +410,11 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       <h1 class="mark">Rox <span>Locks</span><small id="checked">Loading picks…</small></h1>
       <div class="brand-r">
         <span class="live" id="live" hidden><i aria-hidden="true"></i>Live</span>
+        <button class="refresh bell" id="alerts" type="button" aria-pressed="false" aria-label="Picks alerts" title="Get an alert when KingCap's picks are in" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
         <button class="refresh" id="refresh" type="button" aria-label="Refresh picks" title="Refresh picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
       </div>
     </div>
+    <div class="alert-tip" id="alertTip" role="status" hidden></div>
     <div class="fresh" id="fresh" aria-live="polite"></div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-picks" data-tab="picks" aria-selected="true">Picks</button>
@@ -435,7 +449,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-05a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-05b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -487,6 +501,57 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const body = JSON.stringify({ d: devId, u: lsGet("rl-who"), k: kind, t: tab, s: secs || 0, w: siteKind });
     // a plain fetch, not sendBeacon: ad blockers block beacons (Dec 4: sendBeacon showed ERR_BLOCKED_BY_CLIENT, fetch got 200)
     try { fetch(COUNTER_URL + "/hit", { method: "POST", body, keepalive: true, mode: "no-cors" }).catch(() => {}); } catch (e) {}
+  }
+  // ---- phone alerts: "KingCap's picks are in" (Dec 5). sw.js shows the notification; the Worker sends it ----
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const pushOK = !!COUNTER_URL && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  const u8 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+  function alertTip(text){
+    const t = $("alertTip"); t.textContent = text; t.hidden = false;
+    clearTimeout(alertTip.h); alertTip.h = setTimeout(() => { t.hidden = true; }, 10000);
+  }
+  function paintAlerts(on){
+    const b = $("alerts"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+    b.title = on ? "Picks alerts are on (tap to turn off)" : "Get an alert when KingCap's picks are in";
+  }
+  const postJSON = (path, obj) => fetch(COUNTER_URL + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj) });
+  async function currentSub(){
+    if (!pushOK) return null;
+    const r = await navigator.serviceWorker.getRegistration();
+    return r ? r.pushManager.getSubscription() : null;
+  }
+  async function alertsOn(){
+    if (isIOS && !standalone) { alertTip("On iPhone: tap Share, then Add to Home Screen. Open Rox Locks from your Home Screen and tap the bell there."); return; }
+    if (!pushOK) { alertTip("This browser can't show alerts. Try Chrome, Edge, Firefox, or Safari on a Home Screen app."); return; }
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { alertTip("Notifications are blocked for this site. Allow them in your browser settings, then tap the bell again."); return; }
+    await navigator.serviceWorker.register("sw.js");
+    const reg = await navigator.serviceWorker.ready;
+    const { key } = await fetch(COUNTER_URL + "/vapid").then(r => r.json());
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(key) });
+    const r = await postJSON("/subscribe", { sub: sub.toJSON(), site: siteKind });
+    if (!r.ok) throw new Error("subscribe " + r.status);
+    paintAlerts(true);
+    alertTip("Alerts are on. You'll get one when KingCap's picks are in.");
+  }
+  async function alertsOff(){
+    const s = await currentSub();
+    if (s) { postJSON("/unsubscribe", { endpoint: s.endpoint }).catch(() => {}); await s.unsubscribe(); }
+    paintAlerts(false);
+    alertTip("Alerts are off.");
+  }
+  if (pushOK || isIOS) {
+    const b = $("alerts"); b.hidden = false;
+    b.addEventListener("click", () => {
+      const on = b.classList.contains("on");
+      (on ? alertsOff() : alertsOn()).catch(() => alertTip("Couldn't change alerts just now. Try again in a minute."));
+    });
+    // already on: show it, and re-send the subscription so the Worker's copy stays current
+    currentSub().then(s => {
+      if (s && Notification.permission === "granted") { paintAlerts(true); postJSON("/subscribe", { sub: s.toJSON(), site: siteKind }).catch(() => {}); }
+    }).catch(() => {});
   }
   // time on a tab only counts while the page is on screen
   const tabClock = { tab: null, ms: 0, since: 0 };
@@ -560,7 +625,50 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     });
     const arr = Array.from(groups.values()).sort((a,b) => b.date - a.date);
     arr.forEach(g => g.items.sort((a,b) => t === "picks" ? a.date - b.date : b.date - a.date));
-    return arr.slice(0, 5);
+    return arr;   // every day emails.json holds (Dec 5: was the newest 5); dayPicker shows 5 buttons + an Older list
+  }
+  // ---- day picker: the 5 newest days as buttons, every older day in an "Older…" list (Dec 5) ----
+  function dayPicker(list, sel, pick, label){
+    const days = $("days"), older = list.slice(5);
+    list.slice(0, 5).forEach(d => {
+      const b = el("button","day", label(d)); b.type = "button"; b.setAttribute("aria-pressed", String(d.key === sel));
+      b.addEventListener("click", () => pick(d.key)); days.append(b);
+    });
+    if (!older.length) return;
+    const s = document.createElement("select"); s.className = "day older"; s.setAttribute("aria-label", "Older days");
+    s.append(new Option("Older…", ""));
+    older.forEach(d => { const o = new Option(label(d), d.key); if (d.key === sel) o.selected = true; s.append(o); });
+    if (older.some(d => d.key === sel)) s.classList.add("on");
+    s.addEventListener("change", () => { if (s.value) pick(s.value); });
+    days.append(s);
+  }
+  // ---- sport filter on Picks and Results (Dec 5): one style rule hides every [data-sp] row of other sports ----
+  const spOf = s => String(s || "").replace(/[^A-Za-z]/g, "").toUpperCase();
+  function sportCss(){
+    let s = $("sportCss"); if (!s) { s = document.createElement("style"); s.id = "sportCss"; document.head.append(s); }
+    const on = st.spEff && (st.tab === "picks" || st.tab === "results");
+    s.textContent = on ? '#view [data-sp]:not([data-sp="' + st.spEff + '"]){display:none!important}' : "";
+  }
+  function tagCards(root){
+    root.querySelectorAll(".card").forEach(c => { const ch = c.querySelector(".chip"); if (ch && !c.dataset.sp) c.dataset.sp = spOf(ch.textContent); });
+  }
+  function daySports(g){
+    const set = new Set();
+    g.items.forEach(i => { const m = st.msgs[i.id]; if (m && m.node) m.node.querySelectorAll(".card:not(.parlay):not(.slip) .chip").forEach(ch => set.add(spOf(ch.textContent))); });
+    return Array.from(set).filter(Boolean).sort();
+  }
+  function sportBar(sports){
+    if (st.sport === undefined) st.sport = lsGet("rl-sport");
+    st.spEff = sports.includes(st.sport) ? st.sport : "";   // a sport not on this day's card shows everything (the choice is kept)
+    sportCss();
+    if (sports.length < 2) return null;
+    const bar = el("div","sport-bar"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Filter by sport");
+    ["", ...sports].forEach(s => {
+      const b = el("button","day sp-btn", s || "All sports"); b.type = "button"; b.setAttribute("aria-pressed", String(s === st.spEff));
+      b.addEventListener("click", () => { st.sport = s; lsSet("rl-sport", s); render(); });
+      bar.append(b);
+    });
+    return bar;
   }
 
   function stateBox(info){
@@ -574,7 +682,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     return box;
   }
 
-  function render(){ if (st.tab === "stats") return; renderSide(); renderMain(); renderBotSide(); }
+  function render(){ if (st.tab === "stats") return; renderSide(); renderMain(); sportCss(); renderBotSide(); }
   // Sharp Sheet (sheet/ folder) shown full width in the Stats tab; the frame is created once and kept
   function sizeStats(){ const f = $("stats").firstElementChild; if (f) f.style.height = Math.max(320, window.innerHeight - document.querySelector("header").getBoundingClientRect().height) + "px"; }
   function showStats(on){
@@ -602,26 +710,26 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     }
     const list = st.lists[t] || [];
     if (!list.length) { view.append(stateBox({ h: TABS[t].empty, p: "New ones show up here on their own after each KingCap stream." })); return; }
-    list.forEach(g => {
-      const b = el("button","day", fmtDay(g.date));
-      b.type = "button"; b.setAttribute("aria-pressed", String(g.key === st.sel[t]));
-      b.addEventListener("click", () => { st.sel[t] = g.key; render(); });
-      days.append(b);
-    });
+    dayPicker(list, st.sel[t], k => { st.sel[t] = k; render(); }, d => fmtDay(d.date));
     const g = list.find(x => x.key === st.sel[t]) || list[0];
     const head = el("div","slip-head");
     head.append(el("h2", null, cleanSubject(g.items[0].subject).replace(/\s*\(Update\)\s*$/i, "")));
     const n = g.items.length;
     head.append(el("span","when", (n > 1 ? n + " updates · last " : "Sent ") + fmtTime(g.date) + " ET"));
     view.append(head);
-    if (t === "picks") { const sb = scoreboard(); if (sb) view.append(sb); const gl = glance(g); if (gl) view.append(gl); const lv = liveSection(g); if (lv) view.append(lv); const sl = slipSection(g.key); if (sl) view.append(sl); }
+    if (t === "picks") {
+      const bar = sportBar(daySports(g)); if (bar) view.append(bar);
+      const sb = scoreboard(); if (sb) view.append(sb); const gl = glance(g); if (gl) view.append(gl); const lv = liveSection(g); if (lv) view.append(lv);
+      const wo = whosOn(g); if (wo) view.append(wo);
+      const sl = slipSection(g.key); if (sl) view.append(sl);
+    } else { st.spEff = ""; sportCss(); }
     g.items.forEach((item, i) => {
       if (n > 1) {
         const label = t === "picks" ? (i === 0 ? "First picks" : "Update " + i) : (i === 0 ? "Latest" : "Earlier");
         view.append(el("div","divider", label + " · " + fmtTime(item.date) + " ET"));
       }
       const msg = st.msgs[item.id];
-      if (msg) view.append(msg.node);
+      if (msg) { tagCards(msg.node); view.append(msg.node); }
     });
   }
 
@@ -633,7 +741,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const nodes = g.items.map(i => st.msgs[i.id]);
     if (nodes.some(m => !m || !m.node)) return null;
     const roots = nodes.map(m => m.node);
-    const cards = roots.flatMap(n => Array.from(n.querySelectorAll(".card:not(.parlay):not(.slip)")));
+    const cards = roots.flatMap(n => Array.from(n.querySelectorAll(".card:not(.parlay):not(.slip)"))).filter(c => { if (!st.spEff) return true; const ch = c.querySelector(".chip"); return ch && spOf(ch.textContent) === st.spEff; });
     if (!cards.length) return null;
     const sports = {};
     let high = 0, first = null, firstTxt = "";
@@ -667,7 +775,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const rl = st.lists.results;
     if (!rl) return null;
     let h = 0, m = 0;
-    rl.forEach(g => g.items.forEach(it => {
+    rl.slice(0, 5).forEach(g => g.items.forEach(it => {
       const msg = st.msgs[it.id];
       if (!msg) return;
       const r = /(\d+)\s*HIT,\s*(\d+)\s*MISS/i.exec(msg.text || "");
@@ -713,7 +821,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (c.err) box.append(el("p", "fine", "Couldn't reach ESPN for some games, so those picks show as pending. Check your connection, or whether a content blocker is stopping scores from loading."));
       const list = el("div", "res-list");
       rows.forEach(x => {
-        const row = el("div", "res-row " + x.status.toLowerCase()), top = el("div", "res-top");
+        const row = el("div", "res-row " + x.status.toLowerCase()), top = el("div", "res-top"); row.dataset.sp = spOf(x.r.p.sp);
         const chip = el("span", "chip", x.r.p.sp); chip.style.setProperty("--sp", "var(" + (SPVAR[x.r.p.sp] || "--other") + ")");
         top.append(chip, el("span", "res-title", x.r.p.label), el("span", "pill " + x.status.toLowerCase(), PILL[x.status] || x.status));
         row.append(top, el("div", "res-note", x.note)); list.append(row);
@@ -729,17 +837,12 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const pl = st.lists.picks || [], rl = st.lists.results || [];
     if (!pl.length) { view.append(stateBox({ h: "No picks yet", p: "Once there are picks, each one shows here with its result." })); return; }
     if (!st.resDay || !pl.some(x => x.key === st.resDay)) st.resDay = pl[0].key;
-    const days = $("days");
-    pl.forEach(d => {
-      const b = el("button","day", dayKey(new Date()) === d.key ? "Today" : fmtDay(d.date));
-      b.type = "button"; b.setAttribute("aria-pressed", String(d.key === st.resDay));
-      b.addEventListener("click", () => { st.resDay = d.key; render(); });
-      days.append(b);
-    });
+    dayPicker(pl, st.resDay, k => { st.resDay = k; render(); }, d => dayKey(new Date()) === d.key ? "Today" : fmtDay(d.date));
     const g = pl.find(x => x.key === st.resDay) || pl[0];
     const head = el("div","slip-head");
     head.append(el("h2", null, "Results · " + fmtDay(g.date)), el("span","when", dayKey(new Date()) === g.key ? "Today's picks" : "Picks from " + fmtDay(g.date)));
     view.append(head);
+    const bar = sportBar(daySports(g)); if (bar) view.append(bar);
     if (espnResults(view, g)) return;
     const resItems = rl.flatMap(x => x.items).filter(i => i.date >= g.items[0].date);
     const cards = g.items.map(i => st.msgs[i.id]).filter(m => m && m.node).flatMap(m => Array.from(m.node.querySelectorAll(".card:not(.parlay):not(.slip)")));
@@ -791,7 +894,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const gl = el("section","glance"); gl.append(tiles, recordRow()); view.append(gl);
     const list = el("div","res-list");
     rows.forEach(r => {
-      const row = el("div","res-row " + r.status.toLowerCase()), top = el("div","res-top");
+      const row = el("div","res-row " + r.status.toLowerCase()), top = el("div","res-top"); if (r.chip) row.dataset.sp = spOf(r.chip.textContent);
       if (r.chip) top.append(r.chip.cloneNode(true));
       top.append(el("span","res-title", r.title));
       top.append(el("span","pill " + r.status.toLowerCase(), PILL[r.status] || r.status));
@@ -2220,7 +2323,9 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const j = await espnJSON(ESPN + L[0] + "/scoreboard?dates=" + day.replace(/-/g, "") + L[1]);
     return (j.events || []).map(e => {
       const c = e.competitions[0], s = e.status.type;
+      const od = (c.odds || [])[0] || null, bc = (c.broadcasts || [])[0];
       return { id: e.id, sp, start: new Date(e.date), state: s.state, detail: s.shortDetail || s.description || "", period: +(e.status.period || 0),
+        odds: od ? { details: String(od.details || ""), ou: od.overUnder != null ? +od.overUnder : null } : null, tv: bc && bc.names && bc.names[0] ? String(bc.names[0]) : "",
         comps: c.competitors.map(x => ({ team: x.team, score: +x.score || 0, home: x.homeAway === "home", qs: (x.linescores || []).map(q => +q.value || 0) })) };
     });
   }
@@ -2322,6 +2427,28 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     return 0;
   }
   const abbr = c => (c.team.abbreviation || c.team.shortDisplayName || "").toUpperCase();
+  // Dec 5: how the line moved since his pick (DraftKings line on the ESPN scoreboard vs the number he gave)
+  const fmtLine = v => v === 0 ? "PK" : v > 0 ? "+" + v : String(v);
+  function lineMove(p, g){
+    if (!g.odds || p.line == null || isNaN(+p.line)) return null;
+    const his = +p.line;
+    if (p.k === "spread") {
+      const d = g.odds.details.trim(), mine = g.comps.find(c => teamHit(p.team || "", c.team));
+      if (!mine) return null;
+      let cur = null;
+      if (/^(PK|EVEN|PICK)/i.test(d)) cur = 0;
+      else { const m = /^([A-Z0-9.&']+)\s+([+-]?\d+(?:\.\d+)?)$/i.exec(d); if (!m) return null; const v = +m[2]; if (Math.abs(v) >= 50) return null; /* NHL details carry the moneyline, not a spread */ cur = m[1].toUpperCase() === abbr(mine) ? v : -v; }
+      const name = mine.team.shortDisplayName || mine.team.name || abbr(mine);
+      const how = cur === his ? "same as his" : cur < his ? "moved his way" : "moved against him";
+      return "Line now " + name + " " + fmtLine(cur) + " (his " + fmtLine(his) + "): " + how;
+    }
+    if (p.k === "total" && g.odds.ou != null && !isNaN(g.odds.ou)) {
+      const cur = g.odds.ou, over = p.ou === "over";
+      const how = cur === his ? "same as his" : (cur > his) === over ? "moved his way" : "moved against him";
+      return "Total now " + cur + " (his " + (over ? "over " : "under ") + his + "): " + how;
+    }
+    return null;
+  }
   function gameText(g){
     const aw = g.comps.find(c => !c.home) || g.comps[0], hm = g.comps.find(c => c.home) || g.comps[1];
     const sc = g.state === "pre" ? abbr(aw) + " @ " + abbr(hm) : abbr(aw) + " " + aw.score + " @ " + abbr(hm) + " " + hm.score;
@@ -2387,8 +2514,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (p.k === "ml" || p.k === "spread") g = games.find(x => x.comps.some(c => teamHit(p.team, c.team)));
     else if (p.k === "total") g = games.find(x => x.comps.some(c => teamHit(p.a, c.team)) && x.comps.some(c => teamHit(p.b, c.team)));
     if (g) {
-      row.sub = gameText(g); row.live = g.state === "in";
-      if (g.state === "pre") return row;
+      row.sub = gameText(g) + (g.state === "pre" && g.tv ? " · " + g.tv : ""); row.live = g.state === "in";
+      if (g.state === "pre") { row.start = g.start; const mv = lineMove(p, g); if (mv) row.move = mv; return row; }
       const mine = g.comps.find(c => teamHit(p.team || "", c.team)), other = g.comps.find(c => c !== mine);
       const done = g.state === "post";
       if (p.k === "ml" || p.k === "spread") row.val = abbr(mine) + " " + mine.score + "–" + other.score;
@@ -2473,9 +2600,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const sum = [n("hit") + " hit", n("miss") + " miss", n("live") + " live", n("pending") + " pending"];
     if (n("push")) sum.splice(2, 0, n("push") + " push");
     box.append(el("p", "lv-sum", sum.join(" · ")));
+    // Dec 5: live games first, then upcoming by start time, then finished; next start time under the summary
+    const now = Date.now(), rank = r => r.res === "live" || r.live ? 0 : r.start ? 1 : r.res === "pending" ? 2 : 3;
+    const rows = c.rows.slice().sort((a, b) => rank(a) - rank(b) || (a.start && b.start ? a.start - b.start : 0));
+    const next = rows.filter(r => r.start && r.start > now).map(r => r.start).sort((a, b) => a - b)[0];
+    if (next) box.append(el("p", "lv-next", "Next game " + fmtTime(next) + " ET" + (dayKey(next) !== dayKey(new Date()) ? " " + fmtDay(next) : "")));
     const list = el("div", "lv-list");
-    c.rows.forEach(r => {
-      const row = el("div", "lv-row r-" + r.res);
+    rows.forEach(r => {
+      const row = el("div", "lv-row r-" + r.res); row.dataset.sp = spOf(r.p.sp);
       const top = el("div", "lv-top");
       const chip = el("span", "chip", r.p.sp); chip.style.setProperty("--sp", "var(" + (SPVAR[r.p.sp] || "--other") + ")");
       const rt = el("div", "lv-right");
@@ -2485,6 +2617,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       row.append(top);
       const sub = [r.text, r.sub].filter(Boolean).join(" · ");
       if (sub) row.append(el("div", "lv-sub", sub));
+      if (r.move) row.append(el("div", "lv-move " + (/his way/.test(r.move) ? "up" : /against/.test(r.move) ? "lo" : ""), r.move));
       list.append(row);
     });
     box.append(list);
@@ -2517,6 +2650,101 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const { day, picks, box, fill } = liveCur;
     return refreshLive(day, picks).then(() => { if (liveCur && liveCur.day === day && box.isConnected) fill(); }).catch(() => {});
   }
+  // ---------- Who's on each game (Dec 5): KingCap + the Instagram/X cappers + the Computer, matched to ESPN games ----------
+  const woCache = {};   // day -> { at, data }
+  function woBackers(day){
+    const out = [], seen = new Set();
+    const add = (o) => { const k = [o.who, o.sp, o.kind, fold(o.team || o.player || ""), (o.teams || []).map(fold).join("|"), o.ou || ""].join("~"); if (!seen.has(k)) { seen.add(k); out.push(o); } };
+    const SPU = s => { const u = String(s || "").toUpperCase(); return SPALIAS[u] || u; };
+    (st.hist0 || []).filter(h => h.d === day).forEach(h => {
+      const who = "KingCap" + (h.conv ? " (" + h.conv + ")" : ""), sp = SPU(h.sp);
+      if (/^(ml|spread|h1ml|h1spread)$/.test(h.t) && h.team) add({ who, sp, kind: "team", team: h.team, opp: h.opp });
+      else if (/^(total|h1total)$/.test(h.t) && h.ou) add({ who, sp, kind: "total", teams: h.teams || [], ou: h.ou });
+      else if (h.player) add({ who, sp, kind: "player", player: h.player });
+    });
+    const C = st.cap && Array.isArray(st.cap.bets) ? st.cap : null;
+    if (C) C.bets.filter(b => b.date === day).forEach(b => {
+      const who = (C.cappers && C.cappers[b.capper] && C.cappers[b.capper].name) || b.capper;
+      (b.legs || []).forEach(lg => {
+        const s = lg.spec || {}, sp = SPU(s.sp);
+        if ((s.k === "ml" || s.k === "spread") && s.team) add({ who, sp, kind: "team", team: s.team });
+        else if (s.k === "total" && s.ou) add({ who, sp, kind: "total", teams: [s.a, s.b].filter(Boolean), ou: s.ou });
+        else if (s.k === "td") (s.players || []).forEach(pl => add({ who, sp, kind: "player", player: pl }));
+        else if ((s.k === "p" || s.k === "pu") && s.player) add({ who, sp, kind: "player", player: s.player });
+      });
+    });
+    const OWN = { ml: 1, parlay: 1, prop: 1, longshot: 1 };
+    if (st.bot && Array.isArray(st.bot.bets)) st.bot.bets.filter(b => b.date === day && (OWN[b.cat] || b.cat === "smart")).forEach(b => {
+      const who = b.cat === "smart" ? "Computer (Smart)" : "Computer";
+      (b.legs || []).forEach(lg => {
+        const sp = SPU(lg.sp);
+        if ((lg.kind === "ml" || lg.kind === "spread") && lg.team) add({ who, sp, kind: "team", team: lg.team, opp: lg.opp });
+        else if (lg.kind === "total" && lg.ou) add({ who, sp, kind: "total", teams: [lg.team, lg.opp].filter(Boolean), ou: lg.ou });
+        else if (lg.player) add({ who, sp, kind: "player", player: lg.player });
+      });
+    });
+    return out;
+  }
+  async function woBuild(day){
+    const backers = woBackers(day);
+    if (new Set(backers.map(b => b.who.replace(/ \(.*\)$/, ""))).size < 2) return null;   // needs at least two different sources
+    const sports = Array.from(new Set(backers.filter(b => b.kind !== "player" && LEAGUES[b.sp]).map(b => b.sp)));
+    const games = {};
+    await Promise.all(sports.map(async sp => { try { games[sp] = await getGames(sp, day); } catch (e) { games[sp] = []; } }));
+    const byGame = new Map(), players = new Map();
+    backers.forEach(b => {
+      if (b.kind === "player") { const k = fold(b.player); const p = players.get(k) || { name: b.player, sp: b.sp, who: [] }; if (!p.who.includes(b.who)) p.who.push(b.who); players.set(k, p); return; }
+      const list = games[b.sp] || [];
+      const g = b.kind === "team" ? list.find(x => x.comps.some(c => teamHit(b.team, c.team)))
+        : list.find(x => b.teams.length && b.teams.every(t => x.comps.some(c => teamHit(t, c.team)))) || list.find(x => b.teams.some(t => x.comps.some(c => teamHit(t, c.team))));
+      if (!g) return;
+      const e = byGame.get(g.id) || { g, sides: {}, over: [], under: [] };
+      if (b.kind === "team") { const c = g.comps.find(x => teamHit(b.team, x.team)); const k = abbr(c); (e.sides[k] = e.sides[k] || { c, who: [] }).who.push(b.who); }
+      else (b.ou === "over" ? e.over : e.under).push(b.who);
+      byGame.set(g.id, e);
+    });
+    const list = Array.from(byGame.values()).map(e => Object.assign(e, { n: Object.values(e.sides).reduce((a, s) => a + s.who.length, 0) + e.over.length + e.under.length }))
+      .sort((a, b) => b.n - a.n || a.g.start - b.g.start);
+    const pl = Array.from(players.values()).filter(p => p.who.length >= 2).sort((a, b) => b.who.length - a.who.length).slice(0, 10);
+    return { list, pl, n: backers.length };
+  }
+  function woFill(box, data){
+    box.replaceChildren();
+    box.append(el("h3", null, "Who's on each game"), el("p", "fine", "KingCap, the Instagram/X cappers and the Computer, side by side for this day."));
+    if (!data || (!data.list.length && !data.pl.length)) { box.append(el("p", "fine", "No game has picks from more than one source yet.")); return; }
+    const nm = c => c.team.shortDisplayName || c.team.name || abbr(c);
+    const multi = data.list.filter(e => e.n >= 2), single = data.list.filter(e => e.n < 2);
+    if (!multi.length && !data.pl.length) box.append(el("p", "fine", "No game has picks from more than one source yet."));
+    multi.forEach(e => {
+      const g = e.g, aw = g.comps.find(c => !c.home) || g.comps[0], hm = g.comps.find(c => c.home) || g.comps[1];
+      const row = el("div", "wo-game"); row.dataset.sp = spOf(g.sp);
+      const top = el("div", "wo-top"); top.append(el("b", null, nm(aw) + " @ " + nm(hm)), el("span", null, g.state === "pre" ? fmtTime(g.start) + " ET" + (g.tv ? " · " + g.tv : "") : g.state === "post" ? "Final" : g.detail));
+      row.append(top);
+      const tally = [];
+      Object.values(e.sides).sort((a, b) => b.who.length - a.who.length).forEach(s => {
+        const d = el("div", "wo-side"); d.append(el("b", null, nm(s.c)), el("span", "n", " (" + s.who.length + ")"), document.createTextNode(": " + s.who.join(", ")));
+        row.append(d); tally.push(s.who.length + " on " + nm(s.c));
+      });
+      [["Over", e.over], ["Under", e.under]].forEach(([k, w]) => { if (!w.length) return; const d = el("div", "wo-side"); d.append(el("b", null, k), el("span", "n", " (" + w.length + ")"), document.createTextNode(": " + w.join(", "))); row.append(d); tally.push(k + " " + w.length); });
+      if (tally.length > 1) row.append(el("div", "wo-tally", tally.join(" · ")));
+      box.append(row);
+    });
+    if (single.length) {
+      const one = single.map(e => { const s = Object.values(e.sides)[0]; return s ? nm(s.c) + " (" + s.who[0] + ")" : (e.over.length ? "Over " : "Under ") + nm(e.g.comps[0]) + "/" + nm(e.g.comps[1]) + " (" + (e.over[0] || e.under[0]) + ")"; });
+      const p = el("p", "wo-players", "One source only: " + one.join("; ")); box.append(p);
+    }
+    if (data.pl.length) box.append(el("p", "wo-players", "Players more than one source picked: " + data.pl.map(p => p.name + " (" + p.who.join(", ") + ")").join("; ")));
+  }
+  function whosOn(g){
+    const day = dayOf(g), box = el("section", "wo"); box.setAttribute("aria-label", "Who's on each game");
+    const c = woCache[day];
+    if (c && c.data === null && Date.now() - c.at < 5 * 60e3) return null;
+    if (c && c.data) woFill(box, c.data); else box.append(el("h3", null, "Who's on each game"), el("p", "fine", "Matching everyone's picks to tonight's games…"));
+    if (!c || Date.now() - c.at > 5 * 60e3) {
+      woBuild(day).then(data => { woCache[day] = { at: Date.now(), data }; if (data === null) box.remove(); else if (box.isConnected) woFill(box, data); }).catch(() => {});
+    }
+    return box;
+  }
   function liveSection(g){
     const picks = picksOf(g);
     if (!picks.length) { liveCur = null; return null; }
@@ -2544,19 +2772,52 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       location.replace(location.pathname + "?v=" + m[1] + location.hash);
     }).catch(() => {});
   }
-  async function load(){
+  // Speed (Dec 5): data/latest.json (tiny, written by publish.py with every email) says whether emails.json changed, so
+  // the 5-minute refresh skips the big file when nothing is new (it still re-reads it every 30 minutes and on the refresh
+  // button). The last data set is kept in the Cache API so a return visit paints at once, then updates from the network.
+  const LIVEP = p => /\/Rox-Locks-uat\//i.test(location.pathname) ? "/Rox-Locks-routine/" + p : p;
+  const net = { full: 0, upd: "", emails: null, botUpd: "" };
+  const BUNDLE = "bundle-" + siteKind;
+  function applyData(d){
+    const { emails, slips, bot, hist, base, graded, cappers } = d;
+    st.graded = graded && typeof graded === "object" ? graded : null;
+    st.base0 = Array.isArray(base) ? base.filter(x => x && x.d && x.t && x.res) : [];
+    const hv = Array.isArray(hist) ? hist.filter(x => x && x.d && x.sp && x.t) : [];
+    st.hist0 = hv.filter(x => x.t !== "parlay");
+    st.parl0 = hv.filter(x => x.t === "parlay" && Array.isArray(x.legs));
+    st.bot = bot && typeof bot === "object" ? bot : null;
+    // cappers: keep the in-page live grading unless the file itself changed
+    if (cappers && Array.isArray(cappers.bets) && (!st.cap || st.cap.err || !Array.isArray(st.cap.bets) || st.cap.bets.length !== cappers.bets.length || st.cap.to !== cappers.to)) st.cap = cappers;
+    onSlips(slips);
+    onEmails(Array.isArray(emails) ? emails : []);
+    freshness();
+  }
+  async function loadCached(){
+    try {
+      if (!("caches" in window)) return;
+      const r = await (await caches.open("rl-data")).match(BUNDLE);
+      if (!r || st.net) return;
+      const d = await r.json();
+      if (!st.net) { applyData(d); st.fromCache = true; }
+    } catch (e) {}
+  }
+  function saveBundle(d){
+    try { if ("caches" in window) caches.open("rl-data").then(c => c.put(BUNDLE, new Response(JSON.stringify(d), { headers: { "Content-Type": "application/json" } }))).catch(() => {}); } catch (e) {}
+  }
+  async function load(force){
     checkBuild();
     try {
-      const [emails, slips, bot, hist, base, graded] = await Promise.all([getJSON("data/emails.json"), getJSON("data/slips.json").catch(() => []), getJSON(/\/Rox-Locks-uat\//i.test(location.pathname) ? "/Rox-Locks-routine/data/bot.json" : "data/bot.json").catch(() => null), getJSON(/\/Rox-Locks-uat\//i.test(location.pathname) ? "/Rox-Locks-routine/data/history.json" : "data/history.json").catch(() => []), getJSON(/\/Rox-Locks-uat\//i.test(location.pathname) ? "/Rox-Locks-routine/routine/baseline.json" : "routine/baseline.json").catch(() => []), getJSON("data/graded.json").catch(() => null)]);
-      st.graded = graded && typeof graded === "object" ? graded : null;
-      st.base0 = Array.isArray(base) ? base.filter(x => x && x.d && x.t && x.res) : [];
-      const hv = Array.isArray(hist) ? hist.filter(x => x && x.d && x.sp && x.t) : [];
-      st.hist0 = hv.filter(x => x.t !== "parlay");
-      st.parl0 = hv.filter(x => x.t === "parlay" && Array.isArray(x.legs));
-      st.bot = bot && typeof bot === "object" ? bot : null;
-      onSlips(slips);
-      onEmails(Array.isArray(emails) ? emails : []);
-      freshness();
+      const lt = await getJSON("data/latest.json").catch(() => null);
+      const upd = (lt && lt.updated) || "";
+      const needEmails = force === true || !net.emails || !upd || upd !== net.upd || Date.now() - net.full > 30 * 60e3;
+      const [emails, slips, bot, hist, base, graded, cappers] = await Promise.all([needEmails ? getJSON("data/emails.json") : Promise.resolve(net.emails), getJSON("data/slips.json").catch(() => []), getJSON(LIVEP("data/bot.json")).catch(() => null), getJSON(LIVEP("data/history.json")).catch(() => []), getJSON(LIVEP("routine/baseline.json")).catch(() => []), getJSON("data/graded.json").catch(() => null), getJSON("data/cappers.json").catch(() => null)]);
+      if (needEmails) { net.full = Date.now(); net.upd = upd; net.emails = emails; }
+      st.net = true; st.fromCache = false;
+      const d = { emails, slips, bot, hist, base, graded, cappers };
+      applyData(d);
+      const bu = (bot && bot.updated) || "";
+      if (needEmails || bu !== net.botUpd) { net.botUpd = bu; saveBundle(d); }
+      if (st.tab === "cappers") capRefresh();
       return Promise.all([histRun(), parlRun(), refreshBotLive()].map(x => Promise.resolve(x).catch(() => {})));
     } catch(e) {
       if (!st.loaded) { $("checked").textContent = "Couldn't load"; st.err = { h: "Couldn't load the picks", p: "Check your connection and try again.", retry: true }; render(); }
@@ -2569,15 +2830,16 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     b.classList.add("spin"); b.setAttribute("aria-busy", "true");
     const t0 = Date.now();
     try {
-      const jobs = load();   // emails/data files, then ESPN for the tracker, parlays and the computer
+      const jobs = load(true);   // emails/data files (always the full set), then ESPN for the tracker, parlays and the computer
       await Promise.all([jobs.then(j => j), jobs.then(() => forceLive())]);
       st.scoresAt = st.liveAt = new Date(); freshness(); stamp();
     } finally {
       setTimeout(() => { b.classList.remove("spin"); b.removeAttribute("aria-busy"); }, Math.max(0, 600 - (Date.now() - t0)));
     }
   });
+  loadCached();
   load();
-  setInterval(load, 5 * 60 * 1000);
+  setInterval(() => load(), 5 * 60 * 1000);
   setInterval(() => { if (!document.hidden) refreshBotLive().catch(() => {}); }, 60 * 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 })();

@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1328.7,
- "at_risk": 225,
- "updated": "2026-12-04T22:45:19Z",
+ "bankroll": 1620.45,
+ "at_risk": 0,
+ "updated": "2026-12-05T15:08:54Z",
  "record": {
-  "w": 67,
-  "l": 105,
+  "w": 71,
+  "l": 107,
   "p": 0
  },
  "public_record": {
-  "w": 83,
-  "l": 43,
+  "w": 86,
+  "l": 45,
   "p": 0
  },
- "public_bankroll": 825.43,
+ "public_bankroll": 799.57,
  "kingcap_record": {
-  "w": 10,
+  "w": 12,
   "l": 11,
   "p": 0
  },
- "kingcap_profit": -58.77,
- "note": "Graded 8 own bets (1-7, -$187.49): only the Trail Blazers+Heat parlay won; Sharks and Maple Leafs, Blazers+Hurricanes parlay, Jenner, Hughes, Kyren Williams and the Hutton longshot lost. KingCap 1-1 -$1.42 (Mammoth/Vegas over won, Buzelis rebounds lost). Public 4-1 +$16.31. Placed 6 bets, $175 at risk on 5 college, 2 NBA and 4 NHL games (no NFL, so no TD prop): no ML side cleared the 1.5-point edge bar and none met the 65% parlay bar, so Sharks +145 and Georgia Southern -170 singles (both with sharp money) and the Boise State+Liberty and Boise State+New Mexico parlays are leans. Prop: Roman Kantserov goal +240 (34% vs 29%). Longshot: Liam Ohgren goal +480 (expected return 1.16). ESPN has no NHL predictor; college moneylines pulled from SharpAPI directly (gather script missed them). Public shadow on 5 ML games (ScoresAndOdds).",
+ "kingcap_profit": -18.41,
+ "note": "Waiting for KingCap's picks (bets by 11:00 AM ET Sat Dec 5). Graded 7 own bets (4-2-0 on bets, +$251.39): Liam Ohgren goal longshot +480 hit (+$240), Sharks and Georgia Southern singles and the Boise State+New Mexico parlay won; Boise State+Liberty parlay (Liberty lost to Jacksonville State) and Kantserov goal lost. KingCap 2-0 +$40.36 (Sabres/Canucks and Kraken/Ducks overs). Public 3-2 -$25.86. Closing lines: 71 legs, 53 bets updated; all time beat 23, even 15, missed 15.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -4637,7 +4637,13 @@
      "model_p": 0.4375,
      "implied_p": 0.4237,
      "status": "won",
-     "result": "Bulls 107-105"
+     "result": "Bulls 107-105",
+     "close": {
+      "odds": 151,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 136,
@@ -4650,7 +4656,8 @@
    "why": "Lean: model 44% vs DraftKings +136 (42%), +1.4% edge is just under the bar; ESPN 48% and sharp money (77% of money on 57% of bets) lean Chicago.",
    "status": "won",
    "profit": 34.0,
-   "result": "Bulls 107-105"
+   "result": "Bulls 107-105",
+   "clv": "missed"
   },
   {
    "id": "2026-11-25-2",
@@ -4672,7 +4679,13 @@
      "model_p": 0.4415,
      "implied_p": 0.4348,
      "status": "won",
-     "result": "Trail Blazers 116-111"
+     "result": "Trail Blazers 116-111",
+     "close": {
+      "odds": 136,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 130,
@@ -4685,7 +4698,8 @@
    "why": "Lean: model 44% vs FanDuel +130 (43%); ESPN has Portland 51% with Wembanyama and Fox questionable for San Antonio.",
    "status": "won",
    "profit": 32.5,
-   "result": "Trail Blazers 116-111"
+   "result": "Trail Blazers 116-111",
+   "clv": "missed"
   },
   {
    "id": "2026-11-25-3",
@@ -4707,7 +4721,13 @@
      "model_p": 0.7508,
      "implied_p": 0.802,
      "status": "won",
-     "result": "Rockets 116-104"
+     "result": "Rockets 116-104",
+     "close": {
+      "odds": -378,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -4722,7 +4742,13 @@
      "model_p": 0.6989,
      "implied_p": 0.7183,
      "status": "won",
-     "result": "Grizzlies 115-97"
+     "result": "Grizzlies 115-97",
+     "close": {
+      "odds": -269,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -136,
@@ -4735,7 +4761,8 @@
    "why": "Lean: no side cleared the 65%/edge bar, so this pairs the two highest-probability sides (Rockets 75%, Grizzlies 70%); model 52.5% vs FanDuel -136 (58%).",
    "status": "won",
    "profit": 18.4,
-   "result": "Rockets 116-104; Grizzlies 115-97"
+   "result": "Rockets 116-104; Grizzlies 115-97",
+   "clv": "even"
   },
   {
    "id": "2026-11-25-4",
@@ -4940,7 +4967,13 @@
      "odds": -141,
      "book": "DraftKings",
      "model_p": 0.5882,
-     "implied_p": 0.5851
+     "implied_p": 0.5851,
+     "close": {
+      "odds": -142,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -141,
@@ -4953,7 +4986,8 @@
    "why": "Model 59% vs DraftKings -141 (59%); KingCap confidence High.",
    "status": "won",
    "profit": 17.73,
-   "result": "Rams 26-13"
+   "result": "Rams 26-13",
+   "clv": "beat"
   },
   {
    "id": "2026-11-26-1",
@@ -4975,7 +5009,13 @@
      "model_p": 0.5099,
      "implied_p": 0.495,
      "status": "lost",
-     "result": "Bears 39-35"
+     "result": "Bears 39-35",
+     "close": {
+      "odds": 108,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 102,
@@ -4988,7 +5028,8 @@
    "why": "Lean: model 51.0% vs FanDuel +102 (49.5%), a +1.5% edge driven by ESPN and OddsShark favoring Detroit at home while the market and exchanges call it a coin flip.",
    "status": "lost",
    "profit": -25,
-   "result": "Bears 39-35"
+   "result": "Bears 39-35",
+   "clv": "missed"
   },
   {
    "id": "2026-11-26-2",
@@ -5010,7 +5051,13 @@
      "model_p": 0.4416,
      "implied_p": 0.431,
      "status": "lost",
-     "result": "Bills 13-10"
+     "result": "Bills 13-10",
+     "close": {
+      "odds": 137,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 132,
@@ -5023,7 +5070,8 @@
    "why": "Lean: model 44.2% vs FanDuel +132 (43.1%); ESPN and OddsShark see a closer game than the 3-point line and the money is on Kansas City.",
    "status": "lost",
    "profit": -25,
-   "result": "Bills 13-10"
+   "result": "Bills 13-10",
+   "clv": "missed"
   },
   {
    "id": "2026-11-26-3",
@@ -5045,7 +5093,13 @@
      "model_p": 0.8446,
      "implied_p": 0.878,
      "status": "won",
-     "result": "Texas Tech 48-27"
+     "result": "Texas Tech 48-27",
+     "close": {
+      "odds": -600,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NFL",
@@ -5060,7 +5114,13 @@
      "model_p": 0.7937,
      "implied_p": 0.8305,
      "status": "lost",
-     "result": "Eagles 39-38"
+     "result": "Eagles 39-38",
+     "close": {
+      "odds": -512,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -269,
@@ -5073,7 +5133,8 @@
    "why": "Lean: the two highest-probability sides on the slate (84.5% and 79.4%) combine for 67% at FanDuel -269 (73%), priced a bit short of the model.",
    "status": "lost",
    "profit": -25,
-   "result": "Texas Tech 48-27; Eagles 39-38"
+   "result": "Texas Tech 48-27; Eagles 39-38",
+   "clv": "even"
   },
   {
    "id": "2026-11-26-4",
@@ -5206,7 +5267,13 @@
      "odds": -116,
      "book": "FanDuel",
      "model_p": 0.513,
-     "implied_p": 0.537
+     "implied_p": 0.537,
+     "close": {
+      "odds": -107,
+      "line": 46.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -116,
@@ -5219,7 +5286,8 @@
    "why": "Model 51% vs FanDuel -116 (54%); KingCap confidence Medium.",
    "status": "lost",
    "profit": -25,
-   "result": "23 total (Bills 13-10)"
+   "result": "23 total (Bills 13-10)",
+   "clv": "beat"
   },
   {
    "id": "2026-11-27-1",
@@ -5241,7 +5309,13 @@
      "model_p": 0.6574,
      "implied_p": 0.635,
      "status": "lost",
-     "result": "Heat 108-105"
+     "result": "Heat 108-105",
+     "close": {
+      "odds": -148,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -174,
@@ -5254,7 +5328,8 @@
    "why": "Model 65.7% vs FanDuel -174 (63.5%): every source has New York, ESPN strongly, and the money is heavier than the tickets on the Knicks.",
    "status": "lost",
    "profit": -25,
-   "result": "Heat 108-105"
+   "result": "Heat 108-105",
+   "clv": "missed"
   },
   {
    "id": "2026-11-27-2",
@@ -5276,7 +5351,13 @@
      "model_p": 0.3745,
      "implied_p": 0.3378,
      "status": "won",
-     "result": "Steelers 27-5"
+     "result": "Steelers 27-5",
+     "close": {
+      "odds": 202,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 196,
@@ -5289,7 +5370,8 @@
    "why": "Lean: model 37.5% vs DraftKings +196 (33.8%), driven mostly by ESPN rating it a coin flip; the prediction markets agree with the line, so this is the second-single fill.",
    "status": "won",
    "profit": 49.0,
-   "result": "Steelers 27-5"
+   "result": "Steelers 27-5",
+   "clv": "missed"
   },
   {
    "id": "2026-11-27-3",
@@ -5311,7 +5393,13 @@
      "model_p": 0.6574,
      "implied_p": 0.635,
      "status": "lost",
-     "result": "Heat 108-105"
+     "result": "Heat 108-105",
+     "close": {
+      "odds": -148,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -5326,7 +5414,13 @@
      "model_p": 0.6756,
      "implied_p": 0.6875,
      "status": "won",
-     "result": "Spurs 99-96"
+     "result": "Spurs 99-96",
+     "close": {
+      "odds": -237,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 129,
@@ -5339,7 +5433,8 @@
    "why": "Two home favorites the model rates at or above their price; joint model 44.4% vs about 43.6% implied.",
    "status": "lost",
    "profit": -25,
-   "result": "Heat 108-105; Spurs 99-96"
+   "result": "Heat 108-105; Spurs 99-96",
+   "clv": "even"
   },
   {
    "id": "2026-11-27-4",
@@ -5361,7 +5456,13 @@
      "model_p": 0.6756,
      "implied_p": 0.6875,
      "status": "won",
-     "result": "Spurs 99-96"
+     "result": "Spurs 99-96",
+     "close": {
+      "odds": -237,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -5376,7 +5477,13 @@
      "model_p": 0.7749,
      "implied_p": 0.7826,
      "status": "won",
-     "result": "Trail Blazers 116-94"
+     "result": "Trail Blazers 116-94",
+     "close": {
+      "odds": -324,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -116,
@@ -5389,7 +5496,8 @@
    "why": "Spurs plus a Portland side facing a badly short-handed Warriors team; both legs within a point of fair price.",
    "status": "won",
    "profit": 21.55,
-   "result": "Spurs 99-96; Trail Blazers 116-94"
+   "result": "Spurs 99-96; Trail Blazers 116-94",
+   "clv": "even"
   },
   {
    "id": "2026-11-27-5",
@@ -5556,7 +5664,13 @@
      "model_p": 0.6222,
      "implied_p": 0.569,
      "status": "won",
-     "result": "UAB 8, North Texas 23"
+     "result": "UAB 8, North Texas 23",
+     "close": {
+      "odds": -148,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -132,
@@ -5569,7 +5683,8 @@
    "why": "Model 62.2% vs FanDuel -132 (56.9%): every source has North Texas ahead and ESPN is far above the market (stake cut to $25 to fit the daily cap).",
    "status": "won",
    "profit": 18.94,
-   "result": "North Texas Mean Green ML: UAB 8, North Texas 23"
+   "result": "North Texas Mean Green ML: UAB 8, North Texas 23",
+   "clv": "beat"
   },
   {
    "id": "2026-11-28-2",
@@ -5591,7 +5706,13 @@
      "model_p": 0.4148,
      "implied_p": 0.3788,
      "status": "lost",
-     "result": "USC 45, UCLA 10"
+     "result": "USC 45, UCLA 10",
+     "close": {
+      "odds": 154,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 164,
@@ -5604,7 +5725,8 @@
    "why": "Lean: model 41.5% vs DraftKings +164 (37.9%), driven by ESPN at 51% and sharp money on UCLA, but the market and prediction markets still favor USC.",
    "status": "lost",
    "profit": -25,
-   "result": "UCLA Bruins ML: USC 45, UCLA 10"
+   "result": "UCLA Bruins ML: USC 45, UCLA 10",
+   "clv": "beat"
   },
   {
    "id": "2026-11-28-3",
@@ -5626,7 +5748,13 @@
      "model_p": 0.7362,
      "implied_p": 0.7403,
      "status": "won",
-     "result": "Penn State 27, Maryland 26"
+     "result": "Penn State 27, Maryland 26",
+     "close": {
+      "odds": -340,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NCAAF",
@@ -5641,7 +5769,13 @@
      "model_p": 0.8355,
      "implied_p": 0.8529,
      "status": "won",
-     "result": "Tennessee 26, Vanderbilt 12"
+     "result": "Tennessee 26, Vanderbilt 12",
+     "close": {
+      "odds": -625,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -171,
@@ -5654,7 +5788,8 @@
    "why": "Lean: Penn State is the only side that met the parlay bar today (sharp money knocked Ohio State, Arizona, NIU and Hawaii out), so Tennessee, the next-closest leg (edge -1.7%), fills it.",
    "status": "won",
    "profit": 14.59,
-   "result": "Penn State Nittany Lions ML: Penn State 27, Maryland 26; Tennessee Volunteers ML: Tennessee 26, Vanderbilt 12"
+   "result": "Penn State Nittany Lions ML: Penn State 27, Maryland 26; Tennessee Volunteers ML: Tennessee 26, Vanderbilt 12",
+   "clv": "beat"
   },
   {
    "id": "2026-11-28-4",
@@ -5676,7 +5811,13 @@
      "model_p": 0.836,
      "implied_p": 0.8462,
      "status": "lost",
-     "result": "Washington 33, Oregon 27"
+     "result": "Washington 33, Oregon 27",
+     "close": {
+      "odds": -575,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NCAAF",
@@ -5691,7 +5832,13 @@
      "model_p": 0.7605,
      "implied_p": 0.7778,
      "status": "lost",
-     "result": "Pitt 17, California 41"
+     "result": "Pitt 17, California 41",
+     "close": {
+      "odds": -380,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -193,
@@ -5704,7 +5851,8 @@
    "why": "Lean: no second set of legs cleared the -1.5% edge bar, so this pairs two of the strongest remaining favorites in separate games (edges about -2%).",
    "status": "lost",
    "profit": -25,
-   "result": "Oregon Ducks ML: Washington 33, Oregon 27; Pittsburgh Panthers ML: Pitt 17, California 41"
+   "result": "Oregon Ducks ML: Washington 33, Oregon 27; Pittsburgh Panthers ML: Pitt 17, California 41",
+   "clv": "beat"
   },
   {
    "id": "2026-11-28-5",
@@ -5727,7 +5875,13 @@
      "model_p": 0.0714,
      "implied_p": 0.0667,
      "status": "lost",
-     "result": "Notre Dame 52, Syracuse 17"
+     "result": "Notre Dame 52, Syracuse 17",
+     "close": {
+      "odds": 1200,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 1400,
@@ -5740,7 +5894,8 @@
    "why": "Model 7.1% x 15.0 decimal = 1.07 expected return, the best long shot with a full market price (Georgia Tech +3500 scored higher but has no Georgia price for a no-vig market and FanDuel is far off DraftKings +2200).",
    "status": "lost",
    "profit": -50,
-   "result": "Syracuse Orange ML: Notre Dame 52, Syracuse 17"
+   "result": "Syracuse Orange ML: Notre Dame 52, Syracuse 17",
+   "clv": "beat"
   },
   {
    "id": "2026-11-28-6",
@@ -5836,7 +5991,13 @@
      "odds": -135,
      "book": "DraftKings",
      "model_p": 0.5514,
-     "implied_p": 0.5745
+     "implied_p": 0.5745,
+     "close": {
+      "odds": -135,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": -135,
@@ -5849,7 +6010,8 @@
    "why": "Model 55% vs DraftKings -135 (57%); KingCap confidence Medium.",
    "status": "lost",
    "profit": -25,
-   "result": "Toronto Maple Leafs/Pittsburgh Penguins over 6.5: Maple Leafs 2, Penguins 3"
+   "result": "Toronto Maple Leafs/Pittsburgh Penguins over 6.5: Maple Leafs 2, Penguins 3",
+   "clv": "even"
   },
   {
    "id": "2026-11-28-k9",
@@ -5873,7 +6035,13 @@
      "odds": -102,
      "book": "FanDuel",
      "model_p": 0.4882,
-     "implied_p": 0.505
+     "implied_p": 0.505,
+     "close": {
+      "odds": -102,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": -102,
@@ -5886,7 +6054,8 @@
    "why": "Model 49% vs FanDuel -102 (50%); KingCap confidence Medium.",
    "status": "lost",
    "profit": -25,
-   "result": "Edmonton Oilers/Seattle Kraken over 6.5: Oilers 3, Kraken 2"
+   "result": "Edmonton Oilers/Seattle Kraken over 6.5: Oilers 3, Kraken 2",
+   "clv": "even"
   },
   {
    "id": "2026-11-28-k10",
@@ -5909,7 +6078,13 @@
      "odds": 130,
      "book": "FanDuel",
      "model_p": 0.4132,
-     "implied_p": 0.4348
+     "implied_p": 0.4348,
+     "close": {
+      "odds": 136,
+      "line": -1.5,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 130,
@@ -5922,7 +6097,8 @@
    "why": "Model 41% vs FanDuel +130 (43%); KingCap confidence Medium.",
    "status": "lost",
    "profit": -25,
-   "result": "New Jersey Devils -1.5: Jets 1, Devils 2"
+   "result": "New Jersey Devils -1.5: Jets 1, Devils 2",
+   "clv": "missed"
   },
   {
    "id": "2026-11-29-1",
@@ -5944,7 +6120,13 @@
      "model_p": 0.556,
      "implied_p": 0.537,
      "status": "lost",
-     "result": "Seahawks 17-20"
+     "result": "Seahawks 17-20",
+     "close": {
+      "odds": -117,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -116,
@@ -5957,7 +6139,8 @@
    "why": "Model 55.6% vs FanDuel -116 (53.7%): every source leans Seattle with Brock Purdy out, and the money is on Seattle while 76% of tickets back the 49ers.",
    "status": "lost",
    "profit": -25,
-   "result": "Seattle Seahawks: Seahawks 17-20"
+   "result": "Seattle Seahawks: Seahawks 17-20",
+   "clv": "beat"
   },
   {
    "id": "2026-11-29-2",
@@ -5979,7 +6162,13 @@
      "model_p": 0.387,
      "implied_p": 0.333,
      "status": "lost",
-     "result": "Colts 30-34"
+     "result": "Colts 30-34",
+     "close": {
+      "odds": 178,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 200,
@@ -5992,7 +6181,8 @@
    "why": "Lean: model 38.7% vs FanDuel +200 (33.3%) because ESPN and OddsShark both have Indianapolis winning, though the market and prediction markets side firmly with the Giants (Richardson starts for Indy).",
    "status": "lost",
    "profit": -25,
-   "result": "Indianapolis Colts: Colts 30-34"
+   "result": "Indianapolis Colts: Colts 30-34",
+   "clv": "beat"
   },
   {
    "id": "2026-11-29-3",
@@ -6014,7 +6204,13 @@
      "model_p": 0.743,
      "implied_p": 0.744,
      "status": "won",
-     "result": "Texans 26-23"
+     "result": "Texans 26-23",
+     "close": {
+      "odds": -301,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -6029,7 +6225,13 @@
      "model_p": 0.792,
      "implied_p": 0.802,
      "status": "won",
-     "result": "Trail Blazers 112-109"
+     "result": "Trail Blazers 112-109",
+     "close": {
+      "odds": -571,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -148,
@@ -6042,7 +6244,8 @@
    "why": "Both legs clear the 65% bar with near-zero edge loss; combined model 58.8% at FanDuel -148.",
    "status": "won",
    "profit": 16.89,
-   "result": "Houston Texans: Texans 26-23; Portland Trail Blazers: Trail Blazers 112-109"
+   "result": "Houston Texans: Texans 26-23; Portland Trail Blazers: Trail Blazers 112-109",
+   "clv": "beat"
   },
   {
    "id": "2026-11-29-4",
@@ -6064,7 +6267,13 @@
      "model_p": 0.666,
      "implied_p": 0.677,
      "status": "lost",
-     "result": "Knicks 108-132"
+     "result": "Knicks 108-132",
+     "close": {
+      "odds": -204,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -6079,7 +6288,13 @@
      "model_p": 0.792,
      "implied_p": 0.802,
      "status": "won",
-     "result": "Trail Blazers 112-109"
+     "result": "Trail Blazers 112-109",
+     "close": {
+      "odds": -571,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -119,
@@ -6092,7 +6307,8 @@
    "why": "Knicks are the third qualifying leg today (66.6%, edge -1.1%), paired with the strongest leg Portland; combined model 52.7% at FanDuel -119.",
    "status": "lost",
    "profit": -25,
-   "result": "New York Knicks: Knicks 108-132; Portland Trail Blazers: Trail Blazers 112-109"
+   "result": "New York Knicks: Knicks 108-132; Portland Trail Blazers: Trail Blazers 112-109",
+   "clv": "even"
   },
   {
    "id": "2026-11-29-5",
@@ -6259,7 +6475,13 @@
      "odds": 101,
      "book": "DraftKings",
      "model_p": 0.4693,
-     "implied_p": 0.4975
+     "implied_p": 0.4975,
+     "close": {
+      "odds": -101,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 101,
@@ -6272,7 +6494,8 @@
    "why": "Model 47% vs DraftKings +101 (50%); KingCap confidence Medium.",
    "status": "won",
    "profit": 25.25,
-   "result": "San Francisco 49ers: 49ers 20-17"
+   "result": "San Francisco 49ers: 49ers 20-17",
+   "clv": "beat"
   },
   {
    "id": "2026-11-30-1",
@@ -6294,7 +6517,13 @@
      "model_p": 0.4266,
      "implied_p": 0.4202,
      "status": "lost",
-     "result": "Hornets 115 Wizards 103"
+     "result": "Hornets 115 Wizards 103",
+     "close": {
+      "odds": 130,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 138,
@@ -6307,7 +6536,8 @@
    "why": "Lean: model 42.7% vs FanDuel +138 (42.0%), a thin edge helped by sharp money on Washington and ESPN at 47%.",
    "status": "lost",
    "profit": -25,
-   "result": "Washington Wizards: Hornets 115 Wizards 103"
+   "result": "Washington Wizards: Hornets 115 Wizards 103",
+   "clv": "beat"
   },
   {
    "id": "2026-11-30-2",
@@ -6329,7 +6559,13 @@
      "model_p": 0.5923,
      "implied_p": 0.5868,
      "status": "won",
-     "result": "Celtics 125 Mavericks 101"
+     "result": "Celtics 125 Mavericks 101",
+     "close": {
+      "odds": -135,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -142,
@@ -6342,7 +6578,8 @@
    "why": "Lean: model 59.2% vs DraftKings -142 (58.7%); ESPN and OddsShark both have Boston above 62% and DraftKings is the softer price.",
    "status": "won",
    "profit": 17.61,
-   "result": "Boston Celtics: Celtics 125 Mavericks 101"
+   "result": "Boston Celtics: Celtics 125 Mavericks 101",
+   "clv": "missed"
   },
   {
    "id": "2026-11-30-3",
@@ -6364,7 +6601,13 @@
      "model_p": 0.8542,
      "implied_p": 0.8701,
      "status": "lost",
-     "result": "Bucks 132 Spurs 125"
+     "result": "Bucks 132 Spurs 125",
+     "close": {
+      "odds": -351,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -6379,7 +6622,13 @@
      "model_p": 0.7422,
      "implied_p": 0.7701,
      "status": "won",
-     "result": "Thunder 109 Nets 101"
+     "result": "Thunder 109 Nets 101",
+     "close": {
+      "odds": -336,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -203,
@@ -6392,7 +6641,8 @@
    "why": "Lean: no side cleared the 65%/edge bar today, so this pairs the two highest-probability sides, Spurs 85% and Thunder 74% (model 63% vs FanDuel price 67%).",
    "status": "lost",
    "profit": -25,
-   "result": "San Antonio Spurs: Bucks 132 Spurs 125; Oklahoma City Thunder: Thunder 109 Nets 101"
+   "result": "San Antonio Spurs: Bucks 132 Spurs 125; Oklahoma City Thunder: Thunder 109 Nets 101",
+   "clv": "even"
   },
   {
    "id": "2026-11-30-4",
@@ -6414,7 +6664,13 @@
      "model_p": 0.8542,
      "implied_p": 0.8701,
      "status": "lost",
-     "result": "Bucks 132 Spurs 125"
+     "result": "Bucks 132 Spurs 125",
+     "close": {
+      "odds": -351,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -6429,7 +6685,13 @@
      "model_p": 0.7088,
      "implied_p": 0.7333,
      "status": "lost",
-     "result": "Blackhawks 3 Jets 2"
+     "result": "Blackhawks 3 Jets 2",
+     "close": {
+      "odds": -298,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -176,
@@ -6442,7 +6704,8 @@
    "why": "Lean: second parlay pairs the Spurs (85%) with the Jets (71% vs a Bedard-less Chicago); model 60.5% vs FanDuel price 64%.",
    "status": "lost",
    "profit": -25,
-   "result": "San Antonio Spurs: Bucks 132 Spurs 125; Winnipeg Jets: Blackhawks 3 Jets 2"
+   "result": "San Antonio Spurs: Bucks 132 Spurs 125; Winnipeg Jets: Blackhawks 3 Jets 2",
+   "clv": "even"
   },
   {
    "id": "2026-11-30-5",
@@ -6573,7 +6836,13 @@
      "odds": -190,
      "book": "FanDuel",
      "model_p": 0.6426,
-     "implied_p": 0.6552
+     "implied_p": 0.6552,
+     "close": {
+      "odds": -189,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -190,
@@ -6586,7 +6855,8 @@
    "why": "Model 64% vs FanDuel -190 (66%); KingCap confidence High.",
    "status": "lost",
    "profit": -25,
-   "result": "Tampa Bay Buccaneers: Panthers 38 Buccaneers 20"
+   "result": "Tampa Bay Buccaneers: Panthers 38 Buccaneers 20",
+   "clv": "missed"
   },
   {
    "id": "2026-11-30-k9",
@@ -6608,7 +6878,13 @@
      "odds": -134,
      "book": "FanDuel",
      "model_p": 0.5509,
-     "implied_p": 0.5726
+     "implied_p": 0.5726,
+     "close": {
+      "odds": -135,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -134,
@@ -6621,7 +6897,8 @@
    "why": "Model 55% vs FanDuel -134 (57%); KingCap confidence Medium.",
    "status": "won",
    "profit": 18.66,
-   "result": "Toronto Maple Leafs: Maple Leafs 3 Flyers 2"
+   "result": "Toronto Maple Leafs: Maple Leafs 3 Flyers 2",
+   "clv": "beat"
   },
   {
    "id": "2026-11-30-k10",
@@ -6645,7 +6922,13 @@
      "odds": -106,
      "book": "FanDuel",
      "model_p": 0.4913,
-     "implied_p": 0.5146
+     "implied_p": 0.5146,
+     "close": {
+      "odds": -112,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -106,
@@ -6658,7 +6941,8 @@
    "why": "Model 49% vs FanDuel -106 (51%); KingCap confidence Medium.",
    "status": "lost",
    "profit": -25,
-   "result": "Montreal Canadiens: Mammoth 1 Canadiens 0 (total 1)"
+   "result": "Montreal Canadiens: Mammoth 1 Canadiens 0 (total 1)",
+   "clv": "beat"
   },
   {
    "id": "2026-12-01-1",
@@ -6680,7 +6964,13 @@
      "model_p": 0.6149,
      "implied_p": 0.6078,
      "status": "lost",
-     "result": "Pacers 124, Cavaliers 107"
+     "result": "Pacers 124, Cavaliers 107",
+     "close": {
+      "odds": -122,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -155,
@@ -6693,7 +6983,8 @@
    "why": "Lean: model 61.5% vs DraftKings -155 (60.8%), the best of a thin board where no side cleared the 1.5-point edge bar.",
    "status": "lost",
    "profit": -25,
-   "result": "Pacers 124, Cavaliers 107"
+   "result": "Pacers 124, Cavaliers 107",
+   "clv": "missed"
   },
   {
    "id": "2026-12-01-2",
@@ -6715,7 +7006,13 @@
      "model_p": 0.3965,
      "implied_p": 0.3906,
      "status": "won",
-     "result": "Jazz 114, Warriors 110"
+     "result": "Jazz 114, Warriors 110",
+     "close": {
+      "odds": 160,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 156,
@@ -6728,7 +7025,8 @@
    "why": "Lean: model 39.7% vs FanDuel +156 (39.1%), with sharp money and ESPN backing the Jazz against a short-handed Warriors team.",
    "status": "won",
    "profit": 39.0,
-   "result": "Jazz 114, Warriors 110"
+   "result": "Jazz 114, Warriors 110",
+   "clv": "missed"
   },
   {
    "id": "2026-12-01-3",
@@ -6750,7 +7048,13 @@
      "model_p": 0.74,
      "implied_p": 0.7701,
      "status": "won",
-     "result": "Canucks 0, Capitals 3"
+     "result": "Canucks 0, Capitals 3",
+     "close": {
+      "odds": -360,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -6765,7 +7069,13 @@
      "model_p": 0.7251,
      "implied_p": 0.7619,
      "status": "lost",
-     "result": "Knicks 117, Bulls 123"
+     "result": "Knicks 117, Bulls 123",
+     "close": {
+      "odds": -324,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -142,
@@ -6778,7 +7088,8 @@
    "why": "Lean: no side reached the 65%/edge bar except Houston, so this pairs the two highest-probability sides on the board (combined 53.7%).",
    "status": "lost",
    "profit": -25,
-   "result": "Canucks 0, Capitals 3; Knicks 117, Bulls 123"
+   "result": "Canucks 0, Capitals 3; Knicks 117, Bulls 123",
+   "clv": "beat"
   },
   {
    "id": "2026-12-01-4",
@@ -6800,7 +7111,13 @@
      "model_p": 0.74,
      "implied_p": 0.7701,
      "status": "won",
-     "result": "Canucks 0, Capitals 3"
+     "result": "Canucks 0, Capitals 3",
+     "close": {
+      "odds": -360,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -6815,7 +7132,13 @@
      "model_p": 0.7013,
      "implied_p": 0.7468,
      "status": "won",
-     "result": "Sharks 2, Devils 5"
+     "result": "Sharks 2, Devils 5",
+     "close": {
+      "odds": -258,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -135,
@@ -6828,7 +7151,8 @@
    "why": "Lean: the next-best pair of heavy NHL favorites in different games, sharing only the Capitals leg with the first parlay.",
    "status": "won",
    "profit": 18.47,
-   "result": "Canucks 0, Capitals 3; Sharks 2, Devils 5"
+   "result": "Canucks 0, Capitals 3; Sharks 2, Devils 5",
+   "clv": "even"
   },
   {
    "id": "2026-12-01-5",
@@ -6995,7 +7319,13 @@
      "model_p": 0.3661,
      "implied_p": 0.3333,
      "status": "won",
-     "result": "76ers 119-103"
+     "result": "76ers 119-103",
+     "close": {
+      "odds": 235,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 200,
@@ -7008,7 +7338,8 @@
    "why": "Lean: model 36.6% vs FanDuel +200 (33.3%), the biggest edge on the board but driven mostly by ESPN's 59% while the market, prediction markets and OddsShark all side with Denver.",
    "status": "won",
    "profit": 50.0,
-   "result": "76ers 119-103"
+   "result": "76ers 119-103",
+   "clv": "missed"
   },
   {
    "id": "2026-12-02-2",
@@ -7030,7 +7361,13 @@
      "model_p": 0.3334,
      "implied_p": 0.3279,
      "status": "lost",
-     "result": "Pistons 97-89"
+     "result": "Pistons 97-89",
+     "close": {
+      "odds": 136,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 205,
@@ -7043,7 +7380,8 @@
    "why": "Lean: model 33.3% vs FanDuel +205 (32.8%), with sharp money and ESPN leaning toward Memphis as Detroit waits on Cade Cunningham.",
    "status": "lost",
    "profit": -25,
-   "result": "Pistons 97-89"
+   "result": "Pistons 97-89",
+   "clv": "beat"
   },
   {
    "id": "2026-12-02-3",
@@ -7065,7 +7403,13 @@
      "model_p": 0.8418,
      "implied_p": 0.8701,
      "status": "won",
-     "result": "Spurs 120-109"
+     "result": "Spurs 120-109",
+     "close": {
+      "odds": -1020,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -7080,7 +7424,13 @@
      "model_p": 0.836,
      "implied_p": 0.8571,
      "status": "won",
-     "result": "Celtics 105-99"
+     "result": "Celtics 105-99",
+     "close": {
+      "odds": -598,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -293,
@@ -7093,7 +7443,8 @@
    "why": "Lean: only the Knicks met the 65%/edge bar, so this pairs the two highest-probability sides on the board (84% and 84%) at FanDuel.",
    "status": "won",
    "profit": 8.52,
-   "result": "Spurs 120-109; Celtics 105-99"
+   "result": "Spurs 120-109; Celtics 105-99",
+   "clv": "even"
   },
   {
    "id": "2026-12-02-4",
@@ -7115,7 +7466,13 @@
      "model_p": 0.8137,
      "implied_p": 0.8485,
      "status": "lost",
-     "result": "Nets 119-111"
+     "result": "Nets 119-111",
+     "close": {
+      "odds": -570,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -7130,7 +7487,13 @@
      "model_p": 0.7806,
      "implied_p": 0.8,
      "status": "won",
-     "result": "Suns 116-101"
+     "result": "Suns 116-101",
+     "close": {
+      "odds": -347,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -211,
@@ -7143,7 +7506,8 @@
    "why": "Lean: the next two strongest sides in different games (81% and 78%), kept separate from the first parlay.",
    "status": "lost",
    "profit": -25,
-   "result": "Nets 119-111; Suns 116-101"
+   "result": "Nets 119-111; Suns 116-101",
+   "clv": "even"
   },
   {
    "id": "2026-12-02-5",
@@ -7278,7 +7642,13 @@
      "odds": 110,
      "book": "DraftKings",
      "model_p": 0.4668,
-     "implied_p": 0.4762
+     "implied_p": 0.4762,
+     "close": {
+      "odds": 114,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 110,
@@ -7291,7 +7661,8 @@
    "why": "Model 47% vs DraftKings +110 (48%); KingCap confidence Medium.",
    "status": "won",
    "profit": 27.5,
-   "result": "Mammoth 6-5 (11 goals)"
+   "result": "Mammoth 6-5 (11 goals)",
+   "clv": "missed"
   },
   {
    "id": "2026-12-02-k9",
@@ -7313,7 +7684,13 @@
      "odds": 106,
      "book": "FanDuel",
      "model_p": 0.4644,
-     "implied_p": 0.4854
+     "implied_p": 0.4854,
+     "close": {
+      "odds": 100,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 106,
@@ -7326,7 +7703,8 @@
    "why": "Model 46% vs FanDuel +106 (49%); KingCap confidence Medium.",
    "status": "lost",
    "profit": -25,
-   "result": "Mammoth 6-5"
+   "result": "Mammoth 6-5",
+   "clv": "beat"
   },
   {
    "id": "2026-12-03-1",
@@ -7348,7 +7726,13 @@
      "model_p": 0.4099,
      "implied_p": 0.4065,
      "status": "lost",
-     "result": "Rangers 10-3 Sharks"
+     "result": "Rangers 10-3 Sharks",
+     "close": {
+      "odds": 140,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 146,
@@ -7361,7 +7745,8 @@
    "why": "Lean: no side cleared the 1.5-point edge bar today; model 41.0% vs FanDuel +146 (40.7%) is the best remaining edge, with sharp money on San Jose (24% of money vs 12% of bets).",
    "status": "lost",
    "profit": -25,
-   "result": "Rangers 10-3 Sharks"
+   "result": "Rangers 10-3 Sharks",
+   "clv": "beat"
   },
   {
    "id": "2026-12-03-2",
@@ -7383,7 +7768,13 @@
      "model_p": 0.4362,
      "implied_p": 0.4348,
      "status": "lost",
-     "result": "Panthers 2-1 Maple Leafs"
+     "result": "Panthers 2-1 Maple Leafs",
+     "close": {
+      "odds": 130,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 130,
@@ -7396,7 +7787,8 @@
    "why": "Lean: no side cleared the 1.5-point edge bar today; model 43.6% vs FanDuel +130 (43.5%) is the best remaining edge, with ScoresAndOdds shows 98% of money on Toronto vs 12% of bets.",
    "status": "lost",
    "profit": -25,
-   "result": "Panthers 2-1 Maple Leafs"
+   "result": "Panthers 2-1 Maple Leafs",
+   "clv": "even"
   },
   {
    "id": "2026-12-03-3",
@@ -7418,7 +7810,13 @@
      "model_p": 0.7738,
      "implied_p": 0.8113,
      "status": "won",
-     "result": "Trail Blazers 118-109 Jazz"
+     "result": "Trail Blazers 118-109 Jazz",
+     "close": {
+      "odds": -423,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -7433,7 +7831,13 @@
      "model_p": 0.77,
      "implied_p": 0.8214,
      "status": "won",
-     "result": "Heat 125-121 Wizards"
+     "result": "Heat 125-121 Wizards",
+     "close": {
+      "odds": -423,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -200,
@@ -7446,7 +7850,8 @@
    "why": "Lean: no side met the 65% and -1.5-point edge parlay bar, so this pairs the model's most likely winners (Trail Blazers and Heat), 60% combined.",
    "status": "won",
    "profit": 12.51,
-   "result": "Trail Blazers 118-109 Jazz; Heat 125-121 Wizards"
+   "result": "Trail Blazers 118-109 Jazz; Heat 125-121 Wizards",
+   "clv": "missed"
   },
   {
    "id": "2026-12-03-4",
@@ -7468,7 +7873,13 @@
      "model_p": 0.7738,
      "implied_p": 0.8113,
      "status": "won",
-     "result": "Trail Blazers 118-109 Jazz"
+     "result": "Trail Blazers 118-109 Jazz",
+     "close": {
+      "odds": -423,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -7483,7 +7894,13 @@
      "model_p": 0.7183,
      "implied_p": 0.7403,
      "status": "lost",
-     "result": "Blue Jackets 3-2 Hurricanes"
+     "result": "Blue Jackets 3-2 Hurricanes",
+     "close": {
+      "odds": -285,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": -150,
@@ -7496,7 +7913,8 @@
    "why": "Lean: no side met the 65% and -1.5-point edge parlay bar, so this pairs the model's most likely winners (Trail Blazers and Hurricanes), 56% combined.",
    "status": "lost",
    "profit": -25,
-   "result": "Trail Blazers 118-109 Jazz; Blue Jackets 3-2 Hurricanes"
+   "result": "Trail Blazers 118-109 Jazz; Blue Jackets 3-2 Hurricanes",
+   "clv": "missed"
   },
   {
    "id": "2026-12-03-5",
@@ -7703,7 +8121,13 @@
      "odds": -106,
      "book": "FanDuel",
      "model_p": 0.4913,
-     "implied_p": 0.5146
+     "implied_p": 0.5146,
+     "close": {
+      "odds": -108,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -106,
@@ -7716,7 +8140,8 @@
    "why": "Model 49% vs FanDuel -106 (51%); KingCap confidence Medium.",
    "status": "won",
    "profit": 23.58,
-   "result": "Golden Knights 6-1 Mammoth (total 7)"
+   "result": "Golden Knights 6-1 Mammoth (total 7)",
+   "clv": "beat"
   },
   {
    "id": "2026-12-04-1",
@@ -7737,8 +8162,14 @@
      "book": "DraftKings",
      "model_p": 0.4148,
      "implied_p": 0.4082,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Sharks 3-2",
+     "close": {
+      "odds": 124,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 145,
@@ -7749,9 +8180,10 @@
    "edge": 0.0066,
    "sources": "Market 39% (FD +140/DK +145), Kalshi/Polymarket 40%, OddsShark 2.98-3.60, BettingPros 39%; sharp money on San Jose (23% of money vs 10% of bets)",
    "why": "Lean: no side cleared the 1.5-point edge bar today; the model has San Jose at 41.5% vs DraftKings +145 (40.8%), helped by sharp money on the Sharks.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 36.25,
+   "result": "Sharks 3-2",
+   "clv": "beat"
   },
   {
    "id": "2026-12-04-2",
@@ -7772,8 +8204,14 @@
      "book": "DraftKings",
      "model_p": 0.6316,
      "implied_p": 0.6296,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Georgia Southern 41-17",
+     "close": {
+      "odds": -170,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": -170,
@@ -7784,9 +8222,10 @@
    "edge": 0.002,
    "sources": "Market 60% (FD -172/DK -170), Kalshi/Polymarket 62%, ESPN 65%, OddsShark 27.6-24.1; sharp money on Georgia Southern (95% of money vs 85% of bets)",
    "why": "Lean: model 63.2% vs DraftKings -170 (63.0%), with ESPN at 65% and sharp money backing the Eagles.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 14.71,
+   "result": "Georgia Southern 41-17",
+   "clv": "even"
   },
   {
    "id": "2026-12-04-3",
@@ -7807,8 +8246,14 @@
      "book": "FanDuel",
      "model_p": 0.8696,
      "implied_p": 0.8889,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Boise State 28-17",
+     "close": {
+      "odds": -850,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NCAAF",
@@ -7822,8 +8267,14 @@
      "book": "FanDuel",
      "model_p": 0.7929,
      "implied_p": 0.8333,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Jacksonville State 20-17",
+     "close": {
+      "odds": -535,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -286,
@@ -7834,9 +8285,10 @@
    "edge": -0.0512,
    "sources": "Boise State 87%; Liberty 79% (model; market, Kalshi/Polymarket, ESPN and OddsShark all agree)",
    "why": "Lean: no side met the 65% and -1.5-point edge parlay bar, so this pairs the model's most likely winners (Boise State and Liberty), 69% combined.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25.0,
+   "result": "Boise State 28-17; Jacksonville State 20-17",
+   "clv": "beat"
   },
   {
    "id": "2026-12-04-4",
@@ -7857,8 +8309,14 @@
      "book": "FanDuel",
      "model_p": 0.8696,
      "implied_p": 0.8889,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Boise State 28-17",
+     "close": {
+      "odds": -850,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NCAAF",
@@ -7872,8 +8330,14 @@
      "book": "FanDuel",
      "model_p": 0.7452,
      "implied_p": 0.7938,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "New Mexico 30-27",
+     "close": {
+      "odds": -355,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -240,
@@ -7884,9 +8348,10 @@
    "edge": -0.0576,
    "sources": "Boise State 87%; New Mexico 75% (model; market, Kalshi/Polymarket, ESPN and OddsShark all agree)",
    "why": "Lean: no side met the 65% and -1.5-point edge parlay bar, so this pairs the model's most likely winners (Boise State and New Mexico), 65% combined.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 10.43,
+   "result": "Boise State 28-17; New Mexico 30-27",
+   "clv": "even"
   },
   {
    "id": "2026-12-04-5",
@@ -7908,8 +8373,8 @@
      "book": "FanDuel",
      "model_p": 0.3388,
      "implied_p": 0.2941,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals (Blues 3-0)"
     }
    ],
    "odds": 240,
@@ -7920,9 +8385,9 @@
    "edge": 0.0447,
    "sources": "1.66 shots/G, 15 G in 29 GP, PP1 center with Bedard out (RotoWire); model 34% vs FanDuel +240 (29%)",
    "why": "Model 33.9% vs FanDuel +240 (29.4%), a 4.5-point edge for Chicago's top power-play forward.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25.0,
+   "result": "0 goals (Blues 3-0)"
   },
   {
    "id": "2026-12-04-6",
@@ -7945,8 +8410,8 @@
      "book": "FanDuel",
      "model_p": 0.1993,
      "implied_p": 0.1724,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "1 goal (Sabres 6-4)"
     }
    ],
    "odds": 480,
@@ -7957,9 +8422,9 @@
    "edge": 0.0269,
    "sources": "1.72 shots/G, 7 G in 29 GP, second power-play unit (RotoWire); model 19.9% vs FanDuel +480 (17.2%); DraftKings +425",
    "why": "Highest expected return of the day's long shots (1.16 per dollar), ahead of the Sharks + Georgia Southern + North Dakota State parlay (1.05) and San Diego State +575 (0.88).",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 240.0,
+   "result": "1 goal (Sabres 6-4)"
   },
   {
    "id": "2026-12-04-k7",
@@ -7972,8 +8437,8 @@
      "sp": "NHL",
      "game": "Buffalo Sabres @ Vancouver Canucks",
      "start": "2026-12-05T02:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Sabres 6-4, 10 total",
      "kind": "total",
      "sel": "Buffalo Sabres/Vancouver Canucks over 6.5",
      "ou": "over",
@@ -7983,7 +8448,13 @@
      "odds": -120,
      "book": "FanDuel",
      "model_p": 0.5227,
-     "implied_p": 0.5455
+     "implied_p": 0.5455,
+     "close": {
+      "odds": -122,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -120,
@@ -7994,9 +8465,10 @@
    "edge": -0.0228,
    "sources": "Total no-vig 52% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 52% vs FanDuel -120 (55%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 20.83,
+   "result": "Sabres 6-4, 10 total",
+   "clv": "beat"
   },
   {
    "id": "2026-12-04-k8",
@@ -8009,8 +8481,8 @@
      "sp": "NHL",
      "game": "Seattle Kraken @ Anaheim Ducks",
      "start": "2026-12-05T03:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Ducks 7-4, 11 total",
      "kind": "total",
      "sel": "Seattle Kraken/Anaheim Ducks over 6.5",
      "ou": "over",
@@ -8020,7 +8492,13 @@
      "odds": -128,
      "book": "FanDuel",
      "model_p": 0.5383,
-     "implied_p": 0.5614
+     "implied_p": 0.5614,
+     "close": {
+      "odds": -130,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -128,
@@ -8031,9 +8509,10 @@
    "edge": -0.0231,
    "sources": "Total no-vig 54% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 54% vs FanDuel -128 (56%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 19.53,
+   "result": "Ducks 7-4, 11 total",
+   "clv": "beat"
   }
  ],
  "public": [
@@ -10192,9 +10671,9 @@
    "pct_bets": 90,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25.0,
+   "result": "Sharks 3-2"
   },
   {
    "id": "2026-12-04-p2",
@@ -10209,9 +10688,9 @@
    "pct_bets": 85,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 14.53,
+   "result": "Georgia Southern 41-17"
   },
   {
    "id": "2026-12-04-p3",
@@ -10226,9 +10705,9 @@
    "pct_bets": 97,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 3.12,
+   "result": "Boise State 28-17"
   },
   {
    "id": "2026-12-04-p4",
@@ -10243,9 +10722,9 @@
    "pct_bets": 95,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25.0,
+   "result": "Jacksonville State 20-17"
   },
   {
    "id": "2026-12-04-p5",
@@ -10260,9 +10739,9 @@
    "pct_bets": 92,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 6.49,
+   "result": "New Mexico 30-27"
   }
  ],
  "days": [
@@ -10281,6 +10760,12 @@
     "profit": 0
    },
    "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
     "w": 0,
     "l": 0,
     "p": 0,
@@ -10309,6 +10794,12 @@
     "p": 0,
     "profit": 0
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1175.18,
    "public_bankroll": 979.13
   },
@@ -10327,6 +10818,12 @@
     "profit": -24.84
    },
    "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
     "w": 0,
     "l": 0,
     "p": 0,
@@ -10355,6 +10852,12 @@
     "p": 0,
     "profit": 0
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1211.56,
    "public_bankroll": 975.09
   },
@@ -10373,6 +10876,12 @@
     "profit": 0.66
    },
    "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
     "w": 0,
     "l": 0,
     "p": 0,
@@ -10401,6 +10910,12 @@
     "p": 0,
     "profit": 0
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1251.77,
    "public_bankroll": 964.87
   },
@@ -10419,6 +10934,12 @@
     "profit": -8.42
    },
    "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
     "w": 0,
     "l": 0,
     "p": 0,
@@ -10447,6 +10968,12 @@
     "p": 0,
     "profit": 0
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1304.54,
    "public_bankroll": 976.83
   },
@@ -10465,6 +10992,12 @@
     "profit": -2.81
    },
    "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
     "w": 0,
     "l": 0,
     "p": 0,
@@ -10493,6 +11026,12 @@
     "p": 0,
     "profit": 0
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1296.55,
    "public_bankroll": 1033.29
   },
@@ -10511,6 +11050,12 @@
     "profit": -35.34
    },
    "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
     "w": 0,
     "l": 0,
     "p": 0,
@@ -10539,6 +11084,12 @@
     "p": 0,
     "profit": 0
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1204.54,
    "public_bankroll": 958.9
   },
@@ -10557,6 +11108,12 @@
     "profit": -26.19
    },
    "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
     "w": 0,
     "l": 0,
     "p": 0,
@@ -10585,6 +11142,12 @@
     "p": 0,
     "profit": 0
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1988.07,
    "public_bankroll": 890.73
   },
@@ -10603,6 +11166,12 @@
     "profit": -18.17
    },
    "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
     "w": 0,
     "l": 0,
     "p": 0,
@@ -10631,6 +11200,12 @@
     "p": 0,
     "profit": -0.5
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 2043.12,
    "public_bankroll": 914.57
   },
@@ -10653,6 +11228,12 @@
     "l": 1,
     "p": 0,
     "profit": -25
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
    },
    "bankroll": 2173.74,
    "public_bankroll": 888.25
@@ -10677,6 +11258,12 @@
     "p": 0,
     "profit": 47.23
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 2272.12,
    "public_bankroll": 912.22
   },
@@ -10700,6 +11287,12 @@
     "p": 0,
     "profit": -25
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 2072.12,
    "public_bankroll": 881.72
   },
@@ -10718,6 +11311,12 @@
     "profit": -31.7
    },
    "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
     "w": 0,
     "l": 0,
     "p": 0,
@@ -10746,6 +11345,12 @@
     "p": 0,
     "profit": -75
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1808.7,
    "public_bankroll": 846.05
   },
@@ -10768,6 +11373,12 @@
     "l": 0,
     "p": 0,
     "profit": 25.25
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
    },
    "bankroll": 1778.34,
    "public_bankroll": 870.55
@@ -10792,6 +11403,12 @@
     "p": 0,
     "profit": -31.34
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1589.61,
    "public_bankroll": 819.04
   },
@@ -10810,6 +11427,12 @@
     "profit": -59.07
    },
    "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
     "w": 0,
     "l": 0,
     "p": 0,
@@ -10838,6 +11461,12 @@
     "p": 0,
     "profit": 27.01
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1517.61,
    "public_bankroll": 809.12
   },
@@ -10861,8 +11490,56 @@
     "p": 0,
     "profit": -1.42
    },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
    "bankroll": 1328.7,
    "public_bankroll": 825.43
+  },
+  {
+   "date": "2026-12-04",
+   "bot": {
+    "w": 4,
+    "l": 2,
+    "p": 0,
+    "profit": 251.39
+   },
+   "public": {
+    "w": 3,
+    "l": 2,
+    "p": 0,
+    "profit": -25.86
+   },
+   "kingcap": {
+    "w": 2,
+    "l": 0,
+    "p": 0,
+    "profit": 40.36
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 1620.45,
+   "public_bankroll": 799.57
   }
- ]
+ ],
+ "graded_at": "2026-12-05T15:08:22Z",
+ "smart_record": {
+  "w": 0,
+  "l": 0,
+  "p": 0
+ },
+ "smart_profit": 0,
+ "waiting": {
+  "until": "2026-12-05T16:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-05T15:08:54Z"
+ }
 }

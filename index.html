@@ -327,6 +327,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .bot-days th:first-child,.bot-days td:first-child{text-align:left}
 .bot-days th{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-top:0}
 .bot-empty{font-size:14px;color:var(--muted);margin-top:10px}
+.bot-wait{font-size:13px;margin-top:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--gold) 16%,var(--surface));color:var(--ink)}
 .bot-days td{white-space:nowrap} .bot-days td:first-child{white-space:normal} .bot-days td.mut{color:var(--muted)} .bot-days tr.tot td{font-weight:700}
 .bot-chart{position:relative;margin-top:4px}
 .bot-chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
@@ -434,7 +435,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-04h";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-05a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1884,7 +1885,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     }
     if (bs.st !== "pending") {
       const pr = betProfit(b, bs);
-      row.append(el("div","bb-res " + tone(pr), signed(pr) + (bs.prov ? " · from ESPN, bankroll updates at 11 AM" : b.result ? " · " + b.result : "")));
+      row.append(el("div","bb-res " + tone(pr), signed(pr) + (bs.prov ? " · from ESPN, bankroll updates next morning" : b.result ? " · " + b.result : "")));
     } else if (bs.live) row.append(el("div","bb-odds","Live now"));
     if (b.why) row.append(el("div","bb-why", String(b.why)));
     return row;
@@ -1894,7 +1895,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const h = el("div","bot-h"); h.append(el("b",null,"Rox Locks Computer"), el("small",null,"paper bets · $1,000 start"));
     box.append(h);
     if (!d || !Array.isArray(d.bets)) {
-      box.append(el("p","bot-empty","The computer makes its own picks from odds, prediction markets, models and public betting data, every day at 11 AM ET. Its first bets will show up here."));
+      box.append(el("p","bot-empty","The computer makes its own picks from odds, prediction markets, models and public betting data, after KingCap and the other cappers post their picks (by 11 AM ET Saturday, 12:30 PM Sunday, 6 PM weekdays). Its first bets will show up here."));
       return box;
     }
     const start = Number(d.start) || 1000, bank = Number(d.bankroll) || start, pub = Number(d.public_bankroll) || start;
@@ -1919,6 +1920,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     box.append(el("div","bot-lead " + tone(diff), Math.abs(diff) < 0.005 ? "Even with the public so far" : (diff > 0 ? "Computer leads the public by " : "Public leads the computer by ") + money(Math.abs(diff))));
     const up = d.updated ? new Date(d.updated) : null;
     box.append(el("div","bot-meta", [d.at_risk ? money(d.at_risk) + " at risk" : "", up && !isNaN(up) ? "updated " + fmtDay(up) + ", " + fmtTime(up) + " ET" : ""].filter(Boolean).join(" · ")));
+    // Dec 5: the computer waits for KingCap's (and the cappers') picks before betting, up to a deadline (bot.json waiting)
+    const wt = d.waiting && d.waiting.until ? new Date(d.waiting.until) : null;
+    if (wt && !isNaN(wt) && fmtDay(wt) === fmtDay(new Date())) {
+      const cap = Number(d.waiting.cappers) || 0;
+      box.append(el("div","bot-wait", Date.now() > wt.getTime()
+        ? "Building today's bets now (the " + fmtTime(wt) + " ET deadline passed)"
+        : "Waiting for KingCap's picks: today's bets come as soon as he posts, by " + fmtTime(wt) + " ET" + (cap ? " · " + cap + " capper bet" + (cap === 1 ? "" : "s") + " in so far" : "")));
+    }
     // on phones the bets and history fold away under a button (remembered per device); always open on wider screens
     const more = el("div","bot-more"), tog = el("button","bot-tog");
     tog.type = "button";
@@ -1942,7 +1951,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       l.append(el("span",null,"Going for it"), statusChip(ss.st));
       g.append(l, el("div","gfi-c", String(shot.call || shot.title || "").replace(/^\s*going for it\s*[:\-–]\s*/i, "")));
       g.append(el("div","bb-odds", [am(shot.odds), money(shot.stake) + " to win " + money(shot.to_win), shot.model_p ? "model " + pc(shot.model_p) : ""].filter(Boolean).join(" · ")));
-      if (ss.st !== "pending") { const sp = betProfit(shot, ss); g.append(el("div","bb-res " + tone(sp), signed(sp) + (ss.prov ? " · from ESPN, bankroll updates at 11 AM" : shot.result ? " · " + shot.result : ""))); }
+      if (ss.st !== "pending") { const sp = betProfit(shot, ss); g.append(el("div","bb-res " + tone(sp), signed(sp) + (ss.prov ? " · from ESPN, bankroll updates next morning" : shot.result ? " · " + shot.result : ""))); }
       if (full && shot.why) g.append(el("div","bb-why", String(shot.why)));
       more.append(g);
     }

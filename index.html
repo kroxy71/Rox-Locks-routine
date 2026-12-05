@@ -434,7 +434,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-04g";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-04h";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -484,8 +484,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   function cnt(kind, tab, secs){
     if (!cntOn) return;
     const body = JSON.stringify({ d: devId, u: lsGet("rl-who"), k: kind, t: tab, s: secs || 0, w: siteKind });
-    try { if (navigator.sendBeacon && navigator.sendBeacon(COUNTER_URL + "/hit", body)) return; } catch (e) {}
-    try { fetch(COUNTER_URL + "/hit", { method: "POST", body, keepalive: true, mode: "no-cors" }); } catch (e) {}
+    // a plain fetch, not sendBeacon: ad blockers block beacons (Dec 4: sendBeacon showed ERR_BLOCKED_BY_CLIENT, fetch got 200)
+    try { fetch(COUNTER_URL + "/hit", { method: "POST", body, keepalive: true, mode: "no-cors" }).catch(() => {}); } catch (e) {}
   }
   // time on a tab only counts while the page is on screen
   const tabClock = { tab: null, ms: 0, since: 0 };

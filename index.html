@@ -434,7 +434,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-04f";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-04g";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -465,7 +465,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   // ---- visit counter (Keith's Cloudflare Worker): tab views and time per tab, per device ----
   // personal links: ?u=Jenn tags this device as Jenn (remembered; the tag is removed from the address bar)
   // ?nocount turns counting off on this device for good, ?count turns it back on
-  const COUNTER_URL = "";   // the Worker address, e.g. https://roxlocks-counter.<name>.workers.dev ; empty = counting off
+  const COUNTER_URL = "https://roxlocks-counter.5s5rb76f8c.workers.dev";   // the Worker address, e.g. https://roxlocks-counter.<name>.workers.dev ; empty = counting off
   const qs = new URLSearchParams(location.search);
   const lsGet = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
   const lsSet = (k, v) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} };

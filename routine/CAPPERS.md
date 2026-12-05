@@ -58,10 +58,15 @@ skips duplicates. Bet fields: `capper, post, date, title, odds ("+499" or null),
 
 ## Publish
 
-From `C:\Users\Keith\Documents\roxlocks-site`: check `git status` is clean apart from `data/cappers.json`, then
-`git add data/cappers.json && git commit -m "Cappers: <date> bets (<n>)"` (end the message with the
-Co-Authored-By line), `git pull --rebase origin main`, `git push origin main`, `git push uat main` (if UAT refuses,
-skip it and say so). Keith approved data-only capper updates going straight to live (Dec 4 2026); page code changes
-still go to UAT first.
+Local `main` often carries page commits Keith has not released yet, so never push local `main` to origin from
+this job. Work in a throwaway copy of origin instead (Dec 5 2026):
+1. In `C:\Users\Keith\Documents\roxlocks-site`: `git fetch -q origin`, then `git worktree add --detach ../rl-cap origin/main`.
+2. Run `python routine/capadd.py <file>` from `C:\Users\Keith\Documents\rl-cap` (not from the main checkout).
+3. There: `git add data/cappers.json && git commit -m "Cappers: <date> bets (<n>)"` (end the message with the
+   Co-Authored-By line), `git push origin HEAD:main` (if rejected: `git pull --rebase origin main`, push again).
+4. Back in the main checkout: `git worktree remove ../rl-cap`, then `git pull --rebase origin main`.
+Skip UAT. Keith approved data-only capper updates going straight to live (Dec 4 2026); page code changes
+still go to UAT first. Do this by 10:45 AM and 5:45 PM ET when you can: the Rox Locks Computer reads the
+capper bets (routine/experts.py) before its Saturday 11 AM / weekday 6 PM deadlines.
 
 Finish with one line: `Cappers <date>: added N (bae a, cody b, dan c, ps d); skipped: <what and why>`.

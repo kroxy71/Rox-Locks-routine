@@ -99,6 +99,11 @@ def main():
         emails.append(entry)
         emails.sort(key=lambda e: e['sent'])
         save('emails.json', emails[-120:])
+        # data/latest.json: tiny change marker for the page's cheap refresh check and the push-alert worker (Dec 5)
+        latest = {'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'count': len(emails[-120:])}
+        for e in emails[-120:]:
+            latest[e.get('kind', 'other')] = {'id': e['id'], 'subject': e.get('subject', ''), 'sent': e['sent']}
+        save('latest.json', latest)
         print('email added:', mid, w['kind'])
 
     # 2. slips and history from picks.json

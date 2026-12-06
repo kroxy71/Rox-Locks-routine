@@ -1,7 +1,2 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-ncaaf,401858318,2026-12-05T17:00Z,Miami Hurricanes,Wake Forest Demon Deacons,MIA -3,58.5,-155,+130
-ncaaf,401869536,2026-12-05T17:00Z,Buffalo Bulls,Toledo Rockets,TOL -7.5,49.5,+245,-305
-ncaaf,401869545,2026-12-05T21:00Z,Georgia Bulldogs,Texas Longhorns,UGA -8.5,43.5,-345,+275
-ncaaf,401869534,2026-12-06T01:00Z,Indiana Hoosiers,UCLA Bruins,IU -14,38.5,-650,+470
-ncaaf,401869532,2026-12-06T01:00Z,UTSA Roadrunners,North Texas Mean Green,UTSA -4.5,57.5,-205,+170
-ncaaf,401862844,2026-12-12T20:00Z,Army Black Knights,Navy Midshipmen,ARMY -1.5,40.5,-115,-105
+ncaaf,401862844,2026-12-12T20:00Z,Army Black Knights,Navy Midshipmen,ARMY -1.5,38.5,-115,-105

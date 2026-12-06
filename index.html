@@ -81,6 +81,15 @@ body[data-tab="bot"] main .wrap,body[data-tab="cappers"] main .wrap{grid-templat
 body[data-tab="cappers"] #bot,body[data-tab="cappers"] #side{display:none}
 body[data-tab="props"] main .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:860px}
 body[data-tab="props"] #bot,body[data-tab="props"] #side{display:none}
+body[data-tab="games"] main .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:860px}
+body[data-tab="games"] #bot,body[data-tab="games"] #side{display:none}
+.gm{margin:0 0 16px}.gm-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.gm-head h3{margin:0}
+.gm-list{display:grid;gap:8px;margin-top:8px}
+.gm-row{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:8px;padding:8px 10px;background:var(--surface);min-width:0}
+.gm-row.g-in{border-left-color:var(--gold)}.gm-row.g-over{border-left-color:var(--good)}.gm-row.g-under{border-left-color:var(--bad)}
+.gm-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.gm-top b{font-size:15px}.gm-top span{font-size:13px;color:var(--muted)}
+.gm-tot{font-size:14px;margin-top:3px}.gm-oc{font-size:13px;font-weight:700;margin-top:3px}.gm-who{font-size:13px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.gm-note{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);margin:0 0 14px}.gm-note b{display:block;font-size:16px}
 .pp-h{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 4px}
 .pp-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .pp-sel{font:inherit;font-size:16px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
@@ -452,6 +461,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     <div class="fresh" id="fresh" aria-live="polite"></div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-picks" data-tab="picks" aria-selected="true">Picks</button>
+      <button class="tab" role="tab" id="tab-games" data-tab="games" aria-selected="false">Games</button>
       <button class="tab" role="tab" id="tab-results" data-tab="results" aria-selected="false">Results</button>
       <button class="tab" role="tab" id="tab-bot" data-tab="bot" aria-selected="false">Accuracy Tracker</button>
       <button class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false">SharpSheet</button>
@@ -480,12 +490,13 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     picks:  { name: "Picks", empty: "No picks yet." },
     results:{ name: "Results", empty: "No results updates yet." },
     props:  { name: "Props", empty: "" },
+    games:  { name: "Games", empty: "" },
     slip:   { name: "Bet Slip", empty: "" },
     bot:    { name: "Accuracy Tracker", empty: "" },
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-06d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-06e";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -644,7 +655,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     st.lastBy = lastBy;
     Object.keys(by).forEach(t => {
       st.lists[t] = group(by[t], t);
-      if (!st.sel[t] || !st.lists[t].some(x => x.key === st.sel[t])) st.sel[t] = st.lists[t][0] && st.lists[t][0].key;
+      if (!st.sel[t] || !st.lists[t].some(x => x.key === st.sel[t]) || (t === "picks" && !st.selPicked)) st.sel[t] = st.lists[t][0] && st.lists[t][0].key;
     });
     st.loaded = true; st.err = null;
     if (newest) { st.checked = newest; stamp(); } else $("checked").textContent = "Waiting for the first picks";
@@ -737,6 +748,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (st.err) { view.append(stateBox(st.err)); return; }
     if (!st.loaded) { view.append(el("div","skel"), el("div","skel")); return; }
     if (t === "props") { renderProps(view); return; }
+    if (t === "games") { renderGames(view); return; }
     if (t === "slip") { renderBetSlip(view); return; }
     if (t === "cappers") { renderCappers(view); return; }
     if (t === "results") { renderResults(view); return; }
@@ -747,7 +759,15 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     }
     const list = st.lists[t] || [];
     if (!list.length) { view.append(stateBox({ h: TABS[t].empty, p: "New ones show up here on their own after each KingCap stream." })); return; }
-    dayPicker(list, st.sel[t], k => { st.sel[t] = k; render(); }, d => fmtDay(d.date));
+    // Dec 6: on a day KingCap hasn't sent picks (yet), Picks opens on "Today": a note, today's NFL/NHL games with the over chance, who's on what
+    if (t === "picks") {
+      const today = todayET(), hasToday = list.some(x => dayOf(x) === today);
+      if (!hasToday) {
+        if (!st.selPicked) st.sel.picks = "today";
+        dayPicker([{ key: "today", date: new Date(today + "T12:00:00") }].concat(list), st.sel.picks, k => { st.sel.picks = k; st.selPicked = true; render(); }, d => d.key === "today" ? "Today" : fmtDay(d.date));
+        if (st.sel.picks === "today") { renderToday(view, today); return; }
+      } else dayPicker(list, st.sel[t], k => { st.sel[t] = k; st.selPicked = true; render(); }, d => fmtDay(d.date));
+    } else dayPicker(list, st.sel[t], k => { st.sel[t] = k; render(); }, d => fmtDay(d.date));
     const g = list.find(x => x.key === st.sel[t]) || list[0];
     const head = el("div","slip-head");
     head.append(el("h2", null, cleanSubject(g.items[0].subject).replace(/\s*\(Update\)\s*$/i, "")));
@@ -2788,7 +2808,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (new Set(backers.map(b => b.who.replace(/ \(.*\)$/, ""))).size < 2) return null;   // needs at least two different sources
     const sports = Array.from(new Set(backers.filter(b => b.kind !== "player" && LEAGUES[b.sp]).map(b => b.sp)));
     const games = {};
-    await Promise.all(sports.map(async sp => { try { games[sp] = await getGames(sp, day); } catch (e) { games[sp] = []; } }));
+    await Promise.all(sports.map(async sp => { try { games[sp] = await getGames(sp, day); if (OVCK[sp]) await Promise.all(games[sp].map(gameTotal)); } catch (e) { games[sp] = []; } }));
     const byGame = new Map(), players = new Map();
     backers.forEach(b => {
       if (b.kind === "player") { const k = fold(b.player); const p = players.get(k) || { name: b.player, sp: b.sp, who: [] }; if (!p.who.includes(b.who)) p.who.push(b.who); players.set(k, p); return; }
@@ -2835,8 +2855,9 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     }
     if (data.pl.length) box.append(el("p", "wo-players", "Players more than one source picked: " + data.pl.map(p => p.name + " (" + p.who.join(", ") + ")").join("; ")));
   }
-  function whosOn(g){
-    const day = dayOf(g), box = el("section", "wo"); box.setAttribute("aria-label", "Who's on each game");
+  function whosOn(g){ return whosOnDay(dayOf(g)); }
+  function whosOnDay(day){
+    const box = el("section", "wo"); box.setAttribute("aria-label", "Who's on each game");
     const c = woCache[day];
     if (c && c.data === null && Date.now() - c.at < 5 * 60e3) return null;
     if (c && c.data) woFill(box, c.data); else box.append(el("h3", null, "Who's on each game"), el("p", "fine", "Matching everyone's picks to tonight's games…"));
@@ -2855,6 +2876,130 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     return box;
   }
   setInterval(() => { if (!document.hidden && (st.tab === "picks" || st.tab === "results")) ensureLive(false); }, 20000);
+
+  // ---------- Games board (Dec 6): every NFL/NHL game of a day with its total and the live over chance ----------
+  // Shown on the Games tab and on Picks when KingCap has no picks for today. "Today" rolls over at 4 AM ET.
+  const todayET = () => /^\d{4}-\d\d-\d\d$/.test(qs.get("today") || "") ? qs.get("today") : dayKey(new Date(Date.now() - 4 * 3600e3));
+  const addDay = (k, n) => { const d = new Date(k + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const gb = { cache: {}, sp: lsGet("rl-gsp"), cur: null, day: "", ou: {} };
+  try { gb.ou = JSON.parse(lsGet("rl-gou") || "{}") || {}; } catch (e) {}
+  // ESPN's scoreboard drops the total once a game starts: keep the pre-game one we saw, else DraftKings' in the game summary
+  // (the same pickcenter number routine/overs_study.py uses for games it did not see pre-game)
+  async function gameTotal(g){
+    if (g.odds && g.odds.ou != null && isFinite(g.odds.ou)) { if (g.state === "pre") gb.ou[g.id] = g.odds.ou; return; }
+    if (gb.ou[g.id] == null && g.state !== "pre") {
+      try {
+        const j = await espnJSON(ESPN + LEAGUES[g.sp][0] + "/summary?event=" + g.id);
+        const pc = (j.pickcenter || []).filter(x => x && x.overUnder != null);
+        const dk = pc.find(x => /draftkings/i.test((x.provider && x.provider.name) || "")) || pc[0];
+        if (dk) gb.ou[g.id] = +dk.overUnder;
+      } catch (e) {}
+    }
+    if (gb.ou[g.id] != null) g.odds = Object.assign({ details: "" }, g.odds || {}, { ou: gb.ou[g.id] });
+  }
+  async function gamesLoad(day){
+    const out = [];
+    await Promise.all(["NFL", "NHL"].map(async sp => { try { (await getGames(sp, day)).forEach(g => out.push(g)); } catch (e) {} }));
+    await Promise.all(out.map(gameTotal));
+    const keep = {}; Object.keys(gb.ou).slice(-300).forEach(k => { keep[k] = gb.ou[k]; }); gb.ou = keep; lsSet("rl-gou", JSON.stringify(keep));
+    const ord = { in: 0, pre: 1, post: 2 };
+    out.sort((a, b) => (ord[a.state] ?? 1) - (ord[b.state] ?? 1) || a.start - b.start);
+    gb.cache[day] = { at: Date.now(), games: out };
+    return out;
+  }
+  function gamesWho(g, backers){
+    const out = [];
+    backers.forEach(b => {
+      if (b.sp !== g.sp || b.kind === "player") return;
+      if (b.kind === "team") { const c = g.comps.find(x => teamHit(b.team, x.team)); if (c) out.push(b.who + ": " + abbr(c)); }
+      else if (b.teams.length && b.teams.some(t => g.comps.some(c => teamHit(t, c.team)))) out.push(b.who + ": " + (b.ou === "over" ? "Over" : "Under"));
+    });
+    return out;
+  }
+  function gamesFill(box, day){
+    box.replaceChildren();
+    const c = gb.cache[day], head = el("div", "gm-head");
+    head.append(el("h3", null, (day === todayET() ? "Today's" : fmtDay(new Date(day + "T12:00:00")) + "") + " NFL & NHL games"));
+    box.append(head);
+    if (!c) { box.append(el("p", "fine", "Loading games from ESPN…")); return; }
+    const sports = ["NFL", "NHL"].filter(s => c.games.some(g => g.sp === s));
+    const spEff = sports.length > 1 && sports.includes(gb.sp) ? gb.sp : "";
+    if (sports.length > 1) {
+      const bar = el("div", "sport-bar"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Filter by sport");
+      ["", ...sports].forEach(s => { const b = el("button", "day sp-btn", s || "All"); b.type = "button"; b.setAttribute("aria-pressed", String(s === spEff)); b.addEventListener("click", () => { gb.sp = s; lsSet("rl-gsp", s); gamesFill(box, day); }); bar.append(b); });
+      box.append(bar);
+    }
+    const games = c.games.filter(g => !spEff || g.sp === spEff);
+    if (!games.length) { box.append(el("p", "fine", "No NFL or NHL games on this day.")); return; }
+    const backers = woBackers(day), list = el("div", "gm-list");
+    const nm = x => x.team.shortDisplayName || x.team.name || abbr(x);
+    games.forEach(g => {
+      const aw = g.comps.find(x => !x.home) || g.comps[0], hm = g.comps.find(x => x.home) || g.comps[1];
+      const ou = g.odds && g.odds.ou != null && isFinite(g.odds.ou) ? g.odds.ou : null, pts = g.comps.reduce((a, x) => a + x.score, 0);
+      const row = el("div", "gm-row"), top = el("div", "gm-top");
+      const unit = g.sp === "NHL" ? "goals" : "points";
+      top.append(el("b", null, g.state === "pre" ? nm(aw) + " @ " + nm(hm) : nm(aw) + " " + aw.score + " @ " + nm(hm) + " " + hm.score),
+        el("span", null, g.state === "pre" ? fmtTime(g.start) + " ET" + (g.tv ? " · " + g.tv : "") : g.state === "post" ? "Final" : g.detail));
+      row.append(top);
+      if (ou == null) row.append(el("div", "gm-tot", "No total posted"));
+      else if (g.state === "pre") row.append(el("div", "gm-tot", "Total " + ou + " (" + g.sp + " DraftKings)"));
+      else if (g.state === "post") {
+        const r = pts > ou ? "over" : pts < ou ? "under" : "push";
+        row.classList.add(r === "over" ? "g-over" : r === "under" ? "g-under" : "g-push");
+        row.append(el("div", "gm-tot", "Total " + ou + " · finished with " + pts + " " + unit + ": " + (r === "over" ? "went over" : r === "under" ? "went under" : "push")));
+      } else {
+        row.classList.add("g-in");
+        row.append(el("div", "gm-tot", "Total " + ou + " · " + pts + " " + unit + " so far" + (pts > ou ? "" : ", " + (Math.round((ou - pts) * 10) / 10) + " more for the over")));
+        const oc = overChance(g, ou);
+        if (pts > ou) row.append(el("div", "gm-oc", "OVER ✓ already past the total"));
+        else if (oc) {
+          row.append(el("div", "gm-oc", overChanceText(oc, "over")));
+          if (oc.pct >= OC_HOT) { row.classList.add("oc-hot"); top.prepend(el("span", "oc-badge", "OVER LIKELY")); }
+        } else {
+          const endOf = /^end|half/i.test(g.detail || ""), fin = endOf ? g.period : g.period - 1;
+          row.append(el("div", "gm-who", fin < 1 ? "Over chance starts after the 1st " + (g.sp === "NHL" ? "period" : "quarter") : "Too few games in this spot this season for an over chance"));
+        }
+      }
+      const who = gamesWho(g, backers);
+      if (who.length) row.append(el("div", "gm-who", "Picks: " + who.join(" · ")));
+      list.append(row);
+    });
+    box.append(list, el("p", "fine", "Over chance = how often NFL/NHL games this season in the same spot (score after the last finished quarter or period vs the total) went over. History, not a guarantee."));
+  }
+  function gamesBoard(day){
+    const box = el("section", "gm"); box.setAttribute("aria-label", "Games");
+    gb.cur = { day, box };
+    gamesFill(box, day);
+    const c = gb.cache[day];
+    if (!c || Date.now() - c.at > 30e3) gamesLoad(day).then(() => { if (box.isConnected) gamesFill(box, day); }).catch(() => {});
+    return box;
+  }
+  setInterval(() => {
+    const cur = gb.cur; if (document.hidden || !cur || !cur.box.isConnected) return;
+    const c = gb.cache[cur.day]; if (!c) return;
+    const live = c.games.some(g => g.state === "in"), soon = c.games.some(g => g.state === "pre" && g.start - Date.now() < 30 * 60e3);
+    if (live || soon || Date.now() - c.at > 5 * 60e3) gamesLoad(cur.day).then(() => { if (cur.box.isConnected) gamesFill(cur.box, cur.day); }).catch(() => {});
+  }, 30000);
+  function renderGames(view){
+    const today = todayET(); if (!gb.day) gb.day = today;
+    const opts = [addDay(today, -1), today, addDay(today, 1)].map(k => ({ key: k, date: new Date(k + "T12:00:00") }));
+    if (!opts.some(o => o.key === gb.day)) gb.day = today;
+    dayPicker(opts, gb.day, k => { gb.day = k; render(); }, d => d.key === today ? "Today" : d.key < today ? "Yesterday" : "Tomorrow");
+    st.spEff = "";
+    view.append(gamesBoard(gb.day));
+  }
+  function renderToday(view, today){
+    st.spEff = ""; liveCur = null;
+    const head = el("div", "slip-head"); head.append(el("h2", null, "Today · " + fmtDay(new Date(today + "T12:00:00"))));
+    view.append(head);
+    const dow = new Date(today + "T12:00:00").getDay();
+    const note = el("div", "gm-note");
+    note.append(el("b", null, "No KingCap picks yet today"), el("span", "fine", "They show up here on their own after the stream" + (dow === 0 ? " (usually live around 11 AM ET on Sundays)." : dow >= 1 && dow <= 5 ? " (usually live around 5 PM ET on weekdays)." : ".") + " Earlier picks are one tap away in the day buttons above."));
+    view.append(note);
+    const sb = scoreboard(); if (sb) view.append(sb);
+    view.append(gamesBoard(today));
+    const wo = whosOnDay(today); if (wo) view.append(wo);
+  }
 
   // ---------- Props tab (Dec 6): live NFL player props, chance of going over from data/props.json (routine/props_study.py) ----------
   // The study stores, per stat x usual-output tier x 5-minute mark (x pace), the spread of rest-of-game output / usual output.

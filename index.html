@@ -79,6 +79,24 @@ body.stats-mode main,body.stats-mode footer{display:none}
 body.stats-mode .brand,body.stats-mode .tabs{margin-left:auto;margin-right:auto}
 body[data-tab="bot"] main .wrap,body[data-tab="cappers"] main .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:1020px}
 body[data-tab="cappers"] #bot,body[data-tab="cappers"] #side{display:none}
+body[data-tab="props"] main .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:860px}
+body[data-tab="props"] #bot,body[data-tab="props"] #side{display:none}
+.pp-h{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 4px}
+.pp-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.pp-sel{font:inherit;font-size:16px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.pp-list{display:grid;gap:14px}
+.pp-game{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);min-width:0}
+.pp-gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:6px}
+.pp-gh b{font:800 17px var(--f-display);letter-spacing:.02em}.pp-live{color:var(--live);font-weight:700;font-size:13px}.pp-gh .mut,.pp-row .mut{color:var(--muted);font-size:13px}
+.pp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:8px 6px;border-top:1px solid var(--line)}
+.pp-row.oc-hot{border:1px solid var(--mid);margin:2px 0}
+.pp-l{min-width:0;overflow-wrap:anywhere}.pp-r{display:flex;align-items:center;gap:8px;justify-self:end}
+.pp-pct{font:800 20px var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-sub{grid-column:1/-1;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.pp-line{background:none;border:0;padding:4px 0;font:inherit;color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.pp-in{font:inherit;font-size:16px;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.pp-picks{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--ink)}
+.pp-picked{background:color-mix(in srgb,var(--live) 6%,transparent)}
 .cap-title{margin:0 0 4px;font:800 26px var(--f-display);letter-spacing:.04em;text-transform:uppercase}
 .cap-intro{margin:0 0 12px;font-size:15px}
 .cap-board{display:grid;gap:10px;margin-bottom:16px}
@@ -437,6 +455,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       <button class="tab" role="tab" id="tab-results" data-tab="results" aria-selected="false">Results</button>
       <button class="tab" role="tab" id="tab-bot" data-tab="bot" aria-selected="false">Accuracy Tracker</button>
       <button class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false">SharpSheet</button>
+      <button class="tab" role="tab" id="tab-props" data-tab="props" aria-selected="false">Props</button>
       <button class="tab" role="tab" id="tab-slip" data-tab="slip" aria-selected="false">Bet Slip</button>
       <button class="tab" role="tab" id="tab-cappers" data-tab="cappers" aria-selected="false">Cappers</button>
     </div>
@@ -460,12 +479,13 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   const TABS = {
     picks:  { name: "Picks", empty: "No picks yet." },
     results:{ name: "Results", empty: "No results updates yet." },
+    props:  { name: "Props", empty: "" },
     slip:   { name: "Bet Slip", empty: "" },
     bot:    { name: "Accuracy Tracker", empty: "" },
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-06c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-06d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -716,6 +736,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     days.replaceChildren(); view.replaceChildren();
     if (st.err) { view.append(stateBox(st.err)); return; }
     if (!st.loaded) { view.append(el("div","skel"), el("div","skel")); return; }
+    if (t === "props") { renderProps(view); return; }
     if (t === "slip") { renderBetSlip(view); return; }
     if (t === "cappers") { renderCappers(view); return; }
     if (t === "results") { renderResults(view); return; }
@@ -2371,7 +2392,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     return (j.events || []).map(e => {
       const c = e.competitions[0], s = e.status.type;
       const od = (c.odds || [])[0] || null, bc = (c.broadcasts || [])[0];
-      return { id: e.id, sp, start: new Date(e.date), state: s.state, detail: s.shortDetail || s.description || "", period: +(e.status.period || 0),
+      return { id: e.id, sp, start: new Date(e.date), state: s.state, detail: s.shortDetail || s.description || "", period: +(e.status.period || 0), clock: String(e.status.displayClock || ""),
         odds: od ? { details: String(od.details || ""), ou: od.overUnder != null ? +od.overUnder : null } : null, tv: bc && bc.names && bc.names[0] ? String(bc.names[0]) : "",
         comps: c.competitors.map(x => ({ team: x.team, score: +x.score || 0, home: x.homeAway === "home", qs: (x.linescores || []).map(q => +q.value || 0) })) };
     });
@@ -2834,6 +2855,245 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     return box;
   }
   setInterval(() => { if (!document.hidden && (st.tab === "picks" || st.tab === "results")) ensureLive(false); }, 20000);
+
+  // ---------- Props tab (Dec 6): live NFL player props, chance of going over from data/props.json (routine/props_study.py) ----------
+  // The study stores, per stat x usual-output tier x 5-minute mark (x pace), the spread of rest-of-game output / usual output.
+  // Usual output here = the DraftKings line (the market's own expectation for this game); season average when there is none.
+  const PMK = [["rush_yds", "Rush yds"], ["rec_yds", "Rec yds"], ["rushrec_yds", "Rush+Rec yds"], ["rec", "Receptions"], ["pass_yds", "Pass yds"]];
+  const PMKN = Object.fromEntries(PMK);
+  const DK_NFL = { "Total Receiving Yards (incl. overtime)": "rec_yds", "Total Receptions (incl. overtime)": "rec", "Total Rushing Yards (incl. overtime)": "rush_yds",
+    "Total Passing Yards (incl. overtime)": "pass_yds", "Total Rushing Plus Receiving Yards (incl. overtime)": "rushrec_yds" };
+  const pr = { study: null, ppl: {}, dk: {}, baseAt: 0, rows: null, games: [], at: 0, my: {}, busy: false, list: null, mk: lsGet("rl-pmk"), gm: "" };
+  function parseCSV(t){
+    const rows = []; let row = [], f = "", q = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+      else if (c !== "\r") f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    const h = rows.shift() || [];
+    return rows.filter(r => r.length === h.length).map(r => Object.fromEntries(h.map((k, i) => [k, r[i]])));
+  }
+  const textOf = p => fetch(p + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").catch(() => "");
+  async function propsBase(){
+    if (pr.study && Date.now() - pr.baseAt < 3 * 3600e3) return;
+    const [study, pg, dk] = await Promise.all([getJSON("data/props.json").catch(() => null), textOf(LIVEP("sheet/data/nfl_player_games.csv")), textOf(LIVEP("sheet/data/dk_props.csv"))]);
+    if (study && study.spreads) pr.study = study;
+    const ppl = {};
+    parseCSV(pg).forEach(r => {
+      const p = ppl[r.player_id] || (ppl[r.player_id] = { name: r.name, team: r.team, n: 0, s: { rush_yds: 0, rec_yds: 0, rec: 0, pass_yds: 0 } });
+      p.n++; p.team = r.team; ["rush_yds", "rec_yds", "rec", "pass_yds"].forEach(k => { p.s[k] += +r[k] || 0; });
+    });
+    pr.ppl = ppl;
+    const dkm = {};
+    parseCSV(dk).forEach(r => { if (r.sport === "nfl" && r.kind === "ou" && PMKN[r.key] && r.line !== "" && isFinite(+r.line)) dkm[r.game_id + "|" + r.athlete_id + "|" + r.key] = +r.line; });
+    pr.dk = dkm; pr.baseAt = Date.now();
+  }
+  function seasonAvg(aid, key){
+    const p = pr.ppl[aid]; if (!p || !p.n) return null;
+    return (key === "rushrec_yds" ? p.s.rush_yds + p.s.rec_yds : p.s[key]) / p.n;
+  }
+  // DraftKings lines from ESPN's odds feed. Before kickoff they refresh every 10 minutes; once a game is live the
+  // pre-game numbers are kept (a live line already includes what has happened, so it can't be the usual output).
+  const nflPropCache = {};
+  async function nflLines(g){
+    const c = nflPropCache[g.id];
+    if (c && c.pre && g.state !== "pre") return c;           // live: keep the pre-game lines we saw
+    if (c && Date.now() - c.at < 10 * 60e3) return c;
+    const m = {};
+    try {
+      const base = "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/" + g.id + "/competitions/" + g.id + "/odds/100/propBets?limit=1000";
+      let pages = 1;
+      for (let pg = 1; pg <= pages && pg <= 5; pg++) {
+        const j = await espnJSON(base + "&page=" + pg); pages = j.pageCount || 1;
+        (j.items || []).forEach(it => {
+          const k = DK_NFL[it.type && it.type.name], a = /athletes\/(\d+)/.exec((it.athlete && it.athlete.$ref) || "");
+          const v = it.current && it.current.target && it.current.target.value;
+          if (k && a && v != null && isFinite(+v)) m[a[1] + "|" + k] = +v;
+        });
+      }
+    } catch (e) {}
+    const has = Object.keys(m).length > 0;
+    const r = g.state === "pre" && has ? { at: Date.now(), pre: true, m }
+      : c && c.pre ? c                                          // just went live: pre-game lines stay
+      : { at: Date.now(), pre: false, m: has ? m : (c ? c.m : {}) };
+    nflPropCache[g.id] = r; return r;
+  }
+  function nflElapsed(g){
+    if (g.state === "pre") return 0; if (g.state === "post") return 60;
+    if (/half/i.test(g.detail || "")) return 30;
+    const p = g.period || 1, m = /(\d+):(\d+)/.exec(g.clock || "");
+    if (p >= 5) return 60;
+    if (/^end/i.test(g.detail || "")) return Math.min(60, p * 15);
+    return Math.min(60, (p - 1) * 15 + (15 - (m ? +m[1] + +m[2] / 60 : 15)));
+  }
+  function pOver(qs, need){
+    if (!qs || !qs.length) return null;
+    if (need < qs[0]) return 1; if (need >= qs[qs.length - 1]) return 0;
+    for (let i = 0; i < qs.length - 1; i++) if (qs[i] <= need && need < qs[i + 1]) { const f = qs[i + 1] > qs[i] ? (need - qs[i]) / (qs[i + 1] - qs[i]) : 0; return 1 - (i + f) / (qs.length - 1); }
+    return 0;
+  }
+  function propChance(key, now, line, base, elMin){
+    const S = pr.study; if (!S || !S.spreads || !S.spreads[key] || !(base > 0) || line == null) return null;
+    if (now > line) return 1;
+    let t = 0; (S.tiers[key] || []).forEach(c => { if (base >= c) t++; });
+    const marks = S.marks, step = marks[1] - marks[0], last = marks[marks.length - 1];
+    const pAt = j => {
+      const cell = S.spreads[key][t][j]; let q = cell.q;
+      if (j > 0 && cell.p) { const r = (now / base) / (marks[j] / 60), k = r < S.pace[0] ? 0 : r >= S.pace[1] ? 2 : 1, c = cell.p[k]; if (c && c.n >= S.min_cell && c.q && c.q.length) q = c.q; }
+      return pOver(q, (line - now) / base);
+    };
+    const at = Math.max(0, elMin), i = Math.min(marks.length - 1, Math.floor(at / step)), f = Math.min(1, (at - marks[i]) / step);
+    let p = pAt(i);
+    if (p == null) return null;
+    if (i + 1 < marks.length && f > 0) { const q2 = pAt(i + 1); if (q2 != null) p = p * (1 - f) + q2 * f; }
+    else if (at > last) p = p * Math.max(0, 60 - at) / (60 - last);   // last 5 minutes: fade toward "stays under"
+    return Math.max(0, Math.min(1, p));
+  }
+  // A DraftKings line sits at the middle outcome (about 50/50), while the study measures against a player's average,
+  // which big games pull above his typical game. So the line becomes an average: line / (typical ÷ average) from the study.
+  function baseFromLine(key, line){
+    const S = pr.study; if (!S || !S.spreads || !S.spreads[key] || !(line > 0)) return line;
+    let base = line;
+    for (let n = 0; n < 2; n++) {
+      let t = 0; (S.tiers[key] || []).forEach(c => { if (base >= c) t++; });
+      const q = S.spreads[key][t][0].q, med = q && q.length ? q[(q.length - 1) / 2] : 0;
+      if (med > 0.2) base = line / med;
+    }
+    return base;
+  }
+  function boxStat(p, key){
+    if (!p) return 0;
+    if (key === "rush_yds") return num(p, "rushing", "YDS"); if (key === "rec_yds") return num(p, "receiving", "YDS");
+    if (key === "rec") return num(p, "receiving", "REC"); if (key === "pass_yds") return num(p, "passing", "YDS");
+    return num(p, "rushing", "YDS") + num(p, "receiving", "YDS");
+  }
+  const PSTAT = s => ({ recyds: "rec_yds", rushyds: "rush_yds", passyds: "pass_yds", rec: "rec", receptions: "rec", rushrecyds: "rushrec_yds", rushandrecyds: "rushrec_yds", rushrec: "rushrec_yds", rushreceivingyds: "rushrec_yds" })[String(s || "").toLowerCase().replace(/[^a-z]/g, "")];
+  function propPicks(day){
+    const out = [];
+    (st.hist0 || []).filter(h => h.d === day && /nfl/i.test(h.sp) && h.player && h.t === "prop").forEach(h => { const k = PSTAT(h.stat); if (k) out.push({ who: "KingCap", player: h.player, key: k, ou: h.ou === "under" ? "under" : "over", line: h.line != null ? +h.line : null }); });
+    const C = st.cap;
+    if (C && Array.isArray(C.bets)) C.bets.filter(b => b.date === day).forEach(b => {
+      const who = (C.cappers && C.cappers[b.capper] && C.cappers[b.capper].name) || b.capper;
+      (b.legs || []).forEach(lg => { const s = lg.spec || {}; if (String(s.sp).toUpperCase() !== "NFL" || !s.player || (s.k !== "p" && s.k !== "pu")) return;
+        const k = PSTAT(s.stat); if (!k) return;
+        out.push({ who, player: s.player, key: k, ou: s.k === "pu" ? "under" : "over", line: s.k === "pu" ? (s.line != null ? +s.line + 0.5 : null) : (s.min != null ? s.min - 0.5 : null) }); });
+    });
+    if (st.bot && Array.isArray(st.bot.bets)) st.bot.bets.filter(b => b.date === day).forEach(b => (b.legs || []).forEach(lg => {
+      if (!/nfl/i.test(lg.sp || "") || !lg.player) return; const k = PSTAT(lg.stat); if (!k) return;
+      out.push({ who: b.cat === "smart" ? "Computer (Smart)" : "Computer", player: lg.player, key: k, ou: lg.ou === "under" ? "under" : "over", line: lg.line != null ? +lg.line : null });
+    }));
+    return out;
+  }
+  async function propsBuild(){
+    if (pr.busy) return; pr.busy = true;
+    try {
+      await propsBase();
+      const day = /^\d{4}-\d\d-\d\d$/.test(qs.get("pday") || "") ? qs.get("pday") : dayKey(new Date()), games = await getGames("NFL", day).catch(() => []), picks = propPicks(day), rows = [];
+      await Promise.all(games.map(async g => {
+        const L = await nflLines(g), box = g.state === "pre" ? null : await getBox(g).catch(() => null);
+        const byId = new Map((box ? box.players : []).map(p => [p.id, p]));
+        const csvL = {}; Object.keys(pr.dk).forEach(k => { const a = k.split("|"); if (a[0] === g.id) csvL[a[1] + "|" + a[2]] = pr.dk[k]; });
+        const lines = L.pre ? Object.assign({}, csvL, L.m) : Object.assign({}, L.m, csvL);
+        const mine = [];
+        Object.keys(lines).forEach(k => { const [aid, key] = k.split("|"); mine.push({ g, aid, key, dk: lines[k], p: byId.get(aid), picks: [] }); });
+        // picks: pin onto the matching row, or add a row for a player DraftKings has no line on
+        picks.forEach(pk => {
+          const r = mine.find(x => x.key === pk.key && sameName(pk.player, (x.p && x.p.name) || (pr.ppl[x.aid] || {}).name || ""));
+          if (r) { r.picks.push(pk); return; }
+          const bp = Array.from(byId.values()).find(p => sameName(pk.player, p.name));
+          const aid = bp ? bp.id : Object.keys(pr.ppl).find(id => sameName(pk.player, pr.ppl[id].name) && g.comps.some(c => teamHit(pr.ppl[id].team, c.team)));
+          if (aid && !mine.some(x => x.aid === aid && x.key === pk.key)) mine.push({ g, aid, key: pk.key, dk: null, p: bp || byId.get(aid), picks: [pk] });
+        });
+        rows.push(...mine);
+      }));
+      pr.rows = rows; pr.games = games; pr.at = Date.now();
+    } finally { pr.busy = false; }
+  }
+  function propCalc(r){
+    const g = r.g, k = r.g.id + "|" + r.aid + "|" + r.key, my = pr.my[k];
+    const pick = r.picks[0], line = my != null ? my : pick && pick.line != null ? pick.line : r.dk;
+    const base = r.dk != null ? baseFromLine(r.key, r.dk) : seasonAvg(r.aid, r.key);
+    const now = boxStat(r.p, r.key), el = nflElapsed(g);
+    const p = g.state === "post" ? (line != null ? (now > line ? 1 : 0) : null) : propChance(r.key, g.state === "pre" ? 0 : now, line, base, el);
+    const pace = g.state === "in" && el >= 5 ? Math.round(now / el * 60) : null;
+    return { line, src: my != null ? "your line" : pick && pick.line != null ? pick.who + "'s line" : r.dk != null ? "DK" : "", base, now, p, pace, el };
+  }
+  function propsFill(){
+    const list = pr.list; if (!list || !list.isConnected) return;
+    list.replaceChildren();
+    if (!pr.rows) { list.append(el("p", "fine", "Loading today's NFL games and DraftKings lines…")); return; }
+    if (!pr.study) list.append(el("p", "fine", "The props study (data/props.json) isn't available, so chances can't be shown yet."));
+    if (!pr.games.length) { list.append(el("p", "fine", "No NFL games today.")); return; }
+    const rank = g => g.state === "in" ? 0 : g.state === "pre" ? 1 : 2;
+    const games = pr.games.slice().sort((a, b) => rank(a) - rank(b) || a.start - b.start).filter(g => !pr.gm || g.id === pr.gm);
+    games.forEach(g => {
+      const rs = pr.rows.filter(r => r.g.id === g.id && (!pr.mk || r.key === pr.mk)).map(r => Object.assign({ r }, propCalc(r)));
+      const aw = g.comps.find(c => !c.home) || g.comps[0], hm = g.comps.find(c => c.home) || g.comps[1];
+      const card = el("section", "pp-game"), head = el("div", "pp-gh");
+      head.append(el("b", null, abbr(aw) + " @ " + abbr(hm) + (g.state === "pre" ? "" : "  " + aw.score + "–" + hm.score)), el("span", g.state === "in" ? "pp-live" : "mut", g.state === "pre" ? fmtTime(g.start) + " ET" : g.state === "post" ? "Final" : g.detail));
+      card.append(head);
+      if (!rs.length) { card.append(el("p", "fine", "No DraftKings lines for " + (pr.mk ? PMKN[pr.mk].toLowerCase() : "these markets") + " yet.")); list.append(card); return; }
+      rs.sort((a, b) => (b.r.picks.length > 0) - (a.r.picks.length > 0) || (b.p == null ? -1 : b.p) - (a.p == null ? -1 : a.p));
+      rs.forEach(x => {
+        const r = x.r, pp = pr.ppl[r.aid], tc = !(r.p && r.p.team) && pp ? g.comps.find(c => teamHit(pp.team, c.team)) : null;
+        const team = r.p && r.p.team ? (r.p.team.abbreviation || "") : tc ? abbr(tc) : "", nm = (r.p && r.p.name) || (pr.ppl[r.aid] || {}).name || "Player " + r.aid;
+        const under = r.picks.some(pk => pk.ou === "under"), hot = g.state === "in" && x.p != null && x.p >= OC_HOT;
+        const row = el("div", "pp-row" + (r.picks.length ? " pp-picked" : "") + (hot ? " oc-hot" + (under ? " oc-against" : "") : ""));
+        const left = el("div", "pp-l");
+        left.append(el("b", null, nm), el("span", "mut", (team ? " " + team : "") + " · " + PMKN[r.key]));
+        const right = el("div", "pp-r");
+        if (hot) right.append(el("span", "oc-badge", "OVER LIKELY"));
+        right.append(el("span", "pp-pct " + (g.state === "post" ? (x.p ? "up" : "down") : x.p == null ? "mut" : x.p >= 0.5 ? "up" : "down"), g.state === "post" ? (x.p == null ? "–" : x.p ? "✓ over" : "✗ under") : x.p == null ? "–" : Math.round(x.p * 100) + "%"));
+        const sub = el("div", "pp-sub");
+        const lb = el("button", "pp-line", x.line == null ? "add line" : "Line " + x.line + (x.src ? " (" + x.src + ")" : "")); lb.type = "button";
+        lb.addEventListener("click", () => {
+          const inp = el("input", "pp-in"); inp.type = "number"; inp.step = "0.5"; inp.inputMode = "decimal"; inp.value = x.line != null ? x.line : ""; inp.setAttribute("aria-label", "Line for " + nm + " " + PMKN[r.key]);
+          const done = () => { const v = parseFloat(inp.value), k = g.id + "|" + r.aid + "|" + r.key; if (isFinite(v)) pr.my[k] = v; else delete pr.my[k]; propsFill(); };
+          inp.addEventListener("keydown", e => { if (e.key === "Enter") done(); if (e.key === "Escape") propsFill(); });
+          inp.addEventListener("blur", done);
+          lb.replaceWith(inp); inp.focus(); inp.select();
+        });
+        sub.append(lb);
+        const bits = [];
+        if (g.state !== "pre") bits.push("Now " + x.now);
+        if (x.pace != null) bits.push("on pace for " + x.pace);
+        if (g.state === "pre" && r.dk == null && x.base != null) bits.push("season avg " + Math.round(x.base));
+        if (bits.length) sub.append(document.createTextNode(" · " + bits.join(" · ")));
+        row.append(left, right, sub);
+        if (r.picks.length) row.append(el("div", "pp-picks", r.picks.map(pk => pk.who + ": " + pk.ou + (pk.line != null ? " " + pk.line : "")).join(" · ")));
+        card.append(row);
+      });
+      list.append(card);
+    });
+    const S = pr.study;
+    if (S) list.append(el("p", "fine", "From " + Number(S.player_games).toLocaleString("en-US") + " player-games in " + S.games + " NFL games this season (nflverse play-by-play): how much more players produced in the rest of the game from the same point and pace, measured against the DraftKings line (season average when there is none). History, not a guarantee. Updated " + fmtDay(new Date(S.updated)) + "."));
+  }
+  function renderProps(view){
+    const box = el("section", "pp");
+    box.append(el("h2", "pp-h", "NFL player props"), el("p", "fine", "Chance each player goes over his line, live. Picks from KingCap, the cappers and the Computer are pinned on top. Tap a line to use another book's number."));
+    const ctl = el("div", "pp-ctl");
+    const ms = el("select", "pp-sel"); ms.setAttribute("aria-label", "Market");
+    ms.append(new Option("All markets", "")); PMK.forEach(([k, n]) => ms.append(new Option(n, k))); ms.value = pr.mk || "";
+    ms.addEventListener("change", () => { pr.mk = ms.value; lsSet("rl-pmk", ms.value); propsFill(); });
+    const gs = el("select", "pp-sel"); gs.setAttribute("aria-label", "Game");
+    gs.append(new Option("All games", "")); (pr.games || []).forEach(g => gs.append(new Option(g.comps.map(abbr).join(" vs "), g.id))); gs.value = pr.gm || "";
+    gs.addEventListener("change", () => { pr.gm = gs.value; propsFill(); });
+    ctl.append(ms, gs); box.append(ctl);
+    pr.list = el("div", "pp-list"); box.append(pr.list);
+    view.append(box);
+    propsFill();
+    if (!pr.rows || Date.now() - pr.at > 30e3) propsBuild().then(() => { if (st.tab === "props") { if (!gs.options.length || gs.options.length < pr.games.length + 1) { gs.replaceChildren(new Option("All games", "")); pr.games.forEach(g => gs.append(new Option(g.comps.map(abbr).join(" vs "), g.id))); gs.value = pr.gm || ""; } propsFill(); } }).catch(() => {});
+  }
+  setInterval(() => {
+    if (document.hidden || st.tab !== "props" || !pr.rows) return;
+    const live = pr.games.some(g => g.state === "in"), soon = pr.games.some(g => g.state === "pre" && g.start - Date.now() < 30 * 60e3);
+    if (live || soon || Date.now() - pr.at > 10 * 60e3) propsBuild().then(propsFill).catch(() => {});
+  }, 30000);
 
   // ---------- load (and refresh every 5 minutes) ----------
   async function getJSON(path){

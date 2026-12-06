@@ -465,7 +465,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-06b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-06c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -2379,7 +2379,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   // ---------- over chance now (Dec 6): season study in data/overs.json (routine/overs_study.py) ----------
   // For a live NFL/NHL game: at the last finished quarter/period, how many more points/goals the total needs, and how
   // often games in that spot this season went over. Nothing before Q1/P1 ends or when fewer than 15 games match.
-  const OC_HOT = 0.75;   // over chance at or above this flashes the row with an OVER LIKELY badge
+  const OC_HOT = 0.70;   // over chance at or above this flashes the row with an OVER LIKELY badge
   const OVCK = { NFL: { 1: "q1", 2: "half", 3: "q3" }, NHL: { 1: "p1", 2: "p2" } };
   function overChance(g, line){
     const O = st.overs, sp = g && g.sp;

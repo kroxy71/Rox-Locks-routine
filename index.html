@@ -341,7 +341,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .hm-list li{display:flex;gap:8px;align-items:flex-start}
 .hm-mk{font-weight:800;width:14px;flex:none}.hm-w .hm-mk{color:var(--good)}.hm-l .hm-mk{color:var(--bad, #c0392b)}.hm-o .hm-mk{color:var(--muted)}
 .hm-b b{font-weight:600}.hm-meta{font-size:12px;color:var(--muted)}
-.lv-move.oc{color:var(--muted)}
+.lv-move.oc{color:var(--muted)} .lv-move.oc.hot{color:var(--ink);font-weight:600}
+.oc-badge{font:800 11px var(--f-display);letter-spacing:.06em;color:#fff;background:var(--mid);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.oc-hot{border-color:var(--mid)!important;background:color-mix(in srgb,var(--mid) 10%,var(--surface));border-radius:8px}
+.wo-game.oc-hot{padding-left:8px;padding-right:8px}
+.oc-against .oc-badge{background:var(--bad)} .oc-against.oc-hot{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+@keyframes ocPulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--mid) 50%,transparent)}}
+@keyframes ocPulseBad{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 45%,transparent)}}
+@media (prefers-reduced-motion:no-preference){.oc-hot{animation:ocPulse 1.6s ease-in-out infinite}.oc-against.oc-hot{animation-name:ocPulseBad}}
 .bot-chart{position:relative;margin-top:4px}
 .bot-chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .bot-chart .gl{stroke:var(--line);stroke-width:1}
@@ -458,7 +465,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-06a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-06b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -2372,6 +2379,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   // ---------- over chance now (Dec 6): season study in data/overs.json (routine/overs_study.py) ----------
   // For a live NFL/NHL game: at the last finished quarter/period, how many more points/goals the total needs, and how
   // often games in that spot this season went over. Nothing before Q1/P1 ends or when fewer than 15 games match.
+  const OC_HOT = 0.75;   // over chance at or above this flashes the row with an OVER LIKELY badge
   const OVCK = { NFL: { 1: "q1", 2: "half", 3: "q3" }, NHL: { 1: "p1", 2: "p2" } };
   function overChance(g, line){
     const O = st.overs, sp = g && g.sp;
@@ -2585,6 +2593,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const done = g.state === "post";
       if (p.k === "ml" || p.k === "spread") row.val = abbr(mine) + " " + mine.score + "–" + other.score;
       else row.val = "Total " + g.comps.reduce((s, c) => s + c.score, 0);
+      // ML / spread picks on a live NFL/NHL game: over chance on ESPN's game total (Dec 6)
+      if (!done && g.odds && g.odds.ou != null) { const oc = overChance(g, g.odds.ou); if (oc) row.oc = { t: "Game " + overChanceText(oc, "over").replace(/^Over/, "over") + " (ESPN total)", hot: oc.pct >= OC_HOT }; }
       if (p.k === "ml") {
         if (mine.score === other.score) { row.res = done ? "push" : "live"; return row; }
         const lead = mine.score > other.score; row.res = done ? (lead ? "hit" : "miss") : "live";
@@ -2603,7 +2613,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         else if (p.ou === "over" && tot > line) row.res = "hit";
         else if (p.ou === "under" && tot > line) row.res = "miss";
         else row.res = "live";
-        if (row.res === "live") { const oc = overChance(g, line); if (oc) row.oc = overChanceText(oc, p.ou); }
+        if (row.res === "live") { const oc = overChance(g, line); if (oc) row.oc = { t: overChanceText(oc, p.ou), hot: oc.pct >= OC_HOT, against: p.ou === "under" }; }
       }
       return row;
     }
@@ -2684,7 +2694,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const sub = [r.text, r.sub].filter(Boolean).join(" · ");
       if (sub) row.append(el("div", "lv-sub", sub));
       if (r.move) row.append(el("div", "lv-move " + (/his way/.test(r.move) ? "up" : /against/.test(r.move) ? "lo" : ""), r.move));
-      if (r.oc) row.append(el("div", "lv-move oc", r.oc));
+      if (r.oc) { row.append(el("div", "lv-move oc" + (r.oc.hot ? " hot" : ""), r.oc.t)); if (r.oc.hot) { row.classList.add("oc-hot"); if (r.oc.against) row.classList.add("oc-against"); rt.prepend(el("span", "oc-badge", "OVER LIKELY")); } }
       list.append(row);
     });
     box.append(list);
@@ -2795,7 +2805,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       [["Over", e.over], ["Under", e.under]].forEach(([k, w]) => { if (!w.length) return; const d = el("div", "wo-side"); d.append(el("b", null, k), el("span", "n", " (" + w.length + ")"), document.createTextNode(": " + w.join(", "))); row.append(d); tally.push(k + " " + w.length); });
       if (tally.length > 1) row.append(el("div", "wo-tally", tally.join(" · ")));
       const oc = g.odds && g.odds.ou != null ? overChance(g, g.odds.ou) : null;
-      if (oc) row.append(el("div", "wo-tally", overChanceText(oc, "over").replace(/^Over/, "ESPN total: over")));
+      if (oc) { row.append(el("div", "wo-tally", overChanceText(oc, "over").replace(/^Over/, "ESPN total: over"))); if (oc.pct >= OC_HOT) { row.classList.add("oc-hot"); top.append(el("span", "oc-badge", "OVER LIKELY")); } }
       box.append(row);
     });
     if (single.length) {

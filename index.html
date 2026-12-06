@@ -333,6 +333,15 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .bot-empty{font-size:14px;color:var(--muted);margin-top:10px}
 .bot-wait{font-size:13px;margin-top:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--gold) 16%,var(--surface));color:var(--ink)}
 .bot-days td{white-space:nowrap} .bot-days td:first-child{white-space:normal} .bot-days td.mut{color:var(--muted)} .bot-days tr.tot td{font-weight:700}
+.hm-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;min-height:28px;text-align:left}
+.hm-chev{width:10px;color:var(--muted)}
+.hm-pub{font-size:11px;color:var(--muted);padding-left:16px}
+.bot-days tr.hm-detail td{padding:0 0 8px;text-align:left;border-top:0;white-space:normal}
+.hm-list{list-style:none;margin:0;padding:0 0 0 16px;display:grid;gap:6px}
+.hm-list li{display:flex;gap:8px;align-items:flex-start}
+.hm-mk{font-weight:800;width:14px;flex:none}.hm-w .hm-mk{color:var(--good)}.hm-l .hm-mk{color:var(--bad, #c0392b)}.hm-o .hm-mk{color:var(--muted)}
+.hm-b b{font-weight:600}.hm-meta{font-size:12px;color:var(--muted)}
+.lv-move.oc{color:var(--muted)}
 .bot-chart{position:relative;margin-top:4px}
 .bot-chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .bot-chart .gl{stroke:var(--line);stroke-width:1}
@@ -449,7 +458,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     stats:  { name: "SharpSheet", empty: "" },
     cappers:{ name: "Cappers", empty: "" }
   };
-  const BUILD = "2026-12-05b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-06a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {}, betslip: [], betslipSeq: 0, betBudget: "" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1227,7 +1236,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const b = card.querySelector("b");
     const sp = chip ? chip.textContent.trim() : "";
     const title = b ? b.textContent.trim() : "Bet";
-    st.betslipSeq++;
+    st.betslipSeq++; cnt("act", "slip");
     st.betslip.push({ id: "s" + st.betslipSeq, label: (sp ? "[" + sp + "] " : "") + title, odds: "", stake: "" });
     setTab("slip", true);
   }
@@ -1451,7 +1460,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     qBtn.addEventListener("click", () => {
       if (!qSel.value) { qSel.focus(); return; }
       const q = quick[+qSel.value];
-      st.betslipSeq++;
+      st.betslipSeq++; cnt("act", "slip");
       st.betslip.push({ id: "s" + st.betslipSeq, label: q.label, odds: q.odds || "", stake: "" });
       renderBetSlip(view);
     });
@@ -1468,7 +1477,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const addBtn = el("button","addform-btn","Add to slip"); addBtn.type = "button";
     addBtn.addEventListener("click", () => {
       if (!labelI.value.trim()) { labelI.focus(); return; }
-      st.betslipSeq++;
+      st.betslipSeq++; cnt("act", "slip");
       st.betslip.push({ id: "s" + st.betslipSeq, label: labelI.value.trim(), odds: oddsI.value.trim(), stake: stakeI.value.trim() });
       renderBetSlip(view);
     });
@@ -2078,17 +2087,48 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     daySection("Today's bets", todays);
     daySection("Yesterday's bets", ydays);
     botStats(d, more, start);
-    const days = Array.isArray(d.days) ? d.days.slice().sort((a,b) => String(b.date).localeCompare(String(a.date))) : [];
-    if (days.length) {
-      more.append(el("div","bot-sec","By day"));
-      const t = el("table","bot-days"), hr = el("tr");
-      ["Day","Computer","Public"].forEach(x => hr.append(el("th",null,x))); t.append(hr);
-      days.slice(0, full ? 60 : 7).forEach(x => {
-        const tr = el("tr"), bp = x.bot ? x.bot.profit : 0, pp = x.public ? x.public.profit : 0;
-        tr.append(el("td",null, fmtDay(new Date(x.date + "T12:00:00"))), el("td", tone(bp), signed(bp) + " (" + recTxt(x.bot) + ")"), el("td", tone(pp), signed(pp) + " (" + recTxt(x.public) + ")"));
-        t.append(tr);
+    // Dec 6: hit or miss by day. One row per day (every bet the computer placed, KingCap and Smart bets included);
+    // tap a day to see each bet with ✓ / ✗ and the final score.
+    const pubBy = {}; (Array.isArray(d.days) ? d.days : []).forEach(x => { if (x && x.date) pubBy[x.date] = x.public; });
+    const dayKeys = Array.from(new Set(d.bets.map(b => b.date).filter(Boolean))).sort().reverse();
+    if (dayKeys.length) {
+      more.append(el("div","bot-sec","Hit or miss by day"));
+      const t = el("table","bot-days hm"), hr = el("tr");
+      ["Day","Hit","Miss","Hit %","Profit"].forEach(x => hr.append(el("th",null,x))); t.append(hr);
+      const CATN = { ml: "ML", parlay: "Parlay", prop: "Prop", longshot: "Long shot", kingcap: "KingCap", smart: "Smart" };
+      dayKeys.slice(0, full ? 60 : 7).forEach(day => {
+        // graded the same way as the bet rows: settled status, else the live ESPN grade (marked "so far")
+        const list = d.bets.filter(b => b.date === day), sts = new Map(list.map(b => [b, betState(b)]));
+        const a = { w: 0, l: 0, profit: 0 }; let pend = 0, prov = false;
+        list.forEach(b => { const ss = sts.get(b);
+          if (ss.st === "won" || ss.st === "lost" || ss.st === "push") { if (ss.st === "won") a.w++; else if (ss.st === "lost") a.l++; a.profit += betProfit(b, ss); if (ss.prov) prov = true; }
+          else if (ss.st !== "void") pend++; });
+        const tr = el("tr","hm-day"), td0 = el("td"), btn = el("button","hm-btn"); btn.type = "button"; btn.setAttribute("aria-expanded","false");
+        const chev = el("span","hm-chev","▸");
+        btn.append(chev, document.createTextNode(fmtDay(new Date(day + "T12:00:00"))));
+        td0.append(btn);
+        const pub = pubBy[day];
+        if (pub && (pub.w || pub.l)) td0.append(el("div","hm-pub","Public " + signed0(pub.profit) + " (" + recTxt(pub) + ")"));
+        const dec = a.w + a.l, hp = dec ? Math.round(a.w / dec * 100) : null;
+        tr.append(td0, el("td","up",String(a.w)), el("td","down",String(a.l)),
+          el("td", hp == null ? "mut" : hp >= 50 ? "up" : "down", hp == null ? (pend ? "pending" : "-") : hp + "%"),
+          el("td", tone(a.profit), signed0(a.profit) + (prov || pend ? " so far" : "")));
+        const dr = el("tr","hm-detail"), dtd = el("td"); dtd.colSpan = 5; dr.hidden = true;
+        const ul = el("ul","hm-list");
+        list.slice().sort((x, y) => String(x.cat).localeCompare(String(y.cat))).forEach(b => {
+          const ss = sts.get(b), s = ss.st, li = el("li","hm-" + (s === "won" ? "w" : s === "lost" ? "l" : "o"));
+          li.append(el("span","hm-mk", s === "won" ? "✓" : s === "lost" ? "✗" : "–"));
+          const body = el("div","hm-b");
+          body.append(el("b", null, String(b.title || "")));
+          body.append(el("div","hm-meta", [CATN[b.cat] || b.cat, am(b.odds), s === "won" || s === "lost" || s === "push" ? signed(betProfit(b, ss)) : s, b.result || ""].filter(Boolean).join(" · ")));
+          li.append(body); ul.append(li);
+        });
+        dtd.append(ul); dr.append(dtd);
+        btn.addEventListener("click", () => { dr.hidden = !dr.hidden; btn.setAttribute("aria-expanded", String(!dr.hidden)); chev.textContent = dr.hidden ? "▸" : "▾"; });
+        t.append(tr, dr);
       });
       more.append(t);
+      more.append(el("div","bot-meta","Every bet the computer placed that day, KingCap and Smart bets included. Tap a day for each pick. Public = $25 on the side most bettors took."));
     }
     if (full) {
       const older = bets.filter(b => b.date !== todayKey && b.date !== ydayKey);
@@ -2329,6 +2369,31 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         comps: c.competitors.map(x => ({ team: x.team, score: +x.score || 0, home: x.homeAway === "home", qs: (x.linescores || []).map(q => +q.value || 0) })) };
     });
   }
+  // ---------- over chance now (Dec 6): season study in data/overs.json (routine/overs_study.py) ----------
+  // For a live NFL/NHL game: at the last finished quarter/period, how many more points/goals the total needs, and how
+  // often games in that spot this season went over. Nothing before Q1/P1 ends or when fewer than 15 games match.
+  const OVCK = { NFL: { 1: "q1", 2: "half", 3: "q3" }, NHL: { 1: "p1", 2: "p2" } };
+  function overChance(g, line){
+    const O = st.overs, sp = g && g.sp;
+    if (!O || !OVCK[sp] || g.state !== "in" || line == null || !isFinite(line)) return null;
+    const S = O[sp.toLowerCase()]; if (!S || !S.checkpoints) return null;
+    const endOf = /^end|half/i.test(g.detail || "");
+    const fin = Math.min(endOf ? g.period : g.period - 1, sp === "NFL" ? 3 : 2);
+    const ck = OVCK[sp][fin], C = ck && S.checkpoints[ck]; if (!C) return null;
+    const sofar = g.comps.reduce((s, c) => s + (c.qs || []).slice(0, fin).reduce((a, v) => a + v, 0), 0);
+    const need = line - sofar;
+    if (need <= 0) return null;   // already over: the live grade says so
+    let key, needTxt;
+    if (sp === "NFL") { const lo = Math.floor((Math.ceil(need) - 1) / 3) * 3 + 1; key = lo < 37 ? lo + "-" + (lo + 2) : "37+"; needTxt = (lo < 37 ? lo + "–" + (lo + 2) : "37+") + " more points"; }
+    else { key = Math.min(Math.ceil(need), 7); needTxt = key + (key === 7 ? "+" : "") + " more goal" + (key === 1 ? "" : "s"); }
+    const r = (C.by_need || []).find(x => String(x.key) === String(key));
+    if (!r || r.pct == null || r.games < (O.min_games || 15)) return null;
+    return { pct: r.pct, n: r.games, over: r.over, when: C.label, needTxt, line };
+  }
+  function overChanceText(oc, ou){
+    const under = ou === "under", pct = Math.round((under ? 1 - oc.pct : oc.pct) * 100);
+    return (under ? "Under " : "Over ") + oc.line + " chance ≈ " + pct + "% · games needing " + oc.needTxt + " at " + oc.when + " went over " + oc.over + " of " + oc.n + " this season";
+  }
   // When KingCap gives no number, fall back to DraftKings' own line for that player/stat (ESPN carries it, game over or not)
   const PROPTYPE = { pra: "90", pts: "1", reb: "3", ast: "2", threes: "4", stl: "5", blk: "6" }, MILETYPE = { stl: "222", blk: "223" };
   const propCache = {};
@@ -2538,6 +2603,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         else if (p.ou === "over" && tot > line) row.res = "hit";
         else if (p.ou === "under" && tot > line) row.res = "miss";
         else row.res = "live";
+        if (row.res === "live") { const oc = overChance(g, line); if (oc) row.oc = overChanceText(oc, p.ou); }
       }
       return row;
     }
@@ -2618,6 +2684,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const sub = [r.text, r.sub].filter(Boolean).join(" · ");
       if (sub) row.append(el("div", "lv-sub", sub));
       if (r.move) row.append(el("div", "lv-move " + (/his way/.test(r.move) ? "up" : /against/.test(r.move) ? "lo" : ""), r.move));
+      if (r.oc) row.append(el("div", "lv-move oc", r.oc));
       list.append(row);
     });
     box.append(list);
@@ -2727,6 +2794,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       });
       [["Over", e.over], ["Under", e.under]].forEach(([k, w]) => { if (!w.length) return; const d = el("div", "wo-side"); d.append(el("b", null, k), el("span", "n", " (" + w.length + ")"), document.createTextNode(": " + w.join(", "))); row.append(d); tally.push(k + " " + w.length); });
       if (tally.length > 1) row.append(el("div", "wo-tally", tally.join(" · ")));
+      const oc = g.odds && g.odds.ou != null ? overChance(g, g.odds.ou) : null;
+      if (oc) row.append(el("div", "wo-tally", overChanceText(oc, "over").replace(/^Over/, "ESPN total: over")));
       box.append(row);
     });
     if (single.length) {
@@ -2779,7 +2848,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   const net = { full: 0, upd: "", emails: null, botUpd: "" };
   const BUNDLE = "bundle-" + siteKind;
   function applyData(d){
-    const { emails, slips, bot, hist, base, graded, cappers } = d;
+    const { emails, slips, bot, hist, base, graded, cappers, overs } = d;
+    if (overs && overs.nfl) st.overs = overs;
     st.graded = graded && typeof graded === "object" ? graded : null;
     st.base0 = Array.isArray(base) ? base.filter(x => x && x.d && x.t && x.res) : [];
     const hv = Array.isArray(hist) ? hist.filter(x => x && x.d && x.sp && x.t) : [];
@@ -2810,10 +2880,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const lt = await getJSON("data/latest.json").catch(() => null);
       const upd = (lt && lt.updated) || "";
       const needEmails = force === true || !net.emails || !upd || upd !== net.upd || Date.now() - net.full > 30 * 60e3;
-      const [emails, slips, bot, hist, base, graded, cappers] = await Promise.all([needEmails ? getJSON("data/emails.json") : Promise.resolve(net.emails), getJSON("data/slips.json").catch(() => []), getJSON(LIVEP("data/bot.json")).catch(() => null), getJSON(LIVEP("data/history.json")).catch(() => []), getJSON(LIVEP("routine/baseline.json")).catch(() => []), getJSON("data/graded.json").catch(() => null), getJSON("data/cappers.json").catch(() => null)]);
+      const [emails, slips, bot, hist, base, graded, cappers, overs] = await Promise.all([needEmails ? getJSON("data/emails.json") : Promise.resolve(net.emails), getJSON("data/slips.json").catch(() => []), getJSON(LIVEP("data/bot.json")).catch(() => null), getJSON(LIVEP("data/history.json")).catch(() => []), getJSON(LIVEP("routine/baseline.json")).catch(() => []), getJSON("data/graded.json").catch(() => null), getJSON("data/cappers.json").catch(() => null), st.overs && !needEmails ? Promise.resolve(st.overs) : getJSON("data/overs.json").catch(() => null)]);
       if (needEmails) { net.full = Date.now(); net.upd = upd; net.emails = emails; }
       st.net = true; st.fromCache = false;
-      const d = { emails, slips, bot, hist, base, graded, cappers };
+      const d = { emails, slips, bot, hist, base, graded, cappers, overs };
       applyData(d);
       const bu = (bot && bot.updated) || "";
       if (needEmails || bu !== net.botUpd) { net.botUpd = bu; saveBundle(d); }

@@ -18,6 +18,7 @@ The routine prompt names the routine (WEEKDAY or WEEKEND). Then:
 |---|---|---|
 | any | 04:00-08:59 | **MORNING RESULTS** (section A) |
 | WEEKDAY | 16:00-16:59 | **WEEKDAY EVENING** (section B) |
+| WEEKEND | Saturday 10:00-10:59 | stop at once and say `Run skipped (the 10:45 run is for Sundays only)` |
 | WEEKEND | any other | **WEEKEND STREAM** (section C) |
 | anything else | | stop at once and say `Run skipped (unexpected time)` |
 
@@ -96,9 +97,9 @@ KingCap usually goes live about 5:00 PM ET (weekday 5:00-5:35) and streams 50-90
 10. **Publish** (right after the send): `cd /tmp/rl && python3 routine/publish.py --web /tmp/kc/out/web.json --id <message id> --picks /tmp/kc/picks.json --slipdir /tmp/kc/slips --videos v<id> --kcbets /tmp/kc/picks.json --smart /tmp/kc/picks.json` (`--partial` for an Early email, and then `--videos` is ignored; keep `--kcbets` on every picks publish, Early, Final and Update). It adds the email, the slips and their pictures, the picks history and the covered-video state to the public repo in one commit, and `--kcbets` lets the Rox Locks Computer place its KingCap paper bets (`kcbets.py`: up to 5 a day, the picks its model likes best, games not yet started, $25 or $50) in `data/bot.json`. `--smart` (ignored with `--partial`, so it runs on the Final or Update email, once a day) lets `smartbets.py` add the Computer's Smart bets: KingCap's picks blended with its own model, up to 3 singles and 2 parlays at $25. Copy its `kingcap bets added:` and `smart bets added:` lines into your final summary. If it fails, say so in the summary and carry on (the Page Sync routine is the safety net). 
 11. Finish with a one-line summary of what you sent (and anything skipped).
 
-## C. WEEKEND STREAM (11:45 AM, 1:45, 3:45, 5:45, 7:45, 9:45 PM on Saturday and Sunday)
+## C. WEEKEND STREAM (Sunday 10:45 AM; 11:45 AM, 1:45, 3:45, 5:45, 7:45, 9:45 PM on Saturday and Sunday)
 
-Sunday's show usually starts about 11:05 AM ET and lasts under 30 minutes; Saturday's starts about 12:05 PM. Same as B with these differences:
+Sunday's show usually starts about 11:05 AM ET and lasts under 30 minutes, so the Sunday 10:45 run (added Dec 7) catches it live; Saturday's starts about 12:05 PM. Same as B with these differences:
 - Step 1 as in B. The recorder uses `--until` = 75 minutes from now (e.g. 11:45 start -> `--until 13:00`).
 - **Avoid double work**: after step 4's video list, drop videos already in `state.json` "videos". If the run did not wait, a video from today ended within the last 2 hours, and the previous scheduled run was a working run, that run probably waited for it and is processing it: `git -C /tmp/rl pull -q --rebase origin main` and re-check `state.json` every 3 minutes for up to 40 minutes; if it appears, treat it as covered, else process it yourself.
 - No early pass (weekdays only).

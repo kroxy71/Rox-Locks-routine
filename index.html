@@ -27,7 +27,7 @@ img{max-width:100%}
 [hidden]{display:none!important}
 :root{
   --bg:#F3F5F4; --surface:#FFFFFF; --ink:#13202B; --muted:#5B6873; --line:#D9DFE1;
-  --accent:#C2185B; --accent-ink:#FFFFFF; --head:#13202B; --head-ink:#F3F5F4; --gold:#FFC21A;
+  --accent:#8A6100; --accent-ink:#FFFFFF; --head:#13202B; --head-ink:#F3F5F4; --gold:#FFC21A;
   --good:#2E7D32; --mid:#A87700; --bad:#C62828; --live:#0066FF; --live-bg:#E6F0FF;
   --nfl:#1A3C8C; --nhl:#00838F; --nba:#C24400; --mlb:#6A1B9A; --ncaaf:#6D4C41; --other:#546E7A;
   --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
@@ -37,12 +37,12 @@ img{max-width:100%}
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0E1519; --surface:#172127; --ink:#E6ECEE; --muted:#9AA8B1; --line:#2A3740;
-  --accent:#F06292; --accent-ink:#1A0710; --head:#0A1014; --head-ink:#E6ECEE;
+  --accent:#FFC21A; --accent-ink:#1A1200; --head:#0A1014; --head-ink:#E6ECEE;
   --good:#66BB6A; --mid:#E0B03A; --bad:#EF5350; --live:#38B6FF; --live-bg:#0F2A3D;
   --nfl:#5C7FD6; --nhl:#26A6B4; --nba:#F08A45; --mlb:#AB6BD6; --ncaaf:#B08463; --other:#8DA2AE; --chip-ink:#0E1519; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E1519; --surface:#172127; --ink:#E6ECEE; --muted:#9AA8B1; --line:#2A3740;
-  --accent:#F06292; --accent-ink:#1A0710; --head:#0A1014; --head-ink:#E6ECEE;
+  --accent:#FFC21A; --accent-ink:#1A1200; --head:#0A1014; --head-ink:#E6ECEE;
   --good:#66BB6A; --mid:#E0B03A; --bad:#EF5350; --live:#38B6FF; --live-bg:#0F2A3D;
   --nfl:#5C7FD6; --nhl:#26A6B4; --nba:#F08A45; --mlb:#AB6BD6; --ncaaf:#B08463; --other:#8DA2AE; --chip-ink:#0E1519; color-scheme:dark}
 *{box-sizing:border-box}
@@ -553,7 +553,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-07c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-07d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -974,9 +974,9 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     return true;
   }
   // ---------- source colors and the "who" filter (Dec 7b) ----------
-  const SRCC = { kc: ["FFC21A", "FFC21A"], bot: ["C2185B", "F06292"], bae: ["7B1FA2", "CE93D8"], cody: ["1565C0", "64B5F6"], dan: ["00796B", "4DB6AC"],
+  const SRCC = { kc: ["FFC21A", "FFC21A"], bot: ["5F6B00", "C0CA33"], bae: ["5E35B1", "B39DDB"], cody: ["1565C0", "64B5F6"], dan: ["00796B", "4DB6AC"],
     ps: ["BF360C", "FF8A65"], jd: ["4E5D6C", "B0BEC5"], debt: ["2E7D32", "81C784"] };
-  const SRC_FB = [["5D4037", "BCAAA4"], ["283593", "9FA8DA"], ["AD1457", "F48FB1"], ["37474F", "90A4AE"]];
+  const SRC_FB = [["5D4037", "BCAAA4"], ["283593", "9FA8DA"], ["37474F", "90A4AE"]];
   function srcStyle(node, key){
     let c = SRCC[key];
     if (!c) { let h = 0; String(key).split("").forEach(ch => { h = (h * 31 + ch.charCodeAt(0)) >>> 0; }); c = SRC_FB[h % SRC_FB.length]; }

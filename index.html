@@ -562,7 +562,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-07g";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-07h";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1030,7 +1030,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   setInterval(() => { if (st.tab === "picks" && document.visibilityState === "visible" && document.querySelector("#view .sw-line")) swLoad(true); }, 60000);
   // ---------- source colors and the "who" filter (Dec 7b) ----------
   const SRCC = { kc: ["FFC21A", "FFC21A"], bot: ["5F6B00", "C0CA33"], bae: ["5E35B1", "B39DDB"], cody: ["1565C0", "64B5F6"], dan: ["00796B", "4DB6AC"],
-    ps: ["BF360C", "FF8A65"], jd: ["4E5D6C", "B0BEC5"], debt: ["2E7D32", "81C784"] };
+    ps: ["BF360C", "FF8A65"], jd: ["4E5D6C", "B0BEC5"], debt: ["2E7D32", "81C784"],
+    matty: ["00838F", "4DD0E1"], chedz: ["B71C1C", "FF5252"], rio: ["6D4C41", "BCAAA4"], brookie: ["1A237E", "8C9EFF"], joke: ["424242", "E0E0E0"], stim: ["AD5A00", "FFA040"] };
   const SRC_FB = [["5D4037", "BCAAA4"], ["283593", "9FA8DA"], ["37474F", "90A4AE"]];
   function srcStyle(node, key){
     let c = SRCC[key];
@@ -1323,7 +1324,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   // Dec 7b: the same panel for the Computer or any capper, built from their graded legs
   const CSTAT = { rushyds: "Rushing yards", recyds: "Receiving yards", rec: "Receptions", passyds: "Passing yards", rushrecyds: "Rush + rec yards", longrec: "Longest reception",
     passtd: "Passing TDs", pts: "Points", reb: "Rebounds", ast: "Assists", pra: "Pts + reb + ast", pr: "Pts + reb", pa: "Pts + ast", ra: "Reb + ast", threes: "Threes",
-    blk: "Blocks", stl: "Steals", sog: "Shots on goal", td: "TDs", goals: "Goals", saves: "Saves" };
+    blk: "Blocks", stl: "Steals", sog: "Shots on goal", td: "TDs", goals: "Goals", saves: "Saves", hpts: "Points (hockey)" };
   const CTYPE = { ml: "Moneyline", spread: "Spread", total: "Over/under", td: "Anytime TD", p: "Player props", pu: "Player props (under)" };
   const BTYPE = { ml: "Moneyline", spread: "Spread", total: "Over/under", atd: "Anytime TD", atg: "Anytime goal", prop: "Player props" };
   function legHist(src){
@@ -1526,6 +1527,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       case "pa": return num(p, "", "PTS") + num(p, "", "AST");
       case "ra": return num(p, "", "REB") + num(p, "", "AST");
       case "td": return statValue(p, "atd");
+      case "hpts": return num(p, "", "G") + num(p, "", "A");   // NHL points = goals + assists (ESPN hockey box has no PTS column)
     }
     return statValue(p, s);
   }

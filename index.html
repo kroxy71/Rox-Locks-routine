@@ -118,6 +118,7 @@ details.pk-sec>summary .pk-n{font:700 13px var(--f-body);color:var(--muted);lett
 .brk-who{margin:0 0 10px}
 .lb-t tr.lb-pick{cursor:pointer} .lb-t tr.lb-pick:hover td{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .lb-t td.srcc:first-child{box-shadow:inset 4px 0 0 var(--src)}
+.gm-top .chip{color:var(--chip-ink,#fff)}   /* .gm-top span (muted) was greying the sport chip */
 .gc-lab{flex:1 1 12em;min-width:0;font-size:14px;overflow-wrap:anywhere}
 .gc-rt{display:flex;gap:6px;align-items:baseline;margin-left:auto;font-variant-numeric:tabular-nums}
 .gc-val{font:700 14px var(--f-body)} .gc-res{font:800 12px var(--f-display);letter-spacing:.05em}
@@ -552,7 +553,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-07b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-07c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };

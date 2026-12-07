@@ -116,6 +116,15 @@ details.res-sec:not([open])>summary h3::before,details.pk-sec:not([open])>summar
 details.pk-sec>summary{list-style:none;cursor:pointer}
 details.pk-sec>summary .pk-n{font:700 13px var(--f-body);color:var(--muted);letter-spacing:0;text-transform:none;margin-left:6px;flex:none}
 .brk-who{margin:0 0 10px}
+.lb-sort{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.lb-sort.on{color:var(--ink)} .lb-sort:hover{color:var(--ink);text-decoration:underline}
+.lb-t th:first-child .lb-sort{opacity:.75}
+/* stream watch line on Picks (Dec 7e) */
+.sw-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 13.5px/1.4 var(--f-body);color:var(--muted);margin:-2px 0 12px}
+.sw-line i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.sw-line.wait i{background:var(--mid)} .sw-line.live{color:var(--ink)} .sw-line.live i{background:var(--bad);animation:swp 1.4s ease-in-out infinite}
+.sw-line.ended i{background:var(--good)}
+@keyframes swp{50%{opacity:.35}} @media (prefers-reduced-motion:reduce){.sw-line.live i{animation:none}}
 .lb-t tr.lb-pick{cursor:pointer} .lb-t tr.lb-pick:hover td{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .lb-t td.srcc:first-child{box-shadow:inset 4px 0 0 var(--src)}
 .gm-top .chip{color:var(--chip-ink,#fff)}   /* .gm-top span (muted) was greying the sport chip */
@@ -553,7 +562,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-07d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-07e";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -832,6 +841,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const n = g.items.length;
     head.append(el("span","when", (n > 1 ? n + " updates · last " : "Sent ") + fmtTime(g.date) + " ET"));
     view.append(head);
+    if (t === "picks" && dayOf(g) === todayET()) view.append(swEl());
     if (t === "picks") {
       const bar = sportBar(daySports(g)); if (bar) view.append(bar);
       const sb = scoreboard(); if (sb) view.append(sb); const gl = glance(g); if (gl) view.append(gl); const lv = liveSection(g); if (lv) view.append(lv);
@@ -973,6 +983,51 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     draw(); ensureLive(false);
     return true;
   }
+  // ---------- stream watch (Dec 7e): data/live.json, written by the picks routine (routine/livestatus.py) while it watches Twitch ----------
+  const sw = { d: null, at: 0, busy: false };
+  const etNow = () => { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+    return { dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), min: +p.hour * 60 + +p.minute }; };
+  const hm12 = m => { const h = Math.floor(m / 60) % 24, mm = m % 60; return (h % 12 || 12) + ":" + String(mm).padStart(2, "0") + " " + (h < 12 ? "AM" : "PM"); };
+  // the picks routine's watch windows (ET minutes): weekdays 4:45-9:30 PM, weekends each run 75 minutes from 11:45 AM, 1:45, 3:45, 5:45, 7:45, 9:45 PM
+  const swSlots = dow => dow >= 1 && dow <= 5 ? [[1005, 1290]] : [705, 825, 945, 1065, 1185, 1305].map(m => [m, m + 75]);
+  function swNext(){
+    const n = etNow();
+    const cur = swSlots(n.dow).find(([a, b]) => n.min >= a && n.min < b);
+    if (cur) return { now: true, at: hm12(cur[0]) };
+    for (let i = 0; i < 8; i++) {
+      const dow = (n.dow + i) % 7, s2 = swSlots(dow).find(([a]) => i > 0 || a > n.min);
+      if (s2) return { at: (i === 0 ? "today " : i === 1 ? "tomorrow " : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][dow] + " ") + hm12(s2[0]) };
+    }
+    return null;
+  }
+  const until12 = u => { const m = /^(\d{1,2}):(\d\d)$/.exec(u || ""); return m ? hm12(+m[1] * 60 + +m[2]) : ""; };
+  function swFill(node){
+    const d = sw.d, ck = d && d.checked ? new Date(d.checked) : null;
+    const today = ck && dayKey(ck) === dayKey(new Date());
+    const stale = !today || (["waiting", "live"].includes(d.state) && Date.now() - ck > 20 * 60e3);
+    node.replaceChildren(el("i")); node.className = "sw-line";
+    let txt;
+    if (!stale && d.state === "waiting") { node.classList.add("wait"); txt = "Stream watch: last checked " + fmtTime(ck) + " ET · KingCap isn't live yet · checking every 2 minutes" + (d.until ? " until " + until12(d.until) : ""); }
+    else if (!stale && d.state === "live") { node.classList.add("live"); txt = "KingCap is live" + (d.started ? " (since " + fmtTime(new Date(d.started)) + " ET)" : "") + " · last checked " + fmtTime(ck) + " ET · picks follow after the stream"; }
+    else if (today && d.state === "ended") { node.classList.add("ended"); txt = "Stream ended (checked " + fmtTime(ck) + " ET) · the picks email is being written"; }
+    else if (today && d.state === "none") txt = "No KingCap stream today · watched until " + (until12(d.until) || fmtTime(ck) + " ET");
+    else {
+      const nx = swNext();
+      txt = nx && nx.now ? "Stream watch runs from " + nx.at + " ET · no update from it yet" + (ck ? " (last check " + fmtTime(ck) + " ET" + (today ? "" : ", " + fmtDay(ck)) + ")" : "")
+        : (nx ? "Next check for KingCap's stream: " + nx.at + " ET" : "") + (ck ? " · last checked " + fmtTime(ck) + " ET" + (today ? "" : " " + fmtDay(ck)) : "");
+    }
+    node.append(document.createTextNode(txt));
+  }
+  function swEl(){ const n = el("div", "sw-line"); swFill(n); swLoad(false); return n; }
+  function swLoad(force){
+    if (sw.busy || (!force && Date.now() - sw.at < 55e3)) return;
+    sw.busy = true;
+    getJSON(LIVEP("data/live.json")).catch(() => getJSON("data/live.json")).then(d => { sw.d = d; }).catch(() => {}).finally(() => {
+      sw.busy = false; sw.at = Date.now();
+      document.querySelectorAll("#view .sw-line").forEach(swFill);
+    });
+  }
+  setInterval(() => { if (st.tab === "picks" && document.visibilityState === "visible" && document.querySelector("#view .sw-line")) swLoad(true); }, 60000);
   // ---------- source colors and the "who" filter (Dec 7b) ----------
   const SRCC = { kc: ["FFC21A", "FFC21A"], bot: ["5F6B00", "C0CA33"], bae: ["5E35B1", "B39DDB"], cody: ["1565C0", "64B5F6"], dan: ["00796B", "4DB6AC"],
     ps: ["BF360C", "FF8A65"], jd: ["4E5D6C", "B0BEC5"], debt: ["2E7D32", "81C784"] };
@@ -2070,11 +2125,37 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const fixed = rows.filter(r => r.cls !== "cap"), caps = rows.filter(r => r.cls === "cap");
     caps.sort((a, b) => (!!a.isNew - !!b.isNew) || (!a.staked - !b.staked) || (b.profit || 0) / (b.staked || 1) - (a.profit || 0) / (a.staked || 1) || pct(b) - pct(a));
     rows.length = 0; rows.push(...fixed.filter(r => r.w + r.l || r.wait), ...caps);
-    const wrap = el("div", "lb-wrap"), t = el("table", "lb-t"), hd = el("tr");
-    ["", "Record", "Win %", "Profit", "Legs hit", "Last 7 days"].forEach(x => hd.append(el("th", null, x)));
-    const th = el("thead"); th.append(hd); t.append(th);
-    const tb = el("tbody");
-    rows.forEach((r, i) => {
+    // Dec 7e: tap a column heading to sort by it (again = flip, a third time = back to the usual order)
+    const base = rows.slice(), wrap = el("div", "lb-wrap");
+    if (st.lbSort === undefined) { try { st.lbSort = JSON.parse(lsGet("rl-lbsort") || "null"); } catch (e) { st.lbSort = null; } }
+    const l7n = r => { const m = /^(\d+)-(\d+)$/.exec(r.l7 || ""); return m ? +m[1] - +m[2] : null; };
+    const COLS = [["name", "Source"], ["rec", "Record"], ["pct", "Win %"], ["profit", "Profit"], ["legs", "Legs hit"], ["l7", "Last 7 days"]];
+    const val = { name: r => r.name.toLowerCase(), rec: r => r.wait ? null : r.w + r.l, pct: r => r.wait || !(r.w + r.l) ? null : r.w / (r.w + r.l),
+      profit: r => r.profit == null ? null : r.profit, legs: r => r.lw + r.ll ? r.lw / (r.lw + r.ll) : null, l7: r => l7n(r) };
+    const draw = () => {
+      wrap.replaceChildren();
+      const so = st.lbSort && val[st.lbSort.k] ? st.lbSort : null;
+      const list = so ? base.slice().sort((a, b) => {
+        const x = val[so.k](a), y = val[so.k](b);
+        if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;   // nothing to compare: last either way
+        const c = typeof x === "string" ? x.localeCompare(y) : x - y;
+        return so.dir === "asc" ? c : -c;
+      }) : base;
+      const t = el("table", "lb-t"), hd = el("tr");
+      COLS.forEach(([k, label]) => {
+        const thc = el("th"), on = so && so.k === k, b = el("button", "lb-sort" + (on ? " on" : ""), (k === "name" ? "A–Z" : label) + (on ? (so.dir === "asc" ? " ▲" : " ▼") : ""));
+        b.type = "button"; b.title = "Sort by " + label.toLowerCase();
+        if (on) thc.setAttribute("aria-sort", so.dir === "asc" ? "ascending" : "descending");
+        b.addEventListener("click", () => {
+          const first = k === "name" ? "asc" : "desc";
+          st.lbSort = !on ? { k, dir: first } : so.dir === first ? { k, dir: first === "asc" ? "desc" : "asc" } : null;
+          lsSet("rl-lbsort", st.lbSort ? JSON.stringify(st.lbSort) : ""); draw();
+        });
+        thc.append(b); hd.append(thc);
+      });
+      const th = el("thead"); th.append(hd); t.append(th);
+      const tb = el("tbody");
+      list.forEach((r, i) => {
       const tr = el("tr", "lb-" + r.cls), nm = el("td", "lb-n");
       if (r.key) { srcStyle(nm, r.key); tr.classList.add("lb-pick"); tr.title = "Show where " + r.name + "'s picks hit";
         tr.addEventListener("click", e => { if (e.target.closest("a")) return; st.brk = r.key; lsSet("rl-brksrc", r.key); render(); setTimeout(() => { const p2 = $("brk"); if (p2) p2.scrollIntoView({ behavior: "smooth", block: "start" }); }, 0); }); }
@@ -2089,8 +2170,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (r.profit != null && r.staked) pf.append(el("small", null, Math.round(100 * r.profit / r.staked) + "% ROI"));
       tr.append(pf, el("td", r.lw + r.ll ? "" : "mut", r.lw + r.ll ? Math.round(100 * r.lw / (r.lw + r.ll)) + "% (" + r.lw + "/" + (r.lw + r.ll) + ")" : "—"), el("td", null, r.l7 || "—"));
       tb.append(tr);
-    });
-    t.append(tb); wrap.append(t); box.append(wrap);
+      });
+      t.append(tb); wrap.append(t);
+    };
+    draw(); box.append(wrap);
     box.append(el("p", "fine", "Capper bets are counted from " + (C ? fmtDay(new Date(C.from + "T12:00:00")) : "late November") + " (" + (C ? C.bets.length : 0) + " bets collected from their posts); Dec 1–3 were not collected. Win % leaves out pushes and bets that couldn't be graded. Profit uses the stake and odds on each posted slip; the Computer's is its $1,000 paper bankroll."));
     return box;
   }
@@ -3224,7 +3307,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   function renderToday(view, today){
     st.spEff = ""; liveCur = null;
     const head = el("div", "slip-head"); head.append(el("h2", null, "Today · " + fmtDay(new Date(today + "T12:00:00"))));
-    view.append(head);
+    view.append(head, swEl());
     const dow = new Date(today + "T12:00:00").getDay();
     const note = el("div", "gm-note"); note.style.display = "grid"; note.style.gap = "6px"; note.style.justifyItems = "start";
     note.append(el("b", null, "No KingCap picks yet today"), el("span", "fine", "They show up here on their own after the stream" + (dow === 0 ? " (usually live around 11 AM ET on Sundays)." : dow >= 1 && dow <= 5 ? " (usually live around 5 PM ET on weekdays)." : ".") + " Earlier picks are one tap away in the day buttons above."));

@@ -89,8 +89,17 @@ class Transcriber:
 
 
 def status(cap, **kw):
-    kw['updated'] = int(time.time())
-    json.dump(kw, open(os.path.join(cap, 'status.json'), 'w'))
+    kw['updated'] = int(time.time())      # also "last checked": refreshed on every poll since Dec 7 (routine/livestatus.py shows it on the page)
+    kw.setdefault('until', UNTIL)
+    try:
+        with open(os.path.join(cap, 'status.json') + '.tmp', 'w') as f:
+            json.dump(kw, f)
+        os.replace(os.path.join(cap, 'status.json') + '.tmp', os.path.join(cap, 'status.json'))
+    except OSError as ex:
+        print('status write failed:', ex)
+
+
+UNTIL = ''
 
 
 def until_epoch(hhmm):
@@ -111,6 +120,8 @@ def watch(a):
     live_txt = open(os.path.join(cap, 'live.txt'), 'a', encoding='utf-8')
     deadline = until_epoch(a.until) if a.until else time.time() + 5 * 3600
     max_wait = time.time() + a.max_hours * 3600
+    global UNTIL
+    UNTIL = a.until or ''
     status(cap, state='waiting')
     tr = None
     runs = []            # (run_offset_seconds, first_index, last_index)
@@ -129,6 +140,7 @@ def watch(a):
                 print('no stream before the limit')
                 return
             time.sleep(120)
+            status(cap, state='waiting')          # heartbeat: the time of this check
             continue
         ever_live = True
         if stream_epoch is None:
@@ -140,6 +152,7 @@ def watch(a):
                '-segment_time', str(SEG), '-segment_format', 'adts', '-segment_start_number', str(idx),
                os.path.join(cap, 'seg_%04d.aac')]
         proc = subprocess.Popen(cmd)
+        last_beat = time.time()
         if tr is None:
             tr = Transcriber()
         while True:
@@ -166,6 +179,9 @@ def watch(a):
                         pass
             if not alive:
                 break
+            if time.time() - last_beat >= 120:      # heartbeat while recording
+                status(cap, state='live', stream_epoch=stream_epoch, first_offset=runs[0][0] if runs else run_offset)
+                last_beat = time.time()
             time.sleep(15)
         idx = (max(nums) + 1) if nums else idx
         runs.append((run_offset, first, idx - 1))

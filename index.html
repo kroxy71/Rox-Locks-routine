@@ -562,7 +562,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-07e";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-07f";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -988,8 +988,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   const etNow = () => { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
     return { dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), min: +p.hour * 60 + +p.minute }; };
   const hm12 = m => { const h = Math.floor(m / 60) % 24, mm = m % 60; return (h % 12 || 12) + ":" + String(mm).padStart(2, "0") + " " + (h < 12 ? "AM" : "PM"); };
-  // the picks routine's watch windows (ET minutes): weekdays 4:45-9:30 PM, weekends each run 75 minutes from 11:45 AM, 1:45, 3:45, 5:45, 7:45, 9:45 PM
-  const swSlots = dow => dow >= 1 && dow <= 5 ? [[1005, 1290]] : [705, 825, 945, 1065, 1185, 1305].map(m => [m, m + 75]);
+  // the picks routine's watch windows (ET minutes): weekdays 4:45-8:00 PM (Keith, Dec 7: his latest weekday start was 7:03 PM), weekends each run 75 minutes from 11:45 AM, 1:45, 3:45, 5:45, 7:45, 9:45 PM
+  const swSlots = dow => dow >= 1 && dow <= 5 ? [[1005, 1200]] : [705, 825, 945, 1065, 1185, 1305].map(m => [m, m + 75]);
   function swNext(){
     const n = etNow();
     const cur = swSlots(n.dow).find(([a, b]) => n.min >= a && n.min < b);

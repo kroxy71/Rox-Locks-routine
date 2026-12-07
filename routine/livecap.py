@@ -2,7 +2,7 @@
 """Record KingCap's live audio in 5-minute pieces and transcribe each piece while the stream is still running,
 so only the last few minutes are left to do when it ends.  Run it in the background:
 
-  nohup $PY routine/livecap.py watch --out /tmp/kc --until 21:30 > /tmp/kc/livecap.log 2>&1 &
+  nohup $PY routine/livecap.py watch --out /tmp/kc --until 20:00 > /tmp/kc/livecap.log 2>&1 &
 
 Files in --out (default /tmp/kc):
   cap/status.json      {"state": waiting|live|ended|none, ...} - poll this

@@ -562,7 +562,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-07h";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-07i";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -3119,25 +3119,27 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     return out;
   }
   // player -> team from ESPN's search (capper slips don't say the team); kept a few days on this device
-  let pteam = {}; try { pteam = JSON.parse(lsGet("rl-pteam") || "{}") || {}; } catch (e) {}
+  let pteam = {}; try { pteam = JSON.parse(lsGet("rl-pteam2") || "{}") || {}; } catch (e) {}
   const pteamQ = {};
   function playerTeam(name, sp){
     const k = sp + "|" + fold(name), c = pteam[k];
     if (c && Date.now() - c.at < (c.team ? 3 * 864e5 : 6 * 3600e3)) return Promise.resolve(c.team);
     if (pteamQ[k]) return pteamQ[k];
     return (pteamQ[k] = espnJSON("https://site.web.api.espn.com/apis/common/v3/search?query=" + encodeURIComponent(name) + "&limit=5&type=player").then(j => {
-      const it = (j.items || []).find(x => String(x.league || "").toUpperCase() === sp && capName(name, x.displayName || ""));
-      const tr = it && (it.teamRelationships || []).find(t => t.type === "team");
-      const team = tr ? String(tr.displayName || (tr.core && tr.core.displayName) || "") : "";
+      // every matching player's team, joined by "|": two NHL players are named Jack Hughes (Devils, Kings); gameFor takes the one playing that day
+      const team = (j.items || []).filter(x => String(x.league || "").toUpperCase() === sp && capName(name, x.displayName || "")).map(it => {
+        const tr = (it.teamRelationships || []).find(t => t.type === "team");
+        return tr ? String(tr.displayName || (tr.core && tr.core.displayName) || "") : "";
+      }).filter(Boolean).join("|");
       pteam[k] = { team, at: Date.now() };
       const ks = Object.keys(pteam); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(x => delete pteam[x]);
-      lsSet("rl-pteam", JSON.stringify(pteam)); return team;
+      lsSet("rl-pteam2", JSON.stringify(pteam)); return team;
     }).catch(() => "").finally(() => { delete pteamQ[k]; }));
   }
   function gameFor(it, games){
     const p = it.p, mine = games.filter(g => g.sp === p.sp), hit = t => t ? mine.find(g => g.comps.some(c => teamHit(t, c.team))) || null : null;
     if (p.k === "total" || p.k === "h1total") return mine.find(g => g.comps.some(c => teamHit(p.a, c.team)) && g.comps.some(c => teamHit(p.b, c.team))) || null;
-    return hit(p.team) || hit(it.team);
+    return hit(p.team) || (it.team ? String(it.team).split("|").map(hit).find(Boolean) || null : null);
   }
   // live chance for an NFL player prop at the pick's own line (Props tab math: data/props.json + the DraftKings line)
   async function centerPropChance(it, g){

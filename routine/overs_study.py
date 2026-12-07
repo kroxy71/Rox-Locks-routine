@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Over/under early signs: how often NFL and NHL games went over, given the score
+"""Over/under early signs: how often NFL, NBA and NHL games went over, given the score
 at the end of each quarter/period compared with the pre-game total.
 
 Reads ESPN scoreboards (and the game summary's pick center when the scoreboard has
@@ -23,6 +23,9 @@ LEAGUES = {
             "checkpoints": [("q1", 1, "end of Q1"), ("half", 2, "halftime"), ("q3", 3, "end of Q3")]},
     "NHL": {"path": "hockey/nhl", "start": date(2026, 10, 6), "periods": 3,
             "checkpoints": [("p1", 1, "end of 1st period"), ("p2", 2, "end of 2nd period")]},
+    # Dec 7 2026: NBA added for the Game Center tab (bands of 5 points still needed)
+    "NBA": {"path": "basketball/nba", "start": date(2026, 10, 20), "periods": 4,
+            "checkpoints": [("q1", 1, "end of Q1"), ("half", 2, "halftime"), ("q3", 3, "end of Q3")]},
 }
 
 
@@ -126,6 +129,14 @@ def nfl_need_band(need):
     return "%d-%d" % (lo, lo + 2) if lo < 37 else "37+"
 
 
+def nba_pace_band(so_far, total, n):
+    # NBA totals vary too much (200-250) for "points still needed" to group well, so group by pace instead:
+    # points so far minus the total's share for the quarters played (total * n/4), in bands of 4, clamped to -24..+20.
+    # The page (overChance in index.html) computes the same key.
+    diff = so_far - total * n / 4.0
+    return max(-24, min(20, int(math.floor(diff / 4.0)) * 4))
+
+
 def nfl_band_lo(b):
     return -1 if b == "over" else int(b.split("-")[0].rstrip("+"))
 
@@ -166,6 +177,10 @@ def study():
                 pts = group(games, lambda g: min(int(so_far(g) // 7) * 7, 42))
                 pts.sort(key=lambda r: r["key"])
                 res["checkpoints"][ck] = {"label": label, "by_need": by_need, "by_line": by_line, "by_points": pts}
+            elif sp == "NBA":
+                by_need = group(games, lambda g, n=n: nba_pace_band(so_far(g), g["total"], n))
+                by_need.sort(key=lambda r: r["key"])
+                res["checkpoints"][ck] = {"label": label, "by_need": by_need, "mode": "pace"}
             else:
                 lines = sorted({g["total"] for g in games})
                 by_line = []
@@ -183,7 +198,7 @@ def study():
 
 def show(out):
     pct = lambda r: "-" if r["pct"] is None else "%3d%%" % round(r["pct"] * 100)
-    for sp in ("nfl", "nhl"):
+    for sp in ("nfl", "nhl", "nba"):
         r = out[sp]
         ov = r["overall"]
         print("\n=== %s: %d games (%s to %s), overall over %s ===" % (sp.upper(), r["games"], r["from"], r["to"], pct(ov)))

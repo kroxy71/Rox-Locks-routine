@@ -1,4 +1,6 @@
-# Cappers tab: daily collection (runs on Keith's PC)
+# Cappers: daily collection (runs on Keith's PC)
+
+Since Dec 7 2026 the site shows these bets in Game Center, Results and Accuracy (the separate Cappers tab was removed).
 
 Instagram and X only show posts to a signed-in browser, so this job runs in Claude Code on Keith's PC with
 Claude in Chrome (his own signed-in Chrome). It is read-only: never like, comment, follow, message, or open a

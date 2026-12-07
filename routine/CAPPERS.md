@@ -18,6 +18,11 @@ Aim to finish in about 20 minutes.
 | jd | JDGoldboys | x.com/JDGoldboys (site "x"; added Dec 5, fill in name/style from the profile) |
 | matty | mattycoverss | x.com/mattycoverss (site "x"; added Dec 5) |
 | debt | InDebtBet | x.com/InDebtBet (site "x"; added Dec 5) |
+| chedz | Top Cheddar | x.com/Chedzz (site "x"; added Dec 7; several NHL/NBA parlays a day) |
+| rio | Rio | x.com/RioStaysTrue (site "x"; added Dec 7) |
+| brookie | BrookieJ | x.com/BrookieJ07 (site "x"; added Dec 7) |
+| joke | Joke | x.com/Jokeeee_ (site "x"; added Dec 7; skip his group promos) |
+| stim | StimmSimm | x.com/stimsimm (site "x"; added Dec 7; mostly posts cashed winners: only bets posted before the games count) |
 
 A new capper needs an entry in `cappers` in `data/cappers.json` (name, handle, style, and `"site": "x"` for X).
 
@@ -57,7 +62,7 @@ skips duplicates. Bet fields: `capper, post, date, title, odds ("+499" or null),
   - `{"k":"ml","sp":"NBA","team":"Philadelphia 76ers"}`, `{"k":"spread","sp":"NCAAF","team":"Louisiana Tech","line":7.5}`
   - `{"k":"total","sp":"NBA","a":"Team A","b":"Team B","ou":"over","line":224.5}`
   - `{"k":"td","sp":"NFL","players":["..."]}` anytime TD
-  - stats: pts reb ast pra pr pa ra stl blk threes sog atg rec recyds rushyds passyds rushrecyds passrushyds passtd longrec
+  - stats: pts reb ast pra pr pa ra stl blk threes sog atg hpts (NHL points; never use pts for hockey) rec recyds rushyds passyds rushrecyds passrushyds passtd longrec
   - sp: NFL NCAAF NBA NCAAB NHL MLB. College teams: check the ESPN scoreboard for which sport and game it is.
   - Quarter, half, first-scorer, soccer and anything else the list cannot express: leave the spec out (shows "?").
 

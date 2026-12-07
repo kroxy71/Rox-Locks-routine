@@ -15,7 +15,7 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAP = os.path.join(REPO, 'data', 'cappers.json')
 KINDS = {'p', 'pu', 'ml', 'spread', 'total', 'td'}
-STATS = {'pts', 'reb', 'ast', 'pra', 'pr', 'pa', 'ra', 'stl', 'blk', 'threes', 'sog', 'atg', 'rec', 'recyds', 'rushyds',
+STATS = {'pts', 'reb', 'ast', 'pra', 'pr', 'pa', 'ra', 'stl', 'blk', 'threes', 'sog', 'atg', 'hpts', 'rec', 'recyds', 'rushyds',
          'passyds', 'rushrecyds', 'passrushyds', 'passtd', 'longrec', 'td'}
 SPORTS = {'NFL', 'NCAAF', 'NBA', 'NCAAB', 'NHL', 'MLB', 'WNBA'}
 

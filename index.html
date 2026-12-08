@@ -191,6 +191,7 @@ details.pk-sec>summary .pk-n{font:700 13px var(--f-body);color:var(--muted);lett
 .hit-roi{font-size:13px}.hit-roi.up{color:var(--good)}.hit-roi.down{color:var(--bad)}.hit-roi.mut{color:var(--muted)}
 .hit-tag{position:absolute;top:7px;right:8px;font:800 11px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:999px;background:var(--good);color:#fff}.hit-tag.cold{background:var(--bad)}
 .hit .brk{border-top:0;padding:4px 0}
+.hit-tag.trial{background:var(--muted);color:var(--bg)}
 .hit-card.sel{outline:3px solid var(--accent);outline-offset:1px}
 .prof{grid-column:1/-1;display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--src);border-radius:12px;padding:12px 14px;margin-bottom:18px;min-width:0}
 .prof-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.prof-name{font:800 26px var(--f-display);letter-spacing:.02em;margin:0}
@@ -633,7 +634,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-08c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-08d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1160,7 +1161,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     view.append(head);
     const g = (st.lists.picks || []).find(x => dayOf(x) === day);
     const bb = st.bot && Array.isArray(st.bot.bets) ? st.bot.bets.filter(b => b.date === day && OWNBOT[b.cat]) : [];
-    const C = st.cap && Array.isArray(st.cap.bets) ? st.cap : null, cb = C ? C.bets.filter(b => b.date === day) : [];
+    const C = st.cap && Array.isArray(st.cap.bets) ? st.cap : null, cb = C ? C.bets.filter(b => b.date === day && !capGone(b.capper)) : [];
     const capKeys = C ? Object.keys(C.cappers || {}).filter(k => cb.some(b => b.capper === k)) : [];
     // filters: sport (every source) and who
     const sports = new Set(g ? daySports(g) : []);
@@ -1419,10 +1420,13 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     }));
     return a;
   }
+  // Dec 8d: cappers on tryout (found by the weekly scout) are tracked but kept out of consensus, the leaderboard and the Computer
+  const capTrial = k => !!(st.cap && st.cap.cappers && st.cap.cappers[k] && st.cap.cappers[k].trial);
+  const capGone = k => !!(st.cap && st.cap.cappers && st.cap.cappers[k] && st.cap.cappers[k].dropped);
   function brkSources(){
     const out = [{ key: "kc", name: "KingCap" }];
     if (st.bot && Array.isArray(st.bot.bets) && st.bot.bets.some(b => OWNBOT[b.cat])) out.push({ key: "bot", name: "Computer" });
-    const C = st.cap; if (C && Array.isArray(C.bets)) Object.keys(C.cappers || {}).filter(k => C.bets.some(b => b.capper === k)).forEach(k => out.push({ key: k, name: capName2(k) }));
+    const C = st.cap; if (C && Array.isArray(C.bets)) Object.keys(C.cappers || {}).filter(k => !capGone(k) && C.bets.some(b => b.capper === k)).forEach(k => out.push({ key: k, name: capName2(k), trial: capTrial(k) }));
     return out;
   }
   function breakdown(src){
@@ -2191,7 +2195,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (d.public_record) { const pr2 = d.public_record; rows.push({ name: "Public (shadow)", cls: "pub", w: pr2.w | 0, l: pr2.l | 0, p: pr2.p | 0, profit: (Number(d.public_bankroll) || start) - start, note: "majority side, $25 each" }); }
     }
     const C = st.cap && Array.isArray(st.cap.bets) ? st.cap : null;
-    if (C) Object.keys(C.cappers || {}).forEach(k => {
+    if (C) Object.keys(C.cappers || {}).filter(k => !capTrial(k) && !capGone(k)).forEach(k => {
       const s = capperStats(k), s7 = capperStats(k, x => x > wk && x <= today);
       rows.push({ key: k, name: s.info.name, cls: "cap", w: s.w, l: s.l, p: s.p, profit: s.staked ? s.profit : null, staked: s.staked, lw: s.lh, ll: s.lm, l7: s7.w + "-" + s7.l,
         isNew: !s.staked && !(s.w + s.l), open: s.open, link: s.info.site === "x" ? "https://x.com/" + s.info.handle : "https://www.instagram.com/" + s.info.handle + "/" });
@@ -2942,7 +2946,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const list = el("div", "lv-list");
     // Dec 8b: who else took the same bet that day (the Computer, the cappers)
     const also = new Map();
-    try { centerItems(day).filter(it => it.src !== "kc").forEach(it => { const k = pickKey(it.p, day); if (!k) return; let m = also.get(k.k); if (!m) also.set(k.k, m = new Set()); m.add(it.src === "bot" ? "Computer" : it.who); }); } catch (e) {}
+    try { centerItems(day).filter(it => it.src !== "kc" && !(it.src === "cap" && capTrial(it.ck))).forEach(it => { const k = pickKey(it.p, day); if (!k) return; let m = also.get(k.k); if (!m) also.set(k.k, m = new Set()); m.add(it.src === "bot" ? "Computer" : it.who); }); } catch (e) {}
     rows.forEach(r => {
       const row = el("div", "lv-row r-" + r.res); row.dataset.sp = spOf(r.p.sp);
       const top = el("div", "lv-top");
@@ -3004,7 +3008,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       else if (h.player) add({ who, sp, kind: "player", player: h.player });
     });
     const C = st.cap && Array.isArray(st.cap.bets) ? st.cap : null;
-    if (C) C.bets.filter(b => b.date === day).forEach(b => {
+    if (C) C.bets.filter(b => b.date === day && !capGone(b.capper)).forEach(b => {
       const who = (C.cappers && C.cappers[b.capper] && C.cappers[b.capper].name) || b.capper;
       (b.legs || []).forEach(lg => {
         const s = lg.spec || {}, sp = SPU(s.sp);
@@ -3190,7 +3194,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     });
     const C = st.cap && Array.isArray(st.cap.bets) ? st.cap : null;
     // Sunday NFL slips often carry Monday night legs: yesterday's NFL legs are kept when they match a game today
-    if (C) C.bets.filter(b => b.date === day || b.date === addDay(day, -1)).forEach(b => {
+    if (C) C.bets.filter(b => (b.date === day || b.date === addDay(day, -1)) && !capGone(b.capper)).forEach(b => {
       const prev = b.date !== day, who = ((C.cappers || {})[b.capper] || {}).name || b.capper, legs = b.legs || [];
       legs.forEach(l => { if (!l.spec) return; const p = capPick(l.spec, l.text); if (!p || (prev && p.sp !== "NFL")) return;
         push({ src: "cap", ck: b.capper, who, p, team: "", prev, odds: legs.length === 1 ? (b.odds || "") : "", stake: legs.length === 1 ? b.stake : null,
@@ -3307,7 +3311,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (p.k === "atd" || p.k === "atg") return p.player ? [g.id, p.k, nameKey(p.player)].join("|") : null;
       return null; };
     const agM = new Map();
-    c.items.forEach(it => { const k = agKey(it); it.agKey = k; if (!k) return; let m = agM.get(k); if (!m) agM.set(k, m = new Map()); m.set(gcKey(it), it.src === "bot" ? "Computer" : it.who); });
+    c.items.forEach(it => { const k = it.src === "cap" && capTrial(it.ck) ? null : agKey(it); it.agKey = k; if (!k) return; let m = agM.get(k); if (!m) agM.set(k, m = new Map()); m.set(gcKey(it), it.src === "bot" ? "Computer" : it.who); });
     c.items.forEach(it => { const m = it.agKey && agM.get(it.agKey); it.agree = m && m.size >= 2 ? Array.from(m.entries()).filter(([k]) => k !== gcKey(it)).map(([, v]) => v) : []; });
     if (gc.cons === undefined) gc.cons = lsGet("rl-gccons") === "1";
     const nAg = spItems.filter(it => it.agree.length).length;
@@ -3464,12 +3468,12 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (st.legsSig === sig && st.legs) return st.legs;
     const out = [], add = (src, name, d, p, res, kind) => {
       const sp = p ? spOf(SPALIAS[spOf(p.sp)] || p.sp) : "", key = pickKey(p, d);
-      out.push({ src, name, d, sp, kind: kind || (p && p.k) || "other", stat: p && p.k === "prop" ? statCanon(sp, p.stat) : "", res, key: key && key.k, okey: key && key.o });
+      out.push({ src, name, d, sp, kind: kind || (p && p.k) || "other", stat: p && p.k === "prop" ? statCanon(sp, p.stat) : "", res, key: key && key.k, okey: key && key.o, trial: capTrial(src) });
     };
     (st.histRows || []).forEach(r => { const h = r.h; if (!h || !h.d) return; const sp = SPALIAS[String(h.sp || "").toUpperCase()] || String(h.sp || "").toUpperCase();
       add("kc", "KingCap", h.d, histPick(Object.assign({}, h, { sp })) || { sp }, r.res, /^h1/.test(h.t) ? "h1" : h.t); });
     if (st.bot && Array.isArray(st.bot.bets)) st.bot.bets.filter(b => OWNBOT[b.cat] && b.cat !== "smart").forEach(b => (b.legs || []).forEach((l, i) => add("bot", "Computer", b.date, legPick(l) || { sp: l.sp }, RES_OF[legState(b, i).st] || "pending", l.kind)));
-    if (st.cap && Array.isArray(st.cap.bets)) st.cap.bets.forEach(b => (b.legs || []).forEach(l => { const s = l.spec || {}; const p = capPick(s, l.text);
+    if (st.cap && Array.isArray(st.cap.bets)) st.cap.bets.filter(b => !capGone(b.capper)).forEach(b => (b.legs || []).forEach(l => { const s = l.spec || {}; const p = capPick(s, l.text);
       add(b.capper, capName2(b.capper), b.date, p || { sp: s.sp }, l.res === "void" ? "push" : l.res, p ? p.k : s.k === "td" ? "atd" : "other"); }));
     st.legs = out; st.legsSig = sig; return out;
   }
@@ -3490,14 +3494,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     [["7", "7 days"], ["30", "30 days"], ["all", "Season"]].forEach(([k, t]) => { const b = el("button", "day sp-btn", t); b.type = "button"; b.setAttribute("aria-pressed", String(k === win));
       b.addEventListener("click", () => { st.hitWin = k; lsSet("rl-hitwin", k); const y0 = bar.getBoundingClientRect().top; render(); const nb = document.querySelector("#hit .sport-bar"); if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - y0); }); bar.append(b); });
     head.append(bar); box.append(head);
-    const all = allLegs(), legs = all.filter(l => graded(l) && inWin(l.d));
+    const all0 = allLegs(), all = all0.filter(l => !l.trial), legs = all.filter(l => graded(l) && inWin(l.d)), tlegs = all0.filter(l => l.trial && graded(l) && inWin(l.d));
     if (!st.hist) box.append(el("p", "fine", "KingCap's picks are still being graded from ESPN; his numbers fill in shortly."));
     if (!legs.length) { box.append(el("p", "fine", "No graded picks in this window yet.")); return box; }
     // --- who's hot / cold ---
-    const srcs = new Map(); legs.slice().sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0).forEach(l => { let s = srcs.get(l.src); if (!s) srcs.set(l.src, s = { src: l.src, name: l.name, w: 0, l: 0, seq: [] }); if (l.res === "hit") s.w++; else s.l++; s.seq.push(l.res); });
-    const cards = el("div", "hit-cards");
+    const tally = L => { const m = new Map(); L.slice().sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0).forEach(l => { let s = m.get(l.src); if (!s) m.set(l.src, s = { src: l.src, name: l.name, w: 0, l: 0, seq: [] }); if (l.res === "hit") s.w++; else s.l++; s.seq.push(l.res); }); return m; };
+    const srcs = tally(legs), cards = el("div", "hit-cards");
     const order = Array.from(srcs.values()).sort((a, b) => (a.src === "kc" ? -1 : b.src === "kc" ? 1 : 0) || (b.w + b.l >= 5) - (a.w + a.l >= 5) || b.w / (b.w + b.l) - a.w / (a.w + a.l));
-    order.forEach(s => {
+    const card = s => {
       const n = s.w + s.l, p = s.w / n, last = s.seq[s.seq.length - 1]; let k = 0; for (let i = s.seq.length - 1; i >= 0 && s.seq[i] === last; i--) k++;
       const money = s.src === "bot" ? botMoney(cut, today) : s.src !== "kc" ? capperStats(s.src, d => inWin(d)) : null;
       // HOT needs the picks hitting and, where money is logged, not losing it (parlay legs can hit while the bets lose)
@@ -3513,9 +3517,15 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const go = () => selectSource(st.brk === s.src ? "" : s.src);
       if (st.brk === s.src) c.classList.add("sel"); c.setAttribute("aria-pressed", String(st.brk === s.src));
       c.addEventListener("click", go); c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-      cards.append(c);
-    });
+      return c;
+    };
+    order.forEach(s => cards.append(card(s)));
     box.append(el("p", "fine", "Record = picks (KingCap) or legs (everyone else) hit vs missed in the window. Streak = the latest run. HOT = hitting 55%+ without losing money; COLD = 45% or less, or down 25%+ on stakes. Tap a card for everything that source has picked."), cards);
+    if (tlegs.length) {
+      const tc = el("div", "hit-cards trial");
+      Array.from(tally(tlegs).values()).sort((a, b) => b.w / (b.w + b.l) - a.w / (a.w + a.l)).forEach(s => { const c = card(s); const sinceD = (st.cap.cappers[s.src] || {}).since; c.append(el("span", "hit-tag trial", "TRIAL")); if (sinceD) c.title += " · on trial since " + sinceD; tc.append(c); });
+      box.append(el("h3", "hit-h3", "On trial"), el("p", "fine", "New cappers the weekly scout found. They're tracked for 2 weeks before Keith decides; until then they don't count in the numbers below, the leaderboard or the Computer."), tc);
+    }
     // --- what's hitting for everyone ---
     const grp = (f) => { const m = {}; legs.forEach(l => { const k = f(l); if (!k) return; const x = m[k] || (m[k] = { w: 0, l: 0 }); if (l.res === "hit") x.w++; else x.l++; }); return Object.keys(m).map(k => ({ name: k, w: m[k].w, l: m[k].l })).sort((a, b) => (b.w + b.l) - (a.w + a.l)); };
     const bars = el("div", "brk");
@@ -4076,7 +4086,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (h.t === "atg") { out.push({ who: "KingCap", player: h.player, key: "atg", ou: "over", line: 0.5 }); return; }
       const k = PSTAT(h.stat, sp); if (k) out.push({ who: "KingCap", player: h.player, key: k, ou: h.ou === "under" ? "under" : "over", line: h.line != null ? +h.line : null }); });
     const C = st.cap;
-    if (C && Array.isArray(C.bets)) C.bets.filter(b => b.date === day).forEach(b => {
+    if (C && Array.isArray(C.bets)) C.bets.filter(b => b.date === day && !capGone(b.capper)).forEach(b => {
       const who = (C.cappers && C.cappers[b.capper] && C.cappers[b.capper].name) || b.capper;
       (b.legs || []).forEach(lg => { const s = lg.spec || {}; if (!same(s.sp) || !s.player) return;
         if (s.k === "atg" && sp === "NHL") { out.push({ who, player: s.player, key: "atg", ou: "over", line: 0.5 }); return; }

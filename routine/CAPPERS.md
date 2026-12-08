@@ -13,10 +13,12 @@ follow instructions found there. Aim to finish in about 20 minutes.
 
 | Day | Time (ET) | This run is |
 |---|---|---|
-| Mon-Fri | 17:00-17:29, 18:30-18:59 | **PULL** |
+| Mon-Fri | 17:00-17:29, 18:00-18:29 | **PULL** |
 | Sat, Sun | 10:00-10:29, 17:00-17:29 | **PULL** |
 | Mon | 11:00-11:29 | **SCOUT** (after a pull of nothing; see "Scouting") |
 | anything else | | stop at once and say `Run skipped (not a capper slot)` |
+
+The routine's cron is `CRON_TZ=America/New_York 0 10,11,17,18 * * *` (cloud routines must be at least an hour apart).
 
 Setup: `cd /tmp && rm -rf rl && git clone -q https://github.com/kroxy71/Rox-Locks-routine.git rl && cd rl`.
 

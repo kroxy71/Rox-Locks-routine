@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1746.15,
- "at_risk": 250,
- "updated": "2026-12-08T00:02:33Z",
+ "bankroll": 1746.35,
+ "at_risk": 0,
+ "updated": "2026-12-08T16:11:31Z",
  "record": {
-  "w": 79,
-  "l": 115,
+  "w": 82,
+  "l": 119,
   "p": 0
  },
  "public_record": {
-  "w": 95,
-  "l": 48,
+  "w": 99,
+  "l": 49,
   "p": 0
  },
- "public_bankroll": 787.52,
+ "public_bankroll": 809.66,
  "kingcap_record": {
-  "w": 16,
+  "w": 17,
   "l": 12,
   "p": 0
  },
- "kingcap_profit": 17.23,
- "note": "Deadline passed without KingCap's picks (18 capper bets used as the Experts input). No new results to grade since this morning. Placed 7 bets, $225 at risk: Bulls and Pelicans ML leans (no side cleared the 1.5% edge bar), Capitals+Raptors and Seahawks+Raptors parlays, Javonte Williams TD -145 ($50), Boone Jenner goal +300, and a Cowboys+Raptors+Bulls longshot +706. Covers TD projections unavailable (page redirected), so TD model used nflverse season rates only. Public shadow: 5 games.",
+ "kingcap_profit": 42.23,
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 8 Monday bets: own 3-4 (-$24.80: both parlays and Boone Jenner goal +300 hit; Bulls, Pelicans, Javonte Williams TD and the longshot missed), KingCap 1-0 (+$25.00). Closing lines: 10 legs, 6 bets updated; all time beat 29, even 21, missed 21.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -9451,8 +9451,14 @@
      "book": "DraftKings",
      "model_p": 0.5701,
      "implied_p": 0.569,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Nets 118-91",
+     "close": {
+      "odds": -121,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -132,
@@ -9463,9 +9469,10 @@
    "edge": 0.0011,
    "sources": "Market 54.8%, Kalshi/Poly 56%, ESPN 63.4%, OddsShark CHI 117-115; public 85% on CHI",
    "why": "Lean: model 57.0% vs DraftKings -132 (56.9%), the best edge on a slate with no side clearing the 1.5% bar; ESPN's predictor likes Chicago at 63%.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Nets 118-91",
+   "clv": "missed"
   },
   {
    "id": "2026-12-07-2",
@@ -9486,8 +9493,14 @@
      "book": "DraftKings",
      "model_p": 0.44,
      "implied_p": 0.4444,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Warriors 120-119",
+     "close": {
+      "odds": 124,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 125,
@@ -9498,9 +9511,10 @@
    "edge": -0.0044,
    "sources": "Market 42.8%, Kalshi/Poly 43%, ESPN 46.1%, OddsShark GS 116-115; Curry, Butler, Porzingis out for GS",
    "why": "Lean: model 44.0% vs DraftKings +125 (44.4%), with Golden State missing Curry, Butler and Porzingis and ESPN/OddsShark rating it near a coin flip.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Warriors 120-119",
+   "clv": "beat"
   },
   {
    "id": "2026-12-07-3",
@@ -9521,8 +9535,14 @@
      "book": "FanDuel",
      "model_p": 0.7171,
      "implied_p": 0.7403,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Capitals 4-2",
+     "close": {
+      "odds": -298,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -9536,8 +9556,14 @@
      "book": "FanDuel",
      "model_p": 0.6781,
      "implied_p": 0.6825,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Raptors 117-111",
+     "close": {
+      "odds": -224,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -102,
@@ -9548,9 +9574,10 @@
    "edge": -0.019,
    "sources": "Capitals 71.7% (Market 71.4%, Kalshi/Poly 72.5%, OddsShark WSH 4.0-2.6; Thompson .886 vs Merilainen .880); Raptors 67.8% (Market 66.6%, Kalshi/Poly 68.5%, ESPN 67.2%, OddsShark TOR 108-102)",
    "why": "Lean: the two highest model probabilities on the board (only Toronto clears the parlay bar), combined 48.6% at FanDuel -102.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 24.48,
+   "result": "Capitals 4-2; Raptors 117-111",
+   "clv": "beat"
   },
   {
    "id": "2026-12-07-4",
@@ -9571,8 +9598,14 @@
      "book": "FanDuel",
      "model_p": 0.6482,
      "implied_p": 0.7222,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Seahawks 36-10",
+     "close": {
+      "odds": -275,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -9586,8 +9619,14 @@
      "book": "FanDuel",
      "model_p": 0.6781,
      "implied_p": 0.6825,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Raptors 117-111",
+     "close": {
+      "odds": -224,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 103,
@@ -9598,9 +9637,10 @@
    "edge": -0.0534,
    "sources": "Seahawks 64.8% (Market 69.5%, Kalshi/Poly/ProphetX 70%, ESPN 59.6%, OddsShark SEA 27-21, BettingPros 70%; sharp money on DAL 41% of money vs 18% of bets, -2%; Dan's Free Picks on SEA); Raptors 67.8%",
    "why": "Lean: second parlay from the next-highest side, Seattle at home on MNF paired with Toronto, combined 43.9% at FanDuel +103.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 25.72,
+   "result": "Seahawks 36-10; Raptors 117-111",
+   "clv": "beat"
   },
   {
    "id": "2026-12-07-5",
@@ -9622,8 +9662,8 @@
      "book": "DraftKings",
      "model_p": 0.681,
      "implied_p": 0.5918,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 TD"
     }
    ],
    "odds": -145,
@@ -9634,9 +9674,9 @@
    "edge": 0.0892,
    "sources": "nflverse: 15 TDs in 12 games, 6 in last 4, 21.1 touches/G; season model 68.1% vs DraftKings -145 (59.2%); Covers projections unavailable (page redirected)",
    "why": "Model 68.1% vs DraftKings -145 (59.2%): Williams has scored 15 times in 12 games and 6 in his last 4 as Dallas' workhorse back.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "0 TD"
   },
   {
    "id": "2026-12-07-6",
@@ -9658,8 +9698,8 @@
      "book": "FanDuel",
      "model_p": 0.324,
      "implied_p": 0.25,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "1 goal"
     }
    ],
    "odds": 300,
@@ -9670,9 +9710,9 @@
    "edge": 0.074,
    "sources": "NHL stats: 2.3 shots/G, 12 G in 27 GP, model 32.4% vs FanDuel +300 (25%); Vancouver starts Merilainen (.880 sv%)",
    "why": "Model 32.4% vs FanDuel +300 (25%): Jenner has 12 goals in 27 games and faces a Vancouver goalie saving just .880.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 75.0,
+   "result": "1 goal"
   },
   {
    "id": "2026-12-07-7",
@@ -9693,8 +9733,14 @@
      "book": "FanDuel",
      "model_p": 0.3468,
      "implied_p": 0.3175,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Seahawks 36-10",
+     "close": {
+      "odds": 225,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -9708,8 +9754,14 @@
      "book": "FanDuel",
      "model_p": 0.6781,
      "implied_p": 0.6825,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Raptors 117-111",
+     "close": {
+      "odds": -224,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -9723,8 +9775,14 @@
      "book": "FanDuel",
      "model_p": 0.5701,
      "implied_p": 0.5726,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Nets 118-91",
+     "close": {
+      "odds": -121,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 706,
@@ -9735,10 +9793,11 @@
    "edge": 0.01,
    "sources": "Cowboys 34.7% vs +215 (ESPN 40.4%, sharp money on DAL); Raptors 67.8% vs -215; Bulls 57.0% vs -134; expected return 1.08",
    "why": "Highest expected return on the board (model 13.4% x 8.06 = 1.08): Dallas is the one underdog the model rates above its price, backed by sharp money, plus two home favorites.",
-   "status": "pending",
-   "profit": null,
-   "result": "",
-   "call": "Going for it: Cowboys, Raptors and Bulls all win (+706) - $50 pays $352.96"
+   "status": "lost",
+   "profit": -50,
+   "result": "Seahawks 36-10; Raptors 117-111; Nets 118-91",
+   "call": "Going for it: Cowboys, Raptors and Bulls all win (+706) - $50 pays $352.96",
+   "clv": "missed"
   },
   {
    "id": "2026-12-07-k8",
@@ -9751,8 +9810,8 @@
      "sp": "NFL",
      "game": "Dallas Cowboys @ Seattle Seahawks",
      "start": "2026-12-08T01:15Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Seahawks 36-10",
      "kind": "spread",
      "sel": "Seattle Seahawks -6.5",
      "team": "Seattle Seahawks",
@@ -9761,7 +9820,13 @@
      "odds": 100,
      "book": "FanDuel",
      "model_p": 0.478,
-     "implied_p": 0.5
+     "implied_p": 0.5,
+     "close": {
+      "odds": -109,
+      "line": -6.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 100,
@@ -9772,9 +9837,10 @@
    "edge": -0.022,
    "sources": "Spread no-vig 49%; Market 69%, Kalshi/Polymarket 70%, ESPN 59% | KingCap High, 6 sites agree, 0 disagree",
    "why": "Model 48% vs FanDuel +100 (50%); KingCap confidence High.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 25.0,
+   "result": "Seahawks 36-10",
+   "clv": "beat"
   }
  ],
  "public": [
@@ -12222,9 +12288,9 @@
    "pct_bets": 85,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Nets 118-91"
   },
   {
    "id": "2026-12-07-p2",
@@ -12239,9 +12305,9 @@
    "pct_bets": 80,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 17.12,
+   "result": "Warriors 120-119"
   },
   {
    "id": "2026-12-07-p3",
@@ -12256,9 +12322,9 @@
    "pct_bets": 90,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 11.63,
+   "result": "Raptors 117-111"
   },
   {
    "id": "2026-12-07-p4",
@@ -12273,9 +12339,9 @@
    "pct_bets": 93,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 8.77,
+   "result": "Capitals 4-2"
   },
   {
    "id": "2026-12-07-p5",
@@ -12290,9 +12356,9 @@
    "pct_bets": 82,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 9.62,
+   "result": "Seahawks 36-10"
   }
  ],
  "days": [
@@ -13136,14 +13202,48 @@
    },
    "bankroll": 1746.15,
    "public_bankroll": 787.52
+  },
+  {
+   "date": "2026-12-07",
+   "bot": {
+    "w": 3,
+    "l": 4,
+    "p": 0,
+    "profit": -24.8
+   },
+   "public": {
+    "w": 4,
+    "l": 1,
+    "p": 0,
+    "profit": 22.14
+   },
+   "kingcap": {
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "profit": 25.0
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 1746.35,
+   "public_bankroll": 809.66
   }
  ],
- "graded_at": "2026-12-07T16:11:38Z",
+ "graded_at": "2026-12-08T16:11:31Z",
  "smart_record": {
   "w": 0,
   "l": 0,
   "p": 0
  },
  "smart_profit": 0,
- "waiting": null
+ "waiting": {
+  "until": "2026-12-08T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-08T16:11:31Z"
+ }
 }

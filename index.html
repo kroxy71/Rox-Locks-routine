@@ -191,6 +191,23 @@ details.pk-sec>summary .pk-n{font:700 13px var(--f-body);color:var(--muted);lett
 .hit-roi{font-size:13px}.hit-roi.up{color:var(--good)}.hit-roi.down{color:var(--bad)}.hit-roi.mut{color:var(--muted)}
 .hit-tag{position:absolute;top:7px;right:8px;font:800 11px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:999px;background:var(--good);color:#fff}.hit-tag.cold{background:var(--bad)}
 .hit .brk{border-top:0;padding:4px 0}
+.hit-card.sel{outline:3px solid var(--accent);outline-offset:1px}
+.prof{grid-column:1/-1;display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--src);border-radius:12px;padding:12px 14px;margin-bottom:18px;min-width:0}
+.prof-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.prof-name{font:800 26px var(--f-display);letter-spacing:.02em;margin:0}
+.prof-link{color:var(--accent);font-size:14px}.prof-head .pc-x{margin-left:auto}
+.prof .tp{margin:0}.prof .bot{max-width:none}
+.prof-hint{grid-column:1/-1;margin:0 0 14px}
+.prof-ctl{display:grid;gap:6px}
+.prof-count{margin:4px 0;font-weight:700;font-size:14px}
+.prof-list{display:grid;gap:8px}
+.prof-day{border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:0}
+.prof-day > summary{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;font-size:14px}
+.prof-day > summary b{font:800 15px var(--f-display);letter-spacing:.03em}.prof-day > summary .up{color:var(--good);font-weight:700;margin-left:auto}.prof-day > summary .down{color:var(--bad);font-weight:700;margin-left:auto}.prof-day > summary .mut{color:var(--muted)}
+.prof-bets{display:grid;gap:8px;padding:0 10px 10px}
+.kc-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:8px;padding:7px 10px;font-size:14px}
+.kc-pick.r-win{border-left-color:var(--good)}.kc-pick.r-loss{border-left-color:var(--bad)}.kc-pick.r-open{border-left-color:var(--gold)}
+.kc-conv{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}.kc-res{margin-left:auto;font-weight:800;font-size:13px}
+.kc-pick.r-win .kc-res{color:var(--good)}.kc-pick.r-loss .kc-res{color:var(--bad)}
 .hit-chart svg{display:block;width:100%;height:auto;overflow:visible}
 .hit-chart .gl{stroke:var(--line);stroke-width:1}.hit-chart .gl.zero{stroke:var(--muted);stroke-dasharray:3 3}
 .hit-chart .ax{fill:var(--muted);font:11px var(--f-body);font-variant-numeric:tabular-nums}
@@ -616,7 +633,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-08b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-08c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -872,10 +889,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (t === "center") { renderCenter(view); return; }
     if (t === "results") { renderResults(view); return; }
     if (t === "bot") {
-      const col = (...xs) => { const c = el("div","bcol"); xs.filter(Boolean).forEach(x => c.append(x)); return c; };
-      if (st.brk === undefined) st.brk = lsGet("rl-brksrc") || "kc";
-      if (!brkSources().some(x => x.key === st.brk)) st.brk = "kc";
-      view.append(hitBoard(), leaderboard(), col(botPanel(true)), col(breakdown(st.brk) || el("p","fine","Grading the season from ESPN..."), parlayPanel()));
+      // Dec 8c: cards on top, the tapped source's profile (numbers + every bet) under them, then the leaderboard
+      if (st.brk === undefined) st.brk = lsGet("rl-brksrc") || "";
+      if (st.brk && !brkSources().some(x => x.key === st.brk)) st.brk = "";
+      view.append(hitBoard(), sourceProfile(st.brk), leaderboard());
       return;
     }
     const list = st.lists[t] || [];
@@ -1323,7 +1340,9 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         // the routine's own grades (data/graded.json, written with the results emails), so the page and the emails agree;
         // only picks it has not settled yet (tonight's games) are graded here in the browser
         const GRES = { WIN: "hit", LOSS: "miss", PUSH: "push" }, done = new Set();
-        G.forEach(x => { if (x.r !== "PENDING") { rows.push({ h: x, res: GRES[x.r] || "none" }); done.add(x.k); } });
+        // Dec 8c: graded.json keeps only the result; the pick itself (team, player, line) comes from history.json
+        const full = new Map(); st.hist0.forEach(h => { const k = gradedKey(h); if (!full.has(k)) full.set(k, h); });
+        G.forEach(x => { if (x.r !== "PENDING") { rows.push({ h: Object.assign({}, full.get(x.k) || {}, x), res: GRES[x.r] || "none" }); done.add(x.k); } });
         const seen = new Set();
         st.hist0.forEach(h => {
           const k = gradedKey(h); if (done.has(k) || seen.has(k)) return; seen.add(k);
@@ -1414,14 +1433,6 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const panel = el("section", "tp"), head = el("div", "tp-head"), wrap = el("div", "brk");
     panel.id = "brk";
     head.append(el("span", "tp-title", "Where " + (isKc ? "KingCap" : src === "bot" ? "the Computer" : nameOf) + "'s picks hit"), el("span", "tp-when", "line = 50%"));
-    // Dec 8: tapping a chip keeps the chip bar exactly where it was on screen (it used to jump under the sticky header)
-    if (st.tab === "bot") wrap.append(whoBar(srcs.filter(x => x.key !== "kc"), isKc ? "" : src, k => {
-      const ob = document.querySelector("#brk .who-bar"), y0 = ob ? ob.getBoundingClientRect().top : null;
-      st.brk = k || "kc"; lsSet("rl-brksrc", st.brk); render();
-      const fix = () => { const nb = document.querySelector("#brk .who-bar"); if (nb && y0 != null) window.scrollBy(0, nb.getBoundingClientRect().top - y0); };
-      fix(); setTimeout(fix, 0);
-    }));
-    if (st.tab === "bot") { const all = wrap.querySelector(".who-bar .day"); if (all) { all.textContent = "KingCap"; srcStyle(all, "kc"); all.classList.add("who-btn"); } }
     const tone2 = (w, l) => w > l ? "up" : w < l ? "lo" : "";
     const days = Object.keys(h.byDay).sort();
     const top = el("div");
@@ -2222,11 +2233,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const tb = el("tbody");
       list.forEach((r, i) => {
       const tr = el("tr", "lb-" + r.cls), nm = el("td", "lb-n");
-      if (r.key) { srcStyle(nm, r.key); tr.classList.add("lb-pick"); tr.title = "Show where " + r.name + "'s picks hit";
-        tr.addEventListener("click", e => { if (e.target.closest("a")) return; st.brk = r.key; lsSet("rl-brksrc", r.key); render(); setTimeout(() => { const p2 = $("brk"); if (!p2) return;
-          // Dec 8: land just below the sticky header (it covered the capper chips before)
-          const hb = document.querySelector("header"), off = hb ? hb.getBoundingClientRect().bottom : 0;
-          window.scrollTo({ top: window.scrollY + p2.getBoundingClientRect().top - off - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, 0); }); }
+      if (r.key) { srcStyle(nm, r.key); tr.classList.add("lb-pick"); tr.title = "Everything " + r.name + " has picked";
+        tr.addEventListener("click", e => { if (e.target.closest("a")) return; selectSource(r.key); }); }
       const rank = "";
       if (r.link) { const a = el("a", null, r.name); a.href = r.link; a.target = "_blank"; a.rel = "noopener"; nm.append(document.createTextNode(rank), a); } else nm.append(document.createTextNode(rank + r.name));
       if (r.note || r.isNew || r.open) nm.append(el("small", null, [r.isNew ? "NEW" : "", r.note, r.open ? r.open + " open" : ""].filter(Boolean).join(" · ")));
@@ -3500,13 +3508,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (money && money.staked) c.append(el("span", "hit-roi " + tone(money.profit), capMoney(money.profit) + " · " + Math.round(100 * money.profit / money.staked) + "% ROI"));
       else c.append(el("span", "hit-roi mut", s.src === "kc" ? "picks, no stakes" : "no stakes logged"));
       if (isHot) c.append(el("span", "hit-tag", "HOT")); else if (isCold) c.append(el("span", "hit-tag cold", "COLD"));
-      c.title = "Show where " + s.name + "'s picks hit";
+      c.title = "Everything " + s.name + " has picked";
       c.tabIndex = 0; c.setAttribute("role", "button");
-      const go = () => { st.brk = s.src; lsSet("rl-brksrc", s.src); render(); setTimeout(() => { const p2 = $("brk"); if (!p2) return; const hb = document.querySelector("header"); window.scrollTo({ top: window.scrollY + p2.getBoundingClientRect().top - (hb ? hb.getBoundingClientRect().bottom : 0) - 8 }); }, 0); };
+      const go = () => selectSource(st.brk === s.src ? "" : s.src);
+      if (st.brk === s.src) c.classList.add("sel"); c.setAttribute("aria-pressed", String(st.brk === s.src));
       c.addEventListener("click", go); c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
       cards.append(c);
     });
-    box.append(el("p", "fine", "Record = picks (KingCap) or legs (everyone else) hit vs missed in the window. Streak = the latest run. HOT = hitting 55%+ without losing money; COLD = 45% or less, or down 25%+ on stakes. Tap a card for that source's breakdown."), cards);
+    box.append(el("p", "fine", "Record = picks (KingCap) or legs (everyone else) hit vs missed in the window. Streak = the latest run. HOT = hitting 55%+ without losing money; COLD = 45% or less, or down 25%+ on stakes. Tap a card for everything that source has picked."), cards);
     // --- what's hitting for everyone ---
     const grp = (f) => { const m = {}; legs.forEach(l => { const k = f(l); if (!k) return; const x = m[k] || (m[k] = { w: 0, l: 0 }); if (l.res === "hit") x.w++; else x.l++; }); return Object.keys(m).map(k => ({ name: k, w: m[k].w, l: m[k].l })).sort((a, b) => (b.w + b.l) - (a.w + a.l)); };
     const bars = el("div", "brk");
@@ -3599,6 +3608,100 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const sp = Object.keys(bySp).filter(k => k && bySp[k].agree.w + bySp[k].agree.l > 0);
     if (sp.length) { const g = el("div", "brk"), d = el("div"); d.append(el("h4", null, "Agreeing picks by sport")); sp.sort().forEach(k => { const o = bySp[k].agree; d.append(hitBar(k, o.w, o.l, o.w + o.l < 10 ? "small" : "")); }); g.append(d); box.append(g); }
     box.append(el("p", "fine", "Same day, same side: the same team (moneyline or spread), the same over/under on a game total, or the same player, stat and over/under (lines can differ). Game Center marks these picks with 🤝 on the day."));
+    return box;
+  }
+
+  // ---------- Source profile (Accuracy, Dec 8c): tap a card -> that source's numbers and every bet they gave out ----------
+  function selectSource(k){
+    st.brk = k || ""; lsSet("rl-brksrc", st.brk); render();
+    if (!k) return;
+    setTimeout(() => { const p = $("prof"); if (!p) return; const hb = document.querySelector("header");
+      window.scrollTo({ top: window.scrollY + p.getBoundingClientRect().top - (hb ? hb.getBoundingClientRect().bottom : 0) - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, 0);
+  }
+  // every bet a source gave out, as { d, sps, types, res, mk() }; res is win / loss / push / open / other
+  function profileBets(src){
+    const out = [];
+    if (src === "kc") {
+      (st.histRows || []).forEach(r => { const h = r.h; if (!h || !h.d) return;
+        const res = r.res === "hit" ? "win" : r.res === "miss" ? "loss" : r.res === "push" ? "push" : r.res === "live" || r.res === "pending" ? "open" : "other";
+        out.push({ d: h.d, sps: [spOf(SPALIAS[spOf(h.sp)] || h.sp)], types: ["single", h.t === "prop" || h.t === "atd" || h.t === "atg" ? "props" : h.t === "total" || h.t === "h1total" ? "totals" : "mlspread"], res,
+          mk: () => { const row = el("div", "kc-pick r-" + res), sp = spOf(SPALIAS[spOf(h.sp)] || h.sp);
+            const chip = el("span", "chip", sp); chip.style.setProperty("--sp", "var(" + (SPVAR[sp] || "--other") + ")");
+            const lab = h.team || h.player || (h.teams || []).length || h.text ? kcLabel(h) : (HIST_TYPE[h.t] || h.t || "Pick") + " (details not saved)";
+            row.append(chip, el("b", null, lab), el("span", "kc-conv", h.conv || ""), el("span", "kc-res", res === "win" ? "✓ HIT" : res === "loss" ? "✗ MISS" : res === "push" ? "PUSH" : res === "open" ? "OPEN" : "—"));
+            if (h.player && GL_KEY[sp]) { const pb = playerLink(h.player, { sp, stat: h.stat, line: h.line }); pb.textContent = "📊"; pb.classList.add("pc-ico"); pb.setAttribute("aria-label", "Last 10 games for " + h.player); row.append(pb); }
+            return row; } });
+      });
+    } else if (src === "bot") {
+      (st.bot && Array.isArray(st.bot.bets) ? st.bot.bets : []).filter(b => OWNBOT[b.cat] && b.cat !== "smart").forEach(b => {
+        const legs = b.legs || [], s = betState(b).st;
+        const ty = new Set([legs.length > 1 ? "parlay" : "single"]); legs.forEach(l => ty.add(l.kind === "prop" || l.kind === "atd" || l.kind === "atg" ? "props" : l.kind === "total" ? "totals" : "mlspread"));
+        out.push({ d: b.date, sps: Array.from(new Set(legs.map(l => spOf(l.sp)))), types: Array.from(ty), res: s === "won" ? "win" : s === "lost" ? "loss" : s === "push" || s === "void" ? "push" : "open", mk: () => betRow(b) });
+      });
+    } else {
+      (st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []).filter(b => b.capper === src).forEach(b => {
+        const legs = b.legs || [], ty = new Set([legs.length > 1 ? "parlay" : "single"]);
+        legs.forEach(l => { const k = (l.spec || {}).k; ty.add(k === "p" || k === "pu" || k === "td" ? "props" : k === "total" ? "totals" : k === "ml" || k === "spread" ? "mlspread" : "other"); });
+        out.push({ d: b.date, sps: Array.from(new Set(legs.map(l => l.spec && l.spec.sp ? spOf(SPALIAS[spOf(l.spec.sp)] || l.spec.sp) : "").filter(Boolean))), types: Array.from(ty),
+          res: b.res === "win" ? "win" : b.res === "loss" ? "loss" : b.res === "push" ? "push" : b.res === "live" || b.res === "pending" ? "open" : "other", mk: () => { const e = capBetEl(b); return e; } });
+      });
+    }
+    return out.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+  }
+  function sourceProfile(src){
+    const srcs = brkSources(), info = src && srcs.find(x => x.key === src);
+    if (!info) return el("p", "fine prof-hint", "Tap a card above (or a row in the leaderboard below) to see everything that source has picked: their numbers and every bet, day by day.");
+    const box = srcStyle(el("section", "prof"), src); box.id = "prof"; box.setAttribute("aria-label", info.name + " profile");
+    const head = el("div", "prof-head"), nm = el("h2", "prof-name", src === "bot" ? "Rox Locks Computer" : info.name);
+    const capInfo = st.cap && st.cap.cappers && st.cap.cappers[src];
+    const x = el("button", "pc-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Close " + info.name); x.addEventListener("click", () => selectSource(""));
+    head.append(nm);
+    if (capInfo && capInfo.handle) { const a = el("a", "prof-link", capInfo.site === "x" ? "@" + capInfo.handle + " on X" : "@" + capInfo.handle + " on Instagram"); a.href = capInfo.site === "x" ? "https://x.com/" + capInfo.handle : "https://www.instagram.com/" + capInfo.handle + "/"; a.target = "_blank"; a.rel = "noopener"; head.append(a); }
+    head.append(x); box.append(head);
+    const all = profileBets(src);
+    // headline numbers
+    const sum = el("div", "tiles");
+    if (src === "kc") { const h = st.hist; sum.append(tile(h ? h.w + "-" + h.l + (h.push ? "-" + h.push : "") : "…", "picks hit-missed", h ? pctOf(h.w, h.l) + "% · no stakes" : "grading"), tile(String(all.length), "picks made", all.length ? "since " + fmtDay(new Date(all[all.length - 1].d + "T12:00:00")) : ""), tile(String((st.parl0 || []).length), "parlays", "see below")); }
+    else if (src === "bot") { const d = st.bot || {}, r = d.record || {}, start = Number(d.start) || 1000, bank = Number(d.bankroll) || start; sum.append(tile((r.w | 0) + "-" + (r.l | 0) + (r.p ? "-" + r.p : ""), "bets won-lost", all.length + " bets"), tile(signed(bank - start), "on its $" + start + " paper bankroll", "now " + money(bank)), tile(String(all.filter(b => b.res === "open").length), "open bets", "")); }
+    else { const s = capperStats(src); sum.append(tile(s.w + "-" + s.l + (s.p ? "-" + s.p : ""), "bets won-lost", s.bets + " bets · legs " + s.lh + "-" + s.lm), tile(s.staked ? capMoney(s.profit) : "—", "profit", s.staked ? Math.round(100 * s.profit / s.staked) + "% ROI on $" + Math.round(s.staked) : "no stakes logged"), tile(String(s.open), "open bets", all.length ? "since " + fmtDay(new Date(all[all.length - 1].d + "T12:00:00")) : "")); }
+    box.append(sum);
+    if (src === "bot") box.append(botPanel(true));
+    const bd = breakdown(src); if (bd) box.append(bd);
+    // every bet, filtered
+    const F = st.pf || (st.pf = (() => { try { return JSON.parse(lsGet("rl-pf") || "null") || {}; } catch (e) { return {}; } })());
+    const sps = Array.from(new Set(all.flatMap(b => b.sps))).filter(Boolean).sort();
+    if (F.sp && !sps.includes(F.sp)) F.sp = "";
+    const list = el("div", "prof-list"), ctl = el("div", "prof-ctl");
+    const chipRow = (label, opts, key) => { const r = el("div", "sport-bar"); r.setAttribute("role", "group"); r.setAttribute("aria-label", label);
+      opts.forEach(([k, t]) => { const b = el("button", "day sp-btn", t); b.type = "button"; b.setAttribute("aria-pressed", String((F[key] || "") === k));
+        b.addEventListener("click", () => { F[key] = k; lsSet("rl-pf", JSON.stringify(F)); st.pfDays = 30; const y0 = r.getBoundingClientRect().top, idx = Array.from(ctl.children).indexOf(r); fill(); const nr = ctl.children[idx]; if (nr) window.scrollBy(0, nr.getBoundingClientRect().top - y0); }); r.append(b); });
+      return r; };
+    const fill = () => {
+      ctl.replaceChildren(); list.replaceChildren();
+      if (sps.length > 1) ctl.append(chipRow("Sport", [["", "All sports"]].concat(sps.map(s => [s, s])), "sp"));
+      ctl.append(chipRow("Result", [["", "All"], ["win", "Won"], ["loss", "Lost"], ["open", "Open"]], "res"));
+      ctl.append(chipRow("Bet type", (src === "kc" ? [["", "All types"]] : [["", "All types"], ["single", "Singles"], ["parlay", "Parlays"]]).concat([["props", "Props"], ["mlspread", "ML / Spread"], ["totals", "Totals"]]), "type"));
+      const vis = all.filter(b => (!F.sp || b.sps.includes(F.sp)) && (!F.res || b.res === F.res) && (!F.type || b.types.includes(F.type)));
+      const w = vis.filter(b => b.res === "win").length, l = vis.filter(b => b.res === "loss").length, p = vis.filter(b => b.res === "push").length;
+      list.append(el("p", "prof-count", "Showing " + vis.length + " of " + all.length + (src === "kc" ? " picks" : " bets") + (w + l ? " · " + w + "-" + l + (p ? "-" + p : "") + " (" + pctOf(w, l) + "%)" : "")));
+      const days = Array.from(new Set(vis.map(b => b.d))), N = st.pfDays || 30, today = todayET();
+      days.slice(0, N).forEach(d => {
+        const its = vis.filter(b => b.d === d), dw = its.filter(b => b.res === "win").length, dl = its.filter(b => b.res === "loss").length;
+        const det = el("details", "prof-day"), smy = el("summary");
+        det.open = d >= addDay(today, -6);
+        smy.append(el("b", null, d === today ? "Today" : fmtDay(new Date(d + "T12:00:00"))), el("span", "mut", its.length + (src === "kc" ? " pick" : " bet") + (its.length > 1 ? "s" : "")), el("span", dw > dl ? "up" : dw < dl ? "down" : "mut", dw + dl ? dw + "-" + dl : ""));
+        det.append(smy);
+        const body = el("div", "prof-bets");
+        const draw = () => { if (!body.firstChild) its.forEach(b => body.append(b.mk())); };
+        if (det.open) draw(); else det.addEventListener("toggle", draw, { once: true });
+        det.append(body); list.append(det);
+      });
+      if (!vis.length) list.append(el("p", "fine", "Nothing matches these filters."));
+      if (days.length > N) { const more = el("button", "gc-more", "Show older (" + (days.length - N) + " more days)"); more.type = "button"; more.addEventListener("click", () => { st.pfDays = N + 30; fill(); }); list.append(more); }
+    };
+    st.pfDays = st.pfDays || 30; fill();
+    box.append(el("h3", "hit-h3", src === "kc" ? "Every pick" : "Every bet"), ctl, list);
+    if (src === "kc") box.append(parlayPanel());
     return box;
   }
 

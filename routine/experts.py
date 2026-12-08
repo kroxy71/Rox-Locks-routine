@@ -62,8 +62,9 @@ def picks_for(date, hist, cappers):
         else:
             kc(o, CONV.get((o.get('conv') or 'medium').lower(), 1.0), 'KingCap (%s)' % (o.get('conv') or 'Medium'))
 
+    trial = {k for k, v in (cappers.get('cappers') or {}).items() if v.get('trial') or v.get('dropped')}
     for b in cappers.get('bets') or []:
-        if b.get('date') != date:
+        if b.get('date') != date or b.get('capper') in trial:  # Dec 8: cappers on tryout don't move the Computer
             continue
         who = names.get(b.get('capper'), b.get('capper'))
         for lg in b.get('legs') or []:

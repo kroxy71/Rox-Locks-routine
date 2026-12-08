@@ -372,6 +372,31 @@ def calibration(sp, smp):
     return {"days_held_out": HOLDOUT_DAYS, "through": last, "rows": rows, "brier": brier}
 
 
+def opp_factors(sp, games):
+    """team -> stat -> [factor, n]: how players did against that team relative to their own average before the game
+    (Dec 8, for the player cards: 'DEN allows 8% more rebounds than usual')"""
+    C = SPORTS[sp]
+    seen = defaultdict(lambda: defaultdict(list))
+    acc = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0, 0]))   # actual sum, expected sum, n
+    for g in sorted(games, key=lambda g: (g["date"], g["id"])):
+        teams = set(t for t in g["teams"].values() if t)
+        for aid, st in g["players"].items():
+            mine = g["teams"].get(aid)
+            opp = [t for t in teams if t != mine]
+            if len(opp) != 1:
+                continue
+            for s in C["stats"]:
+                hist = seen[aid][s]
+                if len(hist) >= MIN_GAMES:
+                    base = sum(hist) / len(hist)
+                    if base >= C["min_base"][s]:
+                        a = acc[opp[0]][s]; a[0] += st[s][-1]; a[1] += base; a[2] += 1
+        for aid, st in g["players"].items():
+            for s in C["stats"]:
+                seen[aid][s].append(st[s][-1])
+    return {t: {s: [round(v[0] / v[1], 3), v[2]] for s, v in d.items() if v[1] > 0} for t, d in acc.items()}
+
+
 def season_avgs(sp, games):
     """athlete id -> [games, name, team, avg per stat in SPORTS[sp]['stats'] order]"""
     C = SPORTS[sp]
@@ -406,7 +431,7 @@ def run(sp):
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "sport": sp, "games": len(games),
         "player_games": sum(len(g["players"]) for g in games), "len": C["len"], "marks": C["marks"], "tiers": C["tiers"],
         "pace": PACE, "min_cell": MIN_CELL, "min_base": C["min_base"], "nq": NQ, "spreads": spreads(sp, smp),
-        "box_check": check, "calibration": calibration(sp, smp), "stats": C["stats"], "count": sorted(COUNT & set(C["stats"])), "avgs": season_avgs(sp, games),
+        "box_check": check, "calibration": calibration(sp, smp), "stats": C["stats"], "count": sorted(COUNT & set(C["stats"])), "avgs": season_avgs(sp, games), "opp": opp_factors(sp, games),
     }
     path = os.path.join(ROOT, "data", "props_%s.json" % sp)
     json.dump(out, open(path, "w", encoding="utf-8"), separators=(",", ":"))

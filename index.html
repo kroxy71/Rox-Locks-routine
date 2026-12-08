@@ -119,6 +119,13 @@ details.pk-sec>summary .pk-n{font:700 13px var(--f-body);color:var(--muted);lett
 .lb-sort.on{color:var(--ink)} .lb-sort:hover{color:var(--ink);text-decoration:underline}
 .lb-t th:first-child .lb-sort{opacity:.75}
 /* stream watch line on Picks (Dec 7e) */
+.onair{display:flex;align-items:center;gap:12px;margin:6px 0 4px;padding:8px 12px;border-radius:10px;background:#1a0d0d;border:1px solid #ff3b30;color:#fff;text-decoration:none;min-height:44px}
+.onair[hidden]{display:none}
+.onair-sign{display:inline-flex;align-items:center;gap:7px;font:900 15px var(--f-display);letter-spacing:.14em;color:#fff;background:#e0261b;border-radius:6px;padding:5px 10px;box-shadow:0 0 12px #ff3b30;flex:none}
+.onair-sign i{width:9px;height:9px;border-radius:50%;background:#fff}
+.onair-t{display:grid;gap:1px;line-height:1.25}.onair-t b{font:800 15px var(--f-display);letter-spacing:.04em}.onair-t span{font-size:12.5px;color:#f3c9c6}
+@keyframes onairFlash{0%,100%{opacity:1;box-shadow:0 0 14px #ff3b30}50%{opacity:.45;box-shadow:0 0 2px #ff3b30}}
+@media (prefers-reduced-motion:no-preference){.onair-sign{animation:onairFlash 1.1s ease-in-out infinite}.onair-sign i{animation:swp .55s steps(1) infinite}}
 .sw-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 13.5px/1.4 var(--f-body);color:var(--muted);margin:-2px 0 12px}
 .sw-line i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
 .sw-line.wait i{background:var(--mid)} .sw-line.live{color:var(--ink)} .sw-line.live i{background:var(--bad);animation:swp 1.4s ease-in-out infinite}
@@ -516,6 +523,18 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 @keyframes ocPulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--mid) 50%,transparent)}}
 @keyframes ocPulseBad{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 45%,transparent)}}
 @media (prefers-reduced-motion:no-preference){.oc-hot{animation:ocPulse 1.6s ease-in-out infinite}.oc-against.oc-hot{animation-name:ocPulseBad}}
+.sweat{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;background:var(--surface);padding:10px 12px;margin:0 0 14px;display:grid;gap:8px}
+.sweat-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sweat-head h3{margin:0;font:800 18px var(--f-display);letter-spacing:.04em}.sweat-al{margin-left:auto}
+.sweat-list{display:grid;gap:6px}
+.sweat-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-align:left;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.sweat-t{display:grid;gap:2px;min-width:0;flex:1}.sweat-t .mut{font-size:13px}
+.sweat-pct{font:800 18px var(--f-display);margin-left:auto}
+.sweat-game{color:var(--muted)}
+.near-badge{font:800 11px var(--f-display);letter-spacing:.06em;color:#1b1b1b;background:var(--gold);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.near{border-color:var(--gold)!important;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border-radius:8px}
+.near-t{color:var(--ink);font-weight:700}
+@keyframes nearPulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 60%,transparent)}}
+@media (prefers-reduced-motion:no-preference){.near{animation:nearPulse .9s ease-in-out infinite}}
 .bot-chart{position:relative;margin-top:4px}
 .bot-chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .bot-chart .gl{stroke:var(--line);stroke-width:1}
@@ -597,6 +616,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         <button class="refresh" id="refresh" type="button" aria-label="Refresh picks" title="Refresh picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
       </div>
     </div>
+    <a class="onair" id="onair" href="https://www.twitch.tv/kingcap702" target="_blank" rel="noopener" hidden><span class="onair-sign" aria-hidden="true"><i></i>ON AIR</span><span class="onair-t"><b>KingCap is LIVE</b><span id="onairSub">Picks come after the stream · tap to watch</span></span></a>
     <div class="alert-tip" id="alertTip" role="status" hidden></div>
     <div class="fresh" id="fresh" aria-live="polite"></div>
     <div class="tabs" role="tablist">
@@ -634,7 +654,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-08d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-08e";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1097,9 +1117,20 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     getJSON(LIVEP("data/live.json")).catch(() => getJSON("data/live.json")).then(d => { sw.d = d; }).catch(() => {}).finally(() => {
       sw.busy = false; sw.at = Date.now();
       document.querySelectorAll("#view .sw-line").forEach(swFill);
+      onAir();
     });
   }
-  setInterval(() => { if (st.tab === "picks" && document.visibilityState === "visible" && document.querySelector("#view .sw-line")) swLoad(true); }, 60000);
+  // Dec 8: ON AIR banner in the header on every tab while the stream watcher says KingCap is live
+  function onAir(){
+    const b = document.getElementById("onair"); if (!b) return;
+    const d = sw.d, ck = d && d.checked ? new Date(d.checked) : null;
+    const on = !!(d && d.state === "live" && ck && Date.now() - ck < 20 * 60e3);
+    b.hidden = !on;
+    if (on) document.getElementById("onairSub").textContent = (d.started ? "On since " + fmtTime(new Date(d.started)) + " ET · " : "") + "picks come after the stream · tap to watch";
+  }
+  // checks every minute on any tab during the watch windows (and every 5 minutes otherwise)
+  setInterval(() => { if (document.visibilityState !== "visible") return; const nx = swNext(); if ((nx && nx.now) || (sw.d && sw.d.state === "live") || Date.now() - sw.at > 5 * 60e3) swLoad(true); }, 60000);
+  setTimeout(() => swLoad(false), 1500);
   // ---------- source colors and the "who" filter (Dec 7b) ----------
   const SRCC = { kc: ["FFC21A", "FFC21A"], bot: ["5F6B00", "C0CA33"], bae: ["5E35B1", "B39DDB"], cody: ["1565C0", "64B5F6"], dan: ["00796B", "4DB6AC"],
     ps: ["BF360C", "FF8A65"], jd: ["4E5D6C", "B0BEC5"], debt: ["2E7D32", "81C784"],
@@ -2632,7 +2663,22 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   // ---------- over chance now (Dec 6): season study in data/overs.json (routine/overs_study.py) ----------
   // For a live NFL/NHL game: at the last finished quarter/period, how many more points/goals the total needs, and how
   // often games in that spot this season went over. Nothing before Q1/P1 ends or when fewer than 15 games match.
-  const OC_HOT = 0.70;   // over chance at or above this flashes the row with an OVER LIKELY badge
+  const OC_HOT = 0.75;   // over chance at or above this flashes the row with an OVER LIKELY badge (Dec 8: 75%, Keith)
+  // Dec 8 "1 AWAY": a live over one step from cashing. Props: 1 short of the number. Totals: one score
+  // (NHL 1 goal, football and basketball within 3). Returns a short text or null. Unders, ML and spreads never.
+  const NEAR_GAP = { NHL: 1, NFL: 3, NCAAF: 3, NBA: 3, NCAAB: 3, WNBA: 3 };
+  function nearProp(line, now, ou, sname){
+    if (line == null || now == null || ou === "under" || !isFinite(line) || !isFinite(now)) return null;
+    const need = Math.floor(line) + 1, gap = need - now;
+    return gap === 1 ? "1 AWAY · needs 1 more" + (sname ? " " + sname : "") : null;
+  }
+  function nearTotal(sp, line, pts){
+    if (line == null || pts == null || !isFinite(line)) return null;
+    const need = Math.floor(line) + 1, gap = need - pts, max = NEAR_GAP[spOf(sp)] || 0;
+    if (gap < 1 || gap > max) return null;
+    return spOf(sp) === "NHL" ? "1 AWAY · 1 goal from the over" : "1 AWAY · " + gap + " point" + (gap > 1 ? "s" : "") + " from the over";
+  }
+  const nearBadge = t => { const b = el("span", "near-badge", "1 AWAY"); b.title = t; return b; };
   const OVCK = { NFL: { 1: "q1", 2: "half", 3: "q3" }, NHL: { 1: "p1", 2: "p2" }, NBA: { 1: "q1", 2: "half", 3: "q3" } };
   function overChance(g, line){
     const O = st.overs, sp = g && g.sp;
@@ -2874,7 +2920,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         else if (p.ou === "over" && tot > line) row.res = "hit";
         else if (p.ou === "under" && tot > line) row.res = "miss";
         else row.res = "live";
-        if (row.res === "live") { const oc = overChance(g, line); if (oc) row.oc = { t: overChanceText(oc, p.ou), hot: oc.pct >= OC_HOT, against: p.ou === "under" }; }
+        if (row.res === "live") { const oc = overChance(g, line); if (oc) row.oc = { t: overChanceText(oc, p.ou), hot: oc.pct >= OC_HOT, against: p.ou === "under" }; if (p.ou === "over") row.near = nearTotal(g.sp, line, tot); }
       }
       return row;
     }
@@ -2902,6 +2948,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
           row.text = v + " " + p.sname + " vs " + line + (assumed === "slip" ? " (from his bet slip)" : assumed ? " (DraftKings line, none stated)" : "");
           const over = v > line;
           row.res = p.ou === "over" ? (over ? "hit" : done ? "miss" : "live") : (over ? "miss" : done ? "hit" : "live");
+          if (row.res === "live") row.near = nearProp(line, v, p.ou, p.sname);
         }
       }
       return row;
@@ -2962,7 +3009,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const sub = [r.text, r.sub].filter(Boolean).join(" · ");
       if (sub) row.append(el("div", "lv-sub", sub));
       if (r.move) row.append(el("div", "lv-move " + (/his way/.test(r.move) ? "up" : /against/.test(r.move) ? "lo" : ""), r.move));
-      if (r.oc) { row.append(el("div", "lv-move oc" + (r.oc.hot ? " hot" : ""), r.oc.t)); if (r.oc.hot) { row.classList.add("oc-hot"); if (r.oc.against) row.classList.add("oc-against"); rt.prepend(el("span", "oc-badge", "OVER LIKELY")); } }
+      if (r.oc) { row.append(el("div", "lv-move oc" + (r.oc.hot ? " hot" : ""), r.oc.t)); if (r.oc.hot && !r.near) { row.classList.add("oc-hot"); if (r.oc.against) row.classList.add("oc-against"); rt.prepend(el("span", "oc-badge", "OVER LIKELY")); } }
+      if (r.near) { row.classList.add("near"); rt.prepend(nearBadge(r.near)); row.append(el("div", "lv-move near-t", r.near)); }
       list.append(row);
     });
     box.append(list);
@@ -3251,7 +3299,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       }));
       const c = { at: Date.now(), games, items: items.filter(it => it.g), lost: items.filter(it => !it.g && !it.prev) };
       gc.data[day] = c;
-      if (day === todayET()) setTimeout(() => document.querySelectorAll(".tstrip").forEach(b => b.replaceWith(todayStrip())), 0);
+      if (day === todayET()) { sweatCheck(day).catch(() => {}); setTimeout(() => document.querySelectorAll(".tstrip").forEach(b => b.replaceWith(todayStrip())), 0); }
       return c;
     })().finally(() => { delete gc.busy[day]; }));
   }
@@ -3279,7 +3327,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (r.move) bits.push(it.src === "kc" ? r.move : r.move.replace("(his ", "(picked at ").replace("moved his way", "moved the pick's way").replace("moved against him", "moved against the pick").replace("same as his", "same as picked"));
     if (bits.length) row.append(el("div", "gc-sub", bits.join(" · ")));
     const hot = (r.oc && r.oc.hot && it.p.k === "total") || (it.chance != null && it.chance >= OC_HOT && res === "live");
-    if (hot) { row.classList.add("oc-hot"); if ((r.oc && r.oc.against) || (it.chance != null && it.p.ou === "under")) row.classList.add("oc-against"); }
+    if (r.near && res === "live") { row.classList.add("near"); rt.prepend(nearBadge(r.near)); row.append(el("div", "gc-sub near-t", r.near)); }
+    else if (hot) { row.classList.add("oc-hot"); if ((r.oc && r.oc.against) || (it.chance != null && it.p.ou === "under")) row.classList.add("oc-against"); rt.prepend(el("span", "oc-badge", it.p.ou === "under" ? "UNDER LIKELY" : "OVER LIKELY")); }
     return row;
   }
   function centerFill(box, day){
@@ -3324,6 +3373,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       tile(String(items.length), items.length === 1 ? "pick on the board" : "picks on the board", new Set(items.map(it => it.who.replace(/ \(.*\)$/, ""))).size + " sources"),
       tile(n("hit") + "–" + n("miss"), "hit–missed so far", n("live") ? n("live") + " live now" : null));
     const gl = el("section", "glance"); gl.append(tiles); box.append(gl);
+    if (day === today) box.append(sweatBoard(day));
     const games = c.games.filter(g => inSp(g) && (!gc.picksOnly || items.some(it => it.g === g)));
     if (!games.length) box.append(el("p", "fine", gc.picksOnly && c.games.some(inSp) ? "No picks on any game this day yet. Tap “Only games with picks” to see every game." : "No NFL, NBA or NHL games this day."));
     const list = el("div", "gm-list");
@@ -3348,10 +3398,12 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         card.classList.add("g-in");
         card.append(el("div", "gm-tot", "Total " + ou + " · " + pts + " " + unit + " so far" + (pts > ou ? "" : ", " + (Math.round((ou - pts) * 10) / 10) + " more for the over")));
         const oc = overChance(g, ou);
+        const nt = pts > ou ? null : nearTotal(g.sp, ou, pts);
+        if (nt) { card.classList.add("near"); top.prepend(nearBadge(nt)); card.append(el("div", "gm-oc near-t", nt)); }
         if (pts > ou) card.append(el("div", "gm-oc", "OVER ✓ already past the total"));
         else if (oc) {
           card.append(el("div", "gm-oc", overChanceText(oc, "over")));
-          if (oc.pct >= OC_HOT) { card.classList.add("oc-hot"); top.prepend(el("span", "oc-badge", "OVER LIKELY")); }
+          if (oc.pct >= OC_HOT && !nearTotal(g.sp, ou, pts)) { card.classList.add("oc-hot"); top.prepend(el("span", "oc-badge", "OVER LIKELY")); }
         } else {
           const endOf = /^end|half/i.test(g.detail || ""), fin = endOf ? g.period : g.period - 1;
           card.append(el("div", "gm-who", fin < 1 ? "Over chance starts after the 1st " + (g.sp === "NHL" ? "period" : "quarter") : "Too few games in this spot this season for an over chance"));
@@ -3376,13 +3428,98 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       list.append(card);
     });
     box.append(list);
-    if (gc.jump) { const id = gc.jump; gc.jump = null; setTimeout(() => { const cd = box.querySelector('[data-gid="' + id + '"]'); if (cd) { cd.scrollIntoView({ block: "center" }); cd.classList.add("pp-flash"); setTimeout(() => cd.classList.remove("pp-flash"), 2200); } }, 0); }
+    if (gc.jump) { const id = gc.jump; gc.jump = null; setTimeout(() => { const cd = id === "sweat" ? box.querySelector("#sweat") : box.querySelector('[data-gid="' + id + '"]'); if (cd) { cd.scrollIntoView({ block: "center" }); cd.classList.add("pp-flash"); setTimeout(() => cd.classList.remove("pp-flash"), 2200); } }, 0); }
     const lost = c.lost.filter(it => (!spEff || it.p.sp === spEff) && (!srcSel || gcKey(it) === srcSel));
     if (lost.length) {
       const d = el("details", "gc-lost"); d.append(el("summary", null, lost.length + " pick" + (lost.length > 1 ? "s" : "") + " not matched to a game this day"));
       const ul = el("ul"); lost.forEach(it => ul.append(el("li", null, it.who + ": " + (it.p.label || "") + (it.par ? " (parlay leg)" : "")))); d.append(ul); box.append(d);
     }
     box.append(el("p", "fine", "Picks from KingCap (data/history.json), the Rox Locks Computer and the Instagram/X cappers, graded live from ESPN. Over chance = how often games this season in the same spot (score after the last finished quarter or period against the DraftKings total) went over; NFL player props use the Props tab study. History, not a guarantee." + (c.at ? " Checked " + fmtTime(new Date(c.at)) + " ET." : "")));
+  }
+  // ---------- Live sweat (Dec 8): everything live that is 75%+ likely or 1 away, in one list, with alerts ----------
+  function sweatList(c){
+    const out = [];
+    c.items.forEach(it => {
+      const r = it.row; if (!r || r.res !== "live" || !it.g) return;
+      const trial = it.src === "cap" && capTrial(it.ck);
+      const pct = it.chance != null ? it.chance : null;
+      if (!r.near && !(pct != null && pct >= OC_HOT) && !(r.oc && r.oc.hot && it.p.k === "total")) return;
+      out.push({ key: "p|" + gcKey(it) + "|" + it.g.id + "|" + (it.p.label || ""), kind: r.near ? "near" : "hot", src: gcKey(it), who: it.src === "bot" ? "Computer" : it.who, trial,
+        label: it.p.label || "", val: r.val || "", near: r.near, pct: pct != null ? pct : r.oc ? null : null, ocT: it.p.k === "total" && r.oc ? r.oc.t : "", g: it.g, under: it.p.ou === "under" });
+    });
+    c.games.forEach(g => {
+      if (g.state !== "in" || !g.odds || g.odds.ou == null || !c.items.some(it => it.g === g)) return;
+      const ou = g.odds.ou, pts = g.comps.reduce((a, x) => a + x.score, 0); if (pts > ou) return;
+      const nt = nearTotal(g.sp, ou, pts), oc = overChance(g, ou);
+      if (!nt && !(oc && oc.pct >= OC_HOT)) return;
+      out.push({ key: "g|" + g.id, kind: nt ? "near" : "hot", src: "", who: "Game total", label: g.comps.map(abbr).join(" @ ") + " over " + ou, val: pts + (g.sp === "NHL" ? " goals" : " pts") + " · " + (g.detail || ""), near: nt, pct: oc ? oc.pct : null, g });
+    });
+    return out.sort((a, b) => (a.kind === "near" ? 0 : 1) - (b.kind === "near" ? 0 : 1) || (b.pct || 0) - (a.pct || 0));
+  }
+  const sweat = { on: lsGet("rl-sweatalert") === "1", seen: null, day: "" };
+  function sweatSeen(day){
+    if (sweat.day !== day || !sweat.seen) { sweat.day = day; try { sweat.seen = new Set(JSON.parse(lsGet("rl-sweat-" + day) || "[]")); } catch (e) { sweat.seen = new Set(); } }
+    return sweat.seen;
+  }
+  function sweatBeep(){
+    try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; const ctx = sweat.ctx || (sweat.ctx = new A()); if (ctx.state === "suspended") ctx.resume();
+      [0, 0.18].forEach(t0 => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = 880; g.gain.setValueAtTime(0.0001, ctx.currentTime + t0); g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t0 + 0.15); o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + t0); o.stop(ctx.currentTime + t0 + 0.16); });
+    } catch (e) {}
+    try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
+  }
+  // called after every refresh of today's data: alert once per item per day (and once more if a "likely" item becomes 1 away)
+  async function sweatCheck(day){
+    const c = gc.data[day]; if (!c || day !== todayET()) return;
+    const list = sweatList(c), seen = sweatSeen(day), fresh = list.filter(x => !seen.has(x.key + "|" + x.kind));
+    if (!fresh.length) return;
+    fresh.forEach(x => seen.add(x.key + "|" + x.kind)); lsSet("rl-sweat-" + day, JSON.stringify(Array.from(seen)));
+    sweat.newKeys = new Set(fresh.map(x => x.key));
+    if (!sweat.on) return;
+    sweatBeep();
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration().catch(() => null) : null;
+    fresh.slice(0, 4).forEach(x => {
+      const title = (x.kind === "near" ? "1 AWAY: " : (x.under ? "UNDER LIKELY: " : "OVER LIKELY: ")) + x.label;
+      const body = [x.who + (x.trial ? " (trial)" : ""), x.val, x.near || (x.pct != null ? Math.round(x.pct * 100) + "% chance" : "")].filter(Boolean).join(" · ");
+      const opt = { body, tag: "sweat-" + x.key, icon: "icon-192.png", badge: "favicon-32x32.png", data: { url: location.href.split("#")[0] + "#center" } };
+      try { if (reg) reg.showNotification(title, opt); else new Notification(title, opt); } catch (e) {}
+    });
+  }
+  function sweatBoard(day){
+    const c = gc.data[day], box = el("section", "sweat"); box.id = "sweat"; box.setAttribute("aria-label", "Live sweat");
+    const list = c ? sweatList(c) : [], nN = list.filter(x => x.kind === "near").length, nH = list.length - nN;
+    const head = el("div", "sweat-head");
+    head.append(el("h3", null, "Live sweat"), el("span", "mut", list.length ? [nN ? nN + " 1 away" : "", nH ? nH + " likely" : ""].filter(Boolean).join(" · ") : ""));
+    const ab = el("button", "day sp-btn sweat-al", sweat.on ? "🔔 Alerts on" : "🔕 Alerts off"); ab.type = "button"; ab.setAttribute("aria-pressed", String(sweat.on));
+    ab.title = "Sound, buzz and a notification when a pick gets to 75% or 1 away (while this site is open)";
+    ab.addEventListener("click", async () => {
+      sweat.on = !sweat.on; lsSet("rl-sweatalert", sweat.on ? "1" : "");
+      if (sweat.on) { sweatBeep(); if ("Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch (e) {} } }
+      const nb = sweatBoard(day); box.replaceWith(nb);
+    });
+    head.append(ab); box.append(head);
+    if (!c) { box.append(el("p", "fine", "Loading…")); return box; }
+    if (!list.length) {
+      const liveG = c.games.filter(g => g.state === "in" && c.items.some(it => it.g === g)).length;
+      box.append(el("p", "fine", liveG ? "Nothing close yet · " + liveG + " live game" + (liveG > 1 ? "s" : "") + " with picks. Picks show up here at 75% or when they're 1 away." : "No live games with picks right now. Picks show up here during games at 75% or when they're 1 away."));
+    }
+    const ul = el("div", "sweat-list");
+    list.forEach(x => {
+      const row = el("button", "sweat-row " + (x.kind === "near" ? "near" : "oc-hot" + (x.under ? " oc-against" : ""))); row.type = "button";
+      if (sweat.newKeys && sweat.newKeys.has(x.key)) { row.classList.add("pp-flash"); }
+      const who = x.src ? srcStyle(el("span", "gc-who", x.who), x.src) : el("span", "gc-who sweat-game", x.who);
+      const badge = x.kind === "near" ? nearBadge(x.near) : el("span", "oc-badge", x.under ? "UNDER LIKELY" : "OVER LIKELY");
+      const t = el("span", "sweat-t"); t.append(el("b", null, x.label), el("span", "mut", [x.val, x.near || x.ocT || (x.pct != null ? Math.round(x.pct * 100) + "% chance" : "")].filter(Boolean).join(" · ")));
+      row.append(badge, who, t);
+      if (x.trial) row.append(el("span", "hit-tag trial", "TRIAL"));
+      if (x.pct != null) row.append(el("span", "sweat-pct", Math.round(x.pct * 100) + "%"));
+      row.addEventListener("click", () => { const cd = document.querySelector('.gc-game[data-gid="' + x.g.id + '"]'); if (cd) { cd.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); cd.classList.add("pp-flash"); setTimeout(() => cd.classList.remove("pp-flash"), 2200); } });
+      ul.append(row);
+    });
+    box.append(ul);
+    box.append(el("p", "fine", "Updates every 30 seconds while games are live. Alerts sound and buzz only while this site is open (on iPhone, from the Home Screen app); they stop when it's closed."));
+    sweat.newKeys = null;
+    return box;
   }
   function centerBoard(day){
     const box = el("section", "gm gc"); box.setAttribute("aria-label", "Game Center");
@@ -3402,6 +3539,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const c = gc.data[gc.day]; if (!c) return;
     const live = c.games.some(g => g.state === "in"), soon = c.games.some(g => g.state === "pre" && g.start - Date.now() < 30 * 60e3);
     if (live || soon || Date.now() - c.at > 5 * 60e3) centerKick(true);
+  }, 30000);
+  // Dec 8: with alerts on, keep checking today's picks every 30 s even on other tabs (and in a background tab)
+  setInterval(() => {
+    if (!sweat.on) return;
+    const day = todayET(); if (gc.box && gc.box.isConnected && gc.day === day && !document.hidden) return;   // Game Center's own timer covers it
+    const c = gc.data[day]; if (c && !c.games.some(g => g.state === "in" || (g.state === "pre" && g.start - Date.now() < 30 * 60e3)) && Date.now() - c.at < 10 * 60e3) return;
+    if (c && Date.now() - c.at < 25e3) return;
+    centerBuild(day).catch(() => {});
   }, 30000);
   function renderCenter(view){
     const today = todayET(); if (!gb.day) gb.day = today;
@@ -3734,7 +3879,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     c.games.filter(g => g.state === "in" && g.odds && g.odds.ou != null).forEach(g => { const oc = overChance(g, g.odds.ou); if (oc && (!best || oc.pct > best.p)) best = { p: oc.pct, t: g.comps.map(abbr).join(" @ ") + " over " + g.odds.ou, g }; });
     if (best) {
       const b = el("button", "ts-best" + (best.p >= OC_HOT ? " hot" : ""), "Best live chance: " + best.t + " ≈ " + Math.round(best.p * 100) + "%"); b.type = "button";
-      b.addEventListener("click", () => { gb.day = day; gc.jump = best.g && best.g.id; if (st.tab !== "center") setTab("center", true); else render(); });
+      b.addEventListener("click", () => { gb.day = day; gc.jump = "sweat"; if (st.tab !== "center") setTab("center", true); else render(); });
       box.append(b);
     }
     return box;
@@ -4180,14 +4325,15 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       rs.forEach(x => {
         const r = x.r, pp = ppl[r.aid], tc = !(r.p && r.p.team) && pp ? g.comps.find(c => teamHit(pp.team, c.team)) : null;
         const team = r.p && r.p.team ? (r.p.team.abbreviation || "") : tc ? abbr(tc) : "", nm = (r.p && r.p.name) || (ppl[r.aid] || {}).name || "Player " + r.aid;
-        const under = r.picks.some(pk => pk.ou === "under"), hot = g.state === "in" && x.p != null && x.p >= OC_HOT;
+        const under = r.picks.some(pk => pk.ou === "under"), near = g.state === "in" && r.key !== "atg" && !under ? nearProp(x.line, x.now, "over", (PMKN[r.key] || "").toLowerCase()) : null, hot = !near && g.state === "in" && x.p != null && x.p >= OC_HOT;
         const rkey = rk(x), was = pr.was[rkey];
-        const row = el("div", "pp-row" + (r.picks.length ? " pp-picked" : "") + (hot ? " oc-hot" + (under ? " oc-against" : "") : "") + (was !== undefined ? " pp-chg" : ""));
+        const row = el("div", "pp-row" + (r.picks.length ? " pp-picked" : "") + (hot ? " oc-hot" + (under ? " oc-against" : "") : "") + (near ? " near" : "") + (was !== undefined ? " pp-chg" : ""));
         row.dataset.k = rkey;
         const left = el("div", "pp-l");
         left.append(playerLink(nm, { id: r.aid, sp: g.sp || "NFL", stat: r.key, line: x.line }), el("span", "mut", (team ? " " + team : "") + " · " + PMKN[r.key]));
         const right = el("div", "pp-r");
-        if (hot) right.append(el("span", "oc-badge", r.key === "atg" ? "GOAL LIKELY" : "OVER LIKELY"));
+        if (near) right.append(nearBadge(near));
+        else if (hot) right.append(el("span", "oc-badge", r.key === "atg" ? "GOAL LIKELY" : "OVER LIKELY"));
         const pctOf2 = p => g.state === "post" ? (p == null ? "–" : r.key === "atg" ? (p ? "✓ scored" : "✗ no goal") : p ? "✓ over" : "✗ under") : p == null ? "–" : Math.round(p * 100) + "%";
         const pctCls = p => "pp-pct " + (g.state === "post" ? (p ? "up" : "down") : p == null ? "mut" : p >= 0.5 ? "up" : "down");
         const wasEl = el("span", "pp-was", was !== undefined && pctOf2(was) !== pctOf2(x.p) ? "was " + pctOf2(was) + " →" : "");

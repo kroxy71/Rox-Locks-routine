@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1746.15,
- "at_risk": 225,
- "updated": "2026-12-07T23:17:27Z",
+ "at_risk": 250,
+ "updated": "2026-12-08T00:02:33Z",
  "record": {
   "w": 79,
   "l": 115,
@@ -9739,6 +9739,42 @@
    "profit": null,
    "result": "",
    "call": "Going for it: Cowboys, Raptors and Bulls all win (+706) - $50 pays $352.96"
+  },
+  {
+   "id": "2026-12-07-k8",
+   "date": "2026-12-07",
+   "placed": "2026-12-08T00:02:32Z",
+   "cat": "kingcap",
+   "title": "KingCap: Seattle Seahawks -6.5",
+   "legs": [
+    {
+     "sp": "NFL",
+     "game": "Dallas Cowboys @ Seattle Seahawks",
+     "start": "2026-12-08T01:15Z",
+     "status": "pending",
+     "result": "",
+     "kind": "spread",
+     "sel": "Seattle Seahawks -6.5",
+     "team": "Seattle Seahawks",
+     "opp": "Dallas Cowboys",
+     "line": -6.5,
+     "odds": 100,
+     "book": "FanDuel",
+     "model_p": 0.478,
+     "implied_p": 0.5
+    }
+   ],
+   "odds": 100,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 25.0,
+   "model_p": 0.478,
+   "edge": -0.022,
+   "sources": "Spread no-vig 49%; Market 69%, Kalshi/Polymarket 70%, ESPN 59% | KingCap High, 6 sites agree, 0 disagree",
+   "why": "Model 48% vs FanDuel +100 (50%); KingCap confidence High.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [

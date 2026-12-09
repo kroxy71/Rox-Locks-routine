@@ -1,16 +1,17 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nfl,401873109,2026-12-11T01:15Z,New England Patriots,Minnesota Vikings,MIN -5.5,39.5,+204,-247
-nfl,401873119,2026-12-13T18:00Z,Cincinnati Bengals,Kansas City Chiefs,KC -3,47.5,+123,-146
-nfl,401873110,2026-12-13T18:00Z,Cleveland Browns,Atlanta Falcons,CLE -4.5,36.5,-224,+185
-nfl,401873117,2026-12-13T18:00Z,Detroit Lions,Tennessee Titans,DET -8.5,54.5,-491,+377
-nfl,401873111,2026-12-13T18:00Z,Miami Dolphins,Chicago Bears,CHI -16.5,43.5,+970,-1780
-nfl,401873112,2026-12-13T18:00Z,New York Jets,Denver Broncos,DEN -3,42.5,+149,-177
-nfl,401873114,2026-12-13T18:00Z,Philadelphia Eagles,Indianapolis Colts,PHI -3,41.5,-157,+133
-nfl,401873113,2026-12-13T18:00Z,Washington Commanders,Houston Texans,HOU -2.5,44.5,+119,-141
-nfl,401873115,2026-12-13T18:00Z,Carolina Panthers,New Orleans Saints,CAR -5.5,45.5,-242,+200
-nfl,401873116,2026-12-13T18:00Z,Baltimore Ravens,Tampa Bay Buccaneers,BAL -2.5,43.5,-133,+112
-nfl,401873118,2026-12-13T21:05Z,Las Vegas Raiders,Los Angeles Chargers,LV -3.5,43.5,-173,+146
-nfl,401873120,2026-12-13T21:25Z,San Francisco 49ers,Los Angeles Rams,SF -5.5,46.5,-247,+204
-nfl,401873121,2026-12-13T21:25Z,Seattle Seahawks,New York Giants,SEA -6.5,40.5,-297,+242
-nfl,401873122,2026-12-14T01:20Z,Green Bay Packers,Buffalo Bills,BUF -2.5,49.5,+125,-147
-nfl,401873123,2026-12-15T01:15Z,Jacksonville Jaguars,Pittsburgh Steelers,JAX -6.5,40.5,-268,+220
+nfl,401873109,2026-12-11T01:15Z,New England Patriots,Minnesota Vikings,MIN -4.5,39.5,+181,-217
+nfl,401873119,2026-12-13T18:00Z,Cincinnati Bengals,Kansas City Chiefs,KC -3,47.5,+126,-150
+nfl,401873110,2026-12-13T18:00Z,Cleveland Browns,Atlanta Falcons,CLE -3.5,36.5,-206,+172
+nfl,401873117,2026-12-13T18:00Z,Detroit Lions,Tennessee Titans,DET -7.5,54.5,-424,+333
+nfl,401873111,2026-12-13T18:00Z,Miami Dolphins,Chicago Bears,CHI -16.5,42.5,+980,-1820
+nfl,401873112,2026-12-13T18:00Z,New York Jets,Denver Broncos,DEN -3,42.5,+130,-153
+nfl,401873114,2026-12-13T18:00Z,Philadelphia Eagles,Indianapolis Colts,PHI -2.5,41.5,-146,+123
+nfl,401873113,2026-12-13T18:00Z,Washington Commanders,Houston Texans,HOU -3,44.5,+124,-146
+nfl,401873115,2026-12-13T18:00Z,Carolina Panthers,New Orleans Saints,CAR -5.5,45.5,-246,+203
+nfl,401873116,2026-12-13T18:00Z,Baltimore Ravens,Tampa Bay Buccaneers,BAL -2.5,43.5,-136,+115
+nfl,401873118,2026-12-13T21:05Z,Las Vegas Raiders,Los Angeles Chargers,LV -3,43.5,-161,+135
+nfl,401873120,2026-12-13T21:25Z,San Francisco 49ers,Los Angeles Rams,SF -5.5,46.5,-269,+221
+nfl,401873121,2026-12-13T21:25Z,Seattle Seahawks,New York Giants,SEA -7,40.5,-326,+264
+nfl,401873122,2026-12-14T01:20Z,Green Bay Packers,Buffalo Bills,BUF -2.5,49.5,+121,-143
+nfl,401873123,2026-12-15T01:15Z,Jacksonville Jaguars,Pittsburgh Steelers,JAX -6.5,39.5,-307,+250
+nfl,401873124,2026-12-18T01:15Z,Los Angeles Chargers,San Francisco 49ers,SF -13.5,46.5,+670,-1040

@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1746.35,
- "at_risk": 375,
- "updated": "2026-12-09T00:14:40Z",
+ "bankroll": 1588.45,
+ "at_risk": 0,
+ "updated": "2026-12-09T16:11:27Z",
  "record": {
-  "w": 82,
-  "l": 119,
+  "w": 85,
+  "l": 124,
   "p": 0
  },
  "public_record": {
-  "w": 99,
-  "l": 49,
+  "w": 104,
+  "l": 50,
   "p": 0
  },
- "public_bankroll": 809.66,
+ "public_bankroll": 842.3,
  "kingcap_record": {
-  "w": 17,
-  "l": 12,
+  "w": 19,
+  "l": 14,
   "p": 0
  },
- "kingcap_profit": 42.23,
- "note": "No grading needed (nothing pending). The 6:00 PM deadline passed without KingCap's picks (24 capper bets used as the Experts input). Placed 8 bets on 12 NBA/NHL games, $225 at risk: no side cleared the strict ML or parlay filters, so both singles (Hawks +171, Blues -102) and both parlays are leans; 3 NHL goal props (Lehkonen +220, Gauthier +135, Jankowski +380); longshot Canadiens/Blackhawks/Rangers +2315. Public shadow: 6 games (ScoresAndOdds).",
+ "kingcap_profit": 26.99,
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 8 own bets (3-5, -$92.66): Blues ML and both parlays won; Hawks ML, 3 goal props and the longshot lost. KingCap 2-2 (-$15.24), Smart 0-2 (-$50). Public shadow 5-1 (+$32.64). Closing lines: 18 legs, 11 bets updated; all time beat 35, even 24, missed 23.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -9861,8 +9861,14 @@
      "book": "DraftKings",
      "model_p": 0.3874,
      "implied_p": 0.369,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Celtics 111, Hawks 97",
+     "close": {
+      "odds": 171,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 171,
@@ -9873,9 +9879,10 @@
    "edge": 0.0184,
    "sources": "Market 36.2%, Kalshi/Poly/ProphetX 35.6%, ESPN 41.9%, OddsShark BOS 106.6-102.6 (38.0%), BettingPros 34.8%; sharp money on ATL (31% of money vs 21% of bets) +1.5%; model 38.7% vs DraftKings +171 (36.9%)",
    "why": "Lean: model 38.7% vs DraftKings +171 (36.9%) in the NBA Cup semifinal, with ESPN at 41.9% and sharp money on Atlanta, though three sources sit below the price.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Celtics 111, Hawks 97",
+   "clv": "even"
   },
   {
    "id": "2026-12-08-2",
@@ -9896,8 +9903,14 @@
      "book": "FanDuel",
      "model_p": 0.5195,
      "implied_p": 0.505,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Avalanche 2, Blues 5",
+     "close": {
+      "odds": -108,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -102,
@@ -9908,9 +9921,10 @@
    "edge": 0.0145,
    "sources": "Market 48.6%, Kalshi/Poly 49.2%, OddsShark STL 3.26-3.09 (52.0%); goalies Joel Hofer (.920) vs Scott Wedgewood (.896) +2.5%; model 51.9% vs FanDuel -102 (50.5%)",
    "why": "Lean: the goalie edge (Hofer .920 vs Wedgewood .896) and a home pick from OddsShark turn a coin flip into 51.9% vs FanDuel -102 (50.5%).",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 24.51,
+   "result": "Avalanche 2, Blues 5",
+   "clv": "beat"
   },
   {
    "id": "2026-12-08-3",
@@ -9931,8 +9945,14 @@
      "book": "FanDuel",
      "model_p": 0.7681,
      "implied_p": 0.8,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Spurs 109, Grizzlies 91",
+     "close": {
+      "odds": -410,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -9946,8 +9966,14 @@
      "book": "FanDuel",
      "model_p": 0.7629,
      "implied_p": 0.8039,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Rangers 0, Hurricanes 6",
+     "close": {
+      "odds": -485,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -180,
@@ -9958,9 +9984,10 @@
    "edge": -0.0572,
    "sources": "Spurs 76.8% (Market 76.7%, Kalshi/Poly/ProphetX 78.1%, ESPN 74.2%, OddsShark SA 114-105); Hurricanes 76.3% (Market 77.6%, Kalshi/Poly 78.6%, OddsShark CAR 4.26-1.89; Kochetkov .910 vs Garand .902; Top Cheddar on CAR)",
    "why": "Lean: no side clears the parlay edge bar tonight, so this pairs the two highest model probabilities on the board, combined 58.6% at FanDuel.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 13.89,
+   "result": "Spurs 109, Grizzlies 91; Rangers 0, Hurricanes 6",
+   "clv": "beat"
   },
   {
    "id": "2026-12-08-4",
@@ -9981,8 +10008,14 @@
      "book": "FanDuel",
      "model_p": 0.7681,
      "implied_p": 0.8,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Spurs 109, Grizzlies 91",
+     "close": {
+      "odds": -410,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -9996,8 +10029,14 @@
      "book": "FanDuel",
      "model_p": 0.6691,
      "implied_p": 0.7101,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Blackhawks 3, Penguins 5",
+     "close": {
+      "odds": -250,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -132,
@@ -10008,9 +10047,10 @@
    "edge": -0.0542,
    "sources": "Spurs 76.8%; Penguins 66.9% (Market 67.7%, Kalshi/Poly 68.1%, OddsShark PIT 3.69-2.67; Murashov .891 vs Knight .892; Bedard on IR for Chicago)",
    "why": "Lean: second parlay adds the next-highest side, Pittsburgh at home against a Chicago team without Connor Bedard, combined 51.4% at FanDuel.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 18.94,
+   "result": "Spurs 109, Grizzlies 91; Blackhawks 3, Penguins 5",
+   "clv": "beat"
   },
   {
    "id": "2026-12-08-5",
@@ -10032,8 +10072,8 @@
      "book": "FanDuel",
      "model_p": 0.4347,
      "implied_p": 0.3125,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals"
     }
    ],
    "odds": 220,
@@ -10044,9 +10084,9 @@
    "edge": 0.1222,
    "sources": "NHL stats: 2.33 shots/G, 20 G in 30 GP, model 43.5% vs FanDuel +220 (31.3%); MacKinnon on IR so more Avalanche shots go his way",
    "why": "Model 43.5% vs FanDuel +220 (31.3%): Lehkonen has 20 goals in 30 games.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 goals"
   },
   {
    "id": "2026-12-08-6",
@@ -10068,8 +10108,8 @@
      "book": "FanDuel",
      "model_p": 0.5401,
      "implied_p": 0.4255,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals"
     }
    ],
    "odds": 135,
@@ -10080,9 +10120,9 @@
    "edge": 0.1146,
    "sources": "NHL stats: 4.2 shots/G, 25 G in 30 GP, model 54.0% vs FanDuel +135 (42.6%)",
    "why": "Model 54.0% vs FanDuel +135 (42.6%): Gauthier has 25 goals in 30 games on 4.2 shots a night.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 goals"
   },
   {
    "id": "2026-12-08-7",
@@ -10104,8 +10144,8 @@
      "book": "FanDuel",
      "model_p": 0.3072,
      "implied_p": 0.2083,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals"
     }
    ],
    "odds": 380,
@@ -10116,9 +10156,9 @@
    "edge": 0.0989,
    "sources": "NHL stats: 1.92 shots/G, 11 G in 25 GP, model 30.7% vs FanDuel +380 (20.8%); Rangers start Dylan Garand with Shesterkin on IR",
    "why": "Model 30.7% vs FanDuel +380 (20.8%): Jankowski has 11 goals in 25 games and Carolina is a -410 favorite.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 goals"
   },
   {
    "id": "2026-12-08-8",
@@ -10140,8 +10180,14 @@
      "book": "FanDuel",
      "model_p": 0.5211,
      "implied_p": 0.5122,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Knights 5, Canadiens 3",
+     "close": {
+      "odds": -108,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -10155,8 +10201,14 @@
      "book": "FanDuel",
      "model_p": 0.3309,
      "implied_p": 0.3356,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Blackhawks 3, Penguins 5",
+     "close": {
+      "odds": 205,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -10170,8 +10222,14 @@
      "book": "FanDuel",
      "model_p": 0.2371,
      "implied_p": 0.241,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Rangers 0, Hurricanes 6",
+     "close": {
+      "odds": 370,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 2315,
@@ -10182,9 +10240,10 @@
    "edge": -0.0005,
    "sources": "Canadiens 52.1% vs -105 (Fowler .913 vs Hill .903, sharp money on MTL 49% of money vs 36% of bets); Blackhawks 33.1% vs +198 (OddsShark 37.8%); Rangers 23.7% vs +315; expected return 0.041 x 24.15 = 0.99",
    "why": "Highest expected return (0.99) of the +400-or-longer candidates that do not repeat a single already on the card (all three legs price at or near fair in the model).",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "Knights 5, Canadiens 3; Blackhawks 3, Penguins 5; Rangers 0, Hurricanes 6",
+   "clv": "missed"
   },
   {
    "id": "2026-12-08-k9",
@@ -10197,8 +10256,8 @@
      "sp": "NHL",
      "game": "Edmonton Oilers @ Minnesota Wild",
      "start": "2026-12-09T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Oilers 5, Wild 1",
      "kind": "ml",
      "sel": "Minnesota Wild ML",
      "team": "Minnesota Wild",
@@ -10206,7 +10265,13 @@
      "odds": -162,
      "book": "FanDuel",
      "model_p": 0.6116,
-     "implied_p": 0.6183
+     "implied_p": 0.6183,
+     "close": {
+      "odds": -162,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": -162,
@@ -10217,9 +10282,10 @@
    "edge": -0.0067,
    "sources": "Market 59%, Kalshi/Polymarket 60%, goalies Wallstedt 0.915 (Confirmed) vs Levi 0.899 (Confirmed) +1.8 pts | KingCap Medium, 4 sites agree, 0 disagree",
    "why": "Model 61% vs FanDuel -162 (62%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Oilers 5, Wild 1",
+   "clv": "even"
   },
   {
    "id": "2026-12-08-k10",
@@ -10232,8 +10298,8 @@
      "sp": "NHL",
      "game": "Anaheim Ducks @ Ottawa Senators",
      "start": "2026-12-09T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Ducks 1, Senators 6",
      "kind": "ml",
      "sel": "Ottawa Senators ML",
      "team": "Ottawa Senators",
@@ -10241,7 +10307,13 @@
      "odds": -192,
      "book": "DraftKings",
      "model_p": 0.6336,
-     "implied_p": 0.6575
+     "implied_p": 0.6575,
+     "close": {
+      "odds": -185,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -192,
@@ -10252,9 +10324,10 @@
    "edge": -0.024,
    "sources": "Market 63%, Kalshi/Polymarket 64% | KingCap Medium, 4 sites agree, 0 disagree",
    "why": "Model 63% vs DraftKings -192 (66%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 13.02,
+   "result": "Ducks 1, Senators 6",
+   "clv": "missed"
   },
   {
    "id": "2026-12-08-k11",
@@ -10267,8 +10340,8 @@
      "sp": "NHL",
      "game": "Seattle Kraken @ San Jose Sharks",
      "start": "2026-12-09T03:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Kraken 4, Sharks 5 (9 total)",
      "kind": "total",
      "sel": "Seattle Kraken/San Jose Sharks over 6.5",
      "ou": "over",
@@ -10278,7 +10351,13 @@
      "odds": -115,
      "book": "FanDuel",
      "model_p": 0.5154,
-     "implied_p": 0.5349
+     "implied_p": 0.5349,
+     "close": {
+      "odds": -118,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -115,
@@ -10289,9 +10368,10 @@
    "edge": -0.0195,
    "sources": "Total no-vig 51%; goalies Askarov/Kokko +0.5 pts | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 52% vs FanDuel -115 (53%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 21.74,
+   "result": "Kraken 4, Sharks 5 (9 total)",
+   "clv": "beat"
   },
   {
    "id": "2026-12-08-k12",
@@ -10304,8 +10384,8 @@
      "sp": "NBA",
      "game": "Boston Celtics @ Atlanta Hawks",
      "start": "2026-12-09T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Celtics 111, Hawks 97",
      "kind": "spread",
      "sel": "Atlanta Hawks +5.5",
      "team": "Atlanta Hawks",
@@ -10314,7 +10394,13 @@
      "odds": -113,
      "book": "DraftKings",
      "model_p": 0.5164,
-     "implied_p": 0.5305
+     "implied_p": 0.5305,
+     "close": {
+      "odds": -113,
+      "line": 5.5,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": -113,
@@ -10325,9 +10411,10 @@
    "edge": -0.0141,
    "sources": "Spread no-vig 51%; Market 36%, Kalshi/Polymarket 36%, ESPN 42% | KingCap Low, 0 sites agree, 6 disagree",
    "why": "Model 52% vs DraftKings -113 (53%); KingCap confidence Low.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Celtics 111, Hawks 97",
+   "clv": "even"
   },
   {
    "title": "2-leg Smart parlay: Minnesota Wild + St. Louis Blues",
@@ -10336,8 +10423,8 @@
      "sp": "NHL",
      "game": "Edmonton Oilers @ Minnesota Wild",
      "start": "2026-12-09T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Oilers 5, Wild 1",
      "kind": "ml",
      "sel": "Minnesota Wild ML",
      "team": "Minnesota Wild",
@@ -10345,7 +10432,13 @@
      "odds": -162,
      "book": "FanDuel",
      "model_p": 0.6116,
-     "implied_p": 0.6183
+     "implied_p": 0.6183,
+     "close": {
+      "odds": -162,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     },
     {
      "sp": "NHL",
@@ -10359,8 +10452,14 @@
      "book": "FanDuel",
      "model_p": 0.5135,
      "implied_p": 0.505,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Avalanche 2, Blues 5",
+     "close": {
+      "odds": -108,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 220,
@@ -10375,9 +10474,10 @@
    "placed": "2026-12-09T00:14:40Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Oilers 5, Wild 1; Avalanche 2, Blues 5",
+   "clv": "beat"
   },
   {
    "title": "3-leg Smart parlay: St. Louis Blues + Nashville Predators + Seattle Kraken/San Jose Sharks over 6.5",
@@ -10394,8 +10494,14 @@
      "book": "FanDuel",
      "model_p": 0.5135,
      "implied_p": 0.505,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Avalanche 2, Blues 5",
+     "close": {
+      "odds": -108,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -10409,15 +10515,21 @@
      "book": "DraftKings",
      "model_p": 0.5893,
      "implied_p": 0.5968,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Predators 5, Flames 6",
+     "close": {
+      "odds": -142,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
      "game": "Seattle Kraken @ San Jose Sharks",
      "start": "2026-12-09T03:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Kraken 4, Sharks 5 (9 total)",
      "kind": "total",
      "sel": "Seattle Kraken/San Jose Sharks over 6.5",
      "ou": "over",
@@ -10427,7 +10539,13 @@
      "odds": -115,
      "book": "FanDuel",
      "model_p": 0.5154,
-     "implied_p": 0.5349
+     "implied_p": 0.5349,
+     "close": {
+      "odds": -118,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 520,
@@ -10442,9 +10560,10 @@
    "placed": "2026-12-09T00:14:40Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Avalanche 2, Blues 5; Predators 5, Flames 6; Kraken 4, Sharks 5 (9 total)",
+   "clv": "beat"
   }
  ],
  "public": [
@@ -12977,9 +13096,9 @@
    "pct_bets": 79,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 13.16,
+   "result": "Celtics 111, Hawks 97"
   },
   {
    "id": "2026-12-08-p2",
@@ -12994,9 +13113,9 @@
    "pct_bets": 77,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Avalanche 2, Blues 5"
   },
   {
    "id": "2026-12-08-p3",
@@ -13011,9 +13130,9 @@
    "pct_bets": 92,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 6.25,
+   "result": "Spurs 109, Grizzlies 91"
   },
   {
    "id": "2026-12-08-p4",
@@ -13028,9 +13147,9 @@
    "pct_bets": 95,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 6.1,
+   "result": "Rangers 0, Hurricanes 6"
   },
   {
    "id": "2026-12-08-p5",
@@ -13045,9 +13164,9 @@
    "pct_bets": 87,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 10.2,
+   "result": "Blackhawks 3, Penguins 5"
   },
   {
    "id": "2026-12-08-p6",
@@ -13062,9 +13181,9 @@
    "pct_bets": 64,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 21.93,
+   "result": "Knights 5, Canadiens 3"
   }
  ],
  "days": [
@@ -13937,14 +14056,48 @@
    },
    "bankroll": 1746.35,
    "public_bankroll": 809.66
+  },
+  {
+   "date": "2026-12-08",
+   "bot": {
+    "w": 3,
+    "l": 5,
+    "p": 0,
+    "profit": -92.66
+   },
+   "public": {
+    "w": 5,
+    "l": 1,
+    "p": 0,
+    "profit": 32.64
+   },
+   "kingcap": {
+    "w": 2,
+    "l": 2,
+    "p": 0,
+    "profit": -15.24
+   },
+   "smart": {
+    "w": 0,
+    "l": 2,
+    "p": 0,
+    "profit": -50
+   },
+   "bankroll": 1588.45,
+   "public_bankroll": 842.3
   }
  ],
- "graded_at": "2026-12-08T16:11:31Z",
+ "graded_at": "2026-12-09T16:11:27Z",
  "smart_record": {
   "w": 0,
-  "l": 0,
+  "l": 2,
   "p": 0
  },
- "smart_profit": 0,
- "waiting": null
+ "smart_profit": -50,
+ "waiting": {
+  "until": "2026-12-09T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-09T16:11:27Z"
+ }
 }

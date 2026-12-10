@@ -654,7 +654,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-08e";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-09a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1671,7 +1671,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     }
     const names = s.k === "td" ? s.players : [s.player], found = [], open = games.some(g => g.state !== "post");
     for (const g of games) {
-      if (g.state === "pre") continue;
+      if (g.state === "pre" || (s.team && !g.comps.some(c => teamHit(s.team, c.team)))) continue;   // spec.team: only that team's game
       const bx = await boxOf(g);
       names.forEach(n => { const p = (bx.players || []).find(q => capName(n, q.name)); if (p && !found.some(f => f.p.name === p.name)) found.push({ p, g }); });
     }
@@ -2794,7 +2794,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   function statValue(p, stat){
     switch (stat) {
       case "pra": return num(p, "", "PTS") + num(p, "", "REB") + num(p, "", "AST");
-      case "pts": return num(p, "", "PTS"); case "reb": return num(p, "", "REB"); case "ast": return num(p, "", "AST");
+      case "pts": return num(p, "", "PTS"); case "reb": return num(p, "", "REB"); case "ast": return num(p, "", "AST") + num(p, "", "A");   // NHL box calls assists "A"
       case "stl": return num(p, "", "STL"); case "blk": return num(p, "", "BLK");
       case "threes": { const k = Object.keys(p.s).find(x => x.endsWith(":3PT")); return k ? parseInt(p.s[k], 10) || 0 : 0; }
       case "recyds": return num(p, "receiving", "YDS"); case "rushyds": return num(p, "rushing", "YDS"); case "passyds": return num(p, "passing", "YDS");
@@ -3245,7 +3245,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (C) C.bets.filter(b => (b.date === day || b.date === addDay(day, -1)) && !capGone(b.capper)).forEach(b => {
       const prev = b.date !== day, who = ((C.cappers || {})[b.capper] || {}).name || b.capper, legs = b.legs || [];
       legs.forEach(l => { if (!l.spec) return; const p = capPick(l.spec, l.text); if (!p || (prev && p.sp !== "NFL")) return;
-        push({ src: "cap", ck: b.capper, who, p, team: "", prev, odds: legs.length === 1 ? (b.odds || "") : "", stake: legs.length === 1 ? b.stake : null,
+        push({ src: "cap", ck: b.capper, who, p, team: l.spec.team || "", prev,   // spec.team settles same-name players (two Jack Hughes)
+          odds: legs.length === 1 ? (b.odds || "") : "", stake: legs.length === 1 ? b.stake : null,
           par: legs.length > 1 ? { title: b.title, odds: b.odds || "", n: legs.length, stake: b.stake } : null }); });
     });
     return out;

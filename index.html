@@ -304,6 +304,16 @@ dialog.pc::backdrop{background:rgba(0,0,0,.5)}
 .my-err{color:var(--bad);font-weight:600;font-size:14px;margin:0}
 .my-act{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .my-act .del{color:var(--bad);border-color:var(--bad)}
+/* Dec 10: track any pick as my bet */
+.my-trk{font:800 15px var(--f-body);line-height:1;border:1px solid var(--src-me,#6200EA);color:var(--src-me,#6200EA);background:transparent;border-radius:999px;min-width:30px;min-height:30px;padding:0 8px;cursor:pointer;flex:none;margin-left:auto}
+.my-trk.all{font-size:13px;padding:6px 12px;min-height:34px;margin-left:0}
+.my-trk:hover{background:color-mix(in srgb,var(--src-me,#6200EA) 12%,transparent)}
+@media (prefers-color-scheme:dark){.my-trk{--src-me:#B388FF}}
+:root[data-theme=dark] .my-trk{--src-me:#B388FF} :root[data-theme=light] .my-trk{--src-me:#6200EA}
+.my-trkrow{display:flex;justify-content:flex-end;padding:4px 0 2px}
+.cap-meta .my-trk.all{margin-left:auto}
+.lv-right .my-trk,.res-top .my-trk{margin-left:6px}
+.my-leg.locked .my-lock{margin:0;font-size:15px;color:var(--ink)}
 .gc-pick.tap{cursor:pointer} .gc-pick.tap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gc-pick .gc-caret{color:var(--muted);font-size:12px;margin-left:4px}
 .gc-exp{margin-top:6px;cursor:auto} .gc-exp .cap-bet{border-left-width:3px}
@@ -623,6 +633,20 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .brow.wk{cursor:pointer;font-weight:700}.brow.wk .nm{display:flex;gap:6px}.brow.dy{font-size:13px}.brow.dy .nm{padding-left:20px;color:var(--muted)}
 .wk-btn2{all:unset;cursor:pointer;display:contents}.brow.wk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.bar u{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
 .brow .num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.brow.small{opacity:.6}
+/* Dec 10: Christmas lights + snow, on through Jan 2 (html.xmas set by script); no pink */
+html.xmas header{position:sticky}
+html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:16px;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(circle at 12px 9px,#E53935 0 4px,transparent 5px) 0 0/120px 16px repeat-x,
+    radial-gradient(circle at 36px 9px,#43A047 0 4px,transparent 5px) 0 0/120px 16px repeat-x,
+    radial-gradient(circle at 60px 9px,#FFC21A 0 4px,transparent 5px) 0 0/120px 16px repeat-x,
+    radial-gradient(circle at 84px 9px,#1E88E5 0 4px,transparent 5px) 0 0/120px 16px repeat-x,
+    radial-gradient(circle at 108px 9px,#FFF3D6 0 4px,transparent 5px) 0 0/120px 16px repeat-x,
+    linear-gradient(#3a3a3a,#3a3a3a) 0 3px/100% 1px no-repeat;
+  filter:drop-shadow(0 0 3px rgba(255,220,120,.55));animation:xmas-tw 2.4s ease-in-out infinite alternate}
+@keyframes xmas-tw{0%{opacity:1;filter:drop-shadow(0 0 4px rgba(255,220,120,.7))}50%{opacity:.75}100%{opacity:1;filter:drop-shadow(0 0 1px rgba(255,220,120,.3)) hue-rotate(25deg)}}
+#xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){html.xmas header::after{animation:none}#xmas-snow{display:none}}
 </style>
 </head>
 <body>
@@ -674,7 +698,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-09b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-10a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1085,7 +1109,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       rows.forEach(x => {
         const row = el("div", "res-row " + x.status.toLowerCase()), top = el("div", "res-top"); row.dataset.sp = spOf(x.r.p.sp);
         const chip = el("span", "chip", x.r.p.sp); chip.style.setProperty("--sp", "var(" + (SPVAR[x.r.p.sp] || "--other") + ")");
-        top.append(chip, el("span", "res-title", x.r.p.label), el("span", "pill " + x.status.toLowerCase(), PILL[x.status] || x.status));
+        top.append(chip, el("span", "res-title", x.r.p.label), el("span", "pill " + x.status.toLowerCase(), PILL[x.status] || x.status), trackBtn(() => myTrack([pickLeg(x.r.p)], { day, who: "KingCap" })));
         row.append(top, el("div", "res-note", x.note)); list.append(row);
       });
       box.append(list, el("p", "fine", "Graded from ESPN scores and box scores, refreshed while games are on" + (c.at ? " · checked " + fmtTime(c.at) + " ET" : "") + "."));
@@ -1685,6 +1709,12 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const gk = s.sp + day;
     const games = await (cyc.g[gk] || (cyc.g[gk] = Promise.all(capDays(s.sp, day).map(d => getGames(s.sp, d).catch(() => []))).then(a => a.flat())));
     const boxOf = g => cyc.b[g.id] || (cyc.b[g.id] = getBox(g).catch(() => ({ players: [] })));
+    if (s.k === "pick") {
+      const p = capPick(s, L.text); if (!p) return { res: "nograde", val: "" };
+      const r = await gradePick(p, games);
+      const res = r.res === "none" ? (games.length && games.every(g => g.state === "post") ? "nograde" : "pending") : r.live && r.res === "pending" ? "live" : r.res;
+      return { res, val: [r.text, r.sub].filter(Boolean).join(" · ") };
+    }
     if (s.k === "ml" || s.k === "spread" || s.k === "total") {
       const g = s.k === "total" ? games.find(x => x.comps.some(c => teamHit(s.a, c.team)) && x.comps.some(c => teamHit(s.b, c.team)))
         : games.find(x => x.comps.some(c => teamHit(s.team, c.team)));
@@ -1779,6 +1809,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     b.legs.forEach(l => { const li = el("li", "l-" + l.res); li.append(el("span", null, CAP_MARK[l.res] || "·"), el("span", null, l.text), el("em", null, l.val || ""));
       const sp2 = l.spec || {}, spx = spOf(sp2.sp), pl = sp2.player || (sp2.players || [])[0];
       if (pl && GL_KEY[spx]) { const pb = playerLink(pl, { sp: spx, stat: sp2.stat, line: sp2.k === "p" && sp2.min != null ? sp2.min - 0.5 : sp2.k === "pu" ? sp2.line : null }); pb.textContent = "📊"; pb.classList.add("pc-ico"); pb.setAttribute("aria-label", "Last 10 games for " + pl); li.append(pb); }
+      if (b.capper !== MY) li.append(trackBtn(() => myTrack([{ text: l.text, spec: l.spec }], { day: b.date, who: info.name })));
       ul.append(li); });
     det.append(ul);
     const meta = el("div", "cap-meta");
@@ -1786,6 +1817,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       a.href = info.site === "x" ? "https://x.com/" + info.handle + "/status/" + b.post : "https://www.instagram.com/p/" + b.post + "/"; a.target = "_blank"; a.rel = "noopener"; meta.append(a); }
     if (b.note) meta.append(el("span", null, b.note));
     if (b.capper === MY) meta.append(myActs(b));
+    else if (b.legs.length > 1) meta.append(trackBtn(() => myTrack(b.legs.map(l => ({ text: l.text, spec: l.spec })), { day: b.date, who: info.name, odds: b.odds, title: b.title }), true));
     det.append(meta);
     return det;
   }
@@ -1800,6 +1832,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   const myOdds = v => { v = String(v || "").trim().replace(/^\+?/, m => m); if (!v) return ""; if (!/^[+-]?\d{3,6}$/.test(v)) return null; return /^[+-]/.test(v) ? v : "+" + v; };
   // one leg's form fields -> { text, spec } or an error string
   function myLegOut(f, i){
+    if (f.kind === "locked") return { text: f.text, spec: f.spec };
     const sp = f.sp, who = (f.name || "").trim(), n = parseFloat(String(f.line || "").replace(/[^\d.+-]/g, "")), tag = "Leg " + (i + 1) + ": ";
     const pl = () => who ? "" : tag + "type the player's full name";
     switch (f.kind) {
@@ -1821,6 +1854,9 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   }
   // a saved leg -> form fields (for Edit)
   function myLegIn(l){
+    const s0 = l.spec, sp0 = s0 && s0.sp, stOk = s0 && (s0.stat === "atg" || (MY_STATS[sp0] || []).some(x => x[0] === s0.stat));
+    if (!s0 || !["NBA", "NFL", "NHL", "NCAAB", "NCAAF"].includes(sp0) || s0.k === "pick" || (s0.k === "td" && ((s0.players || []).length > 1 || (s0.need || 1) > 1))
+      || ((s0.k === "p" || s0.k === "pu") && !stOk)) return { kind: "locked", text: l.text, spec: s0 || null, sp: sp0 || "" };
     const s = l.spec || {}, f = { sp: s.sp || "NBA", kind: "over", name: "", team: s.team || "", stat: s.stat || "", line: "", ou: s.ou || "over" };
     if (s.k === "p" && s.stat === "atg") Object.assign(f, { kind: "atg", name: s.player });
     else if (s.k === "p") Object.assign(f, { kind: "over", name: s.player, line: s.min + "+" });
@@ -1842,7 +1878,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   function myForm(bet, day){
     const prevFocus = document.activeElement;
     const ov = el("div", "my-ov"), f = el("form", "my-form"); f.noValidate = true;
-    ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", bet ? "Edit my bet" : "Add my bet");
+    const draft = !!(bet && !bet.post), hd = draft ? "Track as my bet" : bet ? "Edit my bet" : "Add my bet";
+    ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", hd);
     const close = () => { ov.remove(); document.removeEventListener("keydown", esc); if (prevFocus && prevFocus.focus) prevFocus.focus(); };
     const esc = e => { if (e.key === "Escape") close(); };
     document.addEventListener("keydown", esc);
@@ -1850,7 +1887,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const legs = bet ? bet.legs.map(myLegIn) : [{ sp: "NBA", kind: "over", name: "", team: "", stat: "pts", line: "", ou: "over" }];
     const inp = (lab, type, val, ph) => { const L = el("label", null, lab), i = el("input"); i.type = type; i.value = val == null ? "" : val; if (ph) i.placeholder = ph; L.append(i); return [L, i]; };
     const sel = (lab, opts, val) => { const L = el("label", null, lab), s2 = el("select"); opts.forEach(([v, t]) => { const o = el("option", null, t); o.value = v; s2.append(o); }); s2.value = val; L.append(s2); return [L, s2]; };
-    f.append(el("h2", null, bet ? "Edit my bet" : "Add my bet"), el("p", "fine", "Saved on this device only. It's graded live from ESPN like the cappers' bets."));
+    f.append(el("h2", null, hd), el("p", "fine", draft ? "Add your odds and stake, then save. Saved on this device only and graded live from ESPN." : "Saved on this device only. It's graded live from ESPN like the cappers' bets."));
     const r1 = el("div", "my-row"), [dL, dI] = inp("Game date", "date", bet ? bet.date : day || todayET()), [oL, oI] = inp("Odds", "text", bet ? bet.odds : "", "+250"), [sL, sI] = inp("Stake $", "number", bet && bet.stake != null ? bet.stake : "", "25");
     oI.inputMode = "numeric"; sI.inputMode = "decimal"; sI.min = "0"; sI.step = "0.01";
     r1.append(dL, oL, sL);
@@ -1864,6 +1901,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         const box = el("div", "my-leg"), h = el("div", "my-legh"); h.append(el("span", null, "Leg " + (i + 1)));
         if (legs.length > 1) { const rm = el("button", null, "Remove"); rm.type = "button"; rm.addEventListener("click", () => { legs.splice(i, 1); drawLegs(); }); h.append(rm); }
         box.append(h);
+        if (lf.kind === "locked") { box.classList.add("locked"); box.append(el("p", "my-lock", (lf.sp ? lf.sp + " · " : "") + lf.text + (lf.spec ? "" : " (can't be graded here)"))); legBox.append(box); return; }
         const a = el("div", "my-row");
         const [spL, spS] = sel("Sport", ["NBA", "NFL", "NHL", "NCAAB", "NCAAF"].map(x => [x, x]), lf.sp);
         const [kL, kS] = sel("Bet type", MY_KINDS, lf.kind);
@@ -1888,7 +1926,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       const wrap = el("div", "my-btns"); wrap.style.justifyContent = "flex-start"; wrap.append(add); legBox.append(wrap);
     }
     drawLegs();
-    const btns = el("div", "my-btns"), cancel = el("button", null, "Cancel"), save = el("button", "pri", bet ? "Save changes" : "Save bet");
+    const btns = el("div", "my-btns"), cancel = el("button", null, "Cancel"), save = el("button", "pri", bet && !draft ? "Save changes" : "Save bet");
     cancel.type = "button"; save.type = "submit"; cancel.addEventListener("click", close); btns.append(cancel, save);
     // move between devices: copy a code here, paste it on the other device
     const mv = el("details"), ms = el("summary", null, "Move my bets to another device"); mv.append(ms);
@@ -1911,7 +1949,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (stake != null && !(stake > 0)) { err.textContent = "Stake should be a dollar amount (or leave it empty)."; return; }
       if (!/^\d{4}-\d\d-\d\d$/.test(dI.value)) { err.textContent = "Pick the game date."; return; }
       const auto = !tI.value.trim(), title = auto ? (out.length === 1 ? out[0].text : out.length + "-leg parlay: " + out.map(x => x.text).join("; ")).slice(0, 120) : tI.value.trim();
-      const nb = { capper: MY, post: bet ? bet.post : "me-" + Date.now().toString(36), date: dI.value, title, autoTitle: auto, odds: odds || null, stake, note: nI.value.trim(),
+      const nb = { capper: MY, post: bet && bet.post ? bet.post : "me-" + Date.now().toString(36), date: dI.value, title, autoTitle: auto, odds: odds || null, stake, note: nI.value.trim(),
         legs: out.map(x => ({ text: x.text, spec: x.spec, res: "pending" })), res: "pending", profit: null, live: true };
       const list = myLoad(), i = list.findIndex(b => b.post === nb.post);
       if (i >= 0) list[i] = nb; else list.push(nb);
@@ -1920,6 +1958,21 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     ov.append(f); document.body.append(ov);
     const first = f.querySelector("input"); if (first) first.focus();
   }
+  // Dec 10: track one leg or a whole bet from any pick on the site. legs = [{ text, spec }]
+  function myTrack(legs, o){
+    legs = (legs || []).filter(l => l && l.text); if (!legs.length) return;
+    myForm({ date: o.day || todayET(), title: legs.length === 1 ? legs[0].text : (o.title || legs.length + "-leg parlay"), autoTitle: !(legs.length > 1 && o.title),
+      odds: o.odds || "", stake: null, note: o.who ? "From " + o.who : "", legs }, o.day);
+  }
+  function trackBtn(fn, whole){
+    const b = el("button", whole ? "my-trk all" : "my-trk", whole ? "＋ Track whole bet" : "＋");
+    b.type = "button"; b.title = whole ? "Track this whole bet as my bet" : "Track this leg as my bet";
+    b.setAttribute("aria-label", b.title);
+    b.addEventListener("click", e => { e.stopPropagation(); e.preventDefault(); fn(); });
+    b.addEventListener("keydown", e => e.stopPropagation());
+    return b;
+  }
+  const pickLeg = p => ({ text: p.label || "pick", spec: pickSpec(p) });
   function myActs(b){
     const box = el("span", "my-act"), ed = el("button", null, "Edit"), del = el("button", "del", "Delete");
     ed.type = "button"; del.type = "button";
@@ -1946,9 +1999,11 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     box.append(el("p", "gx-h", head));
     const ul = el("ul", "cap-legs");
     sib.forEach(x => { const r = x.row || {}, res = r.res || "pending", li = el("li", "l-" + (res === "none" ? "pending" : res));
-      li.append(el("span", null, CAP_MARK[res] || "·"), el("span", null, (x.p.label || "") + (x.g ? "" : " (not on a game here)")), el("em", null, r.val || r.text || (x.g && x.g.state === "pre" ? "starts " + fmtTime(x.g.start) + " ET" : ""))); ul.append(li); });
+      li.append(el("span", null, CAP_MARK[res] || "·"), el("span", null, (x.p.label || "") + (x.g ? "" : " (not on a game here)")), el("em", null, r.val || r.text || (x.g && x.g.state === "pre" ? "starts " + fmtTime(x.g.start) + " ET" : "")));
+      li.append(trackBtn(() => myTrack([pickLeg(x.p)], { day: gc.day, who: it.src === "bot" ? "Computer" : it.who }))); ul.append(li); });
     if (nLegs > sib.length) ul.append(el("li", "l-pending", "+ " + (nLegs - sib.length) + " more leg" + (nLegs - sib.length === 1 ? "" : "s") + " on other sports or days"));
     box.append(ul);
+    if (sib.length > 1) { const tw = el("div", "my-trkrow"); tw.append(trackBtn(() => myTrack(sib.map(x => pickLeg(x.p)), { day: gc.day, who: it.src === "bot" ? "Computer" : it.who, odds: nLegs === sib.length ? odds : "", title: b.title }), true)); box.append(tw); }
     if (b.reason || b.why) box.append(el("p", "fine", String(b.reason || b.why)));
     return box;
   }
@@ -2404,6 +2459,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       legs.forEach((l, i) => {
         const li = el("li"), ls = legState(b, i).st;
         li.append(el("span","mk " + (ls === "won" ? "up" : ls === "lost" ? "down" : "flat"), ls === "won" ? "✓" : ls === "lost" ? "✗" : "·"), sportChip(l.sp), el("span","s", String(l.sel || "") + (l.odds ? " (" + am(l.odds) + ")" : "")));
+        li.append(trackBtn(() => myTrack([botLeg(l)], { day: b.date, who: "Computer" })));
         ul.append(li);
       });
       row.append(ul);
@@ -2413,8 +2469,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       row.append(el("div","bb-res " + tone(pr), signed(pr) + (bs.prov ? " · from ESPN, bankroll updates next morning" : b.result ? " · " + b.result : "")));
     } else if (bs.live) row.append(el("div","bb-odds","Live now"));
     if (b.why) row.append(el("div","bb-why", String(b.why)));
+    if (legs.length) { const tw = el("div", "my-trkrow"); tw.append(trackBtn(() => myTrack(legs.map(botLeg), { day: b.date, who: "Computer", odds: am(b.odds), title: b.title }), true)); if (legs.length === 1) tw.firstChild.textContent = "＋ Track as my bet"; row.append(tw); }
     return row;
   }
+  const botLeg = l => { const p = legPick(l); if (p) p.sp = String(p.sp || "").toUpperCase(); return p ? pickLeg(p) : { text: String(l.sel || "pick"), spec: null }; };
   // ---------- Accuracy (Dec 7): one leaderboard for KingCap, the Computer, the public shadow and every capper ----------
   function leaderboard(){
     const box = el("section", "lb");
@@ -3214,6 +3272,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (r.val) rt.append(el("span", "lv-val", r.val));
       rt.append(el("span", "lv-res", LRES[r.res] || ""));
       top.append(chip, el("b", null, r.p.label), rt);
+      rt.append(trackBtn(() => myTrack([pickLeg(r.p)], { day, who: "KingCap" })));
       if (r.p.player && GL_KEY[spOf(r.p.sp)]) { const pb = playerLink(r.p.player, { id: r.pid, sp: spOf(r.p.sp), stat: r.p.stat, line: r.p.line }); pb.textContent = "📊"; pb.classList.add("pc-ico"); pb.setAttribute("aria-label", "Last 10 games for " + r.p.player); top.insertBefore(pb, rt); }
       row.append(top);
       const ak = pickKey(r.p, day), aw = ak && also.get(ak.k);
@@ -3404,6 +3463,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   // a capper leg spec (data/cappers.json) -> the pick shape gradePick() grades
   function capPick(s, text){
     const sp = String(s.sp || "").toUpperCase(), base = { sp, label: text, strict: true };
+    if (s.k === "pick" && s.p && s.p.k) return Object.assign({}, s.p, base);   // Dec 10: a tracked pick the spec list can't express (1st half, no line...)
     if (s.k === "ml" && s.team) return Object.assign(base, { k: "ml", team: s.team });
     if (s.k === "spread" && s.team && s.line != null) return Object.assign(base, { k: "spread", team: s.team, line: +s.line });
     if (s.k === "total" && s.a && s.b) return Object.assign(base, { k: "total", a: s.a, b: s.b, ou: s.ou, line: s.line == null ? null : +s.line });
@@ -3411,6 +3471,20 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (s.k === "p" && s.player && s.min != null) return Object.assign(base, { k: "prop", player: s.player, stat: s.stat, sname: SNAME[s.stat] || s.stat, ou: "over", line: +s.min - 0.5 });
     if (s.k === "pu" && s.player && s.line != null) return Object.assign(base, { k: "prop", player: s.player, stat: s.stat, sname: SNAME[s.stat] || s.stat, ou: "under", line: +s.line });
     return null;
+  }
+  // Dec 10: any pick (KingCap, Computer, capper) -> a My bets leg spec; what the spec list can't express keeps the pick itself (k "pick")
+  function pickSpec(p){
+    if (!p || !p.k) return null;
+    const sp = String(p.sp || "").toUpperCase(), num = v => v != null && v !== "" && isFinite(+v);
+    if (p.k === "ml" && p.team) return { k: "ml", sp, team: p.team };
+    if (p.k === "spread" && p.team && num(p.line)) return { k: "spread", sp, team: p.team, line: +p.line };
+    if (p.k === "total" && p.a && p.b && num(p.line) && p.ou) return { k: "total", sp, a: p.a, b: p.b, ou: p.ou, line: +p.line };
+    if (p.k === "atd" && p.player) return { k: "td", sp, players: [p.player] };
+    if (p.k === "atg" && p.player) return { k: "p", sp, player: p.player, stat: "atg", min: 1 };
+    if (p.k === "prop" && p.player && p.stat && p.stat !== "td" && num(p.line))
+      return p.ou === "under" ? { k: "pu", sp, player: p.player, stat: p.stat, line: +p.line } : { k: "p", sp, player: p.player, stat: p.stat, min: Math.floor(+p.line) + 1 };
+    const keep = {}; ["k", "team", "a", "b", "ou", "line", "player", "stat", "sname"].forEach(x => { if (p[x] != null) keep[x] = p[x]; });
+    return { k: "pick", sp, p: keep };
   }
   function kcLabel(h){
     const L = h.line != null ? " " + h.line : "", T = (h.teams || []).join(" / ");
@@ -4724,6 +4798,33 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   setInterval(() => load(), 5 * 60 * 1000);
   setInterval(() => { if (!document.hidden) refreshBotLive().catch(() => {}); }, 60 * 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+})();
+</script>
+<script>
+/* Dec 10: Christmas lights + snow through Jan 2 ET (Keith: always on, no switch). Snow skips reduce-motion, pauses in hidden tabs. */
+(function(){
+  const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })), m = d.getMonth() + 1, day = d.getDate();
+  if (!((m === 12) || (m === 1 && day <= 2))) return;
+  document.documentElement.classList.add("xmas");
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.createElement("canvas"); cv.id = "xmas-snow"; cv.setAttribute("aria-hidden", "true"); document.body.append(cv);
+  const cx = cv.getContext("2d"); let W = 0, H = 0, flakes = [], raf = 0, last = 0;
+  const size = () => { const r = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+    const n = W < 700 ? 50 : 90; while (flakes.length < n) flakes.push(mk(true)); flakes.length = n; };
+  const mk = any => ({ x: Math.random() * W, y: any ? Math.random() * H : -6, r: 1 + Math.random() * 2.4, v: 18 + Math.random() * 30, w: Math.random() * 6.28, a: .45 + Math.random() * .45 });
+  function tick(t){
+    const dt = Math.min(.05, last ? (t - last) / 1000 : 0); last = t;
+    cx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.v * dt; f.w += dt * 1.2; f.x += Math.sin(f.w) * 12 * dt;
+      if (f.y > H + 6) Object.assign(f, mk(false));
+      cx.globalAlpha = f.a; cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  size(); addEventListener("resize", size);
+  const go = () => { cancelAnimationFrame(raf); last = 0; if (document.visibilityState === "visible") raf = requestAnimationFrame(tick); };
+  document.addEventListener("visibilitychange", go); go();
 })();
 </script>
 </body>

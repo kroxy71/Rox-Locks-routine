@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1588.45,
- "at_risk": 200,
- "updated": "2026-12-09T23:13:13Z",
+ "bankroll": 1754.88,
+ "at_risk": 0,
+ "updated": "2026-12-10T16:11:16Z",
  "record": {
-  "w": 85,
-  "l": 124,
+  "w": 88,
+  "l": 128,
   "p": 0
  },
  "public_record": {
-  "w": 104,
+  "w": 107,
   "l": 50,
   "p": 0
  },
- "public_bankroll": 842.3,
+ "public_bankroll": 880.27,
  "kingcap_record": {
   "w": 19,
   "l": 14,
   "p": 0
  },
  "kingcap_profit": 26.99,
- "note": "Deadline passed without KingCap's picks (kingcap=0, cappers=0). Only 3 NHL games tonight and no side reached a +1.5% edge, so the ML single and both parlays are leans; only one ML single qualified (no other side within -1% edge), so the card has 1 single instead of 2. No NFL or NBA games, so no TD props. Placed 7 bets ($200 at risk): Red Wings ML, Kings+Stars and Kings+Devils parlays, Roslovic, Cowan and Connor Brown goal props, longshot Luke Hughes goal (+410). No ESPN predictor for these games. Nothing to grade.",
+ "note": "Waiting for KingCap's picks (bets by Thu 6:00 PM ET). Graded 7 (3-4, +$166.43): Kings+Stars and Kings+Devils parlays won, longshot Luke Hughes goal (+410) hit for +$205; Red Wings ML and Roslovic, Cowan, Connor Brown goal props lost. Public 3-0 +$37.97. Closing lines: 5 legs, 3 bets updated; all time beat 35, even 26, missed 24.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -10584,8 +10584,14 @@
      "book": "DraftKings",
      "model_p": 0.387,
      "implied_p": 0.3937,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Devils 7-1",
+     "close": {
+      "odds": 154,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 154,
@@ -10596,9 +10602,10 @@
    "edge": -0.0067,
    "sources": "Market no-vig 37.9%, Kalshi/Polymarket 36.5%, OddsShark 2.65-3.43, BettingPros 37%, Tarasov .921 vs Hellebuyck .911; model 38.7% vs DraftKings +154 (39.4%)",
    "why": "Lean: no side reached a +1.5% edge tonight; Detroit at +154 is the closest to fair value (-0.7%), helped by Tarasov's .921 save percentage.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Devils 7-1",
+   "clv": "even"
   },
   {
    "id": "2026-12-09-2",
@@ -10619,8 +10626,14 @@
      "book": "FanDuel",
      "model_p": 0.6572,
      "implied_p": 0.6875,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Kings 6-3",
+     "close": {
+      "odds": -192,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -10634,8 +10647,14 @@
      "book": "FanDuel",
      "model_p": 0.6271,
      "implied_p": 0.6575,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Stars 3-0",
+     "close": {
+      "odds": -185,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 121,
@@ -10646,9 +10665,10 @@
    "edge": -0.0399,
    "sources": "Kings model 65.7% (Kalshi 65.5%, Polymarket 66.5%, OddsShark 3.72-2.59); Stars model 62.7% (Oettinger .908 vs Bobrovsky .881, OddsShark 3.42-2.69)",
    "why": "Lean: the two strongest sides on a three-game slate, Kings and Stars, at FanDuel; neither leg reaches 65% with a positive edge.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 30.3,
+   "result": "Kings 6-3; Stars 3-0",
+   "clv": "missed"
   },
   {
    "id": "2026-12-09-3",
@@ -10669,8 +10689,14 @@
      "book": "FanDuel",
      "model_p": 0.6572,
      "implied_p": 0.6875,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Kings 6-3",
+     "close": {
+      "odds": -192,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -10684,8 +10710,14 @@
      "book": "FanDuel",
      "model_p": 0.613,
      "implied_p": 0.6479,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Devils 7-1",
+     "close": {
+      "odds": -185,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 125,
@@ -10696,9 +10728,10 @@
    "edge": -0.0426,
    "sources": "Kings model 65.7%; Devils model 61.3% (market 62.1%, Kalshi/Polymarket 63.5%, OddsShark 3.43-2.65, BettingPros 63%)",
    "why": "Lean: Kings plus Devils, the next-highest side, sharing only the Kings leg with the first parlay.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 31.13,
+   "result": "Kings 6-3; Devils 7-1",
+   "clv": "even"
   },
   {
    "id": "2026-12-09-4",
@@ -10720,8 +10753,8 @@
      "book": "FanDuel",
      "model_p": 0.2842,
      "implied_p": 0.2083,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals"
     }
    ],
    "odds": 380,
@@ -10732,9 +10765,9 @@
    "edge": 0.0759,
    "sources": "2.54 shots/G, 10 G in 28 GP, model 28.4% vs FanDuel +380 (20.8%)",
    "why": "Roslovic's shot volume and finishing put his goal chance well above the +380 price.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 goals"
   },
   {
    "id": "2026-12-09-5",
@@ -10756,8 +10789,8 @@
      "book": "FanDuel",
      "model_p": 0.2319,
      "implied_p": 0.1667,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals"
     }
    ],
    "odds": 500,
@@ -10768,9 +10801,9 @@
    "edge": 0.0652,
    "sources": "NHL stats model 23.2% vs FanDuel +500 (16.7%)",
    "why": "Cowan's shooting rate gives him about a 23% chance to score, more than the +500 price implies.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 goals"
   },
   {
    "id": "2026-12-09-6",
@@ -10792,8 +10825,8 @@
      "book": "FanDuel",
      "model_p": 0.3633,
      "implied_p": 0.2985,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals"
     }
    ],
    "odds": 235,
@@ -10804,9 +10837,9 @@
    "edge": 0.0648,
    "sources": "1.96 shots/G, 13 G in 23 GP, model 36.3% vs FanDuel +235 (29.9%)",
    "why": "Brown has 13 goals in 23 games and the model makes him a 36% scorer against a +235 price.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 goals"
   },
   {
    "id": "2026-12-09-7",
@@ -10829,8 +10862,8 @@
      "book": "FanDuel",
      "model_p": 0.2776,
      "implied_p": 0.1961,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "1 goal"
     }
    ],
    "odds": 410,
@@ -10841,9 +10874,9 @@
    "edge": 0.0815,
    "sources": "2.23 shots/G, 11 G in 31 GP, model 27.8% vs FanDuel +410 (19.6%); expected return 1.42",
    "why": "The longshot the model trusts most tonight: a high-volume shooting defenseman priced at +410 when the model has him near 28%.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 205.0,
+   "result": "1 goal"
   }
  ],
  "public": [
@@ -13478,9 +13511,9 @@
    "pct_bets": 94,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 13.59,
+   "result": "Devils 7-1"
   },
   {
    "id": "2026-12-09-p2",
@@ -13495,9 +13528,9 @@
    "pct_bets": 91,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 13.02,
+   "result": "Stars 3-0"
   },
   {
    "id": "2026-12-09-p3",
@@ -13512,9 +13545,9 @@
    "pct_bets": 87,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 11.36,
+   "result": "Kings 6-3"
   }
  ],
  "days": [
@@ -14416,14 +14449,48 @@
    },
    "bankroll": 1588.45,
    "public_bankroll": 842.3
+  },
+  {
+   "date": "2026-12-09",
+   "bot": {
+    "w": 3,
+    "l": 4,
+    "p": 0,
+    "profit": 166.43
+   },
+   "public": {
+    "w": 3,
+    "l": 0,
+    "p": 0,
+    "profit": 37.97
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 1754.88,
+   "public_bankroll": 880.27
   }
  ],
- "graded_at": "2026-12-09T16:11:27Z",
+ "graded_at": "2026-12-10T16:11:16Z",
  "smart_record": {
   "w": 0,
   "l": 2,
   "p": 0
  },
  "smart_profit": -50,
- "waiting": null
+ "waiting": {
+  "until": "2026-12-10T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 7,
+  "at": "2026-12-10T16:11:16Z"
+ }
 }

@@ -1539,7 +1539,7 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
       myDelSave(j.del || {});
       syncSt.at = new Date(); syncSt.err = "";
       if (sig(next) !== sig(local)) { mySave(next); myMerge(); myRefreshViews(); }
-    } catch (e) { syncSt.err = "Couldn't reach the sync server"; }
+    } catch (e) { syncSt.err = "Couldn't reach the sync server (offline, or the new worker.js isn't in Cloudflare yet)"; }
     finally { syncSt.busy = false; document.querySelectorAll(".sync-stat").forEach(n => { n.textContent = syncText(); }); }
   }
   const syncText = () => !syncCode() ? "Sync is off on this device." : syncSt.err ? syncSt.err + "." : syncSt.at ? "Synced " + fmtTime(syncSt.at) + " ET." : "Sync is on.";
@@ -1909,7 +1909,7 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
     st.legs = null; render(); capRefresh();
   }
   function myAddBtn(day){
-    const b = el("button", "my-add", "＋ My bet"); b.type = "button"; b.title = "Track a bet you placed (kept on this device only)";
+    const b = el("button", "my-add", "＋ My bet"); b.type = "button"; b.title = "Track a bet you placed";
     b.addEventListener("click", () => myForm(null, day)); return b;
   }
   function myForm(bet, day){
@@ -1924,7 +1924,7 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
     const legs = bet ? bet.legs.map(myLegIn) : [{ sp: "NBA", kind: "over", name: "", team: "", stat: "pts", line: "", ou: "over" }];
     const inp = (lab, type, val, ph) => { const L = el("label", null, lab), i = el("input"); i.type = type; i.value = val == null ? "" : val; if (ph) i.placeholder = ph; L.append(i); return [L, i]; };
     const sel = (lab, opts, val) => { const L = el("label", null, lab), s2 = el("select"); opts.forEach(([v, t]) => { const o = el("option", null, t); o.value = v; s2.append(o); }); s2.value = val; L.append(s2); return [L, s2]; };
-    f.append(el("h2", null, hd), el("p", "fine", draft ? "Add your odds and stake, then save. Saved on this device only and graded live from ESPN." : "Saved on this device only. It's graded live from ESPN like the cappers' bets."));
+    f.append(el("h2", null, hd), el("p", "fine", (draft ? "Add your odds and stake, then save. " : "") + (syncCode() ? "Saved on this device and synced to your other devices." : "Saved on this device only (turn on sync below to share with your phone or PC).") + " Graded live from ESPN."));
     const r1 = el("div", "my-row"), [dL, dI] = inp("Game date", "date", bet ? bet.date : day || todayET()), [oL, oI] = inp("Odds", "text", bet ? bet.odds : "", "+250"), [sL, sI] = inp("Stake $", "number", bet && bet.stake != null ? bet.stake : "", "25");
     oI.inputMode = "numeric"; sI.inputMode = "decimal"; sI.min = "0"; sI.step = "0.01";
     r1.append(dL, oL, sL);

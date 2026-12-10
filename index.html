@@ -288,6 +288,26 @@ dialog.pc::backdrop{background:rgba(0,0,0,.5)}
 .cap-bet .res small{display:block;font:600 12px var(--f-body);letter-spacing:0;color:var(--muted)}
 .cap-legs{margin:0;padding:6px 12px 8px;list-style:none;display:grid;gap:3px;font-size:14px;border-top:1px solid var(--line)}
 .cap-legs li{display:flex;gap:8px;align-items:baseline;min-width:0}
+/* Dec 9: My bets (this device) + tap a Game Center pick to see its whole bet */
+.my-add{font:700 14px var(--f-body);border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;margin-left:auto}
+.my-ov{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,#000 55%,transparent);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:max(12px,env(safe-area-inset-top)) 10px 30px}
+.my-form{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;width:min(560px,100%);display:grid;gap:10px;margin-top:20px}
+.my-form h2{margin:0;font:800 20px var(--f-display)}
+.my-form label{display:grid;gap:3px;font-size:13px;color:var(--muted);min-width:0}
+.my-form input,.my-form select,.my-form textarea{font:16px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:40px;min-width:0;width:100%;box-sizing:border-box}
+.my-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.my-leg{border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:8px}
+.my-leg .my-legh{display:flex;justify-content:space-between;align-items:center;font:700 14px var(--f-body)}
+.my-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.my-btns button,.my-leg button,.my-act button{font:700 14px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer}
+.my-btns .pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.my-err{color:var(--bad);font-weight:600;font-size:14px;margin:0}
+.my-act{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.my-act .del{color:var(--bad);border-color:var(--bad)}
+.gc-pick.tap{cursor:pointer} .gc-pick.tap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gc-pick .gc-caret{color:var(--muted);font-size:12px;margin-left:4px}
+.gc-exp{margin-top:6px;cursor:auto} .gc-exp .cap-bet{border-left-width:3px}
+.gc-exp .gx-h{font-size:13px;color:var(--muted);margin:0 0 4px}
 .cap-legs li span:first-child{flex:none;width:16px;font-weight:800;text-align:center}
 .cap-legs li span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
 .cap-legs li em{font-style:normal;color:var(--muted);font-size:13px;text-align:right}
@@ -654,7 +674,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-09a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-09b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1134,7 +1154,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   // ---------- source colors and the "who" filter (Dec 7b) ----------
   const SRCC = { kc: ["FFC21A", "FFC21A"], bot: ["5F6B00", "C0CA33"], bae: ["5E35B1", "B39DDB"], cody: ["1565C0", "64B5F6"], dan: ["00796B", "4DB6AC"],
     ps: ["BF360C", "FF8A65"], jd: ["4E5D6C", "B0BEC5"], debt: ["2E7D32", "81C784"],
-    matty: ["00838F", "4DD0E1"], chedz: ["B71C1C", "FF5252"], rio: ["6D4C41", "BCAAA4"], brookie: ["1A237E", "8C9EFF"], joke: ["424242", "E0E0E0"], stim: ["AD5A00", "FFA040"] };
+    matty: ["00838F", "4DD0E1"], chedz: ["B71C1C", "FF5252"], rio: ["6D4C41", "BCAAA4"], brookie: ["1A237E", "8C9EFF"], joke: ["424242", "E0E0E0"], stim: ["AD5A00", "FFA040"], me: ["7B1FA2", "E040FB"] };
   const SRC_FB = [["5D4037", "BCAAA4"], ["283593", "9FA8DA"], ["37474F", "90A4AE"]];
   function srcStyle(node, key){
     let c = SRCC[key];
@@ -1188,7 +1208,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (!st.resDay || !days.some(d => d.key === st.resDay)) st.resDay = days.some(d => d.key === yest) ? yest : days[0].key;
     dayPicker(days, st.resDay, k => { st.resDay = k; render(); }, d => d.key === today ? "Today" : d.key === yest ? "Yesterday" : fmtDay(d.date));
     const day = st.resDay, head = el("div","slip-head");
-    head.append(el("h2", null, "Results · " + fmtDay(new Date(day + "T12:00:00"))), el("span","when", "KingCap, the Computer and the cappers"));
+    head.append(el("h2", null, "Results · " + fmtDay(new Date(day + "T12:00:00"))), el("span","when", "KingCap, the Computer and the cappers"), myAddBtn(day));
     view.append(head);
     const g = (st.lists.picks || []).find(x => dayOf(x) === day);
     const bb = st.bot && Array.isArray(st.bot.bets) ? st.bot.bets.filter(b => b.date === day && OWNBOT[b.cat]) : [];
@@ -1454,6 +1474,18 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   // Dec 8d: cappers on tryout (found by the weekly scout) are tracked but kept out of consensus, the leaderboard and the Computer
   const capTrial = k => !!(st.cap && st.cap.cappers && st.cap.cappers[k] && st.cap.cappers[k].trial);
   const capGone = k => !!(st.cap && st.cap.cappers && st.cap.cappers[k] && st.cap.cappers[k].dropped);
+  // ---- My bets (Dec 9): Keith's own bets, kept on this device only (localStorage rl-mybets), in the cappers.json bet shape
+  // under capper "me", so the capper grading, Game Center, sweat board and Results all work on them. Never sent anywhere.
+  const MY = "me";
+  const myLoad = () => { try { const a = JSON.parse(localStorage.getItem("rl-mybets") || "[]"); return Array.isArray(a) ? a.filter(b => b && Array.isArray(b.legs)) : []; } catch (e) { return []; } };
+  const mySave = list => { try { localStorage.setItem("rl-mybets", JSON.stringify(list)); } catch (e) {} };
+  function myMerge(){
+    if (!st.cap || !Array.isArray(st.cap.bets)) st.cap = { cappers: {}, bets: [] };
+    st.cap.cappers = Object.assign({}, st.cap.cappers, { [MY]: { name: "My bets", mine: true } });
+    st.cap.bets = st.cap.bets.filter(b => b.capper !== MY).concat(myLoad().map(b => Object.assign({}, b, { capper: MY })));
+    st.legs = null;
+  }
+  const myStore = () => mySave(((st.cap && st.cap.bets) || []).filter(b => b.capper === MY));
   function brkSources(){
     const out = [{ key: "kc", name: "KingCap" }];
     if (st.bot && Array.isArray(st.bot.bets) && st.bot.bets.some(b => OWNBOT[b.cat])) out.push({ key: "bot", name: "Computer" });
@@ -1712,6 +1744,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
         b.legs = legs; b.res = res; b.profit = profit;
       }
       st.capChecked = new Date();
+      if (open.some(b => b.capper === MY)) myStore();
     } finally { st.capBusy = false; }
     if (st.tab === "results" || st.tab === "bot") render();
     if (st.tab === "center") centerKick(true);
@@ -1748,11 +1781,188 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (pl && GL_KEY[spx]) { const pb = playerLink(pl, { sp: spx, stat: sp2.stat, line: sp2.k === "p" && sp2.min != null ? sp2.min - 0.5 : sp2.k === "pu" ? sp2.line : null }); pb.textContent = "📊"; pb.classList.add("pc-ico"); pb.setAttribute("aria-label", "Last 10 games for " + pl); li.append(pb); }
       ul.append(li); });
     det.append(ul);
-    const meta = el("div", "cap-meta"), a = el("a", null, "See the post");
-    a.href = info.site === "x" ? "https://x.com/" + info.handle + "/status/" + b.post : "https://www.instagram.com/p/" + b.post + "/"; a.target = "_blank"; a.rel = "noopener";
-    meta.append(a); if (b.note) meta.append(el("span", null, b.note));
+    const meta = el("div", "cap-meta");
+    if (b.capper !== MY) { const a = el("a", null, "See the post");
+      a.href = info.site === "x" ? "https://x.com/" + info.handle + "/status/" + b.post : "https://www.instagram.com/p/" + b.post + "/"; a.target = "_blank"; a.rel = "noopener"; meta.append(a); }
+    if (b.note) meta.append(el("span", null, b.note));
+    if (b.capper === MY) meta.append(myActs(b));
     det.append(meta);
     return det;
+  }
+  // ---- My bets: add / edit / delete / move between devices ----
+  const MY_STATS = {
+    NBA: [["pts", "points"], ["reb", "rebounds"], ["ast", "assists"], ["threes", "threes"], ["pra", "pts+reb+ast"], ["pr", "pts+reb"], ["pa", "pts+ast"], ["ra", "reb+ast"], ["stl", "steals"], ["blk", "blocks"]],
+    NHL: [["sog", "shots on goal"], ["hpts", "points"], ["ast", "assists"]],
+    NFL: [["passyds", "passing yds"], ["passtd", "passing TDs"], ["rushyds", "rushing yds"], ["recyds", "receiving yds"], ["rec", "receptions"], ["rushrecyds", "rush+rec yds"], ["passrushyds", "pass+rush yds"], ["longrec", "longest reception"]] };
+  MY_STATS.NCAAB = MY_STATS.NBA.slice(0, 4); MY_STATS.NCAAF = MY_STATS.NFL;
+  const MY_KINDS = [["over", "Player over / X+"], ["under", "Player under"], ["td", "Anytime TD"], ["atg", "Anytime goal"], ["ml", "Moneyline"], ["spread", "Spread"], ["total", "Game total"]];
+  const myStatName = (sp, k) => ((MY_STATS[sp] || []).find(x => x[0] === k) || [k, k])[1];
+  const myOdds = v => { v = String(v || "").trim().replace(/^\+?/, m => m); if (!v) return ""; if (!/^[+-]?\d{3,6}$/.test(v)) return null; return /^[+-]/.test(v) ? v : "+" + v; };
+  // one leg's form fields -> { text, spec } or an error string
+  function myLegOut(f, i){
+    const sp = f.sp, who = (f.name || "").trim(), n = parseFloat(String(f.line || "").replace(/[^\d.+-]/g, "")), tag = "Leg " + (i + 1) + ": ";
+    const pl = () => who ? "" : tag + "type the player's full name";
+    switch (f.kind) {
+      case "over": { if (pl()) return pl(); if (!isFinite(n)) return tag + "add the line (e.g. 24.5 or 25+)";
+        const min = Number.isInteger(n) ? n : Math.floor(n) + 1, spec = { k: "p", sp, player: who, stat: f.stat, min };
+        if (f.team) spec.team = f.team.trim(); return { text: who + " " + min + "+ " + myStatName(sp, f.stat), spec }; }
+      case "under": { if (pl()) return pl(); if (!isFinite(n)) return tag + "add the line (e.g. 24.5)";
+        const spec = { k: "pu", sp, player: who, stat: f.stat, line: n }; if (f.team) spec.team = f.team.trim();
+        return { text: who + " under " + n + " " + myStatName(sp, f.stat), spec }; }
+      case "td": if (pl()) return pl(); return { text: who + " anytime TD", spec: Object.assign({ k: "td", sp, players: [who] }, f.team ? { team: f.team.trim() } : {}) };
+      case "atg": if (pl()) return pl(); return { text: who + " anytime goal", spec: Object.assign({ k: "p", sp, player: who, stat: "atg", min: 1 }, f.team ? { team: f.team.trim() } : {}) };
+      case "ml": if (!who) return tag + "type the team"; return { text: who + " moneyline", spec: { k: "ml", sp, team: who } };
+      case "spread": if (!who) return tag + "type the team"; if (!isFinite(n)) return tag + "add the spread (e.g. -3.5)";
+        return { text: who + " " + (n > 0 ? "+" : "") + n, spec: { k: "spread", sp, team: who, line: n } };
+      case "total": { const b2 = (f.team || "").trim(); if (!who || !b2) return tag + "type both teams"; if (!isFinite(n)) return tag + "add the total (e.g. 224.5)";
+        return { text: who + " / " + b2 + " " + f.ou + " " + n, spec: { k: "total", sp, a: who, b: b2, ou: f.ou, line: n } }; }
+    }
+    return tag + "pick a bet type";
+  }
+  // a saved leg -> form fields (for Edit)
+  function myLegIn(l){
+    const s = l.spec || {}, f = { sp: s.sp || "NBA", kind: "over", name: "", team: s.team || "", stat: s.stat || "", line: "", ou: s.ou || "over" };
+    if (s.k === "p" && s.stat === "atg") Object.assign(f, { kind: "atg", name: s.player });
+    else if (s.k === "p") Object.assign(f, { kind: "over", name: s.player, line: s.min + "+" });
+    else if (s.k === "pu") Object.assign(f, { kind: "under", name: s.player, line: String(s.line) });
+    else if (s.k === "td") Object.assign(f, { kind: "td", name: (s.players || [])[0] || "" });
+    else if (s.k === "ml") Object.assign(f, { kind: "ml", name: s.team });
+    else if (s.k === "spread") Object.assign(f, { kind: "spread", name: s.team, line: String(s.line) });
+    else if (s.k === "total") Object.assign(f, { kind: "total", name: s.a, team: s.b, line: String(s.line) });
+    return f;
+  }
+  function myRefreshViews(){
+    Object.keys(gc.data).forEach(k => { delete gc.data[k]; });
+    st.legs = null; render(); capRefresh();
+  }
+  function myAddBtn(day){
+    const b = el("button", "my-add", "＋ My bet"); b.type = "button"; b.title = "Track a bet you placed (kept on this device only)";
+    b.addEventListener("click", () => myForm(null, day)); return b;
+  }
+  function myForm(bet, day){
+    const prevFocus = document.activeElement;
+    const ov = el("div", "my-ov"), f = el("form", "my-form"); f.noValidate = true;
+    ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", bet ? "Edit my bet" : "Add my bet");
+    const close = () => { ov.remove(); document.removeEventListener("keydown", esc); if (prevFocus && prevFocus.focus) prevFocus.focus(); };
+    const esc = e => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", esc);
+    ov.addEventListener("click", e => { if (e.target === ov) close(); });
+    const legs = bet ? bet.legs.map(myLegIn) : [{ sp: "NBA", kind: "over", name: "", team: "", stat: "pts", line: "", ou: "over" }];
+    const inp = (lab, type, val, ph) => { const L = el("label", null, lab), i = el("input"); i.type = type; i.value = val == null ? "" : val; if (ph) i.placeholder = ph; L.append(i); return [L, i]; };
+    const sel = (lab, opts, val) => { const L = el("label", null, lab), s2 = el("select"); opts.forEach(([v, t]) => { const o = el("option", null, t); o.value = v; s2.append(o); }); s2.value = val; L.append(s2); return [L, s2]; };
+    f.append(el("h2", null, bet ? "Edit my bet" : "Add my bet"), el("p", "fine", "Saved on this device only. It's graded live from ESPN like the cappers' bets."));
+    const r1 = el("div", "my-row"), [dL, dI] = inp("Game date", "date", bet ? bet.date : day || todayET()), [oL, oI] = inp("Odds", "text", bet ? bet.odds : "", "+250"), [sL, sI] = inp("Stake $", "number", bet && bet.stake != null ? bet.stake : "", "25");
+    oI.inputMode = "numeric"; sI.inputMode = "decimal"; sI.min = "0"; sI.step = "0.01";
+    r1.append(dL, oL, sL);
+    const r2 = el("div", "my-row"), [tL, tI] = inp("Name (optional)", "text", bet && bet.title && !bet.autoTitle ? bet.title : "", "e.g. Sunday SGP"), [nL, nI] = inp("Book / note (optional)", "text", bet ? bet.note || "" : "", "FanDuel");
+    r2.append(tL, nL);
+    const legBox = el("div"); legBox.style.display = "grid"; legBox.style.gap = "8px";
+    const err = el("p", "my-err"); err.setAttribute("role", "alert");
+    function drawLegs(){
+      legBox.replaceChildren();
+      legs.forEach((lf, i) => {
+        const box = el("div", "my-leg"), h = el("div", "my-legh"); h.append(el("span", null, "Leg " + (i + 1)));
+        if (legs.length > 1) { const rm = el("button", null, "Remove"); rm.type = "button"; rm.addEventListener("click", () => { legs.splice(i, 1); drawLegs(); }); h.append(rm); }
+        box.append(h);
+        const a = el("div", "my-row");
+        const [spL, spS] = sel("Sport", ["NBA", "NFL", "NHL", "NCAAB", "NCAAF"].map(x => [x, x]), lf.sp);
+        const [kL, kS] = sel("Bet type", MY_KINDS, lf.kind);
+        a.append(spL, kL); box.append(a);
+        const b2 = el("div", "my-row"), k = lf.kind, isPl = /^(over|under|td|atg)$/.test(k);
+        const [nmL, nmI] = inp(isPl ? "Player (full name)" : k === "total" ? "Team 1" : "Team", "text", lf.name, isPl ? "Jalen Brunson" : "Knicks");
+        nmI.autocapitalize = "words"; nmI.addEventListener("input", () => { lf.name = nmI.value; }); b2.append(nmL);
+        if (isPl || k === "total") { const [tmL, tmI] = inp(k === "total" ? "Team 2" : "Player's team (optional)", "text", lf.team, k === "total" ? "Celtics" : "only if two players share the name"); tmI.addEventListener("input", () => { lf.team = tmI.value; }); b2.append(tmL); }
+        if (k === "over" || k === "under") {
+          const opts = MY_STATS[lf.sp] || MY_STATS.NBA; if (!opts.some(x => x[0] === lf.stat)) lf.stat = opts[0][0];
+          const [stL, stS] = sel("Stat", opts, lf.stat); stS.addEventListener("change", () => { lf.stat = stS.value; }); b2.append(stL);
+        }
+        if (k === "total") { const [ouL, ouS] = sel("Over / under", [["over", "Over"], ["under", "Under"]], lf.ou); ouS.addEventListener("change", () => { lf.ou = ouS.value; }); b2.append(ouL); }
+        if (k !== "td" && k !== "atg" && k !== "ml") { const [lnL, lnI] = inp(k === "over" ? "Line (24.5 or 25+)" : k === "spread" ? "Spread (-3.5)" : "Line", "text", lf.line, k === "over" ? "25+" : k === "spread" ? "-3.5" : "224.5"); lnI.inputMode = "decimal"; lnI.addEventListener("input", () => { lf.line = lnI.value; }); b2.append(lnL); }
+        box.append(b2);
+        spS.addEventListener("change", () => { lf.sp = spS.value; drawLegs(); });
+        kS.addEventListener("change", () => { lf.kind = kS.value; drawLegs(); });
+        legBox.append(box);
+      });
+      const add = el("button", null, "＋ Add a leg"); add.type = "button";
+      add.addEventListener("click", () => { const last = legs[legs.length - 1] || {}; legs.push({ sp: last.sp || "NBA", kind: "over", name: "", team: "", stat: "", line: "", ou: "over" }); drawLegs(); });
+      const wrap = el("div", "my-btns"); wrap.style.justifyContent = "flex-start"; wrap.append(add); legBox.append(wrap);
+    }
+    drawLegs();
+    const btns = el("div", "my-btns"), cancel = el("button", null, "Cancel"), save = el("button", "pri", bet ? "Save changes" : "Save bet");
+    cancel.type = "button"; save.type = "submit"; cancel.addEventListener("click", close); btns.append(cancel, save);
+    // move between devices: copy a code here, paste it on the other device
+    const mv = el("details"), ms = el("summary", null, "Move my bets to another device"); mv.append(ms);
+    const ta = el("textarea"); ta.rows = 4; ta.placeholder = "Paste a code from your other device here"; ta.setAttribute("aria-label", "My bets code");
+    const mb = el("div", "my-btns"), cp = el("button", null, "Copy my bets code"), im = el("button", null, "Add bets from code"), mmsg = el("p", "fine");
+    cp.type = "button"; im.type = "button";
+    cp.addEventListener("click", async () => { const code = JSON.stringify(myLoad()); ta.value = code; try { await navigator.clipboard.writeText(code); mmsg.textContent = "Copied " + myLoad().length + " bets. Paste it on the other device."; } catch (e) { ta.select(); mmsg.textContent = "Select the text above and copy it."; } });
+    im.addEventListener("click", () => { let a; try { a = JSON.parse(ta.value); } catch (e) { a = null; }
+      if (!Array.isArray(a)) { mmsg.textContent = "That isn't a My bets code."; return; }
+      const cur = myLoad(), have = new Set(cur.map(b => b.post)), add = a.filter(b => b && b.post && Array.isArray(b.legs) && !have.has(b.post));
+      mySave(cur.concat(add)); myMerge(); mmsg.textContent = "Added " + add.length + " bet" + (add.length === 1 ? "" : "s") + "."; myRefreshViews(); });
+    mb.append(cp, im); mv.append(ta, mb, mmsg);
+    f.append(r1, r2, el("h3", "cap-day", "Legs"), legBox, err, btns, mv);
+    f.addEventListener("submit", e => {
+      e.preventDefault(); err.textContent = "";
+      const out = legs.map(myLegOut), bad = out.find(x => typeof x === "string");
+      if (bad) { err.textContent = bad; return; }
+      const odds = myOdds(oI.value); if (odds === null) { err.textContent = "Odds look wrong: use American odds like +250 or -110."; return; }
+      const stake = sI.value === "" ? null : Math.round(parseFloat(sI.value) * 100) / 100;
+      if (stake != null && !(stake > 0)) { err.textContent = "Stake should be a dollar amount (or leave it empty)."; return; }
+      if (!/^\d{4}-\d\d-\d\d$/.test(dI.value)) { err.textContent = "Pick the game date."; return; }
+      const auto = !tI.value.trim(), title = auto ? (out.length === 1 ? out[0].text : out.length + "-leg parlay: " + out.map(x => x.text).join("; ")).slice(0, 120) : tI.value.trim();
+      const nb = { capper: MY, post: bet ? bet.post : "me-" + Date.now().toString(36), date: dI.value, title, autoTitle: auto, odds: odds || null, stake, note: nI.value.trim(),
+        legs: out.map(x => ({ text: x.text, spec: x.spec, res: "pending" })), res: "pending", profit: null, live: true };
+      const list = myLoad(), i = list.findIndex(b => b.post === nb.post);
+      if (i >= 0) list[i] = nb; else list.push(nb);
+      mySave(list); myMerge(); close(); myRefreshViews();
+    });
+    ov.append(f); document.body.append(ov);
+    const first = f.querySelector("input"); if (first) first.focus();
+  }
+  function myActs(b){
+    const box = el("span", "my-act"), ed = el("button", null, "Edit"), del = el("button", "del", "Delete");
+    ed.type = "button"; del.type = "button";
+    ed.addEventListener("click", e => { e.stopPropagation(); myForm(myLoad().find(x => x.post === b.post) || b, b.date); });
+    let armed = 0;
+    del.addEventListener("click", e => { e.stopPropagation();
+      if (!armed) { armed = setTimeout(() => { armed = 0; del.textContent = "Delete"; }, 4000); del.textContent = "Tap again to delete"; return; }
+      clearTimeout(armed); mySave(myLoad().filter(x => x.post !== b.post)); myMerge(); myRefreshViews(); });
+    box.append(ed, del); return box;
+  }
+  // ---- Game Center: tap a pick to see the whole bet it belongs to (Dec 9) ----
+  const gcExp = new Set();
+  const gcExpKey = it => [gcKey(it), (it.bet && (it.bet.post || it.bet.id || it.bet.title)) || "", (it.g && it.g.id) || "", it.p.label || ""].join("|");
+  function gcExpPanel(it){
+    const box = el("div", "gc-exp");
+    if (it.src === "cap" && it.bet) { const d = capBetEl(it.bet); d.open = true; box.append(d); return box; }
+    const usd = v => "$" + (v % 1 ? (+v).toFixed(2) : v);
+    const c = gc.data[gc.day] || { items: [], lost: [] }, all = (c.items || []).concat(c.lost || []);
+    const sib = it.bet ? all.filter(x => x.bet === it.bet) : [it];
+    const b = it.bet || {}, nLegs = Array.isArray(b.legs) ? b.legs.length : 1;
+    const odds = it.src === "bot" ? am(b.odds) : b.odds || it.odds || "", stake = b.stake != null ? b.stake : it.stake;
+    const head = [it.src === "bot" ? "Computer" : it.who, b.title || (it.par ? it.par.title : nLegs > 1 ? nLegs + "-leg parlay" : "straight pick"),
+      it.tag ? it.tag + " conviction" : "", odds, stake ? usd(stake) : ""].filter(Boolean).join(" · ");
+    box.append(el("p", "gx-h", head));
+    const ul = el("ul", "cap-legs");
+    sib.forEach(x => { const r = x.row || {}, res = r.res || "pending", li = el("li", "l-" + (res === "none" ? "pending" : res));
+      li.append(el("span", null, CAP_MARK[res] || "·"), el("span", null, (x.p.label || "") + (x.g ? "" : " (not on a game here)")), el("em", null, r.val || r.text || (x.g && x.g.state === "pre" ? "starts " + fmtTime(x.g.start) + " ET" : ""))); ul.append(li); });
+    if (nLegs > sib.length) ul.append(el("li", "l-pending", "+ " + (nLegs - sib.length) + " more leg" + (nLegs - sib.length === 1 ? "" : "s") + " on other sports or days"));
+    box.append(ul);
+    if (b.reason || b.why) box.append(el("p", "fine", String(b.reason || b.why)));
+    return box;
+  }
+  function gcTap(row, it){
+    const key = gcExpKey(it), open = gcExp.has(key);
+    row.classList.add("tap"); row.tabIndex = 0; row.setAttribute("role", "button"); row.setAttribute("aria-expanded", String(open));
+    row.setAttribute("aria-label", (it.src === "bot" ? "Computer" : it.who) + ": " + (it.p.label || "pick") + ". " + (open ? "Hide" : "Show") + " the whole bet");
+    const lab = row.querySelector(".gc-lab"); if (lab) lab.append(el("span", "gc-caret", open ? "▲" : "▼"));
+    if (open) row.append(gcExpPanel(it));
+    const flip = e => { if (e.target.closest(".gc-exp, a, button, summary") && e.target !== row) return;
+      if (gcExp.has(key)) gcExp.delete(key); else gcExp.add(key);
+      const nr = centerPickRow(it); row.replaceWith(nr); nr.focus(); };
+    row.addEventListener("click", flip);
+    row.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === row) { e.preventDefault(); flip(e); } });
   }
   function cleanSubject(s){
     return s.replace(/^\[TEST\][^-]*-\s*/i, "Test · ").replace(/^KingCap's Picks for\s*/i, "Picks · ").replace(/^KingCap (Results Update|Morning Results)\s*-\s*/i, "Results · ").replace(/^(?:Rox the Line\s*\|\s*)?Daily ML Parlay(?:\s*&\s*Best Bets)?\s*[-|]\s*/i, "KingCap Parlays · ") || "Rox Locks";
@@ -2226,7 +2436,9 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (d.public_record) { const pr2 = d.public_record; rows.push({ name: "Public (shadow)", cls: "pub", w: pr2.w | 0, l: pr2.l | 0, p: pr2.p | 0, profit: (Number(d.public_bankroll) || start) - start, note: "majority side, $25 each" }); }
     }
     const C = st.cap && Array.isArray(st.cap.bets) ? st.cap : null;
-    if (C) Object.keys(C.cappers || {}).filter(k => !capTrial(k) && !capGone(k)).forEach(k => {
+    if (C && C.bets.some(b => b.capper === MY)) { const s = capperStats(MY), s7 = capperStats(MY, x => x > wk && x <= today);
+      rows.push({ key: MY, name: "My bets", cls: "me", w: s.w, l: s.l, p: s.p, profit: s.staked ? s.profit : null, staked: s.staked, lw: s.lh, ll: s.lm, l7: s7.w + "-" + s7.l, note: "this device only" }); }
+    if (C) Object.keys(C.cappers || {}).filter(k => !capTrial(k) && !capGone(k) && k !== MY).forEach(k => {
       const s = capperStats(k), s7 = capperStats(k, x => x > wk && x <= today);
       rows.push({ key: k, name: s.info.name, cls: "cap", w: s.w, l: s.l, p: s.p, profit: s.staked ? s.profit : null, staked: s.staked, lw: s.lh, ll: s.lm, l7: s7.w + "-" + s7.l,
         isNew: !s.staked && !(s.w + s.l), open: s.open, link: s.info.site === "x" ? "https://x.com/" + s.info.handle : "https://www.instagram.com/" + s.info.handle + "/" });
@@ -3231,13 +3443,13 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   function centerItems(day){
     const out = [], push = o => { if (o.p && LEAGUES[o.p.sp] && GC_SP.includes(o.p.sp)) out.push(o); };
     (st.hist0 || []).filter(h => h.d === day).forEach(h => push({ src: "kc", who: "KingCap", tag: h.conv || "", p: kcPick(h), team: h.team || "" }));
-    (st.parl0 || []).filter(x => x.d === day).forEach(x => (x.legs || []).forEach(l => push({ src: "kc", who: "KingCap", tag: x.conv || "", p: kcPick(Object.assign({ d: x.d, sp: x.sp }, l)), team: l.team || "",
+    (st.parl0 || []).filter(x => x.d === day).forEach(x => (x.legs || []).forEach(l => push({ src: "kc", who: "KingCap", tag: x.conv || "", p: kcPick(Object.assign({ d: x.d, sp: x.sp }, l)), team: l.team || "", bet: x,
       par: { title: x.title || "parlay", odds: x.odds || "", n: x.legs.length } })));
     const OWN = { ml: 1, parlay: 1, prop: 1, longshot: 1, smart: 1 };
     if (st.bot && Array.isArray(st.bot.bets)) st.bot.bets.filter(b => b.date === day && OWN[b.cat]).forEach(b => {
       const legs = b.legs || [], who = b.cat === "smart" ? "Computer (Smart)" : "Computer";
       legs.forEach(l => { const p = legPick(l); if (!p) return; p.sp = String(p.sp || "").toUpperCase(); p.strict = true;
-        push({ src: "bot", who, p, team: l.team || "", odds: legs.length === 1 ? am(b.odds) : "", stake: legs.length === 1 ? b.stake : null,
+        push({ src: "bot", who, p, team: l.team || "", bet: b, odds: legs.length === 1 ? am(b.odds) : "", stake: legs.length === 1 ? b.stake : null,
           par: legs.length > 1 ? { title: b.title, odds: am(b.odds), n: legs.length, stake: b.stake } : null }); });
     });
     const C = st.cap && Array.isArray(st.cap.bets) ? st.cap : null;
@@ -3245,7 +3457,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     if (C) C.bets.filter(b => (b.date === day || b.date === addDay(day, -1)) && !capGone(b.capper)).forEach(b => {
       const prev = b.date !== day, who = ((C.cappers || {})[b.capper] || {}).name || b.capper, legs = b.legs || [];
       legs.forEach(l => { if (!l.spec) return; const p = capPick(l.spec, l.text); if (!p || (prev && p.sp !== "NFL")) return;
-        push({ src: "cap", ck: b.capper, who, p, team: l.spec.team || "", prev,   // spec.team settles same-name players (two Jack Hughes)
+        push({ src: "cap", ck: b.capper, who, p, team: l.spec.team || "", prev, bet: b,   // spec.team settles same-name players (two Jack Hughes)
           odds: legs.length === 1 ? (b.odds || "") : "", stake: legs.length === 1 ? b.stake : null,
           par: legs.length > 1 ? { title: b.title, odds: b.odds || "", n: legs.length, stake: b.stake } : null }); });
     });
@@ -3330,13 +3542,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     const hot = (r.oc && r.oc.hot && it.p.k === "total") || (it.chance != null && it.chance >= OC_HOT && res === "live");
     if (r.near && res === "live") { row.classList.add("near"); rt.prepend(nearBadge(r.near)); row.append(el("div", "gc-sub near-t", r.near)); }
     else if (hot) { row.classList.add("oc-hot"); if ((r.oc && r.oc.against) || (it.chance != null && it.p.ou === "under")) row.classList.add("oc-against"); rt.prepend(el("span", "oc-badge", it.p.ou === "under" ? "UNDER LIKELY" : "OVER LIKELY")); }
+    gcTap(row, it);
     return row;
   }
   function centerFill(box, day){
     box.replaceChildren();
     const c = gc.data[day], today = todayET();
     const head = el("div", "gm-head");
-    head.append(el("h2", "pp-h", "Game Center"), el("span", "fine", day === today ? "Today" : fmtDay(new Date(day + "T12:00:00"))));
+    head.append(el("h2", "pp-h", "Game Center"), el("span", "fine", day === today ? "Today" : fmtDay(new Date(day + "T12:00:00"))), myAddBtn(day));
     box.append(head);
     if (!c) { box.append(el("p", "fine", "Loading games from ESPN and matching everyone's picks…")); return; }
     const sports = GC_SP.filter(s => c.games.some(g => g.sp === s));
@@ -3361,8 +3574,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
       if (p.k === "atd" || p.k === "atg") return p.player ? [g.id, p.k, nameKey(p.player)].join("|") : null;
       return null; };
     const agM = new Map();
-    c.items.forEach(it => { const k = it.src === "cap" && capTrial(it.ck) ? null : agKey(it); it.agKey = k; if (!k) return; let m = agM.get(k); if (!m) agM.set(k, m = new Map()); m.set(gcKey(it), it.src === "bot" ? "Computer" : it.who); });
-    c.items.forEach(it => { const m = it.agKey && agM.get(it.agKey); it.agree = m && m.size >= 2 ? Array.from(m.entries()).filter(([k]) => k !== gcKey(it)).map(([, v]) => v) : []; });
+    const isMine = it => it.src === "cap" && it.ck === MY;
+    c.items.forEach(it => { const k = it.src === "cap" && capTrial(it.ck) ? null : agKey(it); it.agKey = k; if (!k || isMine(it)) return; let m = agM.get(k); if (!m) agM.set(k, m = new Map()); m.set(gcKey(it), it.src === "bot" ? "Computer" : it.who); });
+    c.items.forEach(it => { const m = it.agKey && agM.get(it.agKey), others = m ? Array.from(m.entries()).filter(([k]) => k !== gcKey(it)).map(([, v]) => v) : [];
+      it.agree = isMine(it) ? others : m && m.size >= 2 ? others : []; });
     if (gc.cons === undefined) gc.cons = lsGet("rl-gccons") === "1";
     const nAg = spItems.filter(it => it.agree.length).length;
     const cb = el("button", "day sp-btn ctl-btn", "🤝 Agree" + (nAg ? " (" + nAg + ")" : "")); cb.type = "button"; cb.setAttribute("aria-pressed", String(!!gc.cons)); cb.title = "Only picks two or more sources agree on";
@@ -3619,7 +3834,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     (st.histRows || []).forEach(r => { const h = r.h; if (!h || !h.d) return; const sp = SPALIAS[String(h.sp || "").toUpperCase()] || String(h.sp || "").toUpperCase();
       add("kc", "KingCap", h.d, histPick(Object.assign({}, h, { sp })) || { sp }, r.res, /^h1/.test(h.t) ? "h1" : h.t); });
     if (st.bot && Array.isArray(st.bot.bets)) st.bot.bets.filter(b => OWNBOT[b.cat] && b.cat !== "smart").forEach(b => (b.legs || []).forEach((l, i) => add("bot", "Computer", b.date, legPick(l) || { sp: l.sp }, RES_OF[legState(b, i).st] || "pending", l.kind)));
-    if (st.cap && Array.isArray(st.cap.bets)) st.cap.bets.filter(b => !capGone(b.capper)).forEach(b => (b.legs || []).forEach(l => { const s = l.spec || {}; const p = capPick(s, l.text);
+    if (st.cap && Array.isArray(st.cap.bets)) st.cap.bets.filter(b => !capGone(b.capper) && b.capper !== MY).forEach(b => (b.legs || []).forEach(l => { const s = l.spec || {}; const p = capPick(s, l.text);
       add(b.capper, capName2(b.capper), b.date, p || { sp: s.sp }, l.res === "void" ? "push" : l.res, p ? p.k : s.k === "td" ? "atd" : "other"); }));
     st.legs = out; st.legsSig = sig; return out;
   }
@@ -4451,7 +4666,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
     st.parl0 = hv.filter(x => x.t === "parlay" && Array.isArray(x.legs));
     st.bot = bot && typeof bot === "object" ? bot : null;
     // cappers: keep the in-page live grading unless the file itself changed
-    if (cappers && Array.isArray(cappers.bets) && (!st.cap || st.cap.err || !Array.isArray(st.cap.bets) || st.cap.bets.length !== cappers.bets.length || st.cap.to !== cappers.to)) st.cap = cappers;
+    if (cappers && Array.isArray(cappers.bets) && (!st.cap || st.cap.err || !Array.isArray(st.cap.bets) || st.capN !== cappers.bets.length || st.cap.to !== cappers.to)) { st.cap = Object.assign({}, cappers); st.capN = cappers.bets.length; myMerge(); }
+    else if (!st.cap || !Array.isArray(st.cap.bets)) myMerge();
     onSlips(slips);
     onEmails(Array.isArray(emails) ? emails : []);
     freshness();

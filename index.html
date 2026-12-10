@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rox Locks</title>
-<meta name="description" content="KingCap stream picks, checked against the betting sites.">
+<meta name="description" content="Every capper, graded live: KingCap, the Computer and the cappers' picks checked against ESPN.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -90,6 +90,9 @@ body[data-tab="center"] #bot,body[data-tab="center"] #side,body[data-tab="result
 .gc .glance{margin:6px 0 10px}
 .gc .sport-bar{flex-wrap:wrap}
 .gc-game{padding:10px 12px}
+.gc-fold{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:600 14px var(--f-body);color:var(--ink);cursor:pointer;min-height:40px}
+.gc-fold:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)} .gc-fold:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gc-fold .gc-caret{color:var(--muted);font-size:12px;white-space:nowrap}
 .gc-picks{display:grid;gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .gc-pick{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:7px;padding:5px 8px;min-width:0;background:var(--surface)}
 .gc-pick.r-hit{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 9%,var(--surface))}
@@ -653,7 +656,7 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
 <header>
   <div class="wrap">
     <div class="brand">
-      <h1 class="mark">Rox <span>Locks</span><small id="checked">Loading picks…</small></h1>
+      <h1 class="mark">Rox <span>Locks</span><small id="checked">Every capper, graded live.</small></h1>
       <div class="brand-r">
         <span class="live" id="live" hidden><i aria-hidden="true"></i>Live</span>
         <button class="refresh bell" id="alerts" type="button" aria-pressed="false" aria-label="Picks alerts" title="Get an alert when KingCap's picks are in" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
@@ -667,7 +670,7 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
       <button class="tab" role="tab" id="tab-picks" data-tab="picks" aria-selected="true">Picks</button>
       <button class="tab" role="tab" id="tab-center" data-tab="center" aria-selected="false">Game Center</button>
       <button class="tab" role="tab" id="tab-results" data-tab="results" aria-selected="false">Results</button>
-      <button class="tab" role="tab" id="tab-bot" data-tab="bot" aria-selected="false">Accuracy</button>
+      <button class="tab" role="tab" id="tab-bot" data-tab="bot" aria-selected="false">Leaderboard</button>
       <button class="tab" role="tab" id="tab-props" data-tab="props" aria-selected="false">Props</button>
       <button class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false">Stats &amp; Matchups</button>
     </div>
@@ -680,7 +683,7 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
       <div class="days" id="days" aria-label="Earlier days"></div>
       <div id="view"><div class="skel"></div><div class="skel"></div></div>
     </div>
-    <aside id="side" aria-label="Accuracy tracker" hidden></aside>
+    <aside id="side" aria-label="KingCap accuracy tracker" hidden></aside>
   </div>
 </main>
 <div id="stats"></div>
@@ -693,12 +696,12 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
     results:{ name: "Results", empty: "No results updates yet." },
     props:  { name: "Props", empty: "" },
     center: { name: "Game Center", empty: "" },
-    bot:    { name: "Accuracy", empty: "" },
+    bot:    { name: "Leaderboard", empty: "" },
     stats:  { name: "Stats & Matchups", empty: "" }
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-10a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-10b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -706,7 +709,8 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
   const fmtDay = d => new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",month:"numeric",day:"numeric"}).format(d);
   const fmtTime = d => new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"}).format(d);
   const dayKey = d => new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(d);
-  function stamp(){ const t = st.liveAt && (!st.checked || st.liveAt > st.checked) ? st.liveAt : st.checked; if (!t) return; $("checked").textContent = "Last update " + fmtDay(t) + ", " + fmtTime(t) + " ET"; }
+  // Dec 10b: the header line is the tagline now; the last check time sits in the freshness strip
+  function stamp(){ const t = st.liveAt && (!st.checked || st.liveAt > st.checked) ? st.liveAt : st.checked; if (!t) return; st.stampAt = t; freshness(); }
 
   // "data as of" strip: when each feed last updated; amber when a daily feed is overdue
   function freshness(){
@@ -723,6 +727,7 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
     add("Results", re && sc ? (sc > re ? sc : re) : (re || sc), 40);
     const bu = st.bot && st.bot.updated ? new Date(st.bot.updated) : null;
     add("Computer", bu && !isNaN(bu) ? bu : null, 36);
+    if (st.stampAt) out.push(["Checked " + fmtTime(st.stampAt) + " ET", false]);
     box.textContent = "";
     out.forEach(([t, old]) => { const s = el("span", old ? "old" : "", t); if (old) s.title = "Overdue: this normally updates daily"; box.append(s); });
   }
@@ -861,7 +866,7 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
       if (!st.sel[t] || !st.lists[t].some(x => x.key === st.sel[t]) || (t === "picks" && !st.selPicked)) st.sel[t] = st.lists[t][0] && st.lists[t][0].key;
     });
     st.loaded = true; st.err = null;
-    if (newest) { st.checked = newest; stamp(); } else $("checked").textContent = "Waiting for the first picks";
+    if (newest) { st.checked = newest; stamp(); }
     $("live").hidden = false;
     freshness();
     render();
@@ -1510,6 +1515,38 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
     st.legs = null;
   }
   const myStore = () => mySave(((st.cap && st.cap.bets) || []).filter(b => b.capper === MY));
+  // ---- My bets sync (Dec 10b): through Keith's Cloudflare worker, keyed by a private code saved here as rl-sync.
+  // Bets merge by post id and the newer `upd` wins (upd changes only when Keith saves, edits or tracks; grading stays per device).
+  // Deletes are remembered in rl-mydel so a deleted bet doesn't come back from the other device.
+  const myDelLoad = () => { try { const o = JSON.parse(localStorage.getItem("rl-mydel") || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } };
+  const myDelSave = o => { try { localStorage.setItem("rl-mydel", JSON.stringify(o)); } catch (e) {} };
+  const syncSt = { at: null, err: "", busy: false, t: 0 };
+  const syncCode = () => (lsGet("rl-sync") || "").replace(/[^A-Za-z0-9]/g, "");
+  function syncNewCode(){ const a = new Uint8Array(24), abc = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"; crypto.getRandomValues(a); return Array.from(a, x => abc[x % abc.length]).join(""); }
+  async function mySync(){
+    const code = syncCode(); if (!code || !COUNTER_URL || syncSt.busy) return;
+    syncSt.busy = true;
+    try {
+      const local = myLoad(), del = myDelLoad();
+      const r = await fetch(COUNTER_URL + "/mybets/put", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, bets: local.map(b => Object.assign({}, b, { upd: b.upd || 1 })), del }) });
+      if (r.status === 404) { syncSt.err = "Sync server not set up yet"; return; }
+      const j = await r.json().catch(() => null);
+      if (!r.ok || !j || !j.ok) { syncSt.err = "Couldn't sync" + (j && j.err ? " (" + j.err + ")" : ""); return; }
+      const mine = new Map(local.map(b => [b.post, b]));
+      // keep this device's graded copy when the bet itself hasn't changed
+      const next = (j.bets || []).map(b => { const m = mine.get(b.post); return m && (m.upd || 1) >= (b.upd || 1) ? m : b; });
+      const sig = a => a.map(b => b.post + ":" + (b.upd || 1)).sort().join(",");
+      myDelSave(j.del || {});
+      syncSt.at = new Date(); syncSt.err = "";
+      if (sig(next) !== sig(local)) { mySave(next); myMerge(); myRefreshViews(); }
+    } catch (e) { syncSt.err = "Couldn't reach the sync server"; }
+    finally { syncSt.busy = false; document.querySelectorAll(".sync-stat").forEach(n => { n.textContent = syncText(); }); }
+  }
+  const syncText = () => !syncCode() ? "Sync is off on this device." : syncSt.err ? syncSt.err + "." : syncSt.at ? "Synced " + fmtTime(syncSt.at) + " ET." : "Sync is on.";
+  const mySyncSoon = () => { clearTimeout(syncSt.t); syncSt.t = setTimeout(mySync, 2000); };
+  setTimeout(mySync, 4000);
+  setInterval(() => { if (document.visibilityState === "visible") mySync(); }, 5 * 60e3);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") mySync(); });
   function brkSources(){
     const out = [{ key: "kc", name: "KingCap" }];
     if (st.bot && Array.isArray(st.bot.bets) && st.bot.bets.some(b => OWNBOT[b.cat])) out.push({ key: "bot", name: "Computer" });
@@ -1937,9 +1974,35 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
     im.addEventListener("click", () => { let a; try { a = JSON.parse(ta.value); } catch (e) { a = null; }
       if (!Array.isArray(a)) { mmsg.textContent = "That isn't a My bets code."; return; }
       const cur = myLoad(), have = new Set(cur.map(b => b.post)), add = a.filter(b => b && b.post && Array.isArray(b.legs) && !have.has(b.post));
-      mySave(cur.concat(add)); myMerge(); mmsg.textContent = "Added " + add.length + " bet" + (add.length === 1 ? "" : "s") + "."; myRefreshViews(); });
+      mySave(cur.concat(add)); myMerge(); mmsg.textContent = "Added " + add.length + " bet" + (add.length === 1 ? "" : "s") + "."; myRefreshViews(); mySyncSoon(); });
     mb.append(cp, im); mv.append(ta, mb, mmsg);
-    f.append(r1, r2, el("h3", "cap-day", "Legs"), legBox, err, btns, mv);
+    // Dec 10b: sync with my other devices (the copy/paste code above stays as a fallback)
+    const sy = el("details"), sys = el("summary", null, "Sync with my other devices"); sy.append(sys);
+    const sst = el("p", "fine sync-stat", syncText()), sbox = el("div");
+    function drawSync(){
+      sbox.replaceChildren(); sst.textContent = syncText();
+      const code = syncCode(), btns = el("div", "my-btns"); btns.style.justifyContent = "flex-start";
+      if (code) {
+        const cv = el("input"); cv.type = "text"; cv.readOnly = true; cv.value = code; cv.setAttribute("aria-label", "My sync code");
+        const cpy = el("button", null, "Copy code"), now = el("button", null, "Sync now"), off = el("button", null, "Turn off sync");
+        [cpy, now, off].forEach(b => { b.type = "button"; });
+        cpy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(code); sst.textContent = "Code copied. On your other device open My bet → Sync → I have a code."; } catch (e) { cv.select(); } });
+        now.addEventListener("click", () => mySync());
+        off.addEventListener("click", () => { lsSet("rl-sync", ""); syncSt.at = null; syncSt.err = ""; drawSync(); });
+        btns.append(cpy, now, off);
+        sbox.append(el("p", "fine", "Enter this code once on your other device. Anyone with the code can see your bets, so keep it to yourself."), cv, btns);
+      } else {
+        const on = el("button", "pri", "Turn on sync"), ci = el("input"), use = el("button", null, "Use this code");
+        on.type = "button"; use.type = "button"; ci.type = "text"; ci.placeholder = "Code from my other device"; ci.setAttribute("aria-label", "Sync code from my other device"); ci.autocapitalize = "off"; ci.spellcheck = false;
+        on.addEventListener("click", () => { lsSet("rl-sync", syncNewCode()); drawSync(); mySync(); });
+        use.addEventListener("click", () => { const v = ci.value.replace(/[^A-Za-z0-9]/g, ""); if (v.length < 20 || v.length > 40) { sst.textContent = "That code doesn't look right: it's 24 letters and numbers."; return; } lsSet("rl-sync", v); drawSync(); mySync(); });
+        btns.append(on);
+        const b2 = el("div", "my-btns"); b2.style.justifyContent = "flex-start"; b2.append(use);
+        sbox.append(btns, el("p", "fine", "Or, if sync is already on on your other device:"), ci, b2);
+      }
+    }
+    drawSync(); sy.append(sst, sbox);
+    f.append(r1, r2, el("h3", "cap-day", "Legs"), legBox, err, btns, sy, mv);
     f.addEventListener("submit", e => {
       e.preventDefault(); err.textContent = "";
       const out = legs.map(myLegOut), bad = out.find(x => typeof x === "string");
@@ -1951,9 +2014,10 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
       const auto = !tI.value.trim(), title = auto ? (out.length === 1 ? out[0].text : out.length + "-leg parlay: " + out.map(x => x.text).join("; ")).slice(0, 120) : tI.value.trim();
       const nb = { capper: MY, post: bet && bet.post ? bet.post : "me-" + Date.now().toString(36), date: dI.value, title, autoTitle: auto, odds: odds || null, stake, note: nI.value.trim(),
         legs: out.map(x => ({ text: x.text, spec: x.spec, res: "pending" })), res: "pending", profit: null, live: true };
+      nb.upd = Date.now();
       const list = myLoad(), i = list.findIndex(b => b.post === nb.post);
       if (i >= 0) list[i] = nb; else list.push(nb);
-      mySave(list); myMerge(); close(); myRefreshViews();
+      mySave(list); myMerge(); close(); myRefreshViews(); mySyncSoon();
     });
     ov.append(f); document.body.append(ov);
     const first = f.querySelector("input"); if (first) first.focus();
@@ -1980,7 +2044,8 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
     let armed = 0;
     del.addEventListener("click", e => { e.stopPropagation();
       if (!armed) { armed = setTimeout(() => { armed = 0; del.textContent = "Delete"; }, 4000); del.textContent = "Tap again to delete"; return; }
-      clearTimeout(armed); mySave(myLoad().filter(x => x.post !== b.post)); myMerge(); myRefreshViews(); });
+      clearTimeout(armed); mySave(myLoad().filter(x => x.post !== b.post)); const dl = myDelLoad(); dl[b.post] = Date.now(); myDelSave(dl);
+      myMerge(); myRefreshViews(); mySyncSoon(); });
     box.append(ed, del); return box;
   }
   // ---- Game Center: tap a pick to see the whole bet it belongs to (Dec 9) ----
@@ -3569,7 +3634,7 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
     const c = propChance(key, g.state === "pre" ? 0 : r.now || 0, it.p.line, base, propElapsed(g), sp);
     return c == null ? null : it.p.ou === "under" ? 1 - c : c;
   }
-  const gc = { data: {}, busy: {}, day: "", picksOnly: lsGet("rl-gcall") !== "1", box: null, open: {} };
+  const gc = { data: {}, busy: {}, day: "", picksOnly: lsGet("rl-gcall") !== "1", box: null, open: {}, fold: {}, allOpen: false };
   function centerBuild(day){
     if (gc.busy[day]) return gc.busy[day];
     return (gc.busy[day] = (async () => {
@@ -3632,7 +3697,10 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
     if (sports.length > 1) ["", ...sports].forEach(s => { const b = el("button", "day sp-btn", s || "All"); b.type = "button"; b.setAttribute("aria-pressed", String(s === spEff)); b.addEventListener("click", () => { gb.sp = s; lsSet("rl-gsp", s); centerFill(box, day); }); bar.append(b); });
     const pb = el("button", "day sp-btn", "Only games with picks"); pb.type = "button"; pb.setAttribute("aria-pressed", String(gc.picksOnly));
     pb.addEventListener("click", () => { gc.picksOnly = !gc.picksOnly; lsSet("rl-gcall", gc.picksOnly ? "" : "1"); centerFill(box, day); });
-    bar.append(pb); box.append(bar);
+    // Dec 10b: games start collapsed to one summary line; live games and games with my bets open by themselves
+    const fa = el("button", "day sp-btn", gc.allOpen ? "Close all" : "Open all"); fa.type = "button";
+    fa.addEventListener("click", () => { gc.allOpen = !gc.allOpen; gc.fold = {}; centerFill(box, day); });
+    bar.append(pb, fa); box.append(bar);
     const inSp = x => !spEff || x.sp === spEff;
     // who filter (Dec 7b): only sources with picks in view
     const spItems = c.items.filter(it => inSp(it.g)), who = [];
@@ -3702,6 +3770,15 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
       const mine = items.filter(it => it.g === g).sort((a, b) => SRC_ORDER[a.src] - SRC_ORDER[b.src] || a.who.localeCompare(b.who) || (a.p.label || "").localeCompare(b.p.label || ""));
       if (mine.length) {
         // a busy game (MNF can carry 50 legs) shows the first 8 by source, live and settled ones first, the rest one tap away
+        const autoOpen = gc.allOpen || (g.state === "in") || mine.some(it => it.src === "cap" && it.ck === MY);
+        const isOpen = gc.fold[g.id] != null ? gc.fold[g.id] : autoOpen;
+        const cnt = k => mine.filter(it => it.row && it.row.res === k).length, agr = mine.filter(it => it.agree && it.agree.length).length;
+        const sum = [mine.length + (mine.length === 1 ? " pick" : " picks"), agr ? "🤝 " + agr + " agree" : "", cnt("hit") ? cnt("hit") + " hit" : "", cnt("miss") ? cnt("miss") + " missed" : "", cnt("live") ? cnt("live") + " live" : ""].filter(Boolean).join(" · ");
+        const fb = el("button", "gc-fold"); fb.type = "button"; fb.setAttribute("aria-expanded", String(isOpen));
+        fb.append(el("span", null, sum), el("span", "gc-caret", isOpen ? "Hide ▲" : "Show ▼"));
+        fb.addEventListener("click", () => { gc.fold[g.id] = !isOpen; centerFill(box, day); });
+        card.append(fb);
+        if (!isOpen) { card.classList.add("folded"); list.append(card); return; }
         const pl = el("div", "gc-picks"), RANK = { live: 0, hit: 1, miss: 1, push: 1 };
         const ord = mine.length > 10 ? mine.slice().sort((a, b) => (RANK[(a.row || {}).res] ?? 2) - (RANK[(b.row || {}).res] ?? 2) || SRC_ORDER[a.src] - SRC_ORDER[b.src]) : mine;
         const open = gc.open[g.id] || ord.length <= 10;
@@ -3803,7 +3880,9 @@ html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;
       row.append(badge, who, t);
       if (x.trial) row.append(el("span", "hit-tag trial", "TRIAL"));
       if (x.pct != null) row.append(el("span", "sweat-pct", Math.round(x.pct * 100) + "%"));
-      row.addEventListener("click", () => { const cd = document.querySelector('.gc-game[data-gid="' + x.g.id + '"]'); if (cd) { cd.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); cd.classList.add("pp-flash"); setTimeout(() => cd.classList.remove("pp-flash"), 2200); } });
+      row.addEventListener("click", () => { let cd = document.querySelector('.gc-game[data-gid="' + x.g.id + '"]');
+        if (cd && cd.classList.contains("folded")) { const fb = cd.querySelector(".gc-fold"); if (fb) fb.click(); cd = document.querySelector('.gc-game[data-gid="' + x.g.id + '"]'); }
+        if (cd) { cd.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); cd.classList.add("pp-flash"); setTimeout(() => cd.classList.remove("pp-flash"), 2200); } });
       ul.append(row);
     });
     box.append(ul);

@@ -1,0 +1,536 @@
+{
+ "built": "2026-12-11T01:19Z",
+ "sports": {
+  "nfl": {
+   "games": 191,
+   "markets": {
+    "ml": {
+     "k": 0.6,
+     "train": 43,
+     "test": 70,
+     "logloss_market": 0.6014,
+     "logloss_ratings": 0.6225,
+     "logloss_blend": 0.5918,
+     "gain": 0.0096,
+     "gain_se": 0.0297,
+     "roll_gain": 0.0103,
+     "roll_se": 0.0293,
+     "adds_value": false,
+     "sim": {
+      "open": {
+       "bets": 13,
+       "won": 8,
+       "lost": 5,
+       "units": 2.07,
+       "roi": 0.16,
+       "beat_close": 0.769,
+       "avg_edge": 0.082
+      },
+      "close": {
+       "bets": 16,
+       "won": 2,
+       "lost": 14,
+       "units": -12.25,
+       "roi": -0.766,
+       "beat_close": null,
+       "avg_edge": 0.153
+      }
+     }
+    },
+    "spread": {
+     "k": 0.6,
+     "train": 43,
+     "test": 70,
+     "logloss_market": 0.6932,
+     "logloss_ratings": 0.679,
+     "logloss_blend": 0.6658,
+     "gain": 0.0273,
+     "gain_se": 0.0269,
+     "roll_gain": 0.0273,
+     "roll_se": 0.0269,
+     "adds_value": false,
+     "sim": {
+      "open": {
+       "bets": 11,
+       "won": 7,
+       "lost": 4,
+       "units": 2.36,
+       "roi": 0.215,
+       "beat_close": 0.636,
+       "avg_edge": 0.061
+      },
+      "close": {
+       "bets": 18,
+       "won": 7,
+       "lost": 11,
+       "units": -4.63,
+       "roi": -0.257,
+       "beat_close": null,
+       "avg_edge": 0.055
+      }
+     }
+    },
+    "total": {
+     "k": 0.1,
+     "train": 43,
+     "test": 70,
+     "logloss_market": 0.6931,
+     "logloss_ratings": 0.7183,
+     "logloss_blend": 0.6912,
+     "gain": 0.0019,
+     "gain_se": 0.0034,
+     "roll_gain": -0.0011,
+     "roll_se": 0.0095,
+     "adds_value": false,
+     "sim": {
+      "open": {
+       "bets": 0,
+       "won": 0,
+       "lost": 0,
+       "units": 0,
+       "roi": null,
+       "beat_close": null,
+       "avg_edge": null
+      },
+      "close": {
+       "bets": 0,
+       "won": 0,
+       "lost": 0,
+       "units": 0,
+       "roi": null,
+       "beat_close": null,
+       "avg_edge": null
+      }
+     }
+    }
+   },
+   "summary": {
+    "ml": {
+     "k": 0,
+     "adds_value": false,
+     "open": {
+      "bets": 13,
+      "won": 8,
+      "lost": 5,
+      "units": 2.07,
+      "roi": 0.16,
+      "beat_close": 0.769,
+      "avg_edge": 0.082
+     },
+     "close": {
+      "bets": 16,
+      "won": 2,
+      "lost": 14,
+      "units": -12.25,
+      "roi": -0.766,
+      "beat_close": null,
+      "avg_edge": 0.153
+     }
+    },
+    "spread": {
+     "k": 0,
+     "adds_value": false,
+     "open": {
+      "bets": 11,
+      "won": 7,
+      "lost": 4,
+      "units": 2.36,
+      "roi": 0.215,
+      "beat_close": 0.636,
+      "avg_edge": 0.061
+     },
+     "close": {
+      "bets": 18,
+      "won": 7,
+      "lost": 11,
+      "units": -4.63,
+      "roi": -0.257,
+      "beat_close": null,
+      "avg_edge": 0.055
+     }
+    },
+    "total": {
+     "k": 0,
+     "adds_value": false,
+     "open": {
+      "bets": 0,
+      "won": 0,
+      "lost": 0,
+      "units": 0,
+      "roi": null,
+      "beat_close": null,
+      "avg_edge": null
+     },
+     "close": {
+      "bets": 0,
+      "won": 0,
+      "lost": 0,
+      "units": 0,
+      "roi": null,
+      "beat_close": null,
+      "avg_edge": null
+     }
+    }
+   },
+   "sigma": [
+    12.75,
+    14.38
+   ],
+   "split": "2026-11-08"
+  },
+  "nba": {
+   "games": 342,
+   "markets": {
+    "ml": {
+     "k": 0.0,
+     "train": 81,
+     "test": 107,
+     "logloss_market": 0.6682,
+     "logloss_ratings": 0.6384,
+     "logloss_blend": 0.6682,
+     "gain": 0.0,
+     "gain_se": 0.0,
+     "roll_gain": 0.0004,
+     "roll_se": 0.0009,
+     "adds_value": false,
+     "sim": {
+      "open": {
+       "bets": 0,
+       "won": 0,
+       "lost": 0,
+       "units": 0,
+       "roi": null,
+       "beat_close": null,
+       "avg_edge": null
+      },
+      "close": {
+       "bets": 0,
+       "won": 0,
+       "lost": 0,
+       "units": 0,
+       "roi": null,
+       "beat_close": null,
+       "avg_edge": null
+      }
+     }
+    },
+    "spread": {
+     "k": 0.0,
+     "train": 81,
+     "test": 107,
+     "logloss_market": 0.6934,
+     "logloss_ratings": 0.6831,
+     "logloss_blend": 0.6934,
+     "gain": 0.0,
+     "gain_se": 0.0,
+     "roll_gain": 0.0,
+     "roll_se": 0.0,
+     "adds_value": false,
+     "sim": {
+      "open": {
+       "bets": 0,
+       "won": 0,
+       "lost": 0,
+       "units": 0,
+       "roi": null,
+       "beat_close": null,
+       "avg_edge": null
+      },
+      "close": {
+       "bets": 0,
+       "won": 0,
+       "lost": 0,
+       "units": 0,
+       "roi": null,
+       "beat_close": null,
+       "avg_edge": null
+      }
+     }
+    },
+    "total": {
+     "k": 0.6,
+     "train": 81,
+     "test": 107,
+     "logloss_market": 0.6931,
+     "logloss_ratings": 0.7127,
+     "logloss_blend": 0.7004,
+     "gain": -0.0073,
+     "gain_se": 0.0108,
+     "roll_gain": -0.0079,
+     "roll_se": 0.0055,
+     "adds_value": false,
+     "sim": {
+      "open": {
+       "bets": 31,
+       "won": 14,
+       "lost": 17,
+       "units": -4.17,
+       "roi": -0.135,
+       "beat_close": 0.548,
+       "avg_edge": 0.063
+      },
+      "close": {
+       "bets": 34,
+       "won": 15,
+       "lost": 19,
+       "units": -5.2,
+       "roi": -0.153,
+       "beat_close": null,
+       "avg_edge": 0.061
+      }
+     }
+    }
+   },
+   "summary": {
+    "ml": {
+     "k": 0,
+     "adds_value": false,
+     "open": {
+      "bets": 0,
+      "won": 0,
+      "lost": 0,
+      "units": 0,
+      "roi": null,
+      "beat_close": null,
+      "avg_edge": null
+     },
+     "close": {
+      "bets": 0,
+      "won": 0,
+      "lost": 0,
+      "units": 0,
+      "roi": null,
+      "beat_close": null,
+      "avg_edge": null
+     }
+    },
+    "spread": {
+     "k": 0,
+     "adds_value": false,
+     "open": {
+      "bets": 0,
+      "won": 0,
+      "lost": 0,
+      "units": 0,
+      "roi": null,
+      "beat_close": null,
+      "avg_edge": null
+     },
+     "close": {
+      "bets": 0,
+      "won": 0,
+      "lost": 0,
+      "units": 0,
+      "roi": null,
+      "beat_close": null,
+      "avg_edge": null
+     }
+    },
+    "total": {
+     "k": 0,
+     "adds_value": false,
+     "open": {
+      "bets": 31,
+      "won": 14,
+      "lost": 17,
+      "units": -4.17,
+      "roi": -0.135,
+      "beat_close": 0.548,
+      "avg_edge": 0.063
+     },
+     "close": {
+      "bets": 34,
+      "won": 15,
+      "lost": 19,
+      "units": -5.2,
+      "roi": -0.153,
+      "beat_close": null,
+      "avg_edge": 0.061
+     }
+    }
+   },
+   "sigma": [
+    14.51,
+    18.93
+   ],
+   "split": "2026-11-21"
+  },
+  "nhl": {
+   "games": 455,
+   "markets": {
+    "ml": {
+     "k": 0.55,
+     "train": 97,
+     "test": 166,
+     "logloss_market": 0.6531,
+     "logloss_ratings": 0.683,
+     "logloss_blend": 0.6644,
+     "gain": -0.0114,
+     "gain_se": 0.0081,
+     "roll_gain": -0.0056,
+     "roll_se": 0.004,
+     "adds_value": false,
+     "sim": {
+      "open": {
+       "bets": 43,
+       "won": 19,
+       "lost": 24,
+       "units": -4.99,
+       "roi": -0.116,
+       "beat_close": 0.581,
+       "avg_edge": 0.065
+      },
+      "close": {
+       "bets": 44,
+       "won": 15,
+       "lost": 29,
+       "units": -14.97,
+       "roi": -0.34,
+       "beat_close": null,
+       "avg_edge": 0.061
+      }
+     }
+    },
+    "spread": {
+     "k": 0.6,
+     "train": 97,
+     "test": 166,
+     "logloss_market": 0.638,
+     "logloss_ratings": 0.6472,
+     "logloss_blend": 0.6383,
+     "gain": -0.0002,
+     "gain_se": 0.0096,
+     "roll_gain": -0.0012,
+     "roll_se": 0.0078,
+     "adds_value": false,
+     "sim": {
+      "open": {
+       "bets": 47,
+       "won": 23,
+       "lost": 24,
+       "units": -2.96,
+       "roi": -0.063,
+       "beat_close": 0.702,
+       "avg_edge": 0.061
+      },
+      "close": {
+       "bets": 48,
+       "won": 24,
+       "lost": 24,
+       "units": -2.42,
+       "roi": -0.05,
+       "beat_close": null,
+       "avg_edge": 0.063
+      }
+     }
+    },
+    "total": {
+     "k": 0.0,
+     "train": 97,
+     "test": 166,
+     "logloss_market": 0.6908,
+     "logloss_ratings": 0.716,
+     "logloss_blend": 0.6908,
+     "gain": 0.0,
+     "gain_se": 0.0,
+     "roll_gain": 0.0,
+     "roll_se": 0.0,
+     "adds_value": false,
+     "sim": {
+      "open": {
+       "bets": 0,
+       "won": 0,
+       "lost": 0,
+       "units": 0,
+       "roi": null,
+       "beat_close": null,
+       "avg_edge": null
+      },
+      "close": {
+       "bets": 0,
+       "won": 0,
+       "lost": 0,
+       "units": 0,
+       "roi": null,
+       "beat_close": null,
+       "avg_edge": null
+      }
+     }
+    }
+   },
+   "summary": {
+    "ml": {
+     "k": 0,
+     "adds_value": false,
+     "open": {
+      "bets": 43,
+      "won": 19,
+      "lost": 24,
+      "units": -4.99,
+      "roi": -0.116,
+      "beat_close": 0.581,
+      "avg_edge": 0.065
+     },
+     "close": {
+      "bets": 44,
+      "won": 15,
+      "lost": 29,
+      "units": -14.97,
+      "roi": -0.34,
+      "beat_close": null,
+      "avg_edge": 0.061
+     }
+    },
+    "spread": {
+     "k": 0,
+     "adds_value": false,
+     "open": {
+      "bets": 47,
+      "won": 23,
+      "lost": 24,
+      "units": -2.96,
+      "roi": -0.063,
+      "beat_close": 0.702,
+      "avg_edge": 0.061
+     },
+     "close": {
+      "bets": 48,
+      "won": 24,
+      "lost": 24,
+      "units": -2.42,
+      "roi": -0.05,
+      "beat_close": null,
+      "avg_edge": 0.063
+     }
+    },
+    "total": {
+     "k": 0,
+     "adds_value": false,
+     "open": {
+      "bets": 0,
+      "won": 0,
+      "lost": 0,
+      "units": 0,
+      "roi": null,
+      "beat_close": null,
+      "avg_edge": null
+     },
+     "close": {
+      "bets": 0,
+      "won": 0,
+      "lost": 0,
+      "units": 0,
+      "roi": null,
+      "beat_close": null,
+      "avg_edge": null
+     }
+    }
+   },
+   "sigma": [
+    2.52,
+    2.54
+   ],
+   "split": "2026-11-17"
+  }
+ }
+}

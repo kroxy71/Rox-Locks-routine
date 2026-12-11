@@ -44,6 +44,11 @@ The public repo must not contain email addresses, so the recipient lists are in 
 python3 /tmp/rl/routine/tracker.py /tmp/kc/trk
 python3 /tmp/rl/routine/render_results.py /tmp/kc/trk/graded.json /tmp/rl/data/state.json /tmp/kc/res --mode morning --today <YYYY-MM-DD ET> --tracker /tmp/kc/trk
 ```
+Edge Finder watch (Keith, Dec 11; a script, takes seconds, about 3-6 minutes on Mondays when it refreshes the season and re-runs its backtest). Never let it stop the run; publish.py below pushes its data files:
+```
+cd /tmp/rl && timeout 600 python3 routine/edge.py auto || true
+```
+If its output has a line starting `EDGE FINDER:`, add that line to this run's final message.
 Load the Gmail tools (ToolSearch query: gmail). Send the results email (subject = contents of `/tmp/kc/res/subject.txt`, which is exactly `Last Night's Results`; recipients as above). Then:
 ```
 cd /tmp/rl && python3 routine/publish.py --web /tmp/kc/res/web.json --id <message id> --reported /tmp/kc/res/reported.json --graded /tmp/kc/trk/graded_min.json

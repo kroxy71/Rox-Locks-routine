@@ -645,10 +645,13 @@ html.xmas::before,html.xmas::after{content:"";position:fixed;top:0;bottom:0;widt
     radial-gradient(circle at 7px 84px,#1E88E5 0 4px,transparent 5px) 0 0/14px 120px repeat-y,
     radial-gradient(circle at 7px 108px,#FFF3D6 0 4px,transparent 5px) 0 0/14px 120px repeat-y,
     linear-gradient(#3a3a3a,#3a3a3a) 3px 0/1px 100% no-repeat;
-  filter:drop-shadow(0 0 3px rgba(255,220,120,.6));animation:xmas-tw 2.4s ease-in-out infinite alternate}
-html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animation-delay:-1.2s}
+  filter:drop-shadow(0 0 3px rgba(255,220,120,.6));animation:xmas-flash 1.6s steps(1,end) infinite}
+html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animation-delay:-.8s}
 @media (max-width:500px){html.xmas::before,html.xmas::after{width:10px;background-size:10px 90px,10px 90px,10px 90px,10px 90px,10px 90px,1px 100%;
   background-image:radial-gradient(circle at 5px 9px,#E53935 0 3px,transparent 4px),radial-gradient(circle at 5px 27px,#43A047 0 3px,transparent 4px),radial-gradient(circle at 5px 45px,#FFC21A 0 3px,transparent 4px),radial-gradient(circle at 5px 63px,#1E88E5 0 3px,transparent 4px),radial-gradient(circle at 5px 81px,#FFF3D6 0 3px,transparent 4px),linear-gradient(#3a3a3a,#3a3a3a);background-position:0 0,0 0,0 0,0 0,0 0,2px 0}}
+/* Dec 11: flashing: bright, dark, then the colors shift along the string */
+@keyframes xmas-flash{0%{opacity:1;filter:brightness(1.35) drop-shadow(0 0 6px rgba(255,230,140,.9))}25%{opacity:.25;filter:none}
+  50%{opacity:1;filter:brightness(1.35) hue-rotate(120deg) drop-shadow(0 0 6px rgba(255,230,140,.9))}75%{opacity:.25;filter:none}}
 @keyframes xmas-tw{0%{opacity:1;filter:drop-shadow(0 0 4px rgba(255,220,120,.7))}50%{opacity:.75}100%{opacity:1;filter:drop-shadow(0 0 1px rgba(255,220,120,.3)) hue-rotate(25deg)}}
 #xmas-santa{position:fixed;left:0;top:22vh;z-index:45;pointer-events:none;white-space:nowrap;font-size:34px;line-height:1;transform:translateX(105vw);visibility:hidden}
 #xmas-santa.fly{visibility:visible;animation:xmas-fly 9s linear forwards}
@@ -710,7 +713,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-11a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-11b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };

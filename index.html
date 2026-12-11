@@ -715,7 +715,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-11c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-11d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -843,6 +843,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   function setTab(t, push){
     if (TAB_OLD[t]) t = TAB_OLD[t];
     if (!TABS[t]) t = "picks";
+    // Dec 11: every time a tab is opened it starts on today (Picks: newest / Today; Results: today; Game Center: today)
     st.tab = t;
     trackTab(t);
     try { localStorage.setItem("rlTab", t); } catch (e) {}
@@ -852,7 +853,10 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     showStats(t === "stats");
     render();
   }
-  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab, true)));
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+    st.selPicked = false; st.sel.picks = (st.lists.picks || [])[0] && st.lists.picks[0].key; st.resDay = ""; gb.day = "";
+    setTab(b.dataset.tab, true);
+  }));
   window.addEventListener("hashchange", () => setTab(location.hash.slice(1), false));
 
   // each email: { id, kind: picks|results|ml, subject, sent (ISO), html, text }
@@ -1248,7 +1252,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     const days = resultDays();
     if (!days.length) { view.append(stateBox({ h: "No results yet", p: "Once there are picks, each one shows here with its result." })); return; }
     const today = todayET(), yest = addDay(today, -1);
-    if (!st.resDay || !days.some(d => d.key === st.resDay)) st.resDay = days.some(d => d.key === yest) ? yest : days[0].key;
+    if (!st.resDay || !days.some(d => d.key === st.resDay)) st.resDay = days.some(d => d.key === today) ? today : days.some(d => d.key === yest) ? yest : days[0].key;
     dayPicker(days, st.resDay, k => { st.resDay = k; render(); }, d => d.key === today ? "Today" : d.key === yest ? "Yesterday" : fmtDay(d.date));
     const day = st.resDay, head = el("div","slip-head");
     head.append(el("h2", null, "Results · " + fmtDay(new Date(day + "T12:00:00"))), el("span","when", "KingCap, the Computer and the cappers"), myAddBtn(day));
@@ -1270,6 +1274,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     const sel = who.some(x => x.key === st.resSrc) ? st.resSrc : "";
     view.append(whoBar(who, sel, k => { st.resSrc = k; lsSet("rl-ressrc", k); render(); }, [foldBtn(() => $("view"), "details.res-sec", (d, o) => { (st.resOpen = st.resOpen || {})[d.dataset.src] = o; })]));
     const show = k => !sel || sel === k;
+    const topMark = view.lastChild;   // Dec 11: cappers with live bets get moved up to here, above KingCap
     // KingCap first (he is the main one), graded the way this tab always has
     if (show("kc")) {
       if (g) kcResults(resSec(view, "kc", "KingCap", ""), g);
@@ -1286,12 +1291,17 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     }
     // the Instagram/X cappers, one block each
     if (!cb.length) { if (!sel) view.append(el("p", "fine", "No capper bets collected this day.")); return; }
+    const liveSecs = [];
     capKeys.filter(show).forEach(k => {
       const mine = cb.filter(b => b.capper === k);
       const s = capperStats(k, d => d === day);
-      const sec = resSec(view, k, s.info.name, s.w + "-" + s.l + (s.staked ? " · " + capMoney(s.profit) + " on $" + Math.round(s.staked) : "") + (s.lh + s.lm ? " · legs " + s.lh + "/" + (s.lh + s.lm) : "") + (s.open ? " · " + s.open + " open" : ""));
+      const nLive = mine.filter(b => (b.legs || []).some(l => l.res === "live")).length;   // a game under way right now
+      const sec = resSec(view, k, s.info.name, (nLive ? "🔴 " + nLive + " live · " : "") + s.w + "-" + s.l + (s.staked ? " · " + capMoney(s.profit) + " on $" + Math.round(s.staked) : "") + (s.lh + s.lm ? " · legs " + s.lh + "/" + (s.lh + s.lm) : "") + (s.open ? " · " + s.open + " open" : ""));
       const wrap = el("div", "cap-bets"); mine.slice().sort((a, b) => (b.res === "live") - (a.res === "live")).forEach(b => wrap.append(capBetEl(b))); sec.append(wrap);
+      if (nLive) liveSecs.push([nLive, sec]);
     });
+    // cappers with live bets go to the top (most live first)
+    if (liveSecs.length && topMark && topMark.parentNode === view) { liveSecs.sort((a, b) => b[0] - a[0]); let at = topMark; liveSecs.forEach(([, sec]) => { at.after(sec); at = sec; }); }
   }
   function kcResults(view, g){
     const rl = st.lists.results || [];

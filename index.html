@@ -61,6 +61,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .refresh{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,var(--head-ink) 30%,transparent);background:transparent;color:var(--head-ink);cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
 .refresh:hover{background:color-mix(in srgb,var(--head-ink) 10%,transparent)}
 .refresh:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.xmas-btn{font-size:19px;line-height:1}.xmas-btn[aria-pressed="false"]{filter:grayscale(1);opacity:.55}
 .refresh svg{width:20px;height:20px}
 .refresh.bell.on{background:var(--gold);border-color:var(--gold);color:#13202B}.refresh.bell.on svg{fill:currentColor}
 .alert-tip{margin:6px 0 0;padding:8px 12px;border-radius:8px;font-size:14px;background:color-mix(in srgb,var(--gold) 22%,var(--head));color:var(--head-ink);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
@@ -672,6 +673,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
       <div class="brand-r">
         <span class="live" id="live" hidden><i aria-hidden="true"></i>Live</span>
         <button class="refresh bell" id="alerts" type="button" aria-pressed="false" aria-label="Picks alerts" title="Get an alert when KingCap's picks are in" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+        <button class="refresh xmas-btn" id="xmasBtn" type="button" aria-pressed="true" aria-label="Christmas lights and snow" title="Turn the Christmas lights and snow off" hidden>🎄</button>
         <button class="refresh" id="refresh" type="button" aria-label="Refresh picks" title="Refresh picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
       </div>
     </div>
@@ -713,7 +715,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-11b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-11c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -4892,12 +4894,24 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
 })();
 </script>
 <script>
-/* Dec 10: Christmas lights + snow through Jan 2 ET (Keith: always on, no switch). Snow skips reduce-motion, pauses in hidden tabs. */
+/* Dec 10: Christmas lights + snow through Jan 2 ET. Snow skips reduce-motion, pauses in hidden tabs.
+   Dec 11: the 🎄 button (top right) turns lights, snow and Santa off or on; the choice is kept on the device (rl-xmas). */
 (function(){
   const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })), m = d.getMonth() + 1, day = d.getDate();
   if (!((m === 12) || (m === 1 && day <= 2))) return;
-  document.documentElement.classList.add("xmas");
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const btn = document.getElementById("xmasBtn");
+  let on = true; try { on = localStorage.getItem("rl-xmas") !== "off"; } catch (e) {}
+  const motionOk = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let fx = null;   // the snow + Santa controller, made the first time they're needed
+  function apply(){
+    document.documentElement.classList.toggle("xmas", on);
+    if (btn) { btn.hidden = false; btn.setAttribute("aria-pressed", String(on)); btn.title = on ? "Turn the Christmas lights and snow off" : "Turn the Christmas lights and snow on"; }
+    if (on && motionOk && !fx) fx = startFx();
+    if (fx) fx.show(on);
+  }
+  if (btn) btn.addEventListener("click", () => { on = !on; try { localStorage.setItem("rl-xmas", on ? "on" : "off"); } catch (e) {} apply(); });
+  apply();
+  function startFx(){
   const cv = document.createElement("canvas"); cv.id = "xmas-snow"; cv.setAttribute("aria-hidden", "true"); document.body.append(cv);
   const cx = cv.getContext("2d"); let W = 0, H = 0, flakes = [], raf = 0, last = 0;
   const size = () => { const r = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
@@ -4916,15 +4930,18 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     raf = requestAnimationFrame(tick);
   }
   size(); addEventListener("resize", size);
-  const go = () => { cancelAnimationFrame(raf); last = 0; if (document.visibilityState === "visible") raf = requestAnimationFrame(tick); };
+  let shown = true;
+  const go = () => { cancelAnimationFrame(raf); last = 0; if (shown && document.visibilityState === "visible") raf = requestAnimationFrame(tick); else cx.clearRect(0, 0, W, H); };
   document.addEventListener("visibilitychange", go); go();
   // Santa: flies right to left about 6 s after opening, then every 75 s while the tab is visible
   const sa = document.createElement("div"); sa.id = "xmas-santa"; sa.setAttribute("aria-hidden", "true");
   sa.innerHTML = '<span class="bob">🦌🦌🦌🛷🎅<span class="trail">✨💵✨</span></span>';
   document.body.append(sa);
   sa.addEventListener("animationend", e => { if (e.animationName === "xmas-fly") sa.classList.remove("fly"); });
-  const fly = () => { if (document.visibilityState !== "visible" || sa.classList.contains("fly")) return; void sa.offsetWidth; sa.classList.add("fly"); };
+  const fly = () => { if (!shown || document.visibilityState !== "visible" || sa.classList.contains("fly")) return; void sa.offsetWidth; sa.classList.add("fly"); };
   setTimeout(fly, 6000); setInterval(fly, 75000);
+  return { show(v){ shown = v; cv.style.display = v ? "" : "none"; if (!v) sa.classList.remove("fly"); sa.style.display = v ? "" : "none"; go(); } };
+  }
 })();
 </script>
 </body>

@@ -660,7 +660,10 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 /* the other cappers' bets on Picks (Dec 12) */
 .cap-board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 .cb-head{display:grid;gap:4px;margin-top:8px}.cb-head h2{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0}
-.cb-count{margin:0;font-size:15px;color:var(--muted)}.ag-res{margin:0;font-size:15px}.ag-res b{font-weight:800}.ag-res.r-hit b{color:var(--good)}.ag-res.r-miss b{color:var(--bad)}.ag-res.r-live b{color:var(--accent)}.pk-filter{display:grid;gap:10px;margin:0 0 16px}.pk-filter[hidden]{display:none}.pf-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.pf-row .day{min-height:40px}.pf-n{opacity:.7;font-weight:500}.pk-filter .fine{margin:0;text-align:center}#view.kc-off .kc-part{display:none!important}
+.cb-count{margin:0;font-size:15px;color:var(--muted)}.gline{font-size:13px;line-height:1.5;color:var(--muted);min-width:0;overflow-wrap:anywhere}.gline i,.injw{font-style:normal}.gline .gl-t{color:var(--ink);font-weight:600}.gline .chip{font-size:11px;vertical-align:1px;margin-right:3px}.gline b.gl-soon{color:var(--accent)}.gline b.gl-live{color:var(--live)}
+.cap-bet summary .gline{grid-column:1/-1}.cap-bet summary .gline b{font-size:inherit}.cap-legs .gl-li,.bb-legs .gl-li{display:block;padding:0 0 5px 24px}.bb-legs .gl-li{padding-left:20px}.cap-legs .gline .chip{width:auto;font-weight:700;text-align:left;color:var(--chip-ink,#fff)}.l3-legs .gline{flex:1 0 100%}.l3-legs .gline .chip{color:var(--chip-ink,#fff)}.ag-bet .gline{font-size:15px}
+.inj{display:inline-block;font:800 11px/1.6 var(--f-body);letter-spacing:.03em;border-radius:4px;padding:0 6px;vertical-align:2px;white-space:nowrap}.inj-o{background:#c62828;color:#fff}.inj-d{background:#e65100;color:#fff}.inj-q{background:#f9c513;color:#1b1b1b}
+.ag-res{margin:0;font-size:15px}.ag-res b{font-weight:800}.ag-res.r-hit b{color:var(--good)}.ag-res.r-miss b{color:var(--bad)}.ag-res.r-live b{color:var(--accent)}.pk-filter{display:grid;gap:10px;margin:0 0 16px}.pk-filter[hidden]{display:none}.pf-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.pf-row .day{min-height:40px}.pf-n{opacity:.7;font-weight:500}.pk-filter .fine{margin:0;text-align:center}#view.kc-off .kc-part{display:none!important}
 .cb-sec{border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
 .cb-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:48px}
 .cb-sec>summary::-webkit-details-marker{display:none}.cb-sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
@@ -757,7 +760,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-12l";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-12m";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1975,6 +1978,118 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   }
   const CAP_RES = { win: "WON", loss: "LOST", push: "PUSH", unknown: "NOT GRADED", pending: "PENDING", live: "LIVE" };
   const CAP_MARK = { hit: "✓", miss: "✗", push: "–", void: "–", nograde: "?", live: "●", pending: "·" };
+  // ---------- The game on every pick (Dec 12m): sport, teams, time or score, channel, weather, injury ----------
+  const GL = { g: {}, sb: {}, memo: {}, inj: {}, q: [], n: 0 };   // newest copy of each game · scoreboards · leg -> game ids · injury lists · waiting loads
+  const glPut = g => { const o = GL.g[g.id]; if (!o || (g.at || 0) >= (o.at || 0)) GL.g[g.id] = g; return GL.g[g.id]; };
+  // one scoreboard per sport and day; an old copy is used right away while a new one loads
+  function glBoard(sp, day, age){
+    const k = sp + "|" + day, c = GL.sb[k] || (GL.sb[k] = { at: 0, games: null, p: null });
+    if (!c.p && Date.now() - c.at > (age || 60e3)) c.p = getGames(sp, day, true).then(a => { a.forEach(g => { g.sbk = k; glPut(g); }); c.games = a; c.at = Date.now(); glPaint(); return a; }).catch(() => { c.at = Date.now() - 45e3; return c.games || []; }).finally(() => { c.p = null; });
+    return c.games ? Promise.resolve(c.games) : c.p || Promise.resolve([]);
+  }
+  // what a leg says about its game. spec = data/cappers.json; a pick from legPick / histPick works too
+  function glAsk(x, text){
+    let s = x || null; if (s && s.k === "pick" && s.p) s = s.p;
+    if (s && s.sp) return { sps: [leagueOf(s.sp)], a: s.a, b: s.b, team: s.team, players: [].concat(s.player || s.players || []).filter(Boolean) };
+    const t = String(text || ""), m = /\(([^()@]+?)\s+(?:vs?\.?|@|at)\s+([^(),]+?)(?:,[^)]*)?\)/.exec(t), n = /^([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3}) (?:anytime|first|last|\d)/.exec(t), two = /^([^+(]+?) \+ ([^+(]+?) \d+\+/.exec(t);
+    const sps = /shots on target|score or assist|soccer/i.test(t) ? ["SOCCER"] : /touchdown|\btds?\b|\by(ar)?ds\b|receptions/i.test(t) ? ["NFL"] : /shots on goal|anytime goal|saves/i.test(t) ? ["NHL"] : /rebounds|threes|assists/i.test(t) ? ["NBA"] : m ? ["NFL", "NBA", "NHL", "SOCCER"] : [];
+    return { sps, a: m && m[1].trim(), b: m && m[2].trim(), players: sps[0] === "SOCCER" ? [] : two ? [two[1], two[2]] : n ? [n[1]] : [], loose: true };
+  }
+  const glKey = (q, day) => [day, q.sps.join(), q.a || "", q.b || "", q.team || "", q.players.join()].join("|");
+  // the game(s) a leg is on: one, or two for an either-player leg. [] = not found; never a guess between two games
+  async function glFind(q, day){
+    const out = [], add = g => { if (g && !out.includes(g)) out.push(g); };
+    for (const sp of q.sps) {
+      const days = capDays(sp, day).concat(q.loose && sp === "NFL" ? [addDay(day, -3)] : []);
+      const games = (await Promise.all(days.map(d => glBoard(sp, d)))).flat(), on = (t, g) => g.comps.some(c => teamHit(t, c.team));
+      const one = ts => { const L = games.filter(g => ts.some(t => on(t, g))); return L.length === 1 ? L[0] : null; };
+      if (q.a && q.b) add(games.find(g => on(q.a, g) && on(q.b, g)));
+      else if (q.team) add(one([q.team]));
+      if (!out.length) for (const n of q.players) { const t = await playerTeam(n, sp); if (t) add(one(t.split("|"))); }
+      if (out.length) break;
+    }
+    return out;
+  }
+  function legGames(spec, text, day){
+    const q = glAsk(spec, text), k = glKey(q, day), m = GL.memo[k];
+    if (m && m.p) return m.p;
+    if (m && (m.ids.length || Date.now() - m.at < 5 * 60e3)) return Promise.resolve(m.ids.map(id => GL.g[id]));
+    const e = GL.memo[k] = { at: 0, ids: [], p: null };
+    return (e.p = glFind(q, day).catch(() => []).then(a => { e.ids = a.map(g => g.id); e.at = Date.now(); e.p = null; return a; }));
+  }
+  const legNow = (spec, text, day) => { const m = GL.memo[glKey(glAsk(spec, text), day)]; return m && m.at ? m.ids.map(id => GL.g[id]) : null; };   // already looked up (null = not yet)
+  const betNow = b => { const a = b.legs.map(l => legNow(l.spec, l.text, b.date)); return a.every(Boolean) ? a : null; };
+  const betGames = b => Promise.all(b.legs.map(l => legGames(l.spec, l.text, b.date)));
+  const glShow = b => b.date >= todayET() || b.res === "live" || b.res === "pending";   // finished bets from past days stay as they were
+  const glDay = g => { const d = dayKey(g.start), t = dayKey(new Date()); return d === t ? "" : d > t && d <= addDay(t, 6) ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short" }) + " " : fmtDay(g.start) + " "; };
+  const glSoon = g => { const m = Math.ceil((g.start - Date.now()) / 60e3); return g.state !== "pre" || m > 60 ? "" : m > 0 ? "Starts in " + m + " min" : "Starting now"; };
+  const WXI = t => /thunder|storm/i.test(t) ? "⛈" : /snow|flurr|sleet|ice/i.test(t) ? "❄️" : /rain|shower|drizzle/i.test(t) ? "🌧" : /wind/i.test(t) ? "💨" : /fog|cloud|overcast|dreary/i.test(t) ? "☁️" : "☀️";
+  function glFillLine(box, g, o){
+    const nm = x => x.team.shortDisplayName || x.team.name || abbr(x), aw = g.comps.find(x => !x.home) || g.comps[0], hm = g.comps.find(x => x.home) || g.comps[1], P = [], add = (t, c) => { if (t) P.push(el(/soon|live/.test(c || "") ? "b" : "i", c || null, t)); };
+    const off = /postpon|cancel|suspend/i.test(g.detail);
+    if (o.teams !== false) add(g.state === "pre" || off ? nm(aw) + " @ " + nm(hm) : nm(aw) + " " + aw.score + " @ " + nm(hm) + " " + hm.score, "gl-t");
+    if (off) add(g.detail); else if (g.state === "post") add("Final"); else if (g.state === "in") add(g.detail, "gl-live");
+    else { const s = glSoon(g); add(s || glDay(g) + fmtTime(g.start) + " ET", s ? "gl-soon" : ""); }
+    if (!off && g.state !== "post") add(g.tv || (g.state === "pre" ? "Channel not listed" : ""));
+    if (!off && g.state !== "post" && g.wx) add(WXI(g.wx.t) + " " + g.wx.t + (g.wx.f != null ? " " + g.wx.f + "°" : ""));
+    box.replaceChildren(); if (o.chip !== false) box.append(g.sp === "SOCCER" ? el("span", "chip", "⚽ SOCCER") : sportChip(g.sp), " ");
+    P.forEach((e, i) => { if (i) box.append(" · "); box.append(e); });
+  }
+  // the line keeps itself current: glPaint() redraws its text only
+  function gameLine(g, o){ const d = el("div", "gline"); glPut(g); d.gl = [g.id]; d.paint = () => glFillLine(d, GL.g[g.id], o || {}); d.paint(); return d; }
+  // a closed parlay over several games
+  function gamesLine(ids){
+    const d = el("div", "gline"); d.gl = ids;
+    d.paint = () => { const G = ids.map(id => GL.g[id]), live = G.filter(g => g.state === "in").length, up = G.filter(g => g.state === "pre").sort((a, b) => a.start - b.start), n = up[0];
+      d.replaceChildren(); Array.from(new Set(G.map(g => g.sp))).forEach(sp => d.append(sp === "SOCCER" ? el("span", "chip", "⚽ SOCCER") : sportChip(sp), " "));
+      d.append(el("i", "gl-t", G.length + " games")); if (live) d.append(" · ", el("b", "gl-live", live + " live now"));
+      if (n) d.append(" · ", glSoon(n) ? el("b", "gl-soon", glSoon(n).replace("Starts", "Next starts").replace("Starting now", "Next one starting now")) : el("i", null, (up.length === G.length ? "first " : "next ") + glDay(n) + fmtTime(n.start) + " ET"));
+      else if (!live) d.append(" · ", el("i", null, "all over")); };
+    d.paint(); return d;
+  }
+  const glPaint = () => document.querySelectorAll(".gline").forEach(d => { if (d.paint) d.paint(); });
+  setInterval(() => {
+    if (document.hidden) return;
+    const K = new Set(); document.querySelectorAll(".gline").forEach(d => { if (d.gl && d.offsetParent) d.gl.forEach(id => { const g = GL.g[id]; if (g && (g.state === "in" || (g.state === "pre" && g.start - Date.now() < 60 * 60e3))) K.add(g.sbk || g.sp + "|" + dayKey(g.start)); }); });
+    K.forEach(k => { const [sp, day] = k.split("|"); glBoard(sp, day, 25e3); }); if (document.querySelector(".gline")) glPaint();
+  }, 30000);
+  // run fn when the element is first on screen (closed sections wait until they're opened)
+  const glEye = "IntersectionObserver" in window ? new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { glEye.unobserve(x.target); const f = x.target.onEye; x.target.onEye = null; if (f) f(); } }), { rootMargin: "300px" }) : null;
+  const whenSeen = (e, fn) => { if (!glEye) return setTimeout(fn, 0); e.onEye = fn; glEye.observe(e); };
+  // injuries from ESPN's game page data, only for games on screen that haven't started; 4 loads at a time, kept 10 minutes
+  function injOf(g){
+    const c = GL.inj[g.id]; if (c && (c.busy || Date.now() - c.at < 10 * 60e3)) return c.p;
+    const e = GL.inj[g.id] = { at: 0, busy: true, list: c && c.list };
+    const next = () => { if (GL.n < 4 && GL.q.length) { GL.n++; GL.q.shift()(); } };
+    return (e.p = new Promise(res => { GL.q.push(res); next(); }).then(() => espnJSON(ESPN + LEAGUES[g.sp][0] + "/summary?event=" + g.id))
+      .then(j => { e.list = (j.injuries || []).flatMap(t => (t.injuries || []).map(i => ({ n: (i.athlete || {}).displayName || "", s: String(i.status || "") }))); e.at = Date.now(); return e.list; }, () => { e.at = Date.now() - 9 * 60e3; return e.list || []; })
+      .finally(() => { e.busy = false; GL.n--; next(); }));
+  }
+  const injKind = s => /^(out|injured reserve|suspen|physically unable|non-football)/i.test(s) ? "OUT" : /doubtful/i.test(s) ? "DOUBTFUL" : /questionable|day.to.day/i.test(s) ? "QUESTIONABLE" : "";
+  // a badge after the player's name; nothing when ESPN doesn't list him
+  function injBadge(names, games){
+    const w = el("i", "injw"), pre = games.filter(g => g && g.state === "pre" && LEAGUES[g.sp]); names = names.filter(Boolean); if (!names.length || !pre.length) return w;
+    const fill = L => { w.replaceChildren(); names.forEach(n => { const x = L.find(i => capName(n, i.n)), k = x && injKind(x.s); if (k) { const b = el("b", "inj inj-" + k[0].toLowerCase(), k + (names.length > 1 ? ": " + n : "")); b.title = n + ": " + x.s + " (ESPN injury list)"; w.append(" ", b); } }); };
+    const have = pre.map(g => (GL.inj[g.id] || {}).list).filter(Boolean); if (have.length) fill(have.flat());
+    const go = () => Promise.all(pre.map(injOf)).then(a => fill(a.flat())); if (pre.every(g => GL.inj[g.id] && GL.inj[g.id].at && Date.now() - GL.inj[g.id].at < 10 * 60e3)) return w;
+    whenSeen(w, go); return w;
+  }
+  const legNames = l => glAsk(l.spec, l.text).players;
+  // capper bets: one line on the closed bet; inside, a line under each run of legs from the same game
+  function betLines(b, det, sm, ul){
+    const holder = el("div", "gline"); holder.textContent = "Finding the game…"; sm.append(holder);
+    const put = a => {
+      const ids = Array.from(new Set(a.flat().map(g => g.id))), lis = Array.from(ul.children);
+      const top = ids.length > 1 ? gamesLine(ids) : ids.length ? gameLine(GL.g[ids[0]]) : el("div", "gline", "Game not found"); const old = sm.querySelector(".gline"); if (old) old.replaceWith(top);
+      const k = x => x.map(g => g.id).join(), same = ids.length === 1 && a.every(x => x.length);
+      lis.forEach((li, i) => { const t = li.children[1]; if (t) t.append(injBadge(legNames(b.legs[i]), a[i]));
+        if (same || (!ids.length) || (i + 1 < a.length && a[i].length && k(a[i]) === k(a[i + 1]))) return;
+        const x = el("li", "gl-li"); if (a[i].length) a[i].forEach(g => x.append(gameLine(g))); else x.append(el("div", "gline", "Game not found")); li.after(x); });
+    };
+    const now = betNow(b); if (now) put(now); else whenSeen(det, () => betGames(b).then(put).catch(() => holder.remove()));
+  }
+  // next start among a bet's games that aren't over; unknown and finished ones go last
+  const betStart = b => { const a = betNow(b); return a ? Math.min(Infinity, ...a.flat().filter(g => g.state !== "post").map(g => +g.start)) : Infinity; };
   function capBetEl(b){
     const C = st.cap, info = (C.cappers || {})[b.capper] || { name: b.capper };
     const det = el("details", "cap-bet r-" + b.res), sm = el("summary");
@@ -1992,7 +2107,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       if (pl && GL_KEY[spx]) { const pb = playerLink(pl, { sp: spx, stat: sp2.stat, line: sp2.k === "p" && sp2.min != null ? sp2.min - 0.5 : sp2.k === "pu" ? sp2.line : null }); pb.textContent = "📊"; pb.classList.add("pc-ico"); pb.setAttribute("aria-label", "Last 10 games for " + pl); li.append(pb); }
       if (b.capper !== MY) li.append(trackBtn(() => myTrack([{ text: l.text, spec: l.spec }], { day: b.date, who: info.name })));
       ul.append(li); });
-    det.append(ul);
+    det.append(ul); if (glShow(b)) betLines(b, det, sm, ul);
     const meta = el("div", "cap-meta");
     if (b.capper !== MY) { const a = el("a", null, "See the post");
       a.href = info.site === "x" ? "https://x.com/" + info.handle + "/status/" + b.post : "https://www.instagram.com/p/" + b.post + "/"; a.target = "_blank"; a.rel = "noopener"; meta.append(a); }
@@ -2074,14 +2189,16 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       if (rest) num.append(" · " + rest);
       sm.append(num); sec.append(sm);
       const wrap = el("div", "cap-bets"); let day = today;
-      l.slice().sort((a, b) => a.date.localeCompare(b.date) || (b.res === "live") - (a.res === "live")).forEach(b => {
+      const order = () => l.slice().sort((a, b) => a.date.localeCompare(b.date) || (b.res === "live") - (a.res === "live") || (betStart(a) === betStart(b) ? 0 : betStart(a) - betStart(b))), shown = order();
+      const resort = () => { if (!l.every(betNow)) Promise.all(l.map(betGames)).then(() => { if (sec.isConnected && sec.open && order().some((b, i) => b !== shown[i])) cbFill(); }).catch(() => {}); };
+      shown.forEach(b => {
         if (b.date !== day) { day = b.date; wrap.append(el("p", "cb-day", "For " + fmtDay(new Date(day + "T12:00:00")))); }
         const e = capBetEl(b), key = [b.capper, b.post, b.title].join("|"); e.open = cbBets.has(key); delete e.dataset.sp;   // the sport filter above is for KingCap's picks
         e.addEventListener("toggle", () => { if (e.open) cbBets.add(key); else cbBets.delete(key); });
         wrap.append(e);
       });
-      sec.append(wrap); sec.open = cbOpen.has(k);
-      sec.addEventListener("toggle", () => { if (sec.open) cbOpen.add(k); else cbOpen.delete(k); lsSet("rl-cbopen", JSON.stringify(Array.from(cbOpen))); });
+      sec.append(wrap); sec.open = cbOpen.has(k); if (sec.open) resort();
+      sec.addEventListener("toggle", () => { if (sec.open) { cbOpen.add(k); resort(); } else cbOpen.delete(k); lsSet("rl-cbopen", JSON.stringify(Array.from(cbOpen))); });
       box.append(sec);
     });
     return box;
@@ -2674,7 +2791,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   }
 
   // ---------- Rox Locks Computer (data/bot.json, written by its own daily routine) ----------
-  const EMO = { NFL:"🏈", NCAAF:"🏈", NHL:"🏒", NBA:"🏀", MLB:"⚾" };
+  const EMO = { NFL:"🏈", NCAAF:"🏈", NHL:"🏒", NBA:"🏀", NCAAB:"🏀", WNBA:"🏀", MLB:"⚾" };
   const money = n => { const v = Number(n) || 0; return (v < 0 ? "−" : "") + "$" + Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); };
   const signed = n => { const v = Number(n) || 0; return (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); };
   const tone = n => (Number(n) || 0) > 0.004 ? "up" : (Number(n) || 0) < -0.004 ? "down" : "flat";
@@ -2759,6 +2876,13 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
         ul.append(li);
       });
       row.append(ul);
+    }
+    if (bs.st === "pending" || b.date >= todayET()) {
+      const ask = l => [null, l.game ? "(" + l.game + ")" : "", l.start ? dayKey(new Date(l.start)) : b.date, l], q = legs.map(ask), find = (f, l, t, d) => f(l.game ? { sp: l.sp, a: l.game.split(" @ ")[0], b: l.game.split(" @ ")[1], player: l.player } : legPick(l), t, d);
+      const lis = Array.from(row.querySelectorAll(".bb-legs li"));
+      const put = a => a.forEach((G, i) => { if (!G.length) return; const at = lis[i] ? lis[i].querySelector(".s") : row.querySelector(".bb-top b"); if (at && legs[i].player) at.append(injBadge([legs[i].player], G));
+        if (lis[i]) { const x = el("li", "gl-li"); x.append(gameLine(G[0], { chip: false })); lis[i].after(x); } else row.querySelector(".bb-top").after(gameLine(G[0], { chip: false })); });
+      const now = q.map(z => find(legNow, z[3], z[1], z[2])); if (now.every(Boolean)) put(now); else whenSeen(row, () => Promise.all(q.map(z => find(legGames, z[3], z[1], z[2]))).then(put).catch(() => {}));
     }
     if (bs.st !== "pending") {
       const pr = betProfit(b, bs);
@@ -3219,14 +3343,24 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     try { const r = await fetch(u, ac ? { cache: "no-store", signal: ac.signal } : { cache: "no-store" }); if (!r.ok) throw new Error("ESPN " + r.status); return await r.json(); }
     finally { if (t) clearTimeout(t); }
   }
-  async function getGames(sp, day){
-    const L = LEAGUES[sp]; if (!L) return [];
+  // where to watch: the national channels; without one, the first local channel of each team (team apps only when there's nothing else)
+  const TVN = { "NHL Net": "NHL Network", "USA Net": "USA", "Tele": "Telemundo" };
+  function tvOf(c){
+    const B = (c.broadcasts || []).filter(b => b && Array.isArray(b.names) && b.names.length), uniq = a => Array.from(new Set(a.map(x => TVN[x] || String(x))));
+    const nat = uniq(B.filter(b => !/^(home|away)$/i.test(b.market || "")).flatMap(b => b.names)); if (nat.length) return nat.slice(0, 2).join(" / ");
+    return ["away", "home"].map(side => { const L = uniq(B.filter(b => b.market === side).flatMap(b => b.names)), n = L.find(x => !/ app$|\(local\)|\+$| live$/i.test(x)) || L[0], t = (c.competitors || []).find(x => x.homeAway === side);
+      return n ? n + (t && t.team && t.team.abbreviation ? " (" + t.team.abbreviation + ")" : "") : ""; }).filter(Boolean).join(" / ");
+  }
+  const SHOW_LG = { SOCCER: ["soccer/eng.1", ""] };   // looked up to show the game only, never to grade
+  async function getGames(sp, day, show){
+    const L = LEAGUES[sp] || (show && SHOW_LG[sp]); if (!L) return [];
     const j = await espnJSON(ESPN + L[0] + "/scoreboard?dates=" + day.replace(/-/g, "") + L[1]);
     return (j.events || []).map(e => {
       const c = e.competitions[0], s = e.status.type;
-      const od = (c.odds || [])[0] || null, bc = (c.broadcasts || [])[0];
+      const od = (c.odds || [])[0] || null, w = e.weather;
       return { id: e.id, sp, start: new Date(e.date), state: s.state, detail: s.shortDetail || s.description || "", period: +(e.status.period || 0), clock: String(e.status.displayClock || ""),
-        odds: od ? { details: String(od.details || ""), ou: od.overUnder != null ? +od.overUnder : null } : null, tv: bc && bc.names && bc.names[0] ? String(bc.names[0]) : "",
+        odds: od ? { details: String(od.details || ""), ou: od.overUnder != null ? +od.overUnder : null } : null, tv: tvOf(c), at: Date.now(),
+        wx: sp === "NFL" && w && w.displayValue && !(c.venue && c.venue.indoor) ? { t: String(w.displayValue), f: w.temperature } : null,
         comps: c.competitors.map(x => ({ team: x.team, score: +x.score || 0, lead: (x.leaders || []).map(l => ({ n: l.name, id: String((((l.leaders || [])[0] || {}).athlete || {}).id || ""), name: (((l.leaders || [])[0] || {}).athlete || {}).displayName || "" })).filter(l => l.id), home: x.homeAway === "home", qs: (x.linescores || []).map(q => +q.value || 0) })) };
     });
   }
@@ -3583,6 +3717,11 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       if (aw && aw.size) row.append(el("div", "lv-also", "🤝 Also on it: " + Array.from(aw).join(", ")));
       const sub = [r.text, r.sub].filter(Boolean).join(" · ");
       if (sub) row.append(el("div", "lv-sub", sub));
+      if (day >= todayET() && r.p.k !== "other") {
+        const put = a => { if (!a.length) return; const s = row.querySelector(".lv-sub"), keep = [r.text, String(r.sub || "").replace(/^Not started yet$/, "").replace(/(^| · )[^·]* @ .*$/, "")].filter(Boolean).join(" · ");
+          const ln = gameLine(a[0], { chip: false }); if (s) { s.before(ln); if (keep) s.textContent = keep; else s.remove(); } else row.append(ln); row.querySelector(".lv-top b").append(injBadge([r.p.player], a)); };
+        const now = legNow(r.p, "", day); if (now) put(now); else whenSeen(row, () => legGames(r.p, "", day).then(put).catch(() => {}));
+      }
       if (r.move) row.append(el("div", "lv-move " + (/his way/.test(r.move) ? "up" : /against/.test(r.move) ? "lo" : ""), r.move));
       if (r.oc) { row.append(el("div", "lv-move oc" + (r.oc.hot ? " hot" : ""), r.oc.t)); if (r.oc.hot && !r.near) { row.classList.add("oc-hot"); if (r.oc.against) row.classList.add("oc-against"); rt.prepend(el("span", "oc-badge", "OVER LIKELY")); } }
       if (r.near) { row.classList.add("near"); rt.prepend(nearBadge(r.near)); row.append(el("div", "lv-move near-t", r.near)); }
@@ -3842,21 +3981,24 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     return out;
   }
   // player -> team from ESPN's search (capper slips don't say the team); kept a few days on this device
-  let pteam = {}; try { pteam = JSON.parse(lsGet("rl-pteam2") || "{}") || {}; } catch (e) {}
-  const pteamQ = {};
+  let pteam = {}; try { pteam = JSON.parse(lsGet("rl-pteam3") || "{}") || {}; } catch (e) {}
+  const pteamQ = {}, PT_LG = { "college-football": "NCAAF", "mens-college-basketball": "NCAAB" };
   function playerTeam(name, sp){
     const k = sp + "|" + fold(name), c = pteam[k];
     if (c && Date.now() - c.at < (c.team ? 3 * 864e5 : 6 * 3600e3)) return Promise.resolve(c.team);
     if (pteamQ[k]) return pteamQ[k];
     return (pteamQ[k] = espnJSON("https://site.web.api.espn.com/apis/common/v3/search?query=" + encodeURIComponent(name) + "&limit=5&type=player").then(j => {
       // every matching player's team, joined by "|": two NHL players are named Jack Hughes (Devils, Kings); gameFor takes the one playing that day
-      const team = (j.items || []).filter(x => String(x.league || "").toUpperCase() === sp && capName(name, x.displayName || "")).map(it => {
+      let hits = (j.items || []).filter(x => (PT_LG[String(x.league || "")] || String(x.league || "").toUpperCase()) === sp && capName(name, x.displayName || ""));
+      // football: same-name linemen and defenders don't have these bets (two Josh Allens: the Bills QB and a Cardinals center)
+      if (hits.length > 1 && /^(NFL|NCAAF)$/.test(sp)) { const sk = hits.filter(x => /^(QB|RB|FB|HB|WR|TE|K|PK)$/.test((x.position || {}).abbreviation || "")); if (sk.length) hits = sk; }
+      const team = hits.map(it => {
         const tr = (it.teamRelationships || []).find(t => t.type === "team");
         return tr ? String(tr.displayName || (tr.core && tr.core.displayName) || "") : "";
       }).filter(Boolean).join("|");
       pteam[k] = { team, at: Date.now() };
       const ks = Object.keys(pteam); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(x => delete pteam[x]);
-      lsSet("rl-pteam2", JSON.stringify(pteam)); return team;
+      lsSet("rl-pteam3", JSON.stringify(pteam)); return team;
     }).catch(() => "").finally(() => { delete pteamQ[k]; }));
   }
   function gameFor(it, games){
@@ -3900,6 +4042,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const row = el("div", "gc-pick r-" + res + " s-" + it.src), top = el("div", "gc-top");
     srcStyle(row, gcKey(it));
     const lab = el("b", "gc-lab", it.p.label || "");
+    if (it.p.player && it.g) lab.append(injBadge([it.p.player], [it.g]));
     top.append(srcStyle(el("span", "gc-who", it.who + (it.src === "kc" && it.tag ? " · " + it.tag : "")), gcKey(it)), lab);
     if (it.agree && it.agree.length) { const a = el("span", "gc-agree", "🤝 " + (it.agree.length + 1) + " agree"); a.title = "Also on it: " + it.agree.join(", "); top.append(a); }
     if (it.p.player && it.g && GL_KEY[it.g.sp]) { const pb = playerLink("📊", { id: it.row && it.row.pid, sp: it.g.sp, stat: it.p.stat, line: it.p.line, name: it.p.player }); pb.textContent = "📊"; pb.classList.add("pc-ico"); pb.setAttribute("aria-label", "Last 10 games for " + it.p.player); pb.title = "Last 10 games for " + it.p.player; top.append(pb); }
@@ -3977,7 +4120,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       const unit = g.sp === "NHL" ? "goals" : "points";
       const chip = el("span", "chip", g.sp); chip.style.setProperty("--sp", "var(" + (SPVAR[g.sp] || "--other") + ")");
       const ttl = el("b"); ttl.append(chip, document.createTextNode(" " + (g.state === "pre" ? nm(aw) + " @ " + nm(hm) : nm(aw) + " " + aw.score + " @ " + nm(hm) + " " + hm.score)));
-      top.append(ttl, el("span", null, g.state === "pre" ? fmtTime(g.start) + " ET" + (g.tv ? " · " + g.tv : "") : g.state === "post" ? "Final" : g.detail));
+      top.append(ttl, gameLine(g, { chip: false, teams: false }));
       card.append(top);
       if (ou == null) card.append(el("div", "gm-tot", "No total posted"));
       else if (g.state === "pre") card.append(el("div", "gm-tot", "Total " + ou + " (DraftKings)" + (g.odds && g.odds.details ? " · " + g.odds.details : "")));
@@ -4271,7 +4414,8 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const days = past ? [past] : v.day !== "all" ? [v.day] : v.days.length ? v.days.slice(0, 7) : [today], many = days.length > 1, sp = past ? st.spEff && leagueOf(st.spEff) : v.sp;
     const bet = (x, h) => {
       const d = el("div", "ag-bet"), who = el("div", "ag-who"), res = agreeRes(x);
-      d.append(el("h2", null, h), el("b", "agb-pick", agreeLabel(x)), el("p", "ag-game", x.g.comps.map(abbr).join(" @ ") + " · " + (x.day !== today && !past ? dayName(x.day) + " " : "") + fmtTime(x.g.start) + " ET · " + x.who.size + " on it" + (x.against ? ", " + x.against + " against" : "")));
+      d.append(el("h2", null, h), el("b", "agb-pick", agreeLabel(x)), gameLine(x.g), el("p", "ag-game", x.who.size + " on it" + (x.against ? ", " + x.against + " against" : "")));
+      if (x.items[0].p.player) d.querySelector(".agb-pick").append(injBadge([x.items[0].p.player], [x.g]));
       if (res) d.append(res);
       x.who.forEach((n, k) => who.append(srcTag(n, k))); d.append(who);
       if (x.side && x.g.state === "pre") { const i = el("p", "ag-idea"); i.hidden = true; d.append(i);
@@ -4317,7 +4461,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const one = ({ t, b }) => {
       const e = el("div", "l3-t"), top = el("div", "l3-top"), ul = el("ul", "l3-legs");
       top.append(srcTag(capName2(t.capper), t.capper), el("span", null, b.legs.length + " legs" + (b.odds ? " · " + b.odds : "") + (t.date !== today ? " · " + fmtDay(new Date(t.date + "T12:00:00")) : "")));
-      t.legs.forEach(x => { const l = b.legs[x.i], li = el("li", "r-" + l.res); li.append(el("b", null, (l.res === "hit" || l.res === "miss" ? CAP_MARK[l.res] + " " : "") + l.text), el("span", null, Math.round(100 * x.p) + "% · " + x.l10[0] + " of last " + x.l10[1])); ul.append(li); });
+      t.legs.forEach(x => { const l = b.legs[x.i], li = el("li", "r-" + l.res); li.append(el("b", null, (l.res === "hit" || l.res === "miss" ? CAP_MARK[l.res] + " " : "") + l.text), el("span", null, Math.round(100 * x.p) + "% · " + x.l10[0] + " of last " + x.l10[1])); ul.append(li);
+        const put = a => { li.firstChild.append(injBadge(legNames(l), a)); if (a.length) a.forEach(g => li.append(gameLine(g))); else li.append(el("div", "gline", "Game not found")); }, now = legNow(l.spec, l.text, t.date);
+        if (now) put(now); else whenSeen(li, () => legGames(l.spec, l.text, t.date).then(put).catch(() => {})); });
       e.append(top, ul, el("p", "l3-all", "All three together: about " + Math.round(100 * all3(t)) + "%")); return e;
     };
     L.slice(0, 3).forEach(x => box.append(one(x)));

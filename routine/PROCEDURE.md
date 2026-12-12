@@ -32,6 +32,7 @@ and use `PY=/tmp/kc/venv/bin/python` for every stream-run command (wait for `/tm
 **Every stream run (B, C and D), right after the setup and before anything else:** `python3 /tmp/rl/routine/liveguard.py` (section D: add
 `--extra`). If it prints `STOP ...`, another run is already recording this stream: finish at once with that line and send nothing.
 Two runs on one stream would send everybody the same email twice.
+If it prints `QUICK ...` (weekend only: today's picks email is already out), do NOT start the recorder and do not wait 75 minutes: follow "Quick run" in section C.
 
 ## Recipients (send_message)
 
@@ -110,7 +111,7 @@ KingCap usually goes live about 5:00 PM ET (weekday 5:00-5:35) and streams 50-90
 10. **Publish** (right after the send): `cd /tmp/rl && python3 routine/publish.py --web /tmp/kc/out/web.json --id <message id> --picks /tmp/kc/picks.json --slipdir /tmp/kc/slips --videos v<id> --kcbets /tmp/kc/picks.json --smart /tmp/kc/picks.json` (`--partial` for an Early email, and then `--videos` is ignored; keep `--kcbets` on every picks publish, Early, Final and Update). It adds the email, the slips and their pictures, the picks history and the covered-video state to the public repo in one commit, and `--kcbets` lets the Rox Locks Computer place its KingCap paper bets (`kcbets.py`: up to 5 a day, the picks its model likes best, games not yet started, $25 or $50) in `data/bot.json`. `--smart` (ignored with `--partial`, so it runs on the Final or Update email, once a day) lets `smartbets.py` add the Computer's Smart bets: KingCap's picks blended with its own model, up to 3 singles and 2 parlays at $25. Copy its `kingcap bets added:` and `smart bets added:` lines into your final summary. If it fails, say so in the summary and carry on (the Page Sync routine is the safety net). 
 11. Finish with a one-line summary of what you sent (and anything skipped).
 
-## C. WEEKEND STREAM (Sunday 10:45 AM; 11:45 AM, 1:45, 3:45, 5:45, 7:45, 9:45 PM on Saturday and Sunday)
+## C. WEEKEND STREAM (Sunday 10:45 AM; 11:45 AM, 1:45, 3:45, 5:45 PM on Saturday and Sunday)
 
 Sunday's show usually starts about 11:05 AM ET and lasts under 30 minutes, so the Sunday 10:45 run (added Dec 7) catches it live; Saturday's starts about 12:05 PM. Same as B with these differences:
 - Step 1 as in B. The recorder uses `--until` = 75 minutes from now (e.g. 11:45 start -> `--until 13:00`).
@@ -118,6 +119,9 @@ Sunday's show usually starts about 11:05 AM ET and lasts under 30 minutes, so th
 - No early pass (weekdays only).
 - If no video remains, skip to step 12.
 - Steps 5-10 as in B. Weekend BCC list applies.
+- **Quick run** (liveguard printed `QUICK`; Dec 12, saves usage): once `/tmp/kc/venv.ok` exists, check Twitch one time: `$PY -m yt_dlp --skip-download --print '%(timestamp)s' https://www.twitch.tv/kingcap702`.
+  - It prints a time (he is live again): do this section as normal from step 1. The email's version is `Update`, with only this stream's picks.
+  - `not currently live`, or an error twice in a row: no recorder and no livestatus.py. List the videos once (step 4, without its 3-minute wait). A video from today that is not in `state.json` is handled as above (avoid double work, version `Update`); otherwise go straight to step 12, then finish.
 12. **Results update** (every weekend run, also when there was no new stream): 
    ```
    python3 routine/tracker.py /tmp/kc/trk /tmp/kc/picks.json     # add picks.json only if this run made one

@@ -3043,6 +3043,11 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       l.append(el("span",null,"Going for it"), statusChip(ss.st));
       g.append(l, el("div","gfi-c", String(shot.call || shot.title || "").replace(/^\s*going for it\s*[:\-–]\s*/i, "")));
       g.append(el("div","bb-odds", [am(shot.odds), toWin(shot), shot.model_p ? "model " + pc(shot.model_p) : ""].filter(Boolean).join(" · ")));
+      if (ss.st === "pending" || shot.date >= todayET()) {   // its game(s), under the headline
+        const ask = (shot.legs || []).map(l => [l.game ? { sp: l.sp, a: l.game.split(" @ ")[0], b: l.game.split(" @ ")[1] } : legPick(l), "", l.start ? dayKey(new Date(l.start)) : shot.date]), who = (shot.legs || []).map(l => l.player).filter(Boolean);
+        const put = a => { const G = a.flat(), ids = Array.from(new Set(G.map(x => x.id))), c = g.querySelector(".gfi-c"); if (!ids.length) return; c.append(injBadge(who, G)); ids.slice(0, 5).reverse().forEach(id => c.after(gameLine(GL.g[id]))); };
+        const now = ask.map(z => legNow(...z)); if (now.every(Boolean)) put(now); else whenSeen(g, () => Promise.all(ask.map(z => legGames(...z))).then(put).catch(() => {}));
+      }
       if (ss.st !== "pending") { const sp = betProfit(shot, ss); g.append(el("div","bb-res " + tone(sp), signed(sp) + (ss.prov ? " · from ESPN, bankroll updates next morning" : shot.result ? " · " + shot.result : ""))); }
       if (full && shot.why) g.append(el("div","bb-why", String(shot.why)));
       more.append(g);

@@ -3,7 +3,14 @@
   'use strict';
   const K = window.KCModel;
   const FB = (sp) => K.isFb(sp);   // football: NFL and NCAAF share the football model, props and screens
-  const SPN = { nfl: 'NFL', ncaaf: 'NCAAF', nhl: 'NHL' };
+  const PT = (sp) => K.isPts(sp);   // scored in points: football and the NBA (spreads, one-decimal projections)
+  const SPN = { nfl: 'NFL', ncaaf: 'NCAAF', nhl: 'NHL', nba: 'NBA' }, SPS = Object.keys(SPN);
+  // the headline player bet on each sport's game cards
+  const LEAD = (sp) => (FB(sp) ? { key: 'atd', h: 'Most likely touchdown scorers' } : sp === 'nhl' ? { key: 'atg', h: 'Most likely goal scorers' } : { key: 'pts', ms: 20, line: 19.5, h: 'Most likely to score 20 or more' });
+  const leadAttrs = (sp) => { const L = LEAD(sp); return 'data-key="' + L.key + '"' + (L.ms ? ' data-line="' + L.line + '" data-ms="' + L.ms + '"' : ''); };
+  // game bets that get a chance. NBA spreads and totals are left out: the Dec 11 test found them no better than a coin flip
+  const GAMEBETS = (sp) => (sp === 'nba' ? ['win'] : ['win', 'spread', 'total']);
+  const perSp = (f) => { const o = {}; SPS.forEach((sp) => { o[sp] = f(); }); return o; };
   const $ = (s, el) => (el || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const S = { sp: 'nfl', tab: 'slate', M: {}, U: {}, meta: {}, lab: {}, parlay: [], players: { cat: {}, q: '', sort: {}, sel: null }, games: { team: '' } };
@@ -20,7 +27,7 @@
   async function loadAll() {
     const tables = ['games', 'team_games', 'player_games', 'upcoming'];
     const jobs = [];
-    for (const sp of ['nfl', 'ncaaf', 'nhl']) for (const t of tables) jobs.push(fetch('data/' + sp + '_' + t + '.csv').then((r) => { if (!r.ok) throw new Error(sp + ' ' + t + ' ' + r.status); return r.text(); }).then((x) => [sp, t, K.parseCSV(x)]));
+    for (const sp of SPS) for (const t of tables) jobs.push(fetch('data/' + sp + '_' + t + '.csv').then((r) => { if (!r.ok) throw new Error(sp + ' ' + t + ' ' + r.status); return r.text(); }).then((x) => [sp, t, K.parseCSV(x)]));
     jobs.push(fetch('data/meta.json').then((r) => r.json()).then((m) => ['meta', 'meta', m]));
     const optCsv = (name) => fetch('data/' + name).then((r) => (r.ok ? r.text() : '')).then((x) => (x ? K.parseCSV(x) : [])).catch(() => []);
     jobs.push(optCsv('injuries.csv').then((rows) => ['inj', 'inj', rows]));
@@ -31,8 +38,8 @@
     jobs.push(optCsv('dimers.csv').then((rows) => ['dimers', 'dimers', rows]));
     jobs.push(optCsv('bpi.csv').then((rows) => ['bpi', 'bpi', rows]));
     jobs.push(fetch('data/teams.csv').then((r) => (r.ok ? r.text() : '')).then((x) => ['teams', 'teams', x ? K.parseCSV(x) : []]).catch(() => ['teams', 'teams', []]));
-    const out = await Promise.all(jobs); const raw = { nfl: {}, ncaaf: {}, nhl: {} };
-    S.colors = { nfl: {}, ncaaf: {}, nhl: {} }; S.inj = { nfl: {}, ncaaf: {}, nhl: {} }; S.adv = { nfl: [], ncaaf: [], nhl: [] }; let gkRows = [];
+    const out = await Promise.all(jobs); const raw = perSp(() => ({}));
+    S.colors = perSp(() => ({})); S.inj = perSp(() => ({})); S.adv = perSp(() => []); let gkRows = [];
     out.forEach(([sp, t, rows]) => {
       if (sp === 'meta') S.meta = rows;
       else if (sp === 'inj') rows.forEach((r) => { if (S.inj[r.sport]) S.inj[r.sport][K.normName(r.name) + '|' + r.team] = r; });
@@ -42,7 +49,7 @@
       else if (sp === 'bpi') { S.bpi = {}; rows.forEach((r) => { S.bpi[String(r.game_id)] = { h: +r.home_pct, a: +r.away_pct }; }); }
       else if (sp === 'dimers') {
         // Dimers.com's free per-game win probabilities (scraped - no public API), shown as an outside reference only, never blended into the model
-        S.dimers = { nfl: {}, ncaaf: {}, nhl: {} };
+        S.dimers = perSp(() => ({}));
         rows.forEach((r) => {
           const D = S.dimers[r.sport]; if (!D || !r.home || !r.away) return;
           D[K.normName(r.home)] = { pct: +r.home_pct }; D[K.normName(r.away)] = { pct: +r.away_pct };
@@ -50,7 +57,7 @@
       }
       else if (sp === 'dk') {
         // DraftKings props: one-sided "X or more" and anytime odds, plus each player's main over/under line
-        S.dk = { nfl: { ms: {}, ladder: {}, ou: {} }, ncaaf: { ms: {}, ladder: {}, ou: {} }, nhl: { ms: {}, ladder: {}, ou: {} } };
+        S.dk = perSp(() => ({ ms: {}, ladder: {}, ou: {} }));
         rows.forEach((r) => {
           const D = S.dk[r.sport]; if (!D) return; const gid = String(r.game_id), aid = String(r.athlete_id);
           if (r.kind === 'ou') { if (r.line !== '') D.ou[gid + '|' + aid + '|' + r.key] = +r.line; return; }
@@ -64,7 +71,7 @@
     S.raw = raw;
     // upcoming slate: drop games from earlier days (Eastern) and any game that already has a final score
     const today = dayKey(new Date().toISOString());
-    for (const sp of ['nfl', 'ncaaf', 'nhl']) {
+    for (const sp of SPS) {
       S.M[sp] = K.buildSport(sp, raw[sp].games, raw[sp].team_games, raw[sp].player_games);
       const done = new Set(raw[sp].games.map((g) => String(g.game_id)));
       S.U[sp] = raw[sp].upcoming.filter((g) => dayKey(g.date) >= today && !done.has(String(g.game_id)));
@@ -121,7 +128,7 @@
     const a = K.probToAm(p); return a == null ? '-' : (a > 0 ? '+' + a : String(a));
   }
   function topScorers(M, gm) {
-    const key = FB(M.sp) ? 'atd' : 'atg';
+    const ld = LEAD(M.sp), key = ld.key;
     const list = [];
     for (const p of Object.values(M.players)) {
       if (p.team !== gm.home && p.team !== gm.away) continue;
@@ -129,7 +136,7 @@
       if (isOut(M.sp, p)) continue;
       const rows = K.eligibleRows(M.sp, p); if (rows.length < 2) continue;
       if (FB(M.sp) && !rows.some((r) => (r.rush_att || 0) + K.tgtOf(r) > 0)) continue;
-      const r = K.propProb(M, p, key, 'over', 0.5, gm); list.push({ p, pr: r.p });
+      const r = K.propProb(M, p, key, 'over', ld.line || 0.5, gm); list.push({ p, pr: r.p });
     }
     list.sort((a, b) => b.pr - a.pr);
     return list.slice(0, 4);
@@ -138,13 +145,14 @@
   /* ---------- Slate ---------- */
   function lean(gm) { // model on its own vs the market, in win-probability points
     if (gm.sp === 'ncaaf') return null;   // college: the Nov 13 test showed ratings alone (log-loss .74) far worse than the closing line (.57), so a gap there is noise, not a lead
+    if (gm.sp === 'nba') return null;   // NBA: same story on Dec 11 (ratings alone .637, closing line .617)
     if (gm.mktHomeWin == null) return null;
     const d = gm.modelHomeWin - gm.mktHomeWin;
     return { team: d > 0 ? gm.home : gm.away, pts: Math.abs(d) * 100 };
   }
   function lineTags(M, g, gm) {
     const t = []; const f = (v) => (v > 0 ? '+' : '') + v;
-    if (FB(M.sp)) { if (g.spread_detail) t.push(g.spread_detail); }
+    if (PT(M.sp)) { if (g.spread_detail) t.push(g.spread_detail); }
     else if (g.home_ml !== '' && g.away_ml !== '') { t.push(abbr(M, gm.away) + ' ' + f(g.away_ml)); t.push(abbr(M, gm.home) + ' ' + f(g.home_ml)); }
     if (g.over_under !== '') t.push('O/U ' + g.over_under);
     if (!t.length) t.push('No line yet');
@@ -171,18 +179,18 @@
       h += '<h2 class="day">' + esc(fmtDay.format(new Date(days[d][0].g.date))) + '</h2><div class="cards">';
       for (const { g, gm, ln } of days[d]) {
         const sc = topScorers(M, gm); const favHome = gm.homeWin >= 0.5;
-        const proj = FB(M.sp) ? (esc(abbr(M, gm.away)) + ' ' + gm.asB.toFixed(1) + ' &ndash; ' + esc(abbr(M, gm.home)) + ' ' + gm.hsB.toFixed(1)) : (esc(abbr(M, gm.away)) + ' ' + gm.la.toFixed(2) + ' &ndash; ' + esc(abbr(M, gm.home)) + ' ' + gm.lh.toFixed(2));
+        const proj = PT(M.sp) ? (esc(abbr(M, gm.away)) + ' ' + gm.asB.toFixed(1) + ' &ndash; ' + esc(abbr(M, gm.home)) + ' ' + gm.hsB.toFixed(1)) : (esc(abbr(M, gm.away)) + ' ' + gm.la.toFixed(2) + ' &ndash; ' + esc(abbr(M, gm.home)) + ' ' + gm.lh.toFixed(2));
         const val = ln && ln.pts >= 4 ? '<div class="value">Model leans ' + esc(ln.team) + ' by ' + ln.pts.toFixed(1) + ' points vs the market</div>' : '';
         h += '<article class="card game" data-game="' + esc(g.game_id) + '" tabindex="0" role="button" aria-label="Open ' + esc(g.away) + ' at ' + esc(g.home) + ' in Bet Lab">' +
           '<div class="g-top"><span class="g-time">' + esc(fmtTime.format(new Date(g.date))) + ' ET</span><span class="g-lines">' + lineTags(M, g, gm) + '</span></div>' +
           teamRow(M, gm.away, gm.awayWin, !favHome) + teamRow(M, gm.home, gm.homeWin, favHome) + goalieLine(g) +
           '<div class="split' + (favHome ? '' : ' away-fav') + '" aria-hidden="true"><span class="a" style="width:' + (gm.awayWin * 100).toFixed(1) + '%"></span><span class="h" style="width:' + (gm.homeWin * 100).toFixed(1) + '%"></span></div>' +
           '<div class="g-proj"><span>Projected <b>' + proj + '</b></span><span>Total <b>' + gm.total.toFixed(1) + '</b></span></div>' + val +
-          '<div class="g-sc"><span class="k">' + (FB(M.sp) ? 'Most likely touchdown scorers' : 'Most likely goal scorers') + ' &middot; tap to add</span>' + sc.map((s) => '<button type="button" class="chip addchip" data-add="prop" data-sp="' + M.sp + '" data-game="' + esc(g.game_id) + '" data-pid="' + esc(s.p.id) + '" data-key="' + (FB(M.sp) ? 'atd' : 'atg') + '" aria-label="Add ' + esc(s.p.name) + ' to parlay">' + esc(s.p.name) + ' <b>' + pc(s.pr) + '</b><i aria-hidden="true">+</i></button>').join('') + '</div>' +
+          '<div class="g-sc"><span class="k">' + LEAD(M.sp).h + ' &middot; tap to add</span>' + sc.map((s) => '<button type="button" class="chip addchip" data-add="prop" data-sp="' + M.sp + '" data-game="' + esc(g.game_id) + '" data-pid="' + esc(s.p.id) + '" ' + leadAttrs(M.sp) + ' aria-label="Add ' + esc(s.p.name) + ' to parlay">' + esc(s.p.name) + ' <b>' + pc(s.pr) + '</b><i aria-hidden="true">+</i></button>').join('') + '</div>' +
           '<div class="g-add"><span class="k">Add to parlay</span>' +
           addBtn('data-add="win" data-sp="' + M.sp + '" data-game="' + esc(g.game_id) + '" data-team="' + esc(gm.away) + '"', esc(abbr(M, gm.away)) + ' win ' + pc(gm.awayWin)) +
           addBtn('data-add="win" data-sp="' + M.sp + '" data-game="' + esc(g.game_id) + '" data-team="' + esc(gm.home) + '"', esc(abbr(M, gm.home)) + ' win ' + pc(gm.homeWin)) +
-          (g.over_under !== '' ? addBtn('data-add="total" data-sp="' + M.sp + '" data-game="' + esc(g.game_id) + '" data-side="over" data-line="' + esc(g.over_under) + '"', 'Over ' + esc(g.over_under)) + addBtn('data-add="total" data-sp="' + M.sp + '" data-game="' + esc(g.game_id) + '" data-side="under" data-line="' + esc(g.over_under) + '"', 'Under ' + esc(g.over_under)) : '') +
+          (g.over_under !== '' && GAMEBETS(M.sp).includes('total') ? addBtn('data-add="total" data-sp="' + M.sp + '" data-game="' + esc(g.game_id) + '" data-side="over" data-line="' + esc(g.over_under) + '"', 'Over ' + esc(g.over_under)) + addBtn('data-add="total" data-sp="' + M.sp + '" data-game="' + esc(g.game_id) + '" data-side="under" data-line="' + esc(g.over_under) + '"', 'Under ' + esc(g.over_under)) : '') +
           '</div></article>';
       }
       h += '</div>';
@@ -194,11 +202,11 @@
   function labDefaults() {
     const M = S.M[S.sp]; const up = S.U[S.sp].slice().sort((a, b) => (a.date < b.date ? -1 : 1));
     const g = up[0];
-    return { gameId: g ? g.game_id : 'custom', home: g ? g.home : M.teams[0].name, away: g ? g.away : M.teams[1].name, btype: 'win', team: g ? g.home : '', line: '', side: 'over', odds: '', ptype: FB(M.sp) ? 'atd' : 'atg', pteam: '', pid: '', pside: 'over', pline: 0.5, podds: '' };
+    return { gameId: g ? g.game_id : 'custom', home: g ? g.home : M.teams[0].name, away: g ? g.away : M.teams[1].name, btype: 'win', team: g ? g.home : '', line: '', side: 'over', odds: '', ptype: LEAD(M.sp).key, pteam: '', pid: '', pside: 'over', pline: LEAD(M.sp).line || 0.5, podds: '' };
   }
   function usage(sp, p) { // how involved a player is: used to put the busiest players first
     const rows = K.eligibleRows(sp, p);
-    return rows.reduce((s, r) => s + (FB(sp) ? (r.rush_att || 0) + K.tgtOf(r) + (r.pass_att || 0) * 0.5 : (r.shots || 0) + (r.saves || 0) * 0.2), 0);
+    return rows.reduce((s, r) => s + (FB(sp) ? (r.rush_att || 0) + K.tgtOf(r) + (r.pass_att || 0) * 0.5 : sp === 'nba' ? (r.min || 0) : (r.shots || 0) + (r.saves || 0) * 0.2), 0);
   }
   function labGame() { // build game object for the model
     const L = S.lab[S.sp], M = S.M[S.sp];
@@ -233,10 +241,10 @@
     const labLines = K.gameReasoning(M, gm); const dl = dimersLine(sp, gm); if (dl) labLines.push(dl); const bl = bpiLine(g, gm); if (bl) labLines.push(bl);
     h += '<div class="lab-game">' + probBar(M, gm) + '<ul class="why">' + labLines.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div></section>';
 
-    h += '<section class="card"><h2><span class="step">2</span>Game bet</h2><div class="row3"><label class="f">Bet<select id="lab-btype">' + opt('win', 'Team to win', L.btype === 'win') + opt('spread', FB(sp) ? 'Point spread' : 'Puck line', L.btype === 'spread') + opt('total', 'Total goals/points', L.btype === 'total') + '</select></label>';
+    h += '<section class="card"><h2><span class="step">2</span>Game bet</h2><div class="row3"><label class="f">Bet<select id="lab-btype">' + [['win', 'Team to win'], ['spread', PT(sp) ? 'Point spread' : 'Puck line'], ['total', 'Total goals/points']].filter(([k]) => GAMEBETS(sp).includes(k)).map(([k, l]) => opt(k, l, L.btype === k)).join('') + '</select></label>';
     if (L.btype !== 'total') h += '<label class="f">Team<select id="lab-team">' + [L.home, L.away].map((t) => opt(t, t, t === L.team)).join('') + '</select></label>'; else h += '<label class="f">Side<select id="lab-side">' + opt('over', 'Over', L.side === 'over') + opt('under', 'Under', L.side === 'under') + '</select></label>';
-    if (L.btype !== 'win') h += '<label class="f">Line<input id="lab-line" type="number" step="0.5" inputmode="decimal" value="' + esc(L.line) + '" placeholder="' + (L.btype === 'total' ? 'e.g. 45.5' : 'e.g. -3.5') + '"></label>';
-    h += '<label class="f">Your odds (optional)<input id="lab-odds" type="number" step="1" inputmode="numeric" value="' + esc(L.odds) + '" placeholder="e.g. -110"></label></div><div id="lab-res"></div></section>';
+    if (L.btype !== 'win') h += '<label class="f">Line<input id="lab-line" type="number" step="0.5" inputmode="decimal" value="' + esc(L.line) + '" placeholder="' + (L.btype === 'total' ? (sp === 'nba' ? 'e.g. 225.5' : sp === 'nhl' ? 'e.g. 6.5' : 'e.g. 45.5') : sp === 'nhl' ? 'e.g. -1.5' : 'e.g. -3.5') + '"></label>';
+    h += '<label class="f">Your odds (optional)<input id="lab-odds" type="number" step="1" inputmode="numeric" value="' + esc(L.odds) + '" placeholder="e.g. -110"></label></div><div id="lab-res"></div>' + (sp === 'nba' ? '<p class="note">NBA spreads and totals are left out: in a test on this season\'s games, chances for them were no better than a coin flip.</p>' : '') + '</section>';
 
     // player props
     const players = Object.values(M.players).filter((p) => p.team === L.pteam && (sp === 'nhl' || K.eligibleRows(sp, p).length)).sort((a, b) => (usage(sp, b) - usage(sp, a)) || (a.name < b.name ? -1 : 1));
@@ -284,16 +292,16 @@
         const line = parseFloat(L.line); if (isNaN(line)) r = { p: null }; else {
           r = K.betProb(M, gm, { type: 'spread', team: L.team, line }); title = L.team + ' ' + (line > 0 ? '+' : '') + line;
           const m = L.team === gm.home ? gm.margin : -gm.margin;
-          why = FB(sp) ? ['Projected margin for ' + L.team + ': ' + (m >= 0 ? '+' : '') + m.toFixed(1) + ' points, with game-to-game spread of about ' + gm.sdMargin.toFixed(1) + '. To cover ' + (line > 0 ? '+' : '') + line + ' they need to finish ' + (-line >= 0 ? 'ahead by more than ' + (-line) : 'no worse than ' + (-line)) + '.'] :
+          why = PT(sp) ? ['Projected margin for ' + L.team + ': ' + (m >= 0 ? '+' : '') + m.toFixed(1) + ' points, with game-to-game spread of about ' + gm.sdMargin.toFixed(1) + '. To cover ' + (line > 0 ? '+' : '') + line + ' they need to finish ' + (-line >= 0 ? 'ahead by more than ' + (-line) : 'no worse than ' + (-line)) + '.'] :
             ['Hockey margins are small. The puck line uses the full goal distribution for both teams, with overtime and shootout decided by one goal.'];
         }
       } else {
         const line = parseFloat(L.line); if (isNaN(line)) r = { p: null }; else {
           r = K.betProb(M, gm, { type: 'total', side: L.side, line }); title = (L.side === 'over' ? 'Over ' : 'Under ') + line;
-          why = ['Projected total ' + gm.total.toFixed(1) + (gm.mktTotal != null ? ' (market ' + gm.mktTotal + ')' : '') + (FB(sp) ? ' with spread of about ' + gm.sdTotal.toFixed(1) + ' points.' : ', built from each team\'s expected goals.')];
+          why = ['Projected total ' + gm.total.toFixed(1) + (gm.mktTotal != null ? ' (market ' + gm.mktTotal + ')' : '') + (PT(sp) ? ' with spread of about ' + gm.sdTotal.toFixed(1) + ' points.' : ', built from each team\'s expected goals.')];
         }
       }
-      note = 'Built from this season\'s results, blended with the betting market' + (sp === 'nhl' ? ' and adjusted for announced starting goalies' : '') + '. Weather and late lineup news are not in the model.';
+      note = 'Built from this season\'s results, blended with the betting market' + (sp === 'nhl' ? ' and adjusted for announced starting goalies' : '') + (sp === 'nba' ? '. Late scratches and rest days are not in the model.' : '. Weather and late lineup news are not in the model.');
       box.innerHTML = resultCard(title || '', r, L.odds, why, note) + (r && r.p != null && !isNaN(r.p) ? addBtn('data-add="lab"', '+ Add this bet to your parlay', 'wide') : '');
     }
     if (pbox) {
@@ -334,7 +342,7 @@
       leg.p = K.betProb(M, gm, { type: 'spread', team: spec.team, line: spec.line }).p; leg.label = spec.team + ' ' + sgn(spec.line);
       leg.id = sp + '|' + spec.gameId + '|spread|' + spec.team + '|' + spec.line; if (!leg.odds) leg.odds = '-110';
     } else if (spec.kind === 'total') {
-      leg.p = K.betProb(M, gm, { type: 'total', side: spec.side, line: spec.line }).p; leg.label = (spec.side === 'over' ? 'Over ' : 'Under ') + spec.line + ' total ' + (FB(sp) ? 'points' : 'goals');
+      leg.p = K.betProb(M, gm, { type: 'total', side: spec.side, line: spec.line }).p; leg.label = (spec.side === 'over' ? 'Over ' : 'Under ') + spec.line + ' total ' + (PT(sp) ? 'points' : 'goals');
       leg.id = sp + '|' + spec.gameId + '|total|' + spec.side + '|' + spec.line; if (!leg.odds) leg.odds = '-110';
     } else {
       const p = M.players[spec.pid]; if (!p) return null; const def = K.PROPS[sp][spec.key];
@@ -375,11 +383,11 @@
     const out = []; const sp = S.sp, M = S.M[sp];
     const up = S.U[sp].slice().sort((a, b) => (a.date < b.date ? -1 : 1)).slice(0, sp === 'ncaaf' ? 40 : FB(sp) ? 16 : 30);
     const wins = up.map((g) => { const gm = K.gameModel(M, g); const home = gm.homeWin >= 0.5; return { g, team: home ? g.home : g.away, p: home ? gm.homeWin : gm.awayWin }; }).sort((a, b) => b.p - a.p).slice(0, 6);
-    const key = FB(sp) ? 'atd' : 'atg'; const sc = [];
+    const sc = [];
     up.forEach((g) => { const gm = K.gameModel(M, g); topScorers(M, gm).slice(0, 2).forEach((s) => sc.push({ g, p: s.p, pr: s.pr })); });
     sc.sort((a, b) => b.pr - a.pr);
     const seen = new Set(); const uniq = sc.filter((s) => (seen.has(s.p.id) ? false : (seen.add(s.p.id), true)));
-    return { wins, scorers: uniq.slice(0, 6), key };
+    return { wins, scorers: uniq.slice(0, 6) };
   }
   function renderParlay() {
     const legs = S.parlay; let h = '<div class="lab">';
@@ -394,7 +402,7 @@
     const nm = SPN[S.sp];
     h += '<section class="card"><h2>Suggested legs (' + nm + ')</h2><p class="note" style="margin-top:0">The model\'s most likely outcomes on the upcoming slate. Even strong legs compound: three 70% legs all hit only about 34% of the time.</p>' +
       '<h3 class="mini">Most likely winners</h3><ul class="sugg">' + sg.wins.map((w) => '<li><div><b>' + esc(w.team) + ' to win</b><span>' + esc(abbr(S.M[S.sp], w.g.away)) + ' @ ' + esc(abbr(S.M[S.sp], w.g.home)) + ' &middot; ' + esc(fmtET.format(new Date(w.g.date))) + '</span></div><em>' + pc(w.p) + '</em>' + addBtn('data-add="win" data-sp="' + S.sp + '" data-game="' + esc(w.g.game_id) + '" data-team="' + esc(w.team) + '"', '+ Add') + '</li>').join('') + '</ul>' +
-      '<h3 class="mini">' + (FB(S.sp) ? 'Most likely touchdown scorers' : 'Most likely goal scorers') + '</h3><ul class="sugg">' + sg.scorers.map((s) => '<li><div><b>' + esc(s.p.name) + '</b><span>' + esc(abbr(S.M[S.sp], s.p.team)) + ' &middot; ' + esc(abbr(S.M[S.sp], s.g.away)) + ' @ ' + esc(abbr(S.M[S.sp], s.g.home)) + '</span></div><em>' + pc(s.pr) + '</em>' + addBtn('data-add="prop" data-sp="' + S.sp + '" data-game="' + esc(s.g.game_id) + '" data-pid="' + esc(s.p.id) + '" data-key="' + sg.key + '"', '+ Add') + '</li>').join('') + '</ul></section>';
+      '<h3 class="mini">' + LEAD(S.sp).h + '</h3><ul class="sugg">' + sg.scorers.map((s) => '<li><div><b>' + esc(s.p.name) + '</b><span>' + esc(abbr(S.M[S.sp], s.p.team)) + ' &middot; ' + esc(abbr(S.M[S.sp], s.g.away)) + ' @ ' + esc(abbr(S.M[S.sp], s.g.home)) + '</span></div><em>' + pc(s.pr) + '</em>' + addBtn('data-add="prop" data-sp="' + S.sp + '" data-game="' + esc(s.g.game_id) + '" data-pid="' + esc(s.p.id) + '" ' + leadAttrs(S.sp), '+ Add') + '</li>').join('') + '</ul></section>';
     return h + '</div>';
   }
   function updateParlaySummary() {
@@ -416,12 +424,14 @@
   /* ---------- Props board: every milestone prop on the upcoming slate ---------- */
   const MILESTONES = {
     nfl: [['atd', 'Anytime TD', [null]], ['rec_yds', 'Receiving yds', [25, 40, 60, 80, 100]], ['rec', 'Receptions', [3, 5, 7]], ['rush_yds', 'Rushing yds', [40, 60, 80, 100]], ['pass_yds', 'Passing yds', [200, 250, 300]], ['pass_td', 'Passing TDs', [2, 3]], ['rushrec_yds', 'Rush + rec yds', [50, 75, 100]]],
-    nhl: [['atg', 'Anytime goal', [null]], ['points', 'Points', [1, 2]], ['shots', 'Shots on goal', [2, 3, 4]], ['saves', 'Goalie saves', [20, 25, 30]]]
+    nhl: [['atg', 'Anytime goal', [null]], ['points', 'Points', [1, 2]], ['shots', 'Shots on goal', [2, 3, 4]], ['saves', 'Goalie saves', [20, 25, 30]]],
+    nba: [['pts', 'Points', [10, 15, 20, 25, 30]], ['reb', 'Rebounds', [4, 6, 8, 10]], ['ast', 'Assists', [4, 6, 8, 10]], ['threes', 'Threes', [1, 2, 3, 4]], ['pra', 'Pts + reb + ast', [20, 25, 30, 35, 40]]]
   };
   MILESTONES.ncaaf = MILESTONES.nfl;
   function propRelevant(sp, key, p, rows) {
     if (sp === 'nhl') return key === 'saves' ? p.pos === 'G' : p.pos !== 'G';
     const avg = (k) => rows.reduce((s, r) => s + (r[k] || 0), 0) / Math.max(1, rows.length);
+    if (sp === 'nba') return avg('min') >= 15 && rows.reduce((s, r) => s + K.statVal(sp, key, r), 0) / Math.max(1, rows.length) >= { pts: 8, reb: 3, ast: 2, threes: 0.8, pra: 14 }[key];
     if (key === 'pass_yds' || key === 'pass_td') return avg('pass_att') >= 10;
     if (key === 'rec_yds' || key === 'rec') return rows.reduce((s, r) => s + K.tgtOf(r), 0) / Math.max(1, rows.length) >= 2;
     if (key === 'rush_yds') return avg('rush_att') >= 3;
@@ -437,6 +447,7 @@
         out.push(Object.assign({}, base, { type: 'ml', typeLabel: 'Moneyline', team, who: team, bet: 'To win', prob: r.p, mkt: ml !== '' && ml != null ? +ml : null,
           add: 'data-add="win" data-sp="' + sp + '" data-game="' + esc(g.game_id) + '" data-team="' + esc(team) + '"' }));
       }
+      if (!GAMEBETS(sp).includes('spread')) continue;
       const spreads = [];
       if (sp === 'nhl') { [gm.away, gm.home].forEach((team) => { spreads.push([team, -1.5], [team, 1.5]); }); }
       else if (gm.mktMargin != null) { [gm.away, gm.home].forEach((team) => { const l = team === gm.home ? -gm.mktMargin : gm.mktMargin; [l - 3, l, l + 3].forEach((x) => spreads.push([team, x])); }); }
@@ -446,7 +457,7 @@
           add: 'data-add="spread" data-sp="' + sp + '" data-game="' + esc(g.game_id) + '" data-team="' + esc(team) + '" data-line="' + line + '"' }));
       }
       const mid = g.over_under !== '' && g.over_under != null ? +g.over_under : Math.round(gm.total * 2) / 2;
-      const step = sp === 'nhl' ? 1 : 3;
+      const step = sp === 'nhl' ? 1 : sp === 'nba' ? 5 : 3;
       for (const line of [mid - step, mid, mid + step]) {
         for (const side of ['over', 'under']) {
           const r = K.betProb(M, gm, { type: 'total', side, line });
@@ -500,14 +511,14 @@
     let h = '<div class="hero"><h2>' + (SPN[sp] + ' bets') + '<span>Pick a game and a bet type, then sort by any column</span></h2><div class="pills"><span class="pillc"><b>' + list.length.toLocaleString() + '</b> bets</span></div></div>';
     const spreadName = sp === 'nhl' ? 'Puck line' : 'Spread';
     h += '<div class="toolbar"><label class="f grow">Game<select id="pr-game">' + opt('', 'All upcoming games', !F.game) + games.map((g) => opt(g.game_id, abbr(M, g.away) + ' @ ' + abbr(M, g.home) + ' - ' + fmtET.format(new Date(g.date)) + ' ET', g.game_id === F.game)).join('') + '</select></label>' +
-      '<label class="f">Bet type<select id="pr-key">' + opt('', 'All bets', !F.key) + '<optgroup label="Game bets">' + opt('game', 'All game bets', F.key === 'game') + opt('ml', 'Moneyline', F.key === 'ml') + opt('spread', spreadName, F.key === 'spread') + opt('total', 'Total', F.key === 'total') + '</optgroup><optgroup label="Player props">' + opt('props', 'All player props', F.key === 'props') + MILESTONES[sp].map(([k, l]) => opt(k, l, k === F.key)).join('') + '</optgroup></select></label>' +
+      '<label class="f">Bet type<select id="pr-key">' + opt('', 'All bets', !F.key) + '<optgroup label="Game bets">' + opt('game', 'All game bets', F.key === 'game') + opt('ml', 'Moneyline', F.key === 'ml') + (GAMEBETS(sp).includes('spread') ? opt('spread', spreadName, F.key === 'spread') + opt('total', 'Total', F.key === 'total') : '') + '</optgroup><optgroup label="Player props">' + opt('props', 'All player props', F.key === 'props') + MILESTONES[sp].map(([k, l]) => opt(k, l, k === F.key)).join('') + '</optgroup></select></label>' +
       (g0 ? '<label class="f">Team<select id="pr-team">' + opt('', 'Both teams', !F.team) + [g0.away, g0.home].map((t) => opt(t, t, t === F.team)).join('') + '</select></label>' : '') +
       '<label class="f">Props: min games<select id="pr-min">' + [2, 3, 4, 5, 6].map((n) => opt(n, n + '+ games', n === F.min)).join('') + '</select></label>' +
       '<label class="f grow">Search<input id="pr-q" type="search" placeholder="Player, team or bet" value="' + esc(F.q) + '"></label></div>';
     if (g0) {
       const gm = K.gameModel(M, g0); const favHome = gm.homeWin >= 0.5;
       h += '<div class="card gsum">' + teamRow(M, gm.away, gm.awayWin, !favHome) + teamRow(M, gm.home, gm.homeWin, favHome) + goalieLine(g0) +
-        '<div class="g-proj"><span>' + esc(fmtET.format(new Date(g0.date))) + ' ET</span><span>Projected <b>' + esc(abbr(M, gm.away)) + ' ' + (FB(sp) ? gm.asB.toFixed(1) : gm.la.toFixed(2)) + ' &ndash; ' + esc(abbr(M, gm.home)) + ' ' + (FB(sp) ? gm.hsB.toFixed(1) : gm.lh.toFixed(2)) + '</b></span><span class="g-lines">' + lineTags(M, g0, gm) + '</span></div></div>';
+        '<div class="g-proj"><span>' + esc(fmtET.format(new Date(g0.date))) + ' ET</span><span>Projected <b>' + esc(abbr(M, gm.away)) + ' ' + (PT(sp) ? gm.asB.toFixed(1) : gm.la.toFixed(2)) + ' &ndash; ' + esc(abbr(M, gm.home)) + ' ' + (PT(sp) ? gm.hsB.toFixed(1) : gm.lh.toFixed(2)) + '</b></span><span class="g-lines">' + lineTags(M, g0, gm) + '</span></div></div>';
     }
     const miss = -1e9;
     const cols = [
@@ -530,7 +541,7 @@
     const shown = sorted.slice(0, 300);
     h += table(tid, cols, shown, { [tid]: st, presorted: true }, 'props');
     if (sorted.length > shown.length) h += '<p class="note">Showing the top ' + shown.length + ' of ' + sorted.length.toLocaleString() + '. Pick a game or bet type to narrow it down.</p>';
-    h += '<p class="note">Click any column header to sort, and click again to reverse. "DK odds" are DraftKings prices (moneylines for game bets; "X or more" and anytime odds for NHL props) and "Edge" is the chance minus the price\'s implied chance, so a positive edge means the estimate is above what the price implies. "DK line" is the player\'s main DraftKings over/under line for that stat. NFL prop odds are not in the free feed yet. Player props are "X or more" bets. Players ruled out on the ESPN injury report are left off, questionable ones are tagged, and NHL saves props only list the announced starter. Late scratches, snap counts and weather are not in the model.</p>';
+    h += '<p class="note">Click any column header to sort, and click again to reverse. "DK odds" are DraftKings prices (moneylines for game bets; "X or more" odds for NHL and NBA props) and "Edge" is the chance minus the price\'s implied chance, so a positive edge means the estimate is above what the price implies. "DK line" is the player\'s main DraftKings over/under line for that stat. NFL prop odds are not in the free feed yet. Player props are "X or more" bets. Players ruled out on the ESPN injury report are left off, questionable ones are tagged, and NHL saves props only list the announced starter. Late scratches, snap counts and weather are not in the model.</p>';
     return h;
   }
 
@@ -541,7 +552,7 @@
     const slots = Object.keys(by).sort().map((k) => by[k]);
     const pgByGame = {}; R.player_games.forEach((r) => { (pgByGame[r.game_id] = pgByGame[r.game_id] || []).push(r); });
     const out = { win: [], winModel: [], winMkt: [], total: [], props: [], bets: [], nGames: 0, from: null, to: null, favRight: 0, mktFavRight: 0, mktN: 0 };
-    const minPrior = sp === 'ncaaf' ? 200 : FB(sp) ? 32 : 64; // a few games per team before testing starts
+    const minPrior = sp === 'ncaaf' ? 200 : FB(sp) ? 32 : sp === 'nba' ? 100 : 64; // a few games per team before testing starts
     const prior = []; const ids = new Set();
     for (const slot of slots) {
       if (prior.length >= minPrior) {
@@ -589,7 +600,8 @@
       const home = gm.homeWin >= 0.5, team = home ? g.home : g.away;
       add('ml', abbr(M, team) + ' to win', team, home ? gm.homeWin : gm.awayWin, home ? hm : am, margin === 0 ? 'P' : (margin > 0) === home ? 'W' : 'L');
     }
-    if (FB(sp) && gm.mktMargin != null) { // spread at the DraftKings closing number, -110 assumed
+    if (!GAMEBETS(sp).includes('spread')) return;
+    if (PT(sp) && gm.mktMargin != null) { // spread at the DraftKings closing number, -110 assumed
       const hl = -gm.mktMargin;
       const ph = K.betProb(M, gm, { type: 'spread', team: g.home, line: hl }).p, pa = K.betProb(M, gm, { type: 'spread', team: g.away, line: -hl }).p;
       const home = ph >= pa, line = home ? hl : -hl, cov = (home ? margin : -margin) + line, team = home ? g.home : g.away;
@@ -621,9 +633,9 @@
     return null;
   }
   function renderTrack() {
-    const sp = S.sp, M = S.M[sp], nfl = FB(sp);
-    let h = '<div class="hero"><h2>Model bets tracker<span>Every ' + (nfl ? 'moneyline, spread and total' : 'moneyline and total') + ' the model would have bet, graded</span></h2></div>';
-    h += '<p class="lede">For each ' + (nfl ? 'week' : 'day') + ', the model is rebuilt from only the games before it, then it takes a side in every game against the DraftKings closing line: the side it gives the better chance. Each bet is 1 unit.</p>';
+    const sp = S.sp, M = S.M[sp], nfl = PT(sp);
+    let h = '<div class="hero"><h2>Model bets tracker<span>Every ' + (sp === 'nba' ? 'moneyline' : nfl ? 'moneyline, spread and total' : 'moneyline and total') + ' the model would have bet, graded</span></h2></div>';
+    h += '<p class="lede">For each ' + (FB(sp) ? 'week' : 'day') + ', the model is rebuilt from only the games before it, then it takes a side in every game against the DraftKings closing line: the side it gives the better chance. Each bet is 1 unit.</p>';
     const B = ensureBt(sp, 'track');
     if (!B) return h + '<p class="empty">Grading every game so far. This takes a few seconds...</p>';
     if (B.error) return h + '<p class="empty err">The tracker did not finish (' + esc(B.error) + ').</p>';
@@ -638,7 +650,7 @@
       '<div class="card tile"><span class="k">Units won/lost</span><b>' + uTxt(A.units) + '</b><span>ROI ' + roiTxt(A.roi) + '</span></div>' +
       '<div class="card tile"><span class="k">Value bets only</span><b>' + (V.n ? wlTxt(V) : '-') + '</b><span>' + (V.n ? uTxt(V.units) + ' &middot; ROI ' + roiTxt(V.roi) : 'none yet') + '</span></div>' +
       '<div class="card tile"><span class="k">Latest day (' + esc(fmtD(last)) + ')</span><b>' + wlTxt(L) + '</b><span>' + uTxt(L.units) + '</span></div></section>';
-    const types = [['ml', 'Moneyline']].concat(nfl ? [['spread', 'Spread']] : []).concat([['total', 'Total']]);
+    const types = [['ml', 'Moneyline']].concat(sp === 'nba' ? [] : (nfl ? [['spread', 'Spread']] : []).concat([['total', 'Total']]));
     h += '<section class="card acc"><h2>By bet type</h2>' + recTable('Bet type', types.map(([k, l]) => [esc(l), betRec(all.filter((b) => b.type === k))])) +
       '<h3 class="mini">Value bets only (chance at least ' + (VALUE_EDGE * 100) + ' points above the price)</h3>' +
       (V.n ? recTable('Bet type', types.map(([k, l]) => [esc(l), betRec(val.filter((b) => b.type === k))])) : '<p class="note">None yet. The model leans heavily on the market, so it rarely finds a price it beats by that much.</p>') + '</section>';
@@ -649,7 +661,7 @@
     const chip = (r) => '<span class="' + (r === 'W' ? 'up' : r === 'L' ? 'dn' : 'muted') + '"><b>' + ({ W: 'WIN', L: 'LOSS', P: 'PUSH' }[r]) + '</b></span>';
     h += '<section class="card acc"><h2>Recent bets</h2><div class="tscroll"><table class="data"><thead><tr>' + ['Day', 'Game', 'Bet', 'Chance', 'Price', 'Edge', 'Result', 'Units'].map((x, i) => '<th class="' + (i >= 3 && i !== 6 ? 'n' : '') + '"><button type="button" tabindex="-1">' + x + '</button></th>').join('') + '</tr></thead><tbody>' +
       recent.map((b) => '<tr><td>' + esc(fmtD(b.d)) + '</td><td>' + esc(b.game) + '</td><td><span class="tcell">' + (b.team ? badge(M, b.team, true) : '<span class="mono sm">TOT</span>') + esc(b.bet) + '</span></td><td class="n">' + pc(b.p) + '</td><td class="n">' + (b.price > 0 ? '+' : '') + b.price + '</td><td class="n">' + (b.edge == null ? '-' : '<span class="' + (b.edge >= 0 ? 'up' : 'dn') + '">' + (b.edge >= 0 ? '+' : '') + (b.edge * 100).toFixed(1) + '</span>') + '</td><td>' + chip(b.res) + '</td><td class="n">' + uTxt(b.units) + '</td></tr>').join('') + '</tbody></table></div></section>';
-    h += '<p class="note">How it is graded: final scores from ESPN. Moneylines use the DraftKings closing price; ' + (nfl ? 'spreads and ' : '') + 'totals use the DraftKings closing number at an assumed -110, because the feed does not keep those prices. A tie on the number is a push (no units). ' + (nfl ? '' : 'Puck lines are not tracked because the feed has no puck-line prices. ') + 'The model weights the betting market heavily, so most moneyline picks are the favorite; the honest test of an edge is the value-bet line. Settings fitted on Nov 2 are used throughout, so games before then flatter the model a little. New games are added each time the data is refreshed.</p>';
+    h += '<p class="note">How it is graded: final scores from ESPN. Moneylines use the DraftKings closing price; ' + (sp === 'nba' ? 'spreads and totals are not tracked, because chances for them tested no better than a coin flip. ' : (nfl ? 'spreads and ' : '') + 'totals use the DraftKings closing number at an assumed -110, because the feed does not keep those prices. A tie on the number is a push (no units). ') + (nfl ? '' : 'Puck lines are not tracked because the feed has no puck-line prices. ') + 'The model weights the betting market heavily, so most moneyline picks are the favorite; the honest test of an edge is the value-bet line. Settings fitted on ' + (sp === 'nba' ? 'Dec 11' : 'Nov 2') + ' are used throughout, so games before then flatter the model a little. New games are added each time the data is refreshed.</p>';
     return h;
   }
 
@@ -684,12 +696,12 @@
       '<div class="card tile"><span class="k">Props tested</span><b>' + cp.n.toLocaleString() + '</b><span>' + (cp.n ? 'Avg chance ' + pc(cp.avgP) + ', hit ' + pc(cp.rate) : '') + '</span></div>' +
       '<div class="card tile"><span class="k">Prop skill score</span><b>' + skillText(cp.skill) + '</b><span>Above 0 beats guessing the average</span></div></section>';
     h += '<section class="card acc"><h2>Game winners</h2><p class="note" style="margin-top:0">' + esc(verdictLine(cw)) + ' Skill scores (higher is better, 0 = no better than always guessing the home-win rate): blended <b>' + skillText(cw.skill) + '</b>, model alone <b>' + skillText(cm.skill) + '</b>, betting market alone <b>' + skillText(ck.skill) + '</b>.</p>' + calibTable(cw, 'Games') + '</section>';
-    if (ct.n) h += '<section class="card acc"><h2>Totals: over the closing line</h2><p class="note" style="margin-top:0">' + esc(verdictLine(ct) || 'Totals sit close to 50% because the line is set to split the action.') + ' Skill score <b>' + skillText(ct.skill) + '</b> on ' + ct.n + ' games.</p>' + calibTable(ct, 'Games') + '</section>';
+    if (ct.n && GAMEBETS(sp).includes('total')) h += '<section class="card acc"><h2>Totals: over the closing line</h2><p class="note" style="margin-top:0">' + esc(verdictLine(ct) || 'Totals sit close to 50% because the line is set to split the action.') + ' Skill score <b>' + skillText(ct.skill) + '</b> on ' + ct.n + ' games.</p>' + calibTable(ct, 'Games') + '</section>';
     h += '<section class="card acc"><h2>Player props ("X or more")</h2><p class="note" style="margin-top:0">' + esc(verdictLine(cp)) + '</p>' + calibTable(cp, 'Bets');
     const keys = {}; B.props.forEach(([p, y, k]) => { (keys[k] = keys[k] || []).push([p, y]); });
     h += '<h3 class="mini">By prop type</h3><div class="tscroll"><table class="data"><thead><tr><th><button type="button" tabindex="-1">Prop</button></th><th class="n"><button type="button" tabindex="-1">Bets</button></th><th class="n"><button type="button" tabindex="-1">Avg chance</button></th><th class="n"><button type="button" tabindex="-1">Actually hit</button></th><th class="n"><button type="button" tabindex="-1">Skill</button></th></tr></thead><tbody>' +
       MILESTONES[sp].filter(([k]) => keys[k]).map(([k, l]) => { const c = calib(keys[k]); const gap = Math.abs(c.rate - c.avgP) * 100; return '<tr><td>' + esc(l) + '</td><td class="n">' + c.n.toLocaleString() + '</td><td class="n">' + pc(c.avgP) + '</td><td class="n ' + (gap <= 3 ? 'up' : gap > 7 ? 'dn' : '') + '">' + pc(c.rate) + '</td><td class="n">' + skillText(c.skill) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
-    h += '<p class="note"><b>Adjustments made from this test (Nov 2):</b> the betting market now gets 85% of the weight for winners and totals (up from 60%), and prop chances include a calibration step fitted from this test, because raw 40-85% props were landing 5-8 points lower than predicted. Because that step was fitted on these same games, the props section here looks somewhat better than a fresh test would; the honest check is how it does on games still to come.</p>' +
+    h += (sp === 'nba' ? '<p class="note"><b>What this test changed (Dec 11):</b> the blended win chances beat guessing the home-win rate and matched the DraftKings closing line, but did not beat it. Spreads and totals tested no better than a coin flip, so no chances are shown for them. Player props beat guessing the usual hit rate. The settings were chosen on these same games, so the honest check is how it does on games still to come.</p>' : '<p class="note"><b>Adjustments made from this test (Nov 2):</b> the betting market now gets 85% of the weight for winners and totals (up from 60%), and prop chances include a calibration step fitted from this test, because raw 40-85% props were landing 5-8 points lower than predicted. Because that step was fitted on these same games, the props section here looks somewhat better than a fresh test would; the honest check is how it does on games still to come.</p>') +
       '<p class="note">How to read this: green "actually hit" figures are within 5 points of what the model said; red ones are more than 10 points off. The test uses closing betting lines for the market blend, and the injury and goalie data only exists for upcoming games, so it is not part of this test.' + (FB(sp) ? ' NFL box scores only list players who recorded a stat, so players who were shut out entirely are missing, which flatters NFL props a little.' : '') + ' ' + B.nGames + ' games is still a small sample; the picture firms up as the season goes on.</p>';
     return h;
   }
@@ -703,11 +715,11 @@
 
   /* ---------- Teams ---------- */
   function renderTeams() {
-    const M = S.M[S.sp]; const nfl = FB(S.sp); const d = nfl ? 1 : 2;
+    const M = S.M[S.sp]; const nfl = PT(S.sp); const d = nfl ? 1 : 2;
     const cols = [
       { k: 'rank', h: '#', n: 1, v: (t) => t.rank, html: 1, f: (t) => '<span class="rk">' + t.rank + '</span>' },
       { k: 'name', h: 'Team', v: (t) => t.name, html: 1, f: (t) => '<span class="tcell">' + badge(M, t.name, true) + esc(t.name) + '</span>' },
-      { k: 'rec', h: 'Record', n: 1, v: (t) => t.w * 10 + (nfl ? 0 : t.otl), f: (t) => t.w + '-' + t.l + (nfl ? '' : '-' + t.otl) },
+      { k: 'rec', h: 'Record', n: 1, v: (t) => t.w * 10 + (nfl ? 0 : t.otl), f: (t) => K.recText(S.sp, t) },
       { k: 'pfg', h: nfl ? 'Pts/G' : 'Goals/G', n: 1, v: (t) => t.pfg, f: (t) => t.pfg.toFixed(d) }, { k: 'pag', h: nfl ? 'Opp pts/G' : 'Opp goals/G', n: 1, v: (t) => -t.pag, f: (t) => t.pag.toFixed(d) },
       { k: 'off', h: 'Offence rating', n: 1, v: (t) => t.off, f: (t) => (t.off >= 0 ? '+' : '') + t.off.toFixed(d) }, { k: 'def', h: 'Defence rating', n: 1, v: (t) => -t.def, f: (t) => (t.def <= 0 ? '+' : '') + (-t.def).toFixed(d) },
       { k: 'net', h: 'Net rating', n: 1, v: (t) => t.net, f: (t) => (t.net >= 0 ? '+' : '') + t.net.toFixed(d) }
@@ -725,6 +737,7 @@
     nhl: { sk: { label: 'Skaters', cols: ['gp', 'g', 'a', 'pts', 'sh', 'shp', 'toi'] }, gk: { label: 'Goalies', cols: ['gp', 'sv', 'sa', 'svp', 'ga'] },
       shoot: { label: 'Shooting', adv: 1, cols: ['xgp', 'xg', 'xsh', 'xshpg', 'xshp', 'xppg', 'xtoi', 'xgoalp'] } }
   };
+  PCATS.nba = { avg: { label: 'Per game', cols: ['gp', 'nmin', 'npts', 'nreb', 'nast', 'n3', 'nstl', 'nblk', 'ntov'] }, shot: { label: 'Shooting', cols: ['gp', 'npts', 'nfga', 'nfgp', 'n3', 'n3a', 'n3p', 'nfta', 'nftp'] } };
   PCATS.ncaaf = { rec: PCATS.nfl.rec, rush: PCATS.nfl.rush, pass: PCATS.nfl.pass, td: PCATS.nfl.td };   // no nflverse usage feed for college
   const CD = {
     gp: { h: 'GP', f: (a) => a.gp }, tgt: { h: 'Targets', f: (a) => a.tgt }, rec: { h: 'Rec', f: (a) => a.rec }, recy: { h: 'Rec yds', f: (a) => a.recy }, rectd: { h: 'Rec TD', f: (a) => a.rectd }, ypr: { h: 'Yds/rec', f: (a) => a.rec ? a.recy / a.rec : 0, d: 1 },
@@ -740,12 +753,16 @@
     xg: { h: 'Goals', f: (a) => +a.goals }, xsh: { h: 'Shots', f: (a) => +a.shots }, xshpg: { h: 'Shots/G', f: (a) => +a.shots / Math.max(1, +a.gp), d: 1 },
     xshp: { h: 'Shot %', f: (a) => +a.shots ? 100 * +a.goals / +a.shots : 0, d: 1 }, xppg: { h: 'PP goals', f: (a) => +a.pp_goals }, xtoi: { h: 'TOI/G', f: (a) => +a.toi_pg, d: 1 },
     xgoalp: { h: 'Goal chance', f: (a) => 100 * (1 - Math.exp(-(+a.shots / Math.max(1, +a.gp)) * ((+a.goals + 2) / (+a.shots + 20)))), d: 0 },
+    nmin: { h: 'Min', f: (a) => a.min / a.gp, d: 1 }, npts: { h: 'Points', f: (a) => a.pts / a.gp, d: 1 }, nreb: { h: 'Reb', f: (a) => a.reb / a.gp, d: 1 }, nast: { h: 'Ast', f: (a) => a.ast / a.gp, d: 1 }, n3: { h: 'Threes', f: (a) => a.threes / a.gp, d: 1 },
+    nstl: { h: 'Steals', f: (a) => a.stl / a.gp, d: 1 }, nblk: { h: 'Blocks', f: (a) => a.blk / a.gp, d: 1 }, ntov: { h: 'Turnovers', f: (a) => a.tov / a.gp, d: 1 }, nfga: { h: 'Shots', f: (a) => a.fga / a.gp, d: 1 }, nfgp: { h: 'FG %', f: (a) => a.fga ? 100 * a.fgm / a.fga : 0, d: 1 },
+    n3a: { h: '3-pt shots', f: (a) => a.tpa / a.gp, d: 1 }, n3p: { h: '3-pt %', f: (a) => a.tpa ? 100 * a.threes / a.tpa : 0, d: 1 }, nfta: { h: 'Free throws', f: (a) => a.fta / a.gp, d: 1 }, nftp: { h: 'FT %', f: (a) => a.fta ? 100 * a.ftm / a.fta : 0, d: 1 },
     sv: { h: 'Saves', f: (a) => a.sv }, sa: { h: 'Shots against', f: (a) => a.sa }, svp: { h: 'Save %', f: (a) => a.sa ? a.sv / a.sa : 0, d: 3 }, ga: { h: 'GA', f: (a) => a.ga }
   };
   function aggPlayer(M, p) {
     const rows = K.eligibleRows(M.sp, p); const a = { gp: rows.length };
     const sum = (k) => rows.reduce((s, r) => s + (r[k] || 0), 0);
     if (FB(M.sp)) Object.assign(a, { tgt: S.sp === 'ncaaf' ? sum('rec') : sum('targets'), rec: sum('rec'), recy: sum('rec_yds'), rectd: sum('rec_td'), att: sum('rush_att'), rushy: sum('rush_yds'), rushtd: sum('rush_td'), cmp: sum('pass_cmp'), patt: sum('pass_att'), passy: sum('pass_yds'), passtd: sum('pass_td'), ints: sum('ints'), tds: sum('tot_td') });
+    else if (M.sp === 'nba') ['min', 'pts', 'reb', 'ast', 'threes', 'stl', 'blk', 'tov', 'fgm', 'fga', 'tpa', 'ftm', 'fta'].forEach((k) => { a[k] = sum(k); });
     else Object.assign(a, { g: sum('goals'), a: sum('assists'), sh: sum('shots'), toi: sum('toi'), sv: sum('saves'), sa: sum('shots_against'), ga: sum('goals_against') });
     return a;
   }
@@ -757,6 +774,7 @@
     list = list.filter((x) => {
       if (q && !(x.p.name.toLowerCase().includes(q) || x.p.team.toLowerCase().includes(q))) return false;
       if (FB(sp)) { if (cat === 'rec') return x.a.tgt > 0; if (cat === 'rush') return x.a.att > 0; if (cat === 'pass') return x.a.patt > 0; return x.a.tds > 0; }
+      if (sp === 'nba') return x.a.gp > 0;
       return cat === 'gk' ? x.p.pos === 'G' && x.a.sa > 0 : x.p.pos !== 'G';
     });
     const cols = [{ k: 'name', h: 'Player', v: (r) => r.p.name, f: (r) => r.p.name }, { k: 'team', h: 'Team', v: (r) => (M.abbr[r.p.team] || r.p.team), f: (r) => M.abbr[r.p.team] || r.p.team }].concat(cats[cat].cols.map((c) => ({ k: c, h: CD[c].h, n: 1, v: (r) => CD[c].f(r.a), f: (r) => { const v = CD[c].f(r.a); return CD[c].d ? v.toFixed(CD[c].d) : v; } })));
@@ -785,9 +803,9 @@
     return h;
   }
   function playerPanel(M, p) {
-    const rows = K.eligibleRows(M.sp, p); const nfl = FB(M.sp);
-    const head = nfl ? ['Date', 'Opp', 'Rec', 'Rec yds', 'Rush', 'Rush yds', 'Pass yds', 'TD'] : (p.pos === 'G' ? ['Date', 'Opp', 'Saves', 'SA', 'GA'] : ['Date', 'Opp', 'G', 'A', 'Shots', 'TOI']);
-    const body = rows.map((r) => (nfl ? [r.rec, r.rec_yds, r.rush_att, r.rush_yds, r.pass_yds, r.tot_td] : (p.pos === 'G' ? [r.saves, r.shots_against, r.goals_against] : [r.goals, r.assists, r.shots, (r.toi || 0).toFixed(1)])).reduce((s, v) => s + '<td class="n">' + esc(v) + '</td>', '<td>' + esc(fmtShort.format(new Date(r.date))) + '</td><td>' + esc(M.abbr[r.opp] || r.opp) + '</td>'));
+    const rows = K.eligibleRows(M.sp, p); const nfl = FB(M.sp), nba = M.sp === 'nba';
+    const head = nba ? ['Date', 'Opp', 'Min', 'Points', 'Reb', 'Ast', 'Threes', 'Steals', 'Blocks', 'FG', '+/-'] : nfl ? ['Date', 'Opp', 'Rec', 'Rec yds', 'Rush', 'Rush yds', 'Pass yds', 'TD'] : (p.pos === 'G' ? ['Date', 'Opp', 'Saves', 'SA', 'GA'] : ['Date', 'Opp', 'G', 'A', 'Shots', 'TOI']);
+    const body = rows.map((r) => (nba ? [r.min, r.pts, r.reb, r.ast, r.threes, r.stl, r.blk, r.fgm + '-' + r.fga, (r.plus_minus > 0 ? '+' : '') + r.plus_minus] : nfl ? [r.rec, r.rec_yds, r.rush_att, r.rush_yds, r.pass_yds, r.tot_td] : (p.pos === 'G' ? [r.saves, r.shots_against, r.goals_against] : [r.goals, r.assists, r.shots, (r.toi || 0).toFixed(1)])).reduce((s, v) => s + '<td class="n">' + esc(v) + '</td>', '<td>' + esc(fmtShort.format(new Date(r.date))) + '</td><td>' + esc(M.abbr[r.opp] || r.opp) + '</td>'));
     return '<section class="card ppanel"><div class="pp-h"><h2>' + esc(p.name) + '</h2><span>' + esc(p.team) + (p.pos ? ' &middot; ' + esc(p.pos) : '') + '</span><button type="button" id="p-close" aria-label="Close player">Close</button></div><div class="tscroll"><table class="data"><thead><tr>' + head.map((x, i) => '<th class="' + (i > 1 ? 'n' : '') + '">' + x + '</th>').join('') + '</tr></thead><tbody>' + body.map((r) => '<tr>' + r + '</tr>').join('') + '</tbody></table></div></section>';
   }
 
@@ -804,20 +822,21 @@
   function gameDetail(M, gid) {
     const g = M.games.find((x) => x.id === gid); const tr = M.teamRows.filter((r) => r.game_id === gid); if (!g || tr.length < 2) return '<p class="empty">No details.</p>';
     const a = tr.find((r) => r.team === g.away), b = tr.find((r) => r.team === g.home);
-    const nfl = FB(M.sp);
-    const stats = nfl ? [['Total yards', 'total_yards'], ['Pass yards', 'pass_yds'], ['Rush yards', 'rush_yds'], ['First downs', 'first_downs'], ['Turnovers', 'turnovers'], ['Sacks taken', 'sacks_taken'], ['Penalties', 'penalties'], ['Time of possession', 'poss_min']] : [['Shots', 'shots'], ['Hits', 'hits'], ['Blocked shots', 'blocks'], ['Takeaways', 'takeaways'], ['Giveaways', 'giveaways'], ['Power-play goals', 'pp_goals'], ['Power-play chances', 'pp_opps'], ['Faceoff %', 'faceoff_pct'], ['Penalty minutes', 'pim']];
+    const nfl = FB(M.sp), nba = M.sp === 'nba';
+    if (nba) [a, b].forEach((t) => { const pct = (m, n) => (n ? (100 * m / n).toFixed(1) + '%' : '-'); t.fg = t.fgm + '-' + t.fga + ' (' + pct(t.fgm, t.fga) + ')'; t.tp = t.tpm + '-' + t.tpa + ' (' + pct(t.tpm, t.tpa) + ')'; t.ft = t.ftm + '-' + t.fta + ' (' + pct(t.ftm, t.fta) + ')'; });
+    const stats = nba ? [['Field goals', 'fg'], ['Threes', 'tp'], ['Free throws', 'ft'], ['Rebounds', 'reb'], ['Offensive rebounds', 'oreb'], ['Assists', 'ast'], ['Steals', 'stl'], ['Blocks', 'blk'], ['Turnovers', 'tov']] : nfl ? [['Total yards', 'total_yards'], ['Pass yards', 'pass_yds'], ['Rush yards', 'rush_yds'], ['First downs', 'first_downs'], ['Turnovers', 'turnovers'], ['Sacks taken', 'sacks_taken'], ['Penalties', 'penalties'], ['Time of possession', 'poss_min']] : [['Shots', 'shots'], ['Hits', 'hits'], ['Blocked shots', 'blocks'], ['Takeaways', 'takeaways'], ['Giveaways', 'giveaways'], ['Power-play goals', 'pp_goals'], ['Power-play chances', 'pp_opps'], ['Faceoff %', 'faceoff_pct'], ['Penalty minutes', 'pim']];
     let h = '<div class="tscroll"><table class="data cmp"><thead><tr><th>' + esc(g.away) + '</th><th></th><th>' + esc(g.home) + '</th></tr></thead><tbody>' + stats.map(([l, k]) => '<tr><td class="n">' + esc(a[k]) + '</td><td class="mid">' + l + '</td><td class="n">' + esc(b[k]) + '</td></tr>').join('') + '</tbody></table></div>';
     const pr = M.playerRows.filter((r) => r.game_id === gid);
     const top = (team) => {
       const rows = pr.filter((r) => r.team === team);
-      const score = (r) => nfl ? (r.pass_yds || 0) * 0.5 + (r.rush_yds || 0) + (r.rec_yds || 0) + 25 * (r.tot_td || 0) : (r.goals || 0) * 4 + (r.assists || 0) * 2 + (r.shots || 0) * 0.3 + (r.saves || 0) * 0.15;
+      const score = (r) => nba ? (r.pts || 0) + (r.reb || 0) + 1.5 * (r.ast || 0) : nfl ? (r.pass_yds || 0) * 0.5 + (r.rush_yds || 0) + (r.rec_yds || 0) + 25 * (r.tot_td || 0) : (r.goals || 0) * 4 + (r.assists || 0) * 2 + (r.shots || 0) * 0.3 + (r.saves || 0) * 0.15;
       return rows.sort((x, y) => score(y) - score(x)).slice(0, 4).map((r) => {
-        const parts = nfl ? [r.pass_yds ? r.pass_cmp + '/' + r.pass_att + ', ' + r.pass_yds + ' pass yds' + (r.pass_td ? ', ' + r.pass_td + ' TD' : '') : '', r.rush_att ? r.rush_att + ' car, ' + r.rush_yds + ' yds' : '', r.rec ? r.rec + ' rec, ' + r.rec_yds + ' yds' : '', r.tot_td ? r.tot_td + ' TD' : ''] : [r.pos === 'G' ? r.saves + ' saves on ' + r.shots_against : r.goals + ' G, ' + r.assists + ' A, ' + r.shots + ' shots'];
+        const parts = nba ? [r.pts + ' pts, ' + r.reb + ' reb, ' + r.ast + ' ast', r.threes ? r.threes + (r.threes === 1 ? ' three' : ' threes') : ''] : nfl ? [r.pass_yds ? r.pass_cmp + '/' + r.pass_att + ', ' + r.pass_yds + ' pass yds' + (r.pass_td ? ', ' + r.pass_td + ' TD' : '') : '', r.rush_att ? r.rush_att + ' car, ' + r.rush_yds + ' yds' : '', r.rec ? r.rec + ' rec, ' + r.rec_yds + ' yds' : '', r.tot_td ? r.tot_td + ' TD' : ''] : [r.pos === 'G' ? r.saves + ' saves on ' + r.shots_against : r.goals + ' G, ' + r.assists + ' A, ' + r.shots + ' shots'];
         return '<li><b>' + esc(r.name) + '</b> ' + esc(parts.filter(Boolean).join(' | ')) + '</li>';
       }).join('');
     };
     h += '<div class="perf"><div><h3>' + esc(g.away) + '</h3><ul>' + top(g.away) + '</ul></div><div><h3>' + esc(g.home) + '</h3><ul>' + top(g.home) + '</ul></div></div>';
-    if (g.spread || g.ou !== '') h += '<p class="note">Closing market: ' + esc(g.spread || '') + (g.ou !== '' ? ' &middot; total ' + esc(g.ou) : '') + '. ' + (nfl ? 'Result vs total: ' + (g.hs + g.as) : '') + '</p>';
+    if (g.spread || g.ou !== '') h += '<p class="note">Closing market: ' + esc(g.spread || '') + (g.ou !== '' ? ' &middot; total ' + esc(g.ou) : '') + '. ' + (nfl || nba ? 'Result vs total: ' + (g.hs + g.as) : '') + '</p>';
     return h;
   }
 
@@ -865,7 +884,7 @@
     if (ok) { renderTabs(); renderSlip(); if (S.tab === 'parlay') render(); }
   }
   function setHash() { try { history.replaceState(null, '', '#' + S.sp + '-' + S.tab); } catch (e) { /* ignore */ } }
-  function readHash() { const m = (location.hash || '').replace('#', '').match(/^(nfl|ncaaf|nhl)-(slate|props|lab|parlay|teams|players|games|track|acc)$/); if (m) { S.sp = m[1]; S.tab = m[2]; return true; } return false; }
+  function readHash() { const m = (location.hash || '').replace('#', '').match(/^(nfl|ncaaf|nhl|nba)-(slate|props|lab|parlay|teams|players|games|track|acc)$/); if (m) { S.sp = m[1]; S.tab = m[2]; return true; } return false; }
   function go(sp, tab) { S.sp = sp || S.sp; S.tab = tab || S.tab; store.set('kc-sp', S.sp); setHash(); render(); window.scrollTo(0, 0); }
 
   // Rox Locks (the page around this one) opens a sport on its board, with the Bets filters back to everything
@@ -905,9 +924,9 @@
       const map = { 'lab-game': 'gameId', 'lab-away': 'away', 'lab-home': 'home', 'lab-btype': 'btype', 'lab-team': 'team', 'lab-side': 'side', 'lab-pteam': 'pteam', 'lab-ptype': 'ptype', 'lab-pid': 'pid', 'lab-pside': 'pside' };
       if (!map[id]) return; L[map[id]] = v;
       if (id === 'lab-game') { L.team = ''; L.pteam = ''; L.line = ''; L.pid = ''; }
-      if (id === 'lab-btype' && v !== 'win') { const gm = K.gameModel(S.M[sp], labGame()); L.line = ''; const mk = gm.mktMargin; if (v === 'spread' && FB(sp) && mk != null) L.line = String(L.team === gm.home ? -mk : mk); if (v === 'total' && gm.mktTotal != null) L.line = String(gm.mktTotal); if (v === 'spread' && sp === 'nhl') L.line = L.team === gm.home ? '-1.5' : '1.5'; }
-      if (id === 'lab-team' && L.btype === 'spread') { const gm = K.gameModel(S.M[sp], labGame()); if (FB(sp) && gm.mktMargin != null) L.line = String(L.team === gm.home ? -gm.mktMargin : gm.mktMargin); if (sp === 'nhl') L.line = L.team === gm.home ? '-1.5' : '1.5'; }
-      if (id === 'lab-ptype') { L.pid = ''; L.pline = ({ rec_yds: 55.5, rec: 4.5, rush_yds: 49.5, pass_yds: 249.5, pass_td: 1.5, rushrec_yds: 65.5, shots: 2.5, points: 0.5, saves: 25.5 })[v] || 0.5; }
+      if (id === 'lab-btype' && v !== 'win') { const gm = K.gameModel(S.M[sp], labGame()); L.line = ''; const mk = gm.mktMargin; if (v === 'spread' && PT(sp) && mk != null) L.line = String(L.team === gm.home ? -mk : mk); if (v === 'total' && gm.mktTotal != null) L.line = String(gm.mktTotal); if (v === 'spread' && sp === 'nhl') L.line = L.team === gm.home ? '-1.5' : '1.5'; }
+      if (id === 'lab-team' && L.btype === 'spread') { const gm = K.gameModel(S.M[sp], labGame()); if (PT(sp) && gm.mktMargin != null) L.line = String(L.team === gm.home ? -gm.mktMargin : gm.mktMargin); if (sp === 'nhl') L.line = L.team === gm.home ? '-1.5' : '1.5'; }
+      if (id === 'lab-ptype') { L.pid = ''; L.pline = ({ rec_yds: 55.5, rec: 4.5, rush_yds: 49.5, pass_yds: 249.5, pass_td: 1.5, rushrec_yds: 65.5, shots: 2.5, points: 0.5, saves: 25.5, pts: 19.5, reb: 6.5, ast: 4.5, threes: 1.5, pra: 29.5 })[v] || 0.5; }
       if (id === 'lab-pteam') L.pid = '';
       render();
     });
@@ -918,7 +937,7 @@
     document.documentElement.removeAttribute('data-palette');   // one colour scheme now (Rox Locks gold)
     try { await loadAll(); } catch (err) { $('#view').innerHTML = '<p class="empty err">The data files did not load (' + esc(err.message) + '). Reload the page to try again.</p>'; return; }
     loadParlay();
-    if (!readHash()) { const sv = store.get('kc-sp'); if (sv === 'nfl' || sv === 'ncaaf' || sv === 'nhl') S.sp = sv; }
+    if (!readHash()) { const sv = store.get('kc-sp'); if (SPS.includes(sv)) S.sp = sv; }
     bind(); setHash(); render();
   }
   start();

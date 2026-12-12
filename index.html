@@ -733,7 +733,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-12c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-12d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1002,7 +1002,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (on) {
       // Dec 12: opens on the sport that's live (or next up), every time the tab is tapped
       const n = st.statN = (st.statN || 0) + 1;
-      Promise.race([autoSport(["NFL", "NCAAF", "NHL"]), new Promise(r => setTimeout(r, 4000, ""))]).catch(() => "").then(sp => {
+      Promise.race([autoSport(["NFL", "NCAAF", "NBA", "NHL"]), new Promise(r => setTimeout(r, 4000, ""))]).catch(() => "").then(sp => {
         if (n !== st.statN || st.tab !== "stats") return;
         const f = $("stats").querySelector("iframe"), w = f && f.contentWindow;
         if (f) { if (sp && w && typeof w.ssOpen === "function") w.ssOpen(sp.toLowerCase()); return; }

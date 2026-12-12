@@ -32,7 +32,9 @@
   // prop calibration fitted from the Nov 2 walk-forward backtest (NFL + NHL, about 42,000 props):
   // raw chances in the 40-85% range ran 5-8 points high, so pull them in on the log-odds scale
   const CAL = { a: -0.15, b: 0.88 };
-  function calibrate(p) { p = clamp(p, 1e-4, 1 - 1e-4); const l = Math.log(p / (1 - p)); return 1 / (1 + Math.exp(-(CAL.b * l + CAL.a))); }
+  function calibrate(p, sp) { const C = sp === 'nba' ? CAL_NBA : CAL; p = clamp(p, 1e-4, 1 - 1e-4); const l = Math.log(p / (1 - p)); return 1 / (1 + Math.exp(-(C.b * l + C.a))); }
+  // NBA: the Dec 11 walk-forward test (62,425 props) landed within about 2 points at every level without any adjustment
+  const CAL_NBA = { a: 0, b: 1 };
 
   /* ---------- CSV ---------- */
   const STRING_KEYS = new Set(['game_id', 'player_id', 'date', 'name', 'team', 'opp', 'home', 'away', 'home_abbr', 'away_abbr', 'pos', 'sport', 'extra', 'spread_detail', 'venue', 'abbr', 'color', 'alt', 'status', 'comment', 'home_goalie', 'away_goalie', 'home_status', 'away_status']);
@@ -67,13 +69,13 @@
   /* ---------- team ratings: ridge-regularised offence/defence ---------- */
   function fitRatings(games, cfg) {
     const teams = {};
-    const T = (n) => teams[n] || (teams[n] = { name: n, gp: 0, pf: 0, pa: 0, w: 0, l: 0, otl: 0, list: [] });
+    const T = (n) => teams[n] || (teams[n] = { name: n, gp: 0, pf: 0, pa: 0, w: 0, l: 0, otl: 0, t: 0, list: [] });
     let tot = 0, hm = 0;
     for (const g of games) {
       const h = T(g.home), a = T(g.away);
       h.gp++; a.gp++; h.pf += g.hs; h.pa += g.as; a.pf += g.as; a.pa += g.hs; tot += g.hs + g.as; hm += g.hs - g.as;
       h.list.push({ opp: g.away, pf: g.hs, pa: g.as, home: 1 }); a.list.push({ opp: g.home, pf: g.as, pa: g.hs, home: 0 });
-      if (g.hs > g.as) { h.w++; if (g.extra) a.otl++; else a.l++; } else { a.w++; if (g.extra) h.otl++; else h.l++; }
+      if (g.hs === g.as) { h.t++; a.t++; } else if (g.hs > g.as) { h.w++; if (g.extra) a.otl++; else a.l++; } else { a.w++; if (g.extra) h.otl++; else h.l++; }
     }
     const n = games.length || 1;
     const mu = tot / (2 * n);
@@ -105,6 +107,8 @@
   }
 
   const isFb = (sp) => sp === 'nfl' || sp === 'ncaaf';   // football: NFL and college
+  const isPts = (sp) => isFb(sp) || sp === 'nba';   // scored in points: margin and total are modelled directly (hockey uses goal counts)
+  const recText = (sp, t) => t.w + '-' + t.l + (sp === 'nhl' ? '-' + t.otl : t.t ? '-' + t.t : '');
   const tgtOf = (r) => (r.targets > 0 ? r.targets : (r.rec || 0));   // ESPN's college box scores carry no target counts, so receptions stand in
 
   /* ---------- build a sport model from the three CSV tables ---------- */
@@ -114,7 +118,10 @@
     nhl: { lam: 7, hfaPrior: 0.07, hfaK: 150, wMarket: 0.85 },
     // college: the Nov 13 walk-forward test on 341 games found the closing line (log-loss .568) far ahead of ratings alone (.74) and ESPN BPI (.604),
     // so the market carries 0.95; sd values are the closing line's own miss size (margin 15.1, total 16.2); fixedSd skips the model-residual blend
-    ncaaf: { lam: 3, hfaPrior: 1.5, hfaK: 150, sdMargin: 15.4, sdTotal: 16.4, wMarket: 0.95, fixedSd: true }
+    ncaaf: { lam: 3, hfaPrior: 1.5, hfaK: 150, sdMargin: 15.4, sdTotal: 16.4, wMarket: 0.95, fixedSd: true },
+    // NBA: the Dec 11 walk-forward test (248 games): win chances log-loss .617 blended, .617 closing line, .637 ratings alone, .693 home-win rate.
+    // Spreads and totals came out no better than a coin flip (.693), so the page shows no chances for those
+    nba: { lam: 10, hfaPrior: 0.9, hfaK: 200, sdMargin: 14.0, sdTotal: 18.0, wMarket: 0.85, fixedSd: true }
   };
 
   function buildSport(sp, gamesRows, teamRows, playerRows) {
@@ -137,7 +144,7 @@
       M.meanTotal = mt;
     }
     // team records / per-game
-    M.teams = Object.values(M.goals.teams).map((t) => ({ name: t.name, gp: t.gp, w: t.w, l: t.l, otl: t.otl, pf: t.pf, pa: t.pa, pfg: t.pf / t.gp, pag: t.pa / t.gp, off: t.off, def: t.def, net: t.off - t.def }));
+    M.teams = Object.values(M.goals.teams).map((t) => ({ name: t.name, gp: t.gp, w: t.w, l: sp === 'nhl' ? t.l : t.l + t.otl, otl: t.otl, t: t.t, pf: t.pf, pa: t.pa, pfg: t.pf / t.gp, pag: t.pa / t.gp, off: t.off, def: t.def, net: t.off - t.def }));
     M.teams.sort((a, b) => b.net - a.net);
     M.teams.forEach((t, i) => { t.rank = i + 1; });
     M.teamIdx = {}; M.teams.forEach((t) => { M.teamIdx[t.name] = t; });
@@ -154,7 +161,7 @@
       let ra = 0, rt = 0, tg = 0, tt = 0;
       playerRows.forEach((r) => { ra += r.rush_att || 0; rt += r.rush_td || 0; tg += tgtOf(r); tt += r.rec_td || 0; });
       M.rTdPerAtt = rt / Math.max(1, ra); M.cTdPerTgt = tt / Math.max(1, tg);
-    } else {
+    } else if (sp === 'nhl') {
       const f = { g: 0, s: 0 }, d = { g: 0, s: 0 };
       playerRows.forEach((r) => { if (r.pos === 'G') return; const o = r.pos === 'D' ? d : f; o.g += r.goals || 0; o.s += r.shots || 0; });
       M.shF = f.g / Math.max(1, f.s); M.shD = d.g / Math.max(1, d.s);
@@ -201,7 +208,7 @@
     const homeMl = game.homeMl != null ? game.homeMl : game.home_ml, awayMl = game.awayMl != null ? game.awayMl : game.away_ml;
     const th = M.teamIdx[game.home], ta = M.teamIdx[game.away];
     out.th = th; out.ta = ta;
-    if (isFb(M.sp)) {
+    if (isPts(M.sp)) {
       const s = predictScores(M.goals, game.home, game.away);
       out.hs = s.hs; out.as = s.as;
       out.modelMargin = s.hs - s.as; out.modelTotal = s.hs + s.as;
@@ -248,7 +255,7 @@
     const isHome = bet.team === gm.home;
     if (bet.type === 'win') {
       res.p = isHome ? gm.homeWin : gm.awayWin;
-    } else if (isFb(M.sp)) {
+    } else if (isPts(M.sp)) {
       if (bet.type === 'spread') {
         const m = isHome ? gm.margin : -gm.margin; // team's expected margin
         const need = -bet.line; // team margin must exceed -line
@@ -311,7 +318,7 @@
 
   function envFactor(M, gm, team) {
     if (!gm) return 1;
-    const own = team === gm.home ? (isFb(M.sp) ? gm.hsB : gm.lh) : (isFb(M.sp) ? gm.asB : gm.la);
+    const own = team === gm.home ? (isPts(M.sp) ? gm.hsB : gm.lh) : (isPts(M.sp) ? gm.asB : gm.la);
     const t = M.teamIdx[team]; if (!t || !own) return 1;
     return clamp(own / t.pfg, 0.72, 1.4);
   }
@@ -336,14 +343,23 @@
       shots: { label: 'Shots on goal', count: true, r: 6 },
       points: { label: 'Points (goals + assists)', count: true, r: 12 },
       saves: { label: 'Goalie saves', count: true, r: 14 }
+    },
+    // r = how much each count swings around its average, measured on the first 355 games (Dec 11 2026)
+    nba: {
+      pts: { label: 'Points', count: true, r: 9 },
+      reb: { label: 'Rebounds', count: true, r: 18 },
+      ast: { label: 'Assists', count: true, r: 20 },
+      threes: { label: 'Threes made', short: 'Threes', count: true, r: 14 },
+      pra: { label: 'Points + rebounds + assists', short: 'Pts + reb + ast', count: true, r: 13 }
     }
   };
   PROPS.ncaaf = PROPS.nfl;
   function statVal(sp, key, r) {
     if (isFb(sp)) { if (key === 'rushrec_yds') return (r.rush_yds || 0) + (r.rec_yds || 0); if (key === 'atd') return r.tot_td || 0; return r[key] || 0; }
+    if (sp === 'nba') return key === 'pra' ? (r.pts || 0) + (r.reb || 0) + (r.ast || 0) : r[key] || 0;
     if (key === 'points') return (r.goals || 0) + (r.assists || 0); if (key === 'atg') return r.goals || 0; return r[key] || 0;
   }
-  function eligibleRows(sp, p) { return isFb(sp) ? p.rows.filter(playedNfl) : p.rows.filter((r) => (r.toi || 0) > 0 || (r.shots || 0) > 0 || (r.saves || 0) > 0); }
+  function eligibleRows(sp, p) { return isFb(sp) ? p.rows.filter(playedNfl) : sp === 'nba' ? p.rows.filter((r) => (r.min || 0) > 0) : p.rows.filter((r) => (r.toi || 0) > 0 || (r.shots || 0) > 0 || (r.saves || 0) > 0); }
 
   function propProb(M, p, key, side, line, gm) {
     const sp = M.sp, def = PROPS[sp][key];
@@ -400,7 +416,7 @@
     // the player's own record, smoothed so a perfect 7-of-7 counts as about 89%, not 100%
     if (emp && n) { const wE = n / (n + 6); pO = wE * ((emp.o + 1) / (n + 2)) + (1 - wE) * over; pU = wE * ((emp.u + 1) / (n + 2)) + (1 - wE) * under; }
     res.raw = side === 'over' ? pO : pU;
-    res.p = clamp(calibrate(res.raw), 0.02, 0.97); // calibrated from the backtest; never certain
+    res.p = clamp(calibrate(res.raw, sp), 0.02, 0.97); // calibrated from the backtest; never certain
     res.push = push; res.emp = emp; res.modelOnly = side === 'over' ? over : under;
     res.why.push(p.name + ' averages ' + season.toFixed(1) + ' ' + def.label.toLowerCase() + ' over ' + n + ' game' + (n === 1 ? '' : 's') + (n > 1 ? ' (recent-weighted ' + wm.toFixed(1) + ')' : '') + '.');
     if (gm && Math.abs(mult - 1) > 0.01) res.why.push('Adjusted ' + (mult > 1 ? 'up' : 'down') + ' ' + Math.abs((mult - 1) * 100).toFixed(0) + '% for this game\'s projected scoring.');
@@ -412,12 +428,12 @@
   /* ---------- reasoning text for a game ---------- */
   function gameReasoning(M, gm) {
     const lines = []; const th = gm.th, ta = gm.ta;
-    const rec = (t) => t ? (t.w + '-' + t.l + (M.sp === 'nhl' ? '-' + t.otl : '')) : '?';
+    const rec = (t) => t ? recText(M.sp, t) : '?';
     if (th && ta) {
-      lines.push(gm.home + ' (' + rec(th) + ') score ' + th.pfg.toFixed(isFb(M.sp) ? 1 : 2) + ' and allow ' + th.pag.toFixed(isFb(M.sp) ? 1 : 2) + ' per game; ' + gm.away + ' (' + rec(ta) + ') score ' + ta.pfg.toFixed(isFb(M.sp) ? 1 : 2) + ' and allow ' + ta.pag.toFixed(isFb(M.sp) ? 1 : 2) + '.');
+      lines.push(gm.home + ' (' + rec(th) + ') score ' + th.pfg.toFixed(isPts(M.sp) ? 1 : 2) + ' and allow ' + th.pag.toFixed(isPts(M.sp) ? 1 : 2) + ' per game; ' + gm.away + ' (' + rec(ta) + ') score ' + ta.pfg.toFixed(isPts(M.sp) ? 1 : 2) + ' and allow ' + ta.pag.toFixed(isPts(M.sp) ? 1 : 2) + '.');
       lines.push('Power ranks from this season\'s results: ' + gm.home + ' #' + th.rank + ', ' + gm.away + ' #' + ta.rank + ' of ' + M.teams.length + '.');
     }
-    if (isFb(M.sp)) {
+    if (isPts(M.sp)) {
       lines.push('Model alone: ' + gm.home + ' by ' + gm.modelMargin.toFixed(1) + ', total ' + gm.modelTotal.toFixed(1) + ' (' + pct(gm.modelHomeWin) + ' home win).');
       if (gm.mktMargin != null) lines.push('Betting market: ' + gm.home + ' by ' + gm.mktMargin.toFixed(1) + (gm.mktTotal != null ? ', total ' + gm.mktTotal : '') + ' (' + pct(gm.mktHomeWin) + ' home win). With only about ' + Math.round(M.goals.n * 2 / M.teams.length) + ' games played per team, the market is weighted ' + pct(gm.wMarket) + ' because lines already reflect injuries and information this model cannot see.');
       lines.push('Blended: ' + gm.home + ' by ' + gm.margin.toFixed(1) + ', projected ' + gm.hsB.toFixed(1) + '-' + gm.asB.toFixed(1) + ' with a margin spread of about ' + gm.sdMargin.toFixed(1) + ' points.');
@@ -438,6 +454,6 @@
     return lines;
   }
 
-  const API = { isFb, tgtOf, CFG, normName, goalieFactor, parseCSV, buildSport, gameModel, betProb, propProb, gameReasoning, PROPS, statVal, eligibleRows, amToProb, probToAm, pct, mean, sd, Phi, pois, envFactor };
+  const API = { isFb, isPts, recText, tgtOf, CFG, normName, goalieFactor, parseCSV, buildSport, gameModel, betProb, propProb, gameReasoning, PROPS, statVal, eligibleRows, amToProb, probToAm, pct, mean, sd, Phi, pois, envFactor };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KCModel = API;
 })(typeof window !== 'undefined' ? window : this);

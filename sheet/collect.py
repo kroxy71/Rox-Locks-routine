@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect NFL + NHL 2026 regular-season game, team and player stats from ESPN's public JSON."""
+"""Collect NFL, NCAAF, NHL and NBA 2026 regular-season game, team and player stats from ESPN's public JSON."""
 import json, os, sys, csv, datetime, concurrent.futures as cf, urllib.request, re, time
 
 OUT = sys.argv[1]
@@ -7,7 +7,7 @@ CACHE = os.path.join(OUT, 'cache'); os.makedirs(CACHE, exist_ok=True)
 BASE = 'https://site.api.espn.com/apis/site/v2/sports/'
 H = {'User-Agent': 'Mozilla/5.0'}
 SPORTS = {'nfl': ('football/nfl', datetime.date(2026, 9, 1)), 'nhl': ('hockey/nhl', datetime.date(2026, 10, 1)),
-          'ncaaf': ('football/college-football', datetime.date(2026, 8, 20))}
+          'ncaaf': ('football/college-football', datetime.date(2026, 8, 20)), 'nba': ('basketball/nba', datetime.date(2026, 10, 20))}
 # ESPN's college-football endpoints return every division (FBS, FCS, D2, D3) unless filtered to the
 # FBS group; the live site already uses this same group id (80) for its own NCAAF scoreboard.
 EXTRA_Q = {'ncaaf': '&groups=80'}
@@ -51,6 +51,18 @@ def tof(x):
         return 0.0
 
 
+def made(x):
+    """'8-16' (made-attempted) -> (8.0, 16.0)"""
+    return pair(str(x).replace('-', '/'))
+
+
+def signed(x):
+    try:
+        return float(str(x).replace('+', ''))
+    except ValueError:
+        return 0.0
+
+
 def events_for(sp):
     path, a = SPORTS[sp]
     extra = EXTRA_Q.get(sp, '')
@@ -81,6 +93,12 @@ def team_row(sp, t):
                     turnovers=num(st.get('turnovers')), penalties=num(str(st.get('totalPenaltiesYards', '0-0')).split('-')[0]),
                     poss_min=round(tof(st.get('possessionTime')), 1), third_made=pair(str(st.get('thirdDownEff', '0-0')).replace('-', '/'))[0],
                     third_att=pair(str(st.get('thirdDownEff', '0-0')).replace('-', '/'))[1])
+    if sp == 'nba':
+        fg, fga = made(st.get('fieldGoalsMade-fieldGoalsAttempted'))
+        t3, t3a = made(st.get('threePointFieldGoalsMade-threePointFieldGoalsAttempted'))
+        ft, fta = made(st.get('freeThrowsMade-freeThrowsAttempted'))
+        return dict(fgm=fg, fga=fga, tpm=t3, tpa=t3a, ftm=ft, fta=fta, reb=num(st.get('totalRebounds')), oreb=num(st.get('offensiveRebounds')),
+                    ast=num(st.get('assists')), stl=num(st.get('steals')), blk=num(st.get('blocks')), tov=num(st.get('totalTurnovers') or st.get('turnovers')))
     return dict(shots=num(st.get('shotsTotal')), hits=num(st.get('hits')), blocks=num(st.get('blockedShots')),
                 takeaways=num(st.get('takeaways')), giveaways=num(st.get('giveaways')),
                 pp_goals=num(st.get('powerPlayGoals')), pp_opps=num(st.get('powerPlayOpportunities')),
@@ -146,6 +164,15 @@ def process(sp, e):
                         p.update(tackles=num(st.get('totalTackles')), sacks=num(st.get('sacks')))
                     elif gname == 'kicking':
                         m, at = pair(st.get('fieldGoalsMade/fieldGoalAttempts')); p.update(fg_made=m, fg_att=at)
+                elif sp == 'nba':
+                    if not num(st.get('minutes')):
+                        continue
+                    fg, fga = made(st.get('fieldGoalsMade-fieldGoalsAttempted'))
+                    t3, t3a = made(st.get('threePointFieldGoalsMade-threePointFieldGoalsAttempted'))
+                    ft, fta = made(st.get('freeThrowsMade-freeThrowsAttempted'))
+                    p.update(min=num(st.get('minutes')), pts=num(st.get('points')), reb=num(st.get('rebounds')), ast=num(st.get('assists')), threes=t3,
+                             stl=num(st.get('steals')), blk=num(st.get('blocks')), tov=num(st.get('turnovers')), fgm=fg, fga=fga, tpa=t3a, ftm=ft, fta=fta,
+                             plus_minus=signed(st.get('plusMinus')), starter=1 if a.get('starter') else 0)
                 else:
                     if gname == 'goalies':
                         p.update(pos='G', saves=num(st.get('saves')), shots_against=num(st.get('shotsAgainst')),
@@ -160,6 +187,8 @@ def process(sp, e):
                 p['tot_td'] = p.get('rush_td', 0) + p.get('rec_td', 0) + p.get('kr_td', 0) + p.get('pr_td', 0)
                 if not any(p.get(k) for k in ('pass_att', 'rush_att', 'rec', 'targets', 'fg_att', 'tot_td', 'def_td')):
                     continue
+            if sp == 'nba' and not p.get('min'):      # dressed but did not play
+                continue
             players.append(p)
     return g, teams, players
 
@@ -185,6 +214,9 @@ for sp in SPORTS:
     if sp in ('nfl', 'ncaaf'):
         tcols = base_t + ['first_downs', 'total_yards', 'plays', 'pass_yds', 'pass_cmp', 'pass_att', 'rush_yds', 'rush_att', 'sacks_taken', 'turnovers', 'penalties', 'poss_min', 'third_made', 'third_att']
         pcols = ['sport', 'game_id', 'date', 'team', 'opp', 'player_id', 'name', 'pos', 'pass_cmp', 'pass_att', 'pass_yds', 'pass_td', 'ints', 'rush_att', 'rush_yds', 'rush_td', 'targets', 'rec', 'rec_yds', 'rec_td', 'kr_td', 'pr_td', 'def_td', 'tot_td', 'tackles', 'sacks', 'fg_made', 'fg_att']
+    elif sp == 'nba':
+        tcols = base_t + ['fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta', 'reb', 'oreb', 'ast', 'stl', 'blk', 'tov']
+        pcols = ['sport', 'game_id', 'date', 'team', 'opp', 'player_id', 'name', 'pos', 'min', 'pts', 'reb', 'ast', 'threes', 'stl', 'blk', 'tov', 'fgm', 'fga', 'tpa', 'ftm', 'fta', 'plus_minus', 'starter']
     else:
         tcols = base_t + ['shots', 'hits', 'blocks', 'takeaways', 'giveaways', 'pp_goals', 'pp_opps', 'faceoff_pct', 'pim']
         pcols = ['sport', 'game_id', 'date', 'team', 'opp', 'player_id', 'name', 'pos', 'toi', 'pp_toi', 'goals', 'assists', 'shots', 'hits', 'blocks', 'plus_minus', 'saves', 'shots_against', 'goals_against']
@@ -209,7 +241,7 @@ json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
 # ---- team colours (used for the abbreviation badges; no logos) ----
 def write_teams(out):
     rows = []
-    for sp, path in (('nfl', 'football/nfl'), ('nhl', 'hockey/nhl'), ('ncaaf', 'football/college-football')):
+    for sp, path in (('nfl', 'football/nfl'), ('nhl', 'hockey/nhl'), ('ncaaf', 'football/college-football'), ('nba', 'basketball/nba')):
         d = get(f"{BASE}{path}/teams?limit=300{EXTRA_Q.get(sp, '')}") or {}
         for t in d.get('sports', [{}])[0].get('leagues', [{}])[0].get('teams', []):
             t = t['team']
@@ -224,7 +256,7 @@ print('teams', write_teams(OUT))
 # ---- injuries (ESPN) and NHL starting goalies (Daily Faceoff) ----
 def write_injuries(out):
     rows = []
-    for sp, path in (('nfl', 'football/nfl'), ('nhl', 'hockey/nhl'), ('ncaaf', 'football/college-football')):
+    for sp, path in (('nfl', 'football/nfl'), ('nhl', 'hockey/nhl'), ('ncaaf', 'football/college-football'), ('nba', 'basketball/nba')):
         d = get(f"{BASE}{path}/injuries{EXTRA_Q.get(sp, '')}") or {}
         for t in d.get('injuries', []):
             for i in t.get('injuries', []):
@@ -355,12 +387,16 @@ DK_MAP = {
             'Total Passing Yards (incl. overtime)': ('pass_yds', 'ou'), 'Total Rushing Plus Receiving Yards (incl. overtime)': ('rushrec_yds', 'ou'), 'Total Passing Touchdowns (incl. overtime)': ('pass_td', 'ou')},
     'nhl': {'Anytime Goalscorer': ('atg', 'any'), 'Points Milestones': ('points', 'ms'), 'Shots on Goal Milestones': ('shots', 'ms'), 'Goalkeeper Saves Milestones': ('saves', 'ms'),
             'Total Points': ('points', 'ou'), 'Total Shots on Goal': ('shots', 'ou'), 'Total Saves': ('saves', 'ou')}}
+DK_MAP['nba'] = {'Points Milestones': ('pts', 'ms'), 'Rebounds Milestones': ('reb', 'ms'), 'Assists Milestones': ('ast', 'ms'),
+                 '3-Point Field Goals Milestones': ('threes', 'ms'), 'Points + Assists + Rebounds Milestones': ('pra', 'ms'),
+                 'Total Points': ('pts', 'ou'), 'Total Rebounds': ('reb', 'ou'), 'Total Assists': ('ast', 'ou'),
+                 'Total 3-Point Field Goals': ('threes', 'ou'), 'Total Points, Rebounds, and Assists': ('pra', 'ou')}
 DK_MAP['ncaaf'] = DK_MAP['nfl']  # same DraftKings prop-type names as NFL
 
 
 def write_dk_props(out):
     rows = []
-    for sp, lg, path in (('nfl', 'football', 'nfl'), ('nhl', 'hockey', 'nhl'), ('ncaaf', 'football', 'college-football')):
+    for sp, lg, path in (('nfl', 'football', 'nfl'), ('nhl', 'hockey', 'nhl'), ('ncaaf', 'football', 'college-football'), ('nba', 'basketball', 'nba')):
         up = list(csv.DictReader(open(os.path.join(out, f'{sp}_upcoming.csv'), encoding='utf-8')))
         up.sort(key=lambda g: g['date'])
         for g in up[: (16 if sp == 'nfl' else 30 if sp == 'nhl' else 20)]:

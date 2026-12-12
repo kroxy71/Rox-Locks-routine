@@ -32,10 +32,11 @@ Setup: `cd /tmp && rm -rf rl && git clone -q https://github.com/kroxy71/Rox-Lock
    `/tmp/capposts/new_bets.json`. `post` = the post's `post` field. A reply (`reply_to` set) to the capper's own post
    counts like a post.
 3. `python3 routine/capadd.py /tmp/capposts/new_bets.json` (skip if there are no bets). Fix and rerun anything it
-   SKIPPED.
+   SKIPPED. Then, if bets were added, `python3 routine/legstudy.py --out data/legs.json` (the page's "Strongest legs" card; if it
+   fails, `git checkout data/legs.json` and carry on).
 4. Commit and push, even with no bets (the fetch state moved on):
    ```
-   git add data/cappers.json data/capfetch_state.json
+   git add data/cappers.json data/legs.json data/capfetch_state.json
    git -c user.name="Rox Locks" -c user.email="routine@roxlocks" commit -q -m "Cappers: <date> <slot> (<n> bets)"
    git -c http.extraHeader="Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" push -q origin HEAD:main
    ```
@@ -124,7 +125,7 @@ skips duplicates. Bet fields: `capper, post, date, title, odds ("+499" or null),
 3. Add up to 5 that qualify (fewer is fine) to `cappers` in `data/cappers.json`:
    `"<key>": {"name", "handle", "site": "x" (omit for Instagram), "style": "<one line>", "trial": true,
    "since": "<today>", "found": "<why, e.g. tagged by Cody Brown and Matty>"}`. Keys: short, lowercase, unused.
-4. Email Keith only (send_message to keith.roxbury@gmail.com, never anyone else), subject `Rox Locks: capper tryouts`:
+4. Email Keith only (send_message to Keith's address from your routine prompt, never anyone else), subject `Rox Locks: capper tryouts`:
    who was added this week and why; who finished their 2 weeks (link
    https://kroxy71.github.io/Rox-Locks-routine/#bot to see their records under "On trial"); who was dropped. Say that he
    approves by telling Claude "add <name>" (Claude then removes `trial`) or "drop <name>". Skip the email if nothing

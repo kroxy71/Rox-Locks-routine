@@ -79,6 +79,7 @@ def main():
         d['bets'] += add
         d['to'] = max([d['to']] + [b['date'] for b in add])
         d['updated'] = datetime.date.today().isoformat()
+        d['loaded'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')   # the page's "Picks loaded" time
     if '--dry' not in sys.argv:
         open(CAP, 'w', encoding='utf-8', newline='\n').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
     by = {}

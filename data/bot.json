@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1638.15,
- "at_risk": 0,
- "updated": "2026-12-12T15:11:18Z",
+ "at_risk": 200,
+ "updated": "2026-12-12T16:16:49Z",
  "record": {
   "w": 91,
   "l": 138,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": 86.74,
- "note": "Waiting for KingCap's picks (bets by 11:00 AM ET). Graded 5 (1-4, -$97.00): Celtics ML won; Flames ML, both Canes parlays (Kings and Red Wings lost) and the longshot (Flames) lost. Public shadow 3-2 (-$4.85). closing lines: 9 legs, 5 bets updated; all time beat 36, even 30, missed 33",
+ "note": "Deadline (11:00 AM ET) passed without KingCap's picks; nothing pending to grade. Placed 4 NHL anytime-goal bets ($200 at risk): longshot Stian Solberg +850, props Boone Jenner +360, Ian Moore +1100, Ethen Frank +600. No ML singles or parlays: no side cleared the 1.5x win line with a 1.5% edge (best was Jazz +190 at +0.9%), and no favorite reached 65% with a fair price. No public shadow bets (no moneyline bets today). NHL ESPN predictor missing; 3 late NHL games priced on DraftKings only.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -11877,6 +11877,151 @@
    "profit": -50,
    "result": "Celtics 94-84; Flyers 4-0; Hurricanes 3-2",
    "clv": "missed"
+  },
+  {
+   "id": "2026-12-12-1",
+   "date": "2026-12-12",
+   "placed": "2026-12-12T16:16:35Z",
+   "cat": "longshot",
+   "title": "Stian Solberg anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Anaheim Ducks @ Buffalo Sabres",
+     "start": "2026-12-13T00:00:00Z",
+     "sel": "Stian Solberg anytime goal",
+     "team": "Anaheim Ducks",
+     "opp": "Buffalo Sabres",
+     "player": "Stian Solberg",
+     "odds": 850,
+     "book": "FanDuel",
+     "model_p": 0.2573,
+     "implied_p": 0.1053,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 850,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 425.0,
+   "model_p": 0.2573,
+   "edge": 0.152,
+   "sources": "NHL stats: 2.18 shots/G, 4 G on 24 shots in 11 GP; model 26% vs FanDuel +850 (10.5%) (DraftKings +650); not on the injury report",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "call": "Going for it: Stian Solberg scores for the Ducks in Buffalo (+850) - $50 pays $425.00",
+   "why": "Highest expected return on the board (2.44x): the shot model gives the young defenseman a 26% chance to score and FanDuel pays like it is 10.5%."
+  },
+  {
+   "id": "2026-12-12-2",
+   "date": "2026-12-12",
+   "placed": "2026-12-12T16:16:35Z",
+   "cat": "prop",
+   "title": "Boone Jenner anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Washington Capitals @ Colorado Avalanche",
+     "start": "2026-12-13T02:00:00Z",
+     "sel": "Boone Jenner anytime goal",
+     "team": "Washington Capitals",
+     "opp": "Colorado Avalanche",
+     "player": "Boone Jenner",
+     "odds": 360,
+     "book": "FanDuel",
+     "model_p": 0.3643,
+     "implied_p": 0.2174,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 360,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 180.0,
+   "model_p": 0.3643,
+   "edge": 0.1469,
+   "sources": "NHL stats: 2.34 shots/G, 15 G on 68 shots in 29 GP; model 36% vs FanDuel +360 (21.7%) (DraftKings +310); not on the injury report",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "why": "Shot model gives Boone Jenner a 36% chance to score against a price that implies 21.7%, a 14.7-point edge."
+  },
+  {
+   "id": "2026-12-12-3",
+   "date": "2026-12-12",
+   "placed": "2026-12-12T16:16:35Z",
+   "cat": "prop",
+   "title": "Ian Moore anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Anaheim Ducks @ Buffalo Sabres",
+     "start": "2026-12-13T00:00:00Z",
+     "sel": "Ian Moore anytime goal",
+     "team": "Anaheim Ducks",
+     "opp": "Buffalo Sabres",
+     "player": "Ian Moore",
+     "odds": 1100,
+     "book": "FanDuel",
+     "model_p": 0.1982,
+     "implied_p": 0.0833,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 1100,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 550.0,
+   "model_p": 0.1982,
+   "edge": 0.1149,
+   "sources": "NHL stats: 2.08 shots/G, 3 G on 27 shots in 13 GP; model 20% vs FanDuel +1100 (8.3%) (DraftKings +900); not on the injury report",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "why": "Shot model gives Ian Moore a 20% chance to score against a price that implies 8.3%, a 11.5-point edge."
+  },
+  {
+   "id": "2026-12-12-4",
+   "date": "2026-12-12",
+   "placed": "2026-12-12T16:16:35Z",
+   "cat": "prop",
+   "title": "Ethen Frank anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Washington Capitals @ Colorado Avalanche",
+     "start": "2026-12-13T02:00:00Z",
+     "sel": "Ethen Frank anytime goal",
+     "team": "Washington Capitals",
+     "opp": "Colorado Avalanche",
+     "player": "Ethen Frank",
+     "odds": 600,
+     "book": "DraftKings",
+     "model_p": 0.2471,
+     "implied_p": 0.1429,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 600,
+   "book": "DraftKings",
+   "stake": 50,
+   "to_win": 300.0,
+   "model_p": 0.2471,
+   "edge": 0.1042,
+   "sources": "NHL stats: 2.2 shots/G, 2 G on 11 shots in 5 GP; model 25% vs DraftKings +600 (14.3%); not on the injury report",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "why": "Shot model gives Ethen Frank a 25% chance to score against a price that implies 14.3%, a 10.4-point edge."
   }
  ],
  "public": [
@@ -15732,10 +15877,5 @@
   "p": 0
  },
  "smart_profit": -8.75,
- "waiting": {
-  "until": "2026-12-12T16:00:00Z",
-  "kingcap": 0,
-  "cappers": 1,
-  "at": "2026-12-12T15:11:18Z"
- }
+ "waiting": null
 }

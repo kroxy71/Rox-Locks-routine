@@ -660,7 +660,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 /* the other cappers' bets on Picks (Dec 12) */
 .cap-board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 .cb-head{display:grid;gap:4px;margin-top:8px}.cb-head h2{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0}
-.cb-count{margin:0;font-size:15px;color:var(--muted)}.pk-filter{display:grid;gap:10px;margin:0 0 16px}.pk-filter[hidden]{display:none}.pf-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.pf-row .day{min-height:40px}.pf-n{opacity:.7;font-weight:500}.pk-filter .fine{margin:0;text-align:center}#view.kc-off .kc-part{display:none!important}
+.cb-count{margin:0;font-size:15px;color:var(--muted)}.ag-res{margin:0;font-size:15px}.ag-res b{font-weight:800}.ag-res.r-hit b{color:var(--good)}.ag-res.r-miss b{color:var(--bad)}.ag-res.r-live b{color:var(--accent)}.pk-filter{display:grid;gap:10px;margin:0 0 16px}.pk-filter[hidden]{display:none}.pf-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.pf-row .day{min-height:40px}.pf-n{opacity:.7;font-weight:500}.pk-filter .fine{margin:0;text-align:center}#view.kc-off .kc-part{display:none!important}
 .cb-sec{border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
 .cb-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:48px}
 .cb-sec>summary::-webkit-details-marker{display:none}.cb-sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
@@ -757,7 +757,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-12k";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-12l";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1085,6 +1085,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (t === "picks") {
       if (kcNow) { const sp = pkView().sp; st.spEff = sp ? st.pkKc.find(x => leagueOf(x) === sp) || sp : ""; sportCss(); }
       const bar = kcNow ? el("div", "sport-bar") : sportBar(daySports(g)); if (bar) view.append(bar);
+      if (!kcNow) view.append(agreeCard(dayOf(g)));   // Dec 12l: older days show their most agreed bet with how it did
       const gl = glance(g); if (gl) view.append(gl); const lv = liveSection(g); if (lv) view.append(lv);
       const sl = slipSection(g.key); if (sl) view.append(sl);
     } else { st.spEff = ""; sportCss(); }
@@ -3887,7 +3888,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
         try { it.row = await gradePick(it.p, [it.g]); } catch (e) { it.row = { res: "pending", text: "", sub: "" }; }
         if (it.p.k === "prop") it.chance = await centerPropChance(it, it.g).catch(() => null);
       }));
-      const c = { at: Date.now(), games, items: items.filter(it => it.g), lost: items.filter(it => !it.g && !it.prev) };
+      const c = { at: Date.now(), n: items.length, games, items: items.filter(it => it.g), lost: items.filter(it => !it.g && !it.prev) };
       gc.data[day] = c;
       if (day === todayET()) { sweatCheck(day).catch(() => {}); setTimeout(() => document.querySelectorAll(".tstrip").forEach(b => b.replaceWith(todayStrip())), 0); }
       return c;
@@ -4211,9 +4212,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
 
   // ---------- Most agreed bet (Picks, Dec 12e): the bet most sources share in games that haven't started, with a parlay idea ----------
   const plus = line => (Math.floor(+line) + 1) + "+";
-  function agreeTop(c){
+  function agreeTop(c, all){   // all: games that started or finished count too
     const M = new Map(), off = k => { const q = k.split("|"), n = q.length - 1; if (q[1] === "side") q[n] = q[n] === "0" ? "1" : "0"; else if (q[1] === "total" || q[1] === "prop") q[n] = q[n] === "over" ? "under" : "over"; else return ""; return q.join("|"); };
-    c.items.filter(it => it.g && it.g.state === "pre" && it.g.start > new Date() && !(it.src === "cap" && (it.ck === MY || capTrial(it.ck)))).forEach(it => {
+    c.items.filter(it => it.g && (all || (it.g.state === "pre" && it.g.start > new Date())) && !(it.src === "cap" && (it.ck === MY || capTrial(it.ck)))).forEach(it => {
       const k = agKey(it); if (!k) return; let x = M.get(k); if (!x) M.set(k, x = { k, g: it.g, items: [], who: new Map() });
       x.items.push(it); x.who.set(gcKey(it), it.src === "bot" ? "Computer" : it.src === "kc" ? "KingCap" : it.who); });
     return Array.from(M.values()).filter(x => x.who.size >= 2).map(x => Object.assign(x, { side: x.k.split("|")[1] === "side", against: (M.get(off(x.k)) || { who: new Map() }).who.size }))
@@ -4253,29 +4254,46 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     }
     return (IDEA[key] = null);
   }
-  function agreeCard(){
+  // how an agreed bet did once its game started; the cappers' lines can differ, so it can hit for some and miss for others
+  function agreeRes(x){
+    if (x.g.state === "pre") return null;
+    const R0 = x.items.map(it => it.row || {}), R1 = R0.filter(y => /^(hit|miss|live|push)$/.test(y.res)), R = R1.length ? R1 : R0, k = Array.from(new Set(R.map(y => y.res || "pending"))), one = k.length === 1;
+    const t = one ? GRES[k[0]] || (x.g.state === "in" ? "LIVE" : "NOT GRADED") : k.includes("live") || k.includes("pending") ? "LIVE" : "HIT at some lines, MISSED at others:";
+    const p = el("p", "ag-res r-" + (one ? k[0] : "mix")); p.append(el("b", null, t)); const got = x.items[0].p.k === "prop" && String(R[0].text || "").replace(/ vs .*$/, "").replace(/\s*\(.*$/, "").replace(/([a-z])([A-Z])/g, (m, a, b) => a + " " + b.toLowerCase()); if (got) p.append(" " + got); return p;
+  }
+  const agFail = {};
+  // past: one finished day (older Picks pages). Without it: the day(s) and sport the filter shows, one bet for each day
+  function agreeCard(past){
     const box = el("section", "agbox ag-top"), v = pkView(), today = v.today; box.setAttribute("aria-label", "Most agreed bet"); box.hidden = true;
+    if (past) box.dataset.day = past;
     if (!st.net) return box;   // the real data isn't in yet: load() fills this in
-    const L = (v.day === "all" ? Array.from(new Set([today].concat(v.days))).slice(0, 4) : [v.day]).flatMap(day => {
-      const c = gc.data[day]; if (!c || Date.now() - c.at > 5 * 60e3) centerBuild(day).then(() => { if (st.tab === "picks") agreeFill(); }).catch(() => {});
-      return c ? agreeTop(c).map(x => Object.assign(x, { c, day })) : []; }).filter(x => !v.sp || x.g.sp === v.sp).sort(agreeSort);
-    if (!L.length) return box;
     box.hidden = false;
-    const top = L[0], team = top.side ? top : L.find(x => x.side);
+    const days = past ? [past] : v.day !== "all" ? [v.day] : v.days.length ? v.days.slice(0, 7) : [today], many = days.length > 1, sp = past ? st.spEff && leagueOf(st.spEff) : v.sp;
     const bet = (x, h) => {
-      const d = el("div", "ag-bet"), who = el("div", "ag-who");
-      d.append(el("h2", null, h), el("b", "agb-pick", agreeLabel(x)), el("p", "ag-game", x.g.comps.map(abbr).join(" @ ") + " · " + (x.day !== today ? dayName(x.day) + " " : "") + fmtTime(x.g.start) + " ET · " + x.who.size + " on it" + (x.against ? ", " + x.against + " against" : "")));
+      const d = el("div", "ag-bet"), who = el("div", "ag-who"), res = agreeRes(x);
+      d.append(el("h2", null, h), el("b", "agb-pick", agreeLabel(x)), el("p", "ag-game", x.g.comps.map(abbr).join(" @ ") + " · " + (x.day !== today && !past ? dayName(x.day) + " " : "") + fmtTime(x.g.start) + " ET · " + x.who.size + " on it" + (x.against ? ", " + x.against + " against" : "")));
+      if (res) d.append(res);
       x.who.forEach((n, k) => who.append(srcTag(n, k))); d.append(who);
-      if (x.side) { const i = el("p", "ag-idea"); i.hidden = true; d.append(i);
+      if (x.side && x.g.state === "pre") { const i = el("p", "ag-idea"); i.hidden = true; d.append(i);
         parlayIdea(x, x.c).then(v => { if (!v) return; i.replaceChildren(el("b", null, "Parlay idea: "), document.createTextNode("add " + v.text + " (" + v.why + "). An idea, not a lock. Check that he's playing, and get the same-game price in your sportsbook.")); i.hidden = false; }).catch(() => {}); }
       return d;
     };
-    box.append(bet(top, "Most agreed bet")); if (team && team !== top) box.append(bet(team, "Most agreed team"));
-    if (st.hist && st.capChecked) { const a = agreeCounts(allLegs().filter(l => !l.trial)).once, t = o => o.w + "-" + o.l + " (" + pctOf(o.w, o.l) + "%)";
+    days.forEach(day => {
+      const c = gc.data[day], name = day === today ? "today" : past ? "that day" : dayName(day), h = "Most agreed bet" + (many ? " · " + dayName(day) : "");
+      if (!c || c.n !== centerItems(day).length || (!past && Date.now() - c.at > 5 * 60e3)) if (!(agFail[day] > Date.now() - 60e3)) centerBuild(day).then(() => { delete agFail[day]; }, () => { agFail[day] = Date.now(); }).then(() => { if (st.tab === "picks") agreeFill(); });
+      const say = t => { const d = el("div", "ag-bet"); d.append(el("h2", null, h), el("p", "ag-game", t)); box.append(d); };
+      if (!c) return say(agFail[day] ? "Couldn't check the games. Refresh to try again." : "Checking the games…");
+      const pick = all => agreeTop(c, all).map(x => Object.assign(x, { c, day })).filter(x => !sp || x.g.sp === sp);
+      let L = past ? [] : pick(false); if (!L.length) L = pick(true);   // nothing left to bet on: the day's top one stays up with its result
+      if (!L.length) return say("Nobody " + (past ? "agreed" : "agrees") + " on " + (/^(NFL|NBA|NHL|MLB)$/.test(sp) ? "an " : "a ") + (sp && sp !== "OTHER" ? LG[sp][1] + " " : "") + "bet " + (past ? "that day." : "for " + name + " yet."));
+      const top = L[0], team = top.side || many ? null : L.find(x => x.side);
+      box.append(bet(top, h)); if (team) box.append(bet(team, "Most agreed team"));
+    });
+    if (box.querySelector(".agb-pick") && st.hist && st.capChecked) { const a = agreeCounts(allLegs().filter(l => !l.trial)).once, t = o => o.w + "-" + o.l + " (" + pctOf(o.w, o.l) + "%)";
       if (a.agree.w + a.agree.l) box.append(el("p", "fine", "This season, bets shared by 2 or more went " + t(a.agree) + ". Bets only one had went " + t(a.alone) + ".")); }
     return box;
   }
-  const agreeFill = () => document.querySelectorAll("#view .ag-top").forEach(b => b.replaceWith(agreeCard()));
+  const agreeFill = () => document.querySelectorAll("#view .ag-top").forEach(b => b.replaceWith(agreeCard(b.dataset.day)));
   // ---------- Strongest legs (Picks, Dec 12f): the 3 likeliest legs of each 8+ leg capper ticket, from data/legs.json (routine/legstudy.py) ----------
   const bl = { d: null, at: 0, busy: false };
   function legsLoad(){

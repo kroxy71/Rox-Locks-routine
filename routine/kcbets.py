@@ -8,6 +8,7 @@ The computer runs KingCap's firm picks through its own model and paper-bets the 
   - up to 5 KingCap bets per ET day (a later Final/Update email only tops the day up to 5)
   - only games that start at least 10 minutes from now; never the same bet twice
   - stake $25, or $50 when the model's edge is big (>= 0.05) and the day can still hold all 5; KingCap bets at most $175 a day
+  - the win line (Keith, Dec 11): a bet must win at least 1.5x its stake (+150 or longer), see routine/winline.py
   - no odds price is ever invented: a pick that cannot be priced at FanDuel/DraftKings is skipped
 Then publish.py (or this script's own commit when run with --push) pushes data/bot.json.
 Standard library only. Never prints the SharpAPI key.
@@ -23,6 +24,7 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gather as G  # noqa: E402
+import winline as WL  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -251,7 +253,7 @@ def main():
     if room_n <= 0 or room_s < BASE:
         print('kingcap bets: already %d today, nothing added' % len(mine))
         return
-    cands, skipped = [], 0
+    cands, skipped, under = [], 0, 0
     for p in d.get('picks', []):
         if p.get('lean') or not p.get('kc'):
             continue
@@ -266,6 +268,9 @@ def main():
         if utc(c['g']['start']) < now + datetime.timedelta(minutes=10) or c['g'].get('state') in ('in', 'post'):
             continue
         if c['leg']['sel'] in have:
+            continue
+        if not WL.clears(c['leg']['odds']):
+            under += 1
             continue
         cands.append(c)
         time.sleep(0.2)
@@ -299,8 +304,8 @@ def main():
     if not a.dry:
         with open(BOT, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(bot, f, ensure_ascii=False, indent=1)
-    print('kingcap bets added: %d ($%d) from %d priced picks (%d could not be priced)%s' % (
-        len(added), sum(b['stake'] for b in added), len(cands), skipped, ' [dry]' if a.dry else ''))
+    print('kingcap bets added: %d ($%d) from %d priced picks (%d could not be priced, %d under the %.1fx win line)%s' % (
+        len(added), sum(b['stake'] for b in added), len(cands), skipped, under, WL.MIN_WIN, ' [dry]' if a.dry else ''))
     for b in added:
         print('  $%d %s %+d %s edge %.3f' % (b['stake'], b['legs'][0]['sel'], b['odds'], b['book'], b['edge']))
 

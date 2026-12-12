@@ -24,6 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gather as G  # noqa: E402
 import kcbets as K  # noqa: E402
+import winline as WL  # noqa: E402  (Dec 11: every bet must win at least 1.5x its stake)
 
 STAKE, MAX_DAY, MAX_SINGLES, MAX_PARLAYS = 25, 125, 3, 2
 SINGLE_EDGE, LEG_P, LEG_EDGE = 0.01, 0.50, -0.02
@@ -165,7 +166,7 @@ def main():
     for c in cands:
         if sum(1 for b in added if len(b['legs']) == 1) >= MAX_SINGLES:
             break
-        if c['edge'] < SINGLE_EDGE or game_key(c['leg']) in used:
+        if c['edge'] < SINGLE_EDGE or game_key(c['leg']) in used or not WL.clears(c['leg']['odds']):
             continue
         leg = c['leg']
         dd = G.dec(leg['odds'])
@@ -196,6 +197,8 @@ def main():
                 p *= c['leg']['model_p']
                 dd *= G.dec(c['leg']['odds'])
             ev = p * dd - 1
+            if not WL.clears_dec(dd):
+                continue
             if any(set(id(x) for x in combo) == set(id(x) for x in t[0]) for t in tickets):
                 continue
             if tickets and len(set(id(x) for x in combo) & set(id(x) for x in tickets[0][0])) > 1:

@@ -491,7 +491,7 @@
     if (!S.betRows[sp]) S.betRows[sp] = gameBetRows(sp).concat(propBetRows(sp));
     const all = S.betRows[sp];
     const games = upcomingSlice(sp);
-    const F = S.props[sp] || (S.props[sp] = { key: '', game: games[0] ? games[0].game_id : '', team: '', min: 3, q: '' });
+    const F = S.props[sp] || (S.props[sp] = { key: '', game: '', team: '', min: 3, q: '' });
     const g0 = games.find((g) => g.game_id === F.game) || null; if (!g0) { F.game = ''; F.team = ''; }
     const q = F.q.trim().toLowerCase();
     const typeOk = (r) => !F.key || (F.key === 'game' ? r.kind === 'game' : F.key === 'props' ? r.kind === 'prop' : r.type === F.key);
@@ -867,6 +867,9 @@
   function setHash() { try { history.replaceState(null, '', '#' + S.sp + '-' + S.tab); } catch (e) { /* ignore */ } }
   function readHash() { const m = (location.hash || '').replace('#', '').match(/^(nfl|ncaaf|nhl)-(slate|props|lab|parlay|teams|players|games|track|acc)$/); if (m) { S.sp = m[1]; S.tab = m[2]; return true; } return false; }
   function go(sp, tab) { S.sp = sp || S.sp; S.tab = tab || S.tab; store.set('kc-sp', S.sp); setHash(); render(); window.scrollTo(0, 0); }
+
+  // Rox Locks (the page around this one) opens a sport on its board, with the Bets filters back to everything
+  window.ssOpen = (sp) => { if (S.M && S.M[sp]) { S.props = {}; go(sp, 'slate'); } };
 
   function bind() {
     document.addEventListener('click', (e) => {

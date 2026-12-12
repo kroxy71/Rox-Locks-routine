@@ -179,6 +179,11 @@ details.pk-sec>summary .pk-n{font:700 13px var(--f-body);color:var(--muted);lett
 .pp-sub{grid-column:1/-1;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .pp-line{background:none;border:0;padding:4px 0;font:inherit;color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;min-height:32px}
 .pp-in{font:inherit;font-size:16px;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.pp-hr{grid-column:1/-1;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums;min-height:1.4em}
+.pp-hit{font:800 12px var(--f-body);color:var(--good);white-space:nowrap}.pp-hit.lost{color:var(--bad)}
+.pp-more,.pp-done>summary{font:700 14px var(--f-body);color:var(--ink);background:none;border:0;border-top:1px solid var(--line);width:100%;min-height:44px;padding:10px 6px;cursor:pointer;text-align:left;display:flex;align-items:center}
+.pp-more{color:var(--accent)}.pp-done>summary{color:var(--good);list-style:none}.pp-done>summary::-webkit-details-marker{display:none}.pp-done>summary::after{content:"▸";margin-left:auto;color:var(--muted)}.pp-done[open]>summary::after{content:"▾"}
+.pp-more:focus-visible,.pp-done>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .pp-picks{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--ink)}
 .pp-picked{background:color-mix(in srgb,var(--live) 6%,transparent)}
 .pp-row.pp-chg{box-shadow:inset 4px 0 0 var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
@@ -197,11 +202,12 @@ details.pk-sec>summary .pk-n{font:700 13px var(--f-body);color:var(--muted);lett
 .hit-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .hit-card{position:relative;display:grid;gap:2px;align-content:start;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--src);border-radius:10px;padding:8px 10px;cursor:pointer;min-width:0}
 .hit-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.hit-card b{font:800 15px var(--f-display);letter-spacing:.02em;overflow-wrap:anywhere;padding-right:40px}
+.hit-card b{font:800 15px var(--f-display);letter-spacing:.02em;overflow-wrap:anywhere;padding-right:46px}
 .hit-rec{font:800 18px var(--f-display);font-variant-numeric:tabular-nums}
 .hit-streak{font-size:13px;font-weight:700}.hit-streak.up{color:var(--good)}.hit-streak.down{color:var(--bad)}
 .hit-roi{font-size:13px}.hit-roi.up{color:var(--good)}.hit-roi.down{color:var(--bad)}.hit-roi.mut{color:var(--muted)}
-.hit-tag{position:absolute;top:7px;right:8px;font:800 11px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:999px;background:var(--good);color:#fff}.hit-tag.cold{background:var(--bad)}
+.hit-tag{position:absolute;top:7px;right:8px;font:800 11px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:999px;background:var(--good);color:#fff}.hit-tag.cold{background:var(--bad)}.hit-tag.lose{position:static;justify-self:start;margin-top:2px}
+.jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;grid-column:1/-1;justify-content:safe center}.jump::-webkit-scrollbar{display:none}
 .hit .brk{border-top:0;padding:4px 0}
 .hit-tag.trial{background:var(--muted);color:var(--bg)}
 .hit-card.sel{outline:3px solid var(--accent);outline-offset:1px}
@@ -333,6 +339,7 @@ body[data-tab="bot"] #view .bcol{display:grid;gap:16px;align-content:start;min-w
 body[data-tab="bot"] #view{display:grid;gap:16px}
 body[data-tab="bot"] #view .tp{margin-bottom:0!important}
 @media (min-width:860px){body[data-tab="bot"] #view{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}}
+.stats-wait{text-align:center;color:var(--muted);padding:40px 16px}
 #stats iframe{display:block;width:100%;border:0;background:var(--bg);height:calc(100vh - 120px)}
 .tab{font:700 17px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--head-ink) 60%,transparent);background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px 9px;cursor:pointer;min-height:44px}
 .tab{line-height:1.05}
@@ -561,7 +568,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .sweat-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-align:left;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
 .sweat-t{display:grid;gap:2px;min-width:0;flex:1}.sweat-t .mut{font-size:13px}
 .sweat-pct{font:800 18px var(--f-display);margin-left:auto}
-.sweat-game{color:var(--muted)}
+.sweat-game{color:var(--muted)}.sweat-by{display:inline-flex;flex-wrap:wrap;gap:4px;max-width:45%}.hit-tag.sweat-tr{position:static}
 .near-badge{font:800 11px var(--f-display);letter-spacing:.06em;color:#1b1b1b;background:var(--gold);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .near{border-color:var(--gold)!important;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border-radius:8px}
 .near-t{color:var(--ink);font-weight:700}
@@ -627,10 +634,17 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .sw-line.kc-off{display:grid;gap:6px;justify-items:center;text-align:center;margin:8px 0 4px;padding:22px 18px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
 .kc-off b{font:800 clamp(24px,5.4vw,32px)/1.12 var(--f-display);letter-spacing:.01em;text-wrap:balance}
 .kc-off small{font:600 14px/1.4 var(--f-body)}
+.kc-joke{margin:0;font:600 19px/1.35 var(--f-body);text-wrap:balance}
+.kc-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 2px}
+.kc-btn{font:700 14px var(--f-body);color:var(--accent-ink);background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.kc-btn:hover{background:color-mix(in srgb,var(--accent-ink) 10%,transparent)}.kc-btn:focus-visible,.kc-xp:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+.kc-x{display:grid;gap:6px;justify-items:stretch;width:100%;max-width:520px;text-align:left;margin-top:4px}.kc-xh{font:700 14px var(--f-body)}
+.kc-xp{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:inherit;text-decoration:none;background:color-mix(in srgb,var(--accent-ink) 9%,transparent);border-radius:8px;padding:9px 12px}
+.kc-xt{min-width:0;overflow-wrap:anywhere;font:600 15px/1.4 var(--f-body)}.kc-xp small{flex:none}
 /* the other cappers' bets on Picks (Dec 12) */
 .cap-board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 .cb-head{display:grid;gap:4px;margin-top:8px}.cb-head h2{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0}
-.cb-count{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;font-size:16px;font-weight:600}
+.cb-count{margin:0;font-size:15px;color:var(--muted)}.cb-bar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}.cb-bar .day{min-height:40px}
 .cb-sec{border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
 .cb-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:48px}
 .cb-sec>summary::-webkit-details-marker{display:none}.cb-sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
@@ -654,23 +668,19 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .brow.wk{cursor:pointer;font-weight:700}.brow.wk .nm{display:flex;gap:6px}.brow.dy{font-size:13px}.brow.dy .nm{padding-left:20px;color:var(--muted)}
 .wk-btn2{all:unset;cursor:pointer;display:contents}.brow.wk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.bar u{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
 .brow .num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.brow.small{opacity:.6}
-/* Dec 11: Christmas: lights down both sides, flying Santa, $ snow; on through Jan 2 (html.xmas set by script); no pink */
-html.xmas::before,html.xmas::after{content:"";position:fixed;top:0;bottom:0;width:14px;pointer-events:none;z-index:41;
-  background:
-    radial-gradient(circle at 7px 12px,#E53935 0 4px,transparent 5px) 0 0/14px 120px repeat-y,
-    radial-gradient(circle at 7px 36px,#43A047 0 4px,transparent 5px) 0 0/14px 120px repeat-y,
-    radial-gradient(circle at 7px 60px,#FFC21A 0 4px,transparent 5px) 0 0/14px 120px repeat-y,
-    radial-gradient(circle at 7px 84px,#1E88E5 0 4px,transparent 5px) 0 0/14px 120px repeat-y,
-    radial-gradient(circle at 7px 108px,#FFF3D6 0 4px,transparent 5px) 0 0/14px 120px repeat-y,
-    linear-gradient(#3a3a3a,#3a3a3a) 3px 0/1px 100% no-repeat;
-  filter:drop-shadow(0 0 3px rgba(255,220,120,.6));animation:xmas-flash 1.6s steps(1,end) infinite}
-html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animation-delay:-.8s}
-@media (max-width:500px){html.xmas::before,html.xmas::after{width:10px;background-size:10px 90px,10px 90px,10px 90px,10px 90px,10px 90px,1px 100%;
-  background-image:radial-gradient(circle at 5px 9px,#E53935 0 3px,transparent 4px),radial-gradient(circle at 5px 27px,#43A047 0 3px,transparent 4px),radial-gradient(circle at 5px 45px,#FFC21A 0 3px,transparent 4px),radial-gradient(circle at 5px 63px,#1E88E5 0 3px,transparent 4px),radial-gradient(circle at 5px 81px,#FFF3D6 0 3px,transparent 4px),linear-gradient(#3a3a3a,#3a3a3a);background-position:0 0,0 0,0 0,0 0,0 0,2px 0}}
-/* Dec 11: flashing: bright, dark, then the colors shift along the string */
-@keyframes xmas-flash{0%{opacity:1;filter:brightness(1.35) drop-shadow(0 0 6px rgba(255,230,140,.9))}25%{opacity:.25;filter:none}
-  50%{opacity:1;filter:brightness(1.35) hue-rotate(120deg) drop-shadow(0 0 6px rgba(255,230,140,.9))}75%{opacity:.25;filter:none}}
-@keyframes xmas-tw{0%{opacity:1;filter:drop-shadow(0 0 4px rgba(255,220,120,.7))}50%{opacity:.75}100%{opacity:1;filter:drop-shadow(0 0 1px rgba(255,220,120,.3)) hue-rotate(25deg)}}
+/* Dec 12: Christmas: a lit tree and a snowman in each side margin (small ones under the page and a string of lights under
+   the header where there is no margin), Santa now and then; through Jan 2 (html.xmas set by script); no pink */
+.xm-side,.xm-str,.xm-foot{display:none;pointer-events:none}
+.xm-side svg,.xm-foot svg{display:block;width:100%;height:auto}
+html.xmas .xm-foot{display:flex;justify-content:space-between;max-width:640px;margin:0 auto;padding:0 12px}.xm-foot svg{width:132px;flex:none}.xm-foot svg:last-child{transform:scaleX(-1)}
+html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height:20px;overflow:hidden}.xm-str svg{display:block;height:20px;width:100%}
+@media (max-width:1479.98px){html.xmas body:not(.stats-mode) header{margin-bottom:14px}}
+@media (min-width:1480px){html.xmas .xm-foot,html.xmas .xm-str{display:none}
+  html.xmas .xm-side{display:block;position:fixed;bottom:0;z-index:-1;width:min(330px,calc((100vw - 1180px)/2 - 20px))}
+  .xm-side.l{left:max(6px,calc((100vw - 1180px)/4 - 165px))}.xm-side.r{right:max(6px,calc((100vw - 1180px)/4 - 165px));transform:scaleX(-1)}
+  html.xmas body.stats-mode .xm-side{z-index:3}}
+.xm-b{animation:xm-tw 3.2s ease-in-out infinite}.xm-b.b1{animation-delay:-.8s}.xm-b.b2{animation-delay:-1.6s}.xm-b.b3{animation-delay:-2.4s}
+@keyframes xm-tw{0%,100%{opacity:1}50%{opacity:.35}}
 #xmas-santa{position:fixed;left:0;top:22vh;z-index:45;pointer-events:none;white-space:nowrap;font-size:34px;line-height:1;transform:translateX(105vw);visibility:hidden}
 #xmas-santa.fly{visibility:visible;animation:xmas-fly 9s linear forwards}
 #xmas-santa .bob{display:inline-block;animation:xmas-bob 1.6s ease-in-out infinite alternate}
@@ -678,8 +688,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
 @keyframes xmas-fly{from{transform:translateX(105vw)}to{transform:translateX(-120%)}}
 @keyframes xmas-bob{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(8px) rotate(2deg)}}
 @media (max-width:500px){#xmas-santa{font-size:26px;top:18vh}}
-#xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-@media (prefers-reduced-motion:reduce){html.xmas::before,html.xmas::after{animation:none}#xmas-snow,#xmas-santa{display:none}}
+@media (prefers-reduced-motion:reduce){.xm-b{animation:none}#xmas-santa{display:none}}
 </style>
 </head>
 <body>
@@ -692,7 +701,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
       <div class="brand-r">
         <span class="live" id="live" hidden><i aria-hidden="true"></i>Live</span>
         <button class="refresh bell" id="alerts" type="button" aria-pressed="false" aria-label="Picks alerts" title="Get an alert when KingCap's picks are in" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
-        <button class="refresh xmas-btn" id="xmasBtn" type="button" aria-pressed="true" aria-label="Christmas lights and snow" title="Turn the Christmas lights and snow off" hidden>🎄</button>
+        <button class="refresh xmas-btn" id="xmasBtn" type="button" aria-pressed="true" aria-label="Christmas decorations" title="Turn the Christmas decorations off" hidden>🎄</button>
         <button class="refresh" id="refresh" type="button" aria-label="Refresh picks" title="Refresh picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
       </div>
     </div>
@@ -732,7 +741,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-12a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-12b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -874,8 +883,22 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
     if (push) { try { history.replaceState(null, "", "#" + t); } catch(e) { location.hash = t; } }
     document.body.dataset.tab = t;
+    if (t === "picks") st.cbSp = "";
+    if (t === "bot") st.brk = "";   // profiles start closed, so the sections below the cards are in reach
+    if (t === "props") propsAuto();
     showStats(t === "stats");
     render();
+  }
+  // Dec 12: the sport with the most games going on right now; nothing live = the next one to start (needToday: Props only lists today's games)
+  async function autoSport(list, needToday){
+    const grab = day => Promise.all(list.map(sp => getGames(sp, day).then(g => ({ sp, g }), () => ({ sp, g: [] }))));
+    const next = L => L.map(x => ({ sp: x.sp, t: Math.min(...x.g.filter(g => g.state === "pre").map(g => +g.start)) })).filter(x => isFinite(x.t)).sort((a, b) => a.t - b.t)[0];
+    const L = await grab(todayET()), live = L.map(x => ({ sp: x.sp, n: x.g.filter(g => g.state === "in").length })).sort((a, b) => b.n - a.n)[0];
+    if (live && live.n) return live.sp;
+    const up = next(L); if (up) return up.sp;
+    if (needToday) { const fin = L.filter(x => x.g.length).sort((a, b) => b.g.length - a.g.length)[0]; return fin ? fin.sp : ""; }
+    for (let i = 1; i <= 3; i++) { const u = next(await grab(addDay(todayET(), i))); if (u) return u.sp; }
+    return "";
   }
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
     st.selPicked = false; st.sel.picks = (st.lists.picks || [])[0] && st.lists.picks[0].key; st.resDay = ""; gb.day = "";
@@ -981,13 +1004,21 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
 
   function render(){ if (st.tab === "stats") return; renderMain(); sportCss(); renderBotSide(); }
   // Sharp Sheet (sheet/ folder) shown full width in the Stats tab; the frame is created once and kept
-  function sizeStats(){ const f = $("stats").firstElementChild; if (f) f.style.height = Math.max(320, window.innerHeight - document.querySelector("header").getBoundingClientRect().height) + "px"; }
+  function sizeStats(){ const f = $("stats").querySelector("iframe"); if (f) f.style.height = Math.max(320, window.innerHeight - document.querySelector("header").getBoundingClientRect().height) + "px"; }
   function showStats(on){
     document.body.classList.toggle("stats-mode", on);
-    if (on && !$("stats").firstElementChild) {
-      const f = document.createElement("iframe");
-      f.src = "sheet/index.html?v=" + encodeURIComponent(BUILD); f.title = "Stats & Matchups"; f.loading = "lazy";
-      $("stats").append(f);
+    if (on) {
+      // Dec 12: opens on the sport that's live (or next up), every time the tab is tapped
+      const n = st.statN = (st.statN || 0) + 1;
+      Promise.race([autoSport(["NFL", "NCAAF", "NHL"]), new Promise(r => setTimeout(r, 4000, ""))]).catch(() => "").then(sp => {
+        if (n !== st.statN || st.tab !== "stats") return;
+        const f = $("stats").querySelector("iframe"), w = f && f.contentWindow;
+        if (f) { if (sp && w && typeof w.ssOpen === "function") w.ssOpen(sp.toLowerCase()); return; }
+        const nf = document.createElement("iframe");
+        nf.src = "sheet/index.html?v=" + encodeURIComponent(BUILD) + (sp ? "#" + sp.toLowerCase() + "-slate" : ""); nf.title = "Stats & Matchups";
+        $("stats").replaceChildren(nf); sizeStats();
+      });
+      if (!$("stats").firstElementChild) $("stats").append(el("p", "stats-wait", "Finding what's on right now…"));
     }
     if (on) { sizeStats(); window.scrollTo(0, 0); }
   }
@@ -1002,9 +1033,15 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     if (t === "results") { renderResults(view); return; }
     if (t === "bot") {
       // Dec 8c: cards on top, the tapped source's profile (numbers + every bet) under them, then the leaderboard
-      if (st.brk === undefined) st.brk = lsGet("rl-brksrc") || "";
+      if (st.brk === undefined) st.brk = "";
       if (st.brk && !brkSources().some(x => x.key === st.brk)) st.brk = "";
-      view.append(hitBoard(), sourceProfile(st.brk), leaderboard());
+      // Dec 12: rankings on top, jump buttons, the tapped source's profile right under the cards
+      const hb = hitBoard(), lb = leaderboard(), pf = sourceProfile(st.brk), ca = hb.querySelector(".hit-after"); lb.id = "lbTop";
+      if (ca) ca.replaceWith(pf); else hb.append(pf);
+      const jb = el("nav", "jump"); jb.setAttribute("aria-label", "Jump to");
+      [["lbTop", "Rankings"], ["hit", "What's hitting"], ["hitTypes", "By bet type"], ["hitTrend", "Over time"], ["hitAgree", "When they agree"]].forEach(([id, t]) => {
+        const b = el("button", "day", t); b.type = "button"; b.addEventListener("click", () => jumpTo($(id))); jb.append(b); });
+      view.append(jb, lb, hb);
       return;
     }
     const list = st.lists[t] || [];
@@ -1184,6 +1221,13 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     return null;
   }
   const until12 = u => { const m = /^(\d{1,2}):(\d\d)$/.exec(u || ""); return m ? hm12(+m[1] * 60 + +m[2]) : ""; };
+  // jokes, not reports: a random one on each visit
+  const EXCUSES = ["Who pissed him off?", "He's still arguing with the ref from last night.", "The parlay was one leg short, and so is his patience.", "His Wi-Fi took the under.",
+    "He's in a long-term relationship with the hook, and they're fighting.", "He faded himself tonight.", "Load management.", "Listed as questionable, downgraded to out.", "He never recovered from that last bad beat.",
+    "The dog ate his bet slip.", "He's waiting for a better number.", "Coach's decision.", "He went to the buffet at halftime and never came back.", "He hit the over on naps.",
+    "He's reviewing the play in New York.", "Rain delay. Indoors.", "He's hedging between the couch and the recliner.", "Traded to a later time slot for cash considerations.", "His camera pushed.",
+    "He's letting the line move first.", "Somebody told him the Jets were a lock.", "He got a technical for yelling at the TV.", "The microphone asked for a trade.", "He's laying 3 and a half hours of sleep.", "Even the heater needs a night off."];
+  sw.joke = Math.floor(Math.random() * EXCUSES.length);
   const kcToday = () => (st.lists.picks || []).some(x => dayOf(x) === todayET());
   function swFill(node){
     const d = sw.d, ck = d && d.checked ? new Date(d.checked) : null;
@@ -1193,12 +1237,27 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     const wentLive = today && (d.state === "live" || d.state === "ended");
     if (st.loaded && etNow().min >= 1140 && !wentLive && !kcToday()) {
       const n = etNow(), slot = swSlots(n.dow).find(([a, b]) => n.min >= a && n.min < b), nx = swNext();
+      const xp = (Array.isArray(d && d.x) ? d.x : []).filter(p => p && p.text && p.at && dayKey(new Date(p.at)) === dayKey(new Date())).slice(0, 2);
+      const small = slot ? "Still checking until " + hm12(slot[1]) + " ET, just in case." : nx ? "Next check for his stream: " + nx.at + " ET." : "";
+      const sig = JSON.stringify([small, xp]); if (node.dataset.sig === sig) return;   // unchanged: leave the buttons alone
+      node.dataset.sig = sig;
       node.className = "sw-line kc-off";
-      node.replaceChildren(el("b", null, "I guess KingCap is not going live tonight. Who pissed him off?"),
-        el("small", null, slot ? "Still checking until " + hm12(slot[1]) + " ET, just in case." : nx ? "Next check for his stream: " + nx.at + " ET." : ""));
+      const joke = el("p", "kc-joke", EXCUSES[sw.joke]), more = el("button", "kc-btn", "Another excuse"), lk = el("a", "kc-btn", "See his latest on X");
+      joke.setAttribute("aria-live", "polite"); more.type = "button";
+      more.addEventListener("click", () => { sw.joke = (sw.joke + 1 + Math.floor(Math.random() * (EXCUSES.length - 1))) % EXCUSES.length; joke.textContent = EXCUSES[sw.joke]; });
+      lk.href = "https://x.com/kingcap702"; lk.target = "_blank"; lk.rel = "noopener";
+      const row = el("div", "kc-btns"); row.append(more, lk);
+      node.replaceChildren(el("b", null, "I guess KingCap is not going live tonight."), joke);
+      if (xp.length) {
+        const box = el("div", "kc-x"); box.append(el("span", "kc-xh", "What he's saying on X"));
+        xp.forEach(p => { const a = el("a", "kc-xp"); a.href = "https://x.com/kingcap702" + (/^\d+$/.test(String(p.id || "")) ? "/status/" + p.id : ""); a.target = "_blank"; a.rel = "noopener";
+          a.append(el("span", "kc-xt", "“" + p.text + "”"), el("small", null, fmtTime(new Date(p.at)) + " ET")); box.append(a); });
+        node.append(box);
+      }
+      node.append(row); if (small) node.append(el("small", null, small));
       return;
     }
-    node.replaceChildren(el("i")); node.className = "sw-line";
+    node.replaceChildren(el("i")); node.className = "sw-line"; delete node.dataset.sig;
     let txt;
     if (!stale && d.state === "waiting") { node.classList.add("wait"); txt = "Stream watch: last checked " + fmtTime(ck) + " ET · KingCap isn't live yet · checking every 2 minutes" + (d.until ? " until " + until12(d.until) : ""); }
     else if (!stale && d.state === "live") { node.classList.add("live"); txt = "KingCap is live" + (d.started ? " (since " + fmtTime(new Date(d.started)) + " ET)" : "") + " · last checked " + fmtTime(ck) + " ET · picks follow after the stream"; }
@@ -1519,7 +1578,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   // Dec 7b: the same panel for the Computer or any capper, built from their graded legs
   const CSTAT = { rushyds: "Rushing yards", recyds: "Receiving yards", rec: "Receptions", passyds: "Passing yards", rushrecyds: "Rush + rec yards", longrec: "Longest reception",
     passtd: "Passing TDs", pts: "Points", reb: "Rebounds", ast: "Assists", pra: "Pts + reb + ast", pr: "Pts + reb", pa: "Pts + ast", ra: "Reb + ast", threes: "Threes",
-    blk: "Blocks", stl: "Steals", sog: "Shots on goal", td: "TDs", goals: "Goals", saves: "Saves", hpts: "Points (hockey)" };
+    blk: "Blocks", stl: "Steals", sog: "Shots on goal", td: "TDs", goals: "Goals", saves: "Saves", hpts: "Points", atg: "Anytime goal", atd: "Anytime TD" };
   const CTYPE = { ml: "Moneyline", spread: "Spread", total: "Over/under", td: "Anytime TD", p: "Player props", pu: "Player props (under)" };
   const BTYPE = { ml: "Moneyline", spread: "Spread", total: "Over/under", atd: "Anytime TD", atg: "Anytime goal", prop: "Player props" };
   function legHist(src){
@@ -1899,13 +1958,21 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   function capBoard(){
     const box = el("section", "cap-board"), head = el("div", "cb-head"), today = todayET(); box.setAttribute("aria-label", "Other cappers' bets");
     box.append(head);
-    if (!st.cap || !Array.isArray(st.cap.bets)) { head.append(el("h2", null, "Other cappers"), el("p", "cb-count", "Loading their bets…")); return box; }
-    const bets = st.cap.bets.filter(b => b.date >= today && b.capper !== MY && !capGone(b.capper));
-    if (!bets.length) { head.append(el("h2", null, "Other cappers"), el("p", "cb-count", "No capper bets loaded yet today.")); return box; }
-    const n = {}; bets.forEach(b => { const k = cbSport(b); n[k] = (n[k] || 0) + 1; });
-    const cnt = el("p", "cb-count");
-    Object.keys(n).sort((a, b) => (a === "mixed" || a === "other") - (b === "mixed" || b === "other") || n[b] - n[a]).forEach(k => cnt.append(el("span", null, CB_EMO[k] + " " + n[k] + " " + k)));
-    head.append(el("h2", null, bets.length + (bets.length === 1 ? " bet" : " bets") + " loaded"), cnt);
+    if (!st.cap || !Array.isArray(st.cap.bets)) { head.append(el("h2", null, "The Capper Board"), el("p", "cb-count", "Loading their bets…")); return box; }
+    const all = st.cap.bets.filter(b => b.date >= today && b.capper !== MY && !capGone(b.capper));
+    head.append(el("h2", null, "The Capper Board"));
+    if (!all.length) { head.append(el("p", "cb-count", "No capper bets loaded yet today.")); return box; }
+    const n = {}; all.forEach(b => { const k = cbSport(b); n[k] = (n[k] || 0) + 1; });
+    if (st.cbSp && !n[st.cbSp]) st.cbSp = "";
+    const bets = st.cbSp ? all.filter(b => cbSport(b) === st.cbSp) : all;
+    const soon = all.filter(b => b.date > today).length;
+    head.append(el("p", "cb-count", all.length + (all.length === 1 ? " bet" : " bets") + " loaded" + (soon ? " · " + (all.length - soon) + " today, " + soon + " coming up" : "")));
+    const bar = el("div", "cb-bar"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Show one sport");
+    const btn = (k, t) => { const b = el("button", "day", t), on = (st.cbSp || "") === k; b.type = "button"; b.dataset.k = k; b.setAttribute("aria-pressed", String(on));
+      b.addEventListener("click", () => { st.cbSp = k; cbFill(); const nb = document.querySelector('.cb-bar [data-k="' + k + '"]'); if (nb) nb.focus(); }); bar.append(b); };
+    btn("", "All " + all.length);
+    Object.keys(n).sort((a, b) => (a === "mixed" || a === "other") - (b === "mixed" || b === "other") || n[b] - n[a]).forEach(k => btn(k, CB_EMO[k] + " " + k[0].toUpperCase() + k.slice(1) + " " + n[k]));
+    if (Object.keys(n).length > 1) head.append(bar);
     const by = {}; bets.forEach(b => (by[b.capper] = by[b.capper] || []).push(b));
     const live = l => l.filter(b => b.res === "live").length, tod = l => l.filter(b => b.date === today).length;
     Object.keys(by).sort((a, b) => live(by[b]) - live(by[a]) || tod(by[b]) - tod(by[a]) || by[b].length - by[a].length || capName2(a).localeCompare(capName2(b))).forEach(k => {
@@ -3080,10 +3147,15 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   // Dec 8 "1 AWAY": a live over one step from cashing. Props: 1 short of the number. Totals: one score
   // (NHL 1 goal, football and basketball within 3). Returns a short text or null. Unders, ML and spreads never.
   const NEAR_GAP = { NHL: 1, NFL: 3, NCAAF: 3, NBA: 3, NCAAB: 3, WNBA: 3 };
+  // "1 shots" -> "1 shot"
+  const unitN = (n, w) => +n === 1 ? String(w || "").replace(/^(shots|goals|points|rebounds|assists|steals|blocks|threes|receptions)\b/i, x => x.slice(0, -1)) : w;
+  // Dec 12: being 1 away only means something when it's likely (50%+) or time is running out; a scorer at 0 is always 1 away
+  const lateGame = g => !!g && g.state === "in" && g.period >= (g.sp === "NHL" ? 3 : 4);
+  const nearOk = (g, pct) => lateGame(g) || (pct != null && pct >= 0.5);
   function nearProp(line, now, ou, sname){
     if (line == null || now == null || ou === "under" || !isFinite(line) || !isFinite(now)) return null;
     const need = Math.floor(line) + 1, gap = need - now;
-    return gap === 1 ? "1 AWAY · needs 1 more" + (sname ? " " + sname : "") : null;
+    return gap === 1 ? "1 AWAY · needs 1 more" + (sname ? " " + unitN(1, sname) : "") : null;
   }
   function nearTotal(sp, line, pts){
     if (line == null || pts == null || !isFinite(line)) return null;
@@ -3352,13 +3424,13 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
         row.text = v + (p.k === "atd" ? " TD" : (v === 1 ? " goal" : " goals"));
         row.res = v >= 1 ? "hit" : done ? "miss" : "live";
       } else {
-        row.val = v + " " + p.sname;
+        row.val = v + " " + unitN(v, p.sname);
         let line = p.line, assumed = false;
         if (line == null) { const sl = slipLine(p.player, p.stat); if (sl != null) { line = sl; assumed = "slip"; } }
         if (line == null) { const dk = await dkLine(gg, hit.id, p.stat); if (dk != null) { line = dk; assumed = true; } }
-        if (line == null) { row.text = v + " " + p.sname + " (no line stated)"; row.res = done ? "none" : "live"; }
+        if (line == null) { row.text = v + " " + unitN(v, p.sname) + " (no line stated)"; row.res = done ? "none" : "live"; }
         else {
-          row.text = v + " " + p.sname + " vs " + line + (assumed === "slip" ? " (from his bet slip)" : assumed ? " (DraftKings line, none stated)" : "");
+          row.text = v + " " + unitN(v, p.sname) + " vs " + line + (assumed === "slip" ? " (from his bet slip)" : assumed ? " (DraftKings line, none stated)" : "");
           const over = v > line;
           row.res = p.ou === "over" ? (over ? "hit" : done ? "miss" : "live") : (over ? "miss" : done ? "hit" : "live");
           if (row.res === "live") row.near = nearProp(line, v, p.ou, p.sname);
@@ -3601,7 +3673,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   // ---------- Game Center (Dec 7): every NFL/NBA/NHL game of a day, its DraftKings total with the live over chance, and
   // every pick riding on it from KingCap, the Computer and the cappers, with their line and the live number ----------
   const SNAME = { pts: "pts", reb: "reb", ast: "ast", pra: "pts+reb+ast", pr: "pts+reb", pa: "pts+ast", ra: "reb+ast", stl: "steals", blk: "blocks",
-    threes: "threes", sog: "shots", atg: "goals", rec: "rec", recyds: "rec yds", rushyds: "rush yds", passyds: "pass yds", rushrecyds: "rush+rec yds",
+    threes: "threes", sog: "shots", hpts: "points", atg: "goals", rec: "rec", recyds: "rec yds", rushyds: "rush yds", passyds: "pass yds", rushrecyds: "rush+rec yds",
     passrushyds: "pass+rush yds", passtd: "pass TD", longrec: "longest rec", td: "TD" };
   // a capper leg spec (data/cappers.json) -> the pick shape gradePick() grades
   function capPick(s, text){
@@ -3888,9 +3960,13 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
       const r = it.row; if (!r || r.res !== "live" || !it.g) return;
       const trial = it.src === "cap" && capTrial(it.ck);
       const pct = it.chance != null ? it.chance : null;
-      if (!r.near && !(pct != null && pct >= OC_HOT) && !(r.oc && r.oc.hot && it.p.k === "total")) return;
-      out.push({ key: "p|" + gcKey(it) + "|" + it.g.id + "|" + (it.p.label || ""), kind: r.near ? "near" : "hot", src: gcKey(it), who: it.src === "bot" ? "Computer" : it.who, trial,
-        label: it.p.label || "", val: r.val || "", near: r.near, pct: pct != null ? pct : r.oc ? null : null, ocT: it.p.k === "total" && r.oc ? r.oc.t : "", g: it.g, under: it.p.ou === "under" });
+      const near = r.near && (it.p.k === "total" || nearOk(it.g, pct)) ? r.near : null;
+      if (!near && !(pct != null && pct >= OC_HOT) && !(r.oc && r.oc.hot && it.p.k === "total")) return;
+      // Dec 12: the same pick from several people is one row with everyone's tag
+      const pk = pickKey(it.p, ""), key = "p|" + it.g.id + "|" + (pk ? pk.k + "|" + (it.p.line == null ? "" : it.p.line) : it.p.label || ""), who = it.src === "bot" ? "Computer" : it.who, had = out.find(x => x.key === key);
+      if (had) { if (!had.by.some(z => z.src === gcKey(it))) had.by.push({ src: gcKey(it), who, trial }); had.trial = had.by.every(z => z.trial); return; }
+      out.push({ key, kind: near ? "near" : "hot", src: gcKey(it), who, trial, by: [{ src: gcKey(it), who, trial }],
+        label: it.p.label || "", val: r.val || "", near, pct, ocT: it.p.k === "total" && r.oc ? r.oc.t : "", g: it.g, under: it.p.ou === "under" });
     });
     c.games.forEach(g => {
       if (g.state !== "in" || !g.odds || g.odds.ou == null || !c.items.some(it => it.g === g)) return;
@@ -3925,7 +4001,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration().catch(() => null) : null;
     fresh.slice(0, 4).forEach(x => {
       const title = (x.kind === "near" ? "1 AWAY: " : (x.under ? "UNDER LIKELY: " : "OVER LIKELY: ")) + x.label;
-      const body = [x.who + (x.trial ? " (trial)" : ""), x.val, x.near || (x.pct != null ? Math.round(x.pct * 100) + "% chance" : "")].filter(Boolean).join(" · ");
+      const body = [(x.by ? x.by.map(z => z.who + (z.trial ? " (trial)" : "")).join(", ") : x.who), x.val, x.near || (x.pct != null ? Math.round(x.pct * 100) + "% chance" : "")].filter(Boolean).join(" · ");
       const opt = { body, tag: "sweat-" + x.key, icon: "icon-192.png", badge: "favicon-32x32.png", data: { url: location.href.split("#")[0] + "#center" } };
       try { if (reg) reg.showNotification(title, opt); else new Notification(title, opt); } catch (e) {}
     });
@@ -3936,7 +4012,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     const head = el("div", "sweat-head");
     head.append(el("h3", null, "Live sweat"), el("span", "mut", list.length ? [nN ? nN + " 1 away" : "", nH ? nH + " likely" : ""].filter(Boolean).join(" · ") : ""));
     const ab = el("button", "day sp-btn sweat-al", sweat.on ? "🔔 Alerts on" : "🔕 Alerts off"); ab.type = "button"; ab.setAttribute("aria-pressed", String(sweat.on));
-    ab.title = "Sound, buzz and a notification when a pick gets to 75% or 1 away (while this site is open)";
+    ab.title = "Sound, buzz and a notification when a pick gets to 75%, or is 1 away and likely (while this site is open)";
     ab.addEventListener("click", async () => {
       sweat.on = !sweat.on; lsSet("rl-sweatalert", sweat.on ? "1" : "");
       if (sweat.on) { sweatBeep(); if ("Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch (e) {} } }
@@ -3946,17 +4022,17 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     if (!c) { box.append(el("p", "fine", "Loading…")); return box; }
     if (!list.length) {
       const liveG = c.games.filter(g => g.state === "in" && c.items.some(it => it.g === g)).length;
-      box.append(el("p", "fine", liveG ? "Nothing close yet · " + liveG + " live game" + (liveG > 1 ? "s" : "") + " with picks. Picks show up here at 75% or when they're 1 away." : "No live games with picks right now. Picks show up here during games at 75% or when they're 1 away."));
+      box.append(el("p", "fine", liveG ? "Nothing close yet · " + liveG + " live game" + (liveG > 1 ? "s" : "") + " with picks. Picks show up here at 75%, or when they're 1 away and likely (or it's late)." : "No live games with picks right now. Picks show up here during games at 75%, or when they're 1 away and likely (or it's late)."));
     }
     const ul = el("div", "sweat-list");
     list.forEach(x => {
       const row = el("button", "sweat-row " + (x.kind === "near" ? "near" : "oc-hot" + (x.under ? " oc-against" : ""))); row.type = "button";
       if (sweat.newKeys && sweat.newKeys.has(x.key)) { row.classList.add("pp-flash"); }
-      const who = x.src ? srcStyle(el("span", "gc-who", x.who), x.src) : el("span", "gc-who sweat-game", x.who);
+      const who = el("span", "sweat-by"); if (x.by) x.by.forEach(z => who.append(srcStyle(el("span", "gc-who", z.who), z.src))); else who.append(el("span", "gc-who sweat-game", x.who));
       const badge = x.kind === "near" ? nearBadge(x.near) : el("span", "oc-badge", x.under ? "UNDER LIKELY" : "OVER LIKELY");
-      const t = el("span", "sweat-t"); t.append(el("b", null, x.label), el("span", "mut", [x.val, x.near || x.ocT || (x.pct != null ? Math.round(x.pct * 100) + "% chance" : "")].filter(Boolean).join(" · ")));
+      const t = el("span", "sweat-t"); t.append(el("b", null, x.label), el("span", "mut", [x.val, (x.near ? x.near.replace(/^1 AWAY · /, "") : "") || x.ocT || (x.pct != null ? Math.round(x.pct * 100) + "% chance" : "")].filter(Boolean).join(" · ")));
       row.append(badge, who, t);
-      if (x.trial) row.append(el("span", "hit-tag trial", "TRIAL"));
+      if (x.trial) row.append(el("span", "hit-tag trial sweat-tr", "TRIAL"));
       if (x.pct != null) row.append(el("span", "sweat-pct", Math.round(x.pct * 100) + "%"));
       row.addEventListener("click", () => { let cd = document.querySelector('.gc-game[data-gid="' + x.g.id + '"]');
         if (cd && cd.classList.contains("folded")) { const fb = cd.querySelector(".gc-fold"); if (fb) fb.click(); cd = document.querySelector('.gc-game[data-gid="' + x.g.id + '"]'); }
@@ -4095,7 +4171,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
         el("span", "hit-streak " + (last === "hit" ? "up" : "down"), (last === "hit" ? "W" : "L") + k + (k > 1 ? " in a row" : "")));
       if (money && money.staked) c.append(el("span", "hit-roi " + tone(money.profit), capMoney(money.profit) + " · " + Math.round(100 * money.profit / money.staked) + "% ROI"));
       else c.append(el("span", "hit-roi mut", s.src === "kc" ? "picks, no stakes" : "no stakes logged"));
-      if (isHot) c.append(el("span", "hit-tag", "HOT")); else if (isCold) c.append(el("span", "hit-tag cold", "COLD"));
+      if (isHot) c.append(el("span", "hit-tag", "HOT")); else if (isCold) c.append(p > 0.45 ? el("span", "hit-tag cold lose", "LOSING MONEY") : el("span", "hit-tag cold", "COLD"));
       c.title = "Everything " + s.name + " has picked";
       c.tabIndex = 0; c.setAttribute("role", "button");
       const go = () => selectSource(st.brk === s.src ? "" : s.src);
@@ -4104,12 +4180,13 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
       return c;
     };
     order.forEach(s => cards.append(card(s)));
-    box.append(el("p", "fine", "Record = picks (KingCap) or legs (everyone else) hit vs missed in the window. Streak = the latest run. HOT = hitting 55%+ without losing money; COLD = 45% or less, or down 25%+ on stakes. Tap a card for everything that source has picked."), cards);
+    box.append(el("p", "fine", "Record = picks (KingCap) or legs (everyone else) hit vs missed in the window. Streak = the latest run. HOT = hitting 55%+ without losing money; COLD = 45% or less. LOSING MONEY = over 45%, but the bets are down 25%+ on stakes. Tap a card for everything that source has picked."), cards);
     if (tlegs.length) {
       const tc = el("div", "hit-cards trial");
       Array.from(tally(tlegs).values()).sort((a, b) => b.w / (b.w + b.l) - a.w / (a.w + a.l)).forEach(s => { const c = card(s); const sinceD = (st.cap.cappers[s.src] || {}).since; c.append(el("span", "hit-tag trial", "TRIAL")); if (sinceD) c.title += " · on trial since " + sinceD; tc.append(c); });
       box.append(el("h3", "hit-h3", "On trial"), el("p", "fine", "New cappers the weekly scout found. They're tracked for 2 weeks before Keith decides; until then they don't count in the numbers below, the leaderboard or the Computer."), tc);
     }
+    box.append(el("div", "hit-after"));
     // --- what's hitting for everyone ---
     const grp = (f) => { const m = {}; legs.forEach(l => { const k = f(l); if (!k) return; const x = m[k] || (m[k] = { w: 0, l: 0 }); if (l.res === "hit") x.w++; else x.l++; }); return Object.keys(m).map(k => ({ name: k, w: m[k].w, l: m[k].l })).sort((a, b) => (b.w + b.l) - (a.w + a.l)); };
     const bars = el("div", "brk");
@@ -4118,7 +4195,8 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
       const g = el("div"); g.append(el("h4", null, t));
       rows.forEach(x => g.append(hitBar(x.name, x.w, x.l, x.w + x.l < 10 ? "small" : ""))); bars.append(g);
     });
-    box.append(el("h3", "hit-h3", "What's hitting for everyone"), bars, el("p", "fine", "Every source together. Faded rows have fewer than 10 graded picks, too few to read much into. The middle tick is 50%."));
+    const hT = el("h3", "hit-h3", "What's hitting for everyone"); hT.id = "hitTypes";
+    box.append(hT, bars, el("p", "fine", "Every source together. Faded rows have fewer than 10 graded picks, too few to read much into. The middle tick is 50%."));
     // --- net wins over time ---
     box.append(hitChart(legs, cut || legs.reduce((m, l) => l.d < m ? l.d : m, today), today));
     // --- consensus record ---
@@ -4139,7 +4217,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   }
   // net wins (hits minus misses) day by day: KingCap, the Computer and the three busiest cappers in the window
   function hitChart(legs, from, to){
-    const wrap = el("div", "hit-chart");
+    const wrap = el("div", "hit-chart"); wrap.id = "hitTrend";
     const days = []; for (let d = from; d <= to; d = addDay(d, 1)) days.push(d);
     if (days.length < 2) return wrap;
     const vol = {}; legs.forEach(l => { vol[l.src] = (vol[l.src] || 0) + 1; });
@@ -4170,7 +4248,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   }
   // when two or more sources were on the same side, how did it go?
   function consensusRecord(legs){
-    const m = agreeMap(legs), box = el("div", "hit-cons");
+    const m = agreeMap(legs), box = el("div", "hit-cons"); box.id = "hitAgree";
     const cnt = { agree: { w: 0, l: 0 }, alone: { w: 0, l: 0 } }, bySp = {};
     const seen = new Set();
     legs.filter(graded).forEach(l => {
@@ -4206,11 +4284,12 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   }
 
   // ---------- Source profile (Accuracy, Dec 8c): tap a card -> that source's numbers and every bet they gave out ----------
+  function jumpTo(p){ if (!p) return; const hb = document.querySelector("header");
+    window.scrollTo({ top: window.scrollY + p.getBoundingClientRect().top - (hb ? hb.getBoundingClientRect().bottom : 0) - 22, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
   function selectSource(k){
-    st.brk = k || ""; lsSet("rl-brksrc", st.brk); render();
+    st.brk = k || ""; render();
     if (!k) return;
-    setTimeout(() => { const p = $("prof"); if (!p) return; const hb = document.querySelector("header");
-      window.scrollTo({ top: window.scrollY + p.getBoundingClientRect().top - (hb ? hb.getBoundingClientRect().bottom : 0) - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, 0);
+    setTimeout(() => jumpTo($("prof")), 0);
   }
   // every bet a source gave out, as { d, sps, types, res, mk() }; res is win / loss / push / open / other
   function profileBets(src){
@@ -4244,7 +4323,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   }
   function sourceProfile(src){
     const srcs = brkSources(), info = src && srcs.find(x => x.key === src);
-    if (!info) return el("p", "fine prof-hint", "Tap a card above (or a row in the leaderboard below) to see everything that source has picked: their numbers and every bet, day by day.");
+    if (!info) return el("p", "fine prof-hint", "Tap a card (or a row in the rankings) to see everything that source has picked: their numbers and every bet, day by day.");
     const box = srcStyle(el("section", "prof"), src); box.id = "prof"; box.setAttribute("aria-label", info.name + " profile");
     const head = el("div", "prof-head"), nm = el("h2", "prof-name", src === "bot" ? "Rox Locks Computer" : info.name);
     const capInfo = st.cap && st.cap.cappers && st.cap.cappers[src];
@@ -4282,7 +4361,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
       days.slice(0, N).forEach(d => {
         const its = vis.filter(b => b.d === d), dw = its.filter(b => b.res === "win").length, dl = its.filter(b => b.res === "loss").length;
         const det = el("details", "prof-day"), smy = el("summary");
-        det.open = d >= addDay(today, -6);
+        det.open = d === days[0];   // Dec 12: only the newest day starts open
         smy.append(el("b", null, d === today ? "Today" : fmtDay(new Date(d + "T12:00:00"))), el("span", "mut", its.length + (src === "kc" ? " pick" : " bet") + (its.length > 1 ? "s" : "")), el("span", dw > dl ? "up" : dw < dl ? "down" : "mut", dw + dl ? dw + "-" + dl : ""));
         det.append(smy);
         const body = el("div", "prof-bets");
@@ -4471,8 +4550,18 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   const PVIG = 0.93;                                             // rough share of a one-sided price that is not the book's cut
   const DK_NFL = { "Total Receiving Yards (incl. overtime)": "rec_yds", "Total Receptions (incl. overtime)": "rec", "Total Rushing Yards (incl. overtime)": "rush_yds",
     "Total Passing Yards (incl. overtime)": "pass_yds", "Total Rushing Plus Receiving Yards (incl. overtime)": "rushrec_yds" };
-  const pr = { study: null, ppl: {}, dk: {}, baseAt: 0, rows: null, games: [], at: 0, my: {}, busy: false, list: null, mk: lsGet("rl-pmk"), gm: "", hold: new Set(), was: {}, order: {},
-    sp: PMKS[lsGet("rl-psp")] ? lsGet("rl-psp") : "NFL", studies: {}, sAt: {} };
+  const pr = { study: null, ppl: {}, dk: {}, baseAt: 0, rows: null, games: [], at: 0, my: {}, busy: false, list: null, mk: "", gm: "", hold: new Set(), was: {}, order: {},
+    sp: "NFL", studies: {}, sAt: {}, autoN: 0, finding: false, all: new Set(), hitOpen: new Set(), pin: new Set() };
+  function propsSport(x){ pr.sp = x; pr.rows = null; pr.games = []; pr.gm = ""; pr.mk = ""; pr.was = {}; pr.order = {}; [pr.hold, pr.all, pr.hitOpen, pr.pin].forEach(z => z.clear()); }
+  // Dec 12: tapping Props starts on all markets, all games, and the sport that's live (or next up)
+  function propsAuto(){
+    const n = ++pr.autoN; pr.mk = ""; pr.gm = ""; pr.finding = true;
+    Promise.race([autoSport(["NBA", "NHL", "NFL"], true), new Promise(r => setTimeout(r, 6000, ""))]).catch(() => "").then(sp => {
+      if (n !== pr.autoN) return;
+      pr.finding = false; if (sp && sp !== pr.sp) propsSport(sp);
+      if (st.tab === "props") render();
+    });
+  }
   const studyOf = sp => sp === "NFL" || !sp ? pr.study : pr.studies[sp] || null;
   async function propsStudy(sp){
     if (sp === "NFL") return propsBase();
@@ -4734,11 +4823,28 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     nr.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     nr.classList.add("pp-flash"); setTimeout(() => nr.classList.remove("pp-flash"), 2200);
   }
+  // last 5 / last 10 games over the line in use, from ESPN's game log (20-minute cache), only for rows that are on screen
+  const hrQ = [], hrIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; hrIO.unobserve(e.target); hrQ.push(e.target); hrRun(); }), { rootMargin: "300px" }) : null;
+  let hrBusy = 0;
+  function hrPaint(n){
+    const o = n.hr, c = pcCache[o.sp + "|" + o.id]; if (!c) return false;
+    const v = c.games.filter(g => String(g.id) !== String(o.gid)).slice(0, 10).map(g => glVal(g, o.sp, o.key)); if (!v.length) { n.remove(); return true; }
+    const f = k => { const a = v.slice(0, k); return a.filter(z => z > o.line).length + " of last " + a.length; };
+    n.textContent = (o.key === "atg" ? "Scored in " : "Over " + o.line + " in ") + f(5) + (v.length > 5 ? " · " + f(10) : ""); return true;
+  }
+  function hrRun(){
+    while (hrBusy < 4 && hrQ.length) {
+      const n = hrQ.shift(); if (!n.isConnected || hrPaint(n)) continue;
+      hrBusy++; gameLog(n.hr.sp, n.hr.id).then(() => hrPaint(n), () => n.remove()).finally(() => { hrBusy--; hrRun(); });
+    }
+  }
+  function hrWatch(n, o){ n.hr = o; const c = pcCache[o.sp + "|" + o.id]; if (c && Date.now() - c.at < 20 * 60e3) { hrPaint(n); return; } if (hrIO) hrIO.observe(n); }
   const propsEditing = () => { const a = document.activeElement; return !!(a && a.classList && a.classList.contains("pp-in")); };
   function propsFill(){
     const list = pr.list; if (!list || !list.isConnected) return;
     list.replaceChildren();
     const SP = pr.sp, S0 = studyOf(SP), ppl = pr.ppl2 || pr.ppl;
+    if (pr.finding) { list.append(el("p", "fine", "Finding what's on right now…")); return; }
     if (!pr.rows) { list.append(el("p", "fine", "Loading today's " + SP + " games and DraftKings lines…")); return; }
     if (!S0) list.append(el("p", "fine", "The " + SP + " props study (" + (PSTUDY[SP] || "data/props.json") + ") isn't available, so chances can't be shown yet."));
     if (!pr.games.length) { list.append(el("p", "fine", "No " + SP + " games today.")); return; }
@@ -4761,10 +4867,10 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
         rs.splice(0, rs.length, ...rest);
       }
       pr.order[g.id] = rs.map(rk);
-      rs.forEach(x => {
+      const mkRow = x => {
         const r = x.r, pp = ppl[r.aid], tc = !(r.p && r.p.team) && pp ? g.comps.find(c => teamHit(pp.team, c.team)) : null;
         const team = r.p && r.p.team ? (r.p.team.abbreviation || "") : tc ? abbr(tc) : "", nm = (r.p && r.p.name) || (ppl[r.aid] || {}).name || "Player " + r.aid;
-        const under = r.picks.some(pk => pk.ou === "under"), near = g.state === "in" && r.key !== "atg" && !under ? nearProp(x.line, x.now, "over", (PMKN[r.key] || "").toLowerCase()) : null, hot = !near && g.state === "in" && x.p != null && x.p >= OC_HOT;
+        const under = r.picks.some(pk => pk.ou === "under"), done = g.state === "in" && x.line != null && x.now > x.line, near = g.state === "in" && r.key !== "atg" && !under && nearOk(g, x.p) ? nearProp(x.line, x.now, "over", (PMKN[r.key] || "").toLowerCase()) : null, hot = !near && !done && g.state === "in" && x.p != null && x.p >= OC_HOT;
         const rkey = rk(x), was = pr.was[rkey];
         const row = el("div", "pp-row" + (r.picks.length ? " pp-picked" : "") + (hot ? " oc-hot" + (under ? " oc-against" : "") : "") + (near ? " near" : "") + (was !== undefined ? " pp-chg" : ""));
         row.dataset.k = rkey;
@@ -4772,6 +4878,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
         left.append(playerLink(nm, { id: r.aid, sp: g.sp || "NFL", stat: r.key, line: x.line }), el("span", "mut", (team ? " " + team : "") + " · " + PMKN[r.key]));
         const right = el("div", "pp-r");
         if (near) right.append(nearBadge(near));
+        else if (done) right.append(el("span", "pp-hit" + (under ? " lost" : ""), under ? "WENT OVER" : "✓ HIT"));
         else if (hot) right.append(el("span", "oc-badge", r.key === "atg" ? "GOAL LIKELY" : "OVER LIKELY"));
         const pctOf2 = p => g.state === "post" ? (p == null ? "–" : r.key === "atg" ? (p ? "✓ scored" : "✗ no goal") : p ? "✓ over" : "✗ under") : p == null ? "–" : Math.round(p * 100) + "%";
         const pctCls = p => "pp-pct " + (g.state === "post" ? (p ? "up" : "down") : p == null ? "mut" : p >= 0.5 ? "up" : "down");
@@ -4797,7 +4904,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
             if (over) return; over = true;
             const v = parseFloat(inp.value);
             if (isFinite(v)) pr.my[k] = v; else delete pr.my[k];
-            pr.was[k] = start;
+            pr.was[k] = start; pr.pin.add(k);
             if (move) { pr.hold.delete(k); propsFill(); delete pr.was[k]; propsFlash(k); }
             else { pr.hold.add(k); propsFill(); }
           };
@@ -4819,8 +4926,25 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
         if (bits.length) sub.append(document.createTextNode(" · " + bits.join(" · ")));
         row.append(left, right, sub);
         if (r.picks.length) row.append(el("div", "pp-picks", r.picks.map(pk => pk.who + ": " + pk.ou + (pk.line != null ? " " + pk.line : "")).join(" · ")));
-        card.append(row);
-      });
+        if (GL_KEY[SP] && GL_KEY[SP][r.key] && x.line != null) { const h = el("div", "pp-hr"); row.append(h); hrWatch(h, { sp: SP, id: r.aid, key: r.key, line: x.line, gid: g.id }); }
+        return row;
+      };
+      // Dec 12: picks first, then the 8 best; bets that already went over fold away, the rest is one tap
+      const keep = x => x.r.picks.length || pr.pin.has(rk(x)) || pr.hold.has(rk(x));
+      const hits = g.state === "in" ? rs.filter(x => !keep(x) && x.line != null && x.now > x.line) : [], rest = rs.filter(x => !hits.includes(x));
+      let room = g.state === "post" ? 0 : 8;
+      const top = pr.all.has(g.id) ? rest : rest.filter(x => keep(x) || room-- > 0);
+      top.forEach(x => card.append(mkRow(x)));
+      const more = rest.length - top.length;
+      if (more > 0 || pr.all.has(g.id)) {
+        const b = el("button", "pp-more", pr.all.has(g.id) ? "Show fewer" : "Show all (" + more + " more)"); b.type = "button";
+        b.addEventListener("click", () => { if (pr.all.has(g.id)) pr.all.delete(g.id); else pr.all.add(g.id); propsFill(); }); card.append(b);
+      }
+      if (hits.length) {
+        const d = el("details", "pp-done"), open = pr.hitOpen.has(g.id), fill = () => { if (d.children.length < 2) hits.forEach(x => d.append(mkRow(x))); };
+        d.append(el("summary", null, "✓ Already hit (" + hits.length + ")")); d.open = open; if (open) fill();
+        d.addEventListener("toggle", () => { if (d.open) { pr.hitOpen.add(g.id); fill(); } else pr.hitOpen.delete(g.id); }); card.append(d);
+      }
       list.append(card);
     });
     const S = S0;
@@ -4835,24 +4959,24 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     if (pr.mk && !PMKS[SP].some(x => x[0] === pr.mk)) pr.mk = "";
     // Dec 8: NFL · NBA · NHL
     const spb = el("div", "sport-bar pp-sp"); spb.setAttribute("role", "group"); spb.setAttribute("aria-label", "Sport");
-    ["NFL", "NBA", "NHL"].forEach(x => { const b = el("button", "day sp-btn", x); b.type = "button"; b.setAttribute("aria-pressed", String(x === SP));
-      b.addEventListener("click", () => { if (x === pr.sp) return; pr.sp = x; lsSet("rl-psp", x); pr.rows = null; pr.games = []; pr.gm = ""; pr.hold.clear(); pr.was = {}; pr.order = {}; pr.mk = ""; render(); }); spb.append(b); });
-    box.append(spb, el("h2", "pp-h", SP + " player props"), el("p", "fine", "Chance each player goes over his line, live. Picks from KingCap, the cappers and the Computer are pinned on top. Tap a line to use another book's number; the player stays put until you press Enter (or tap Move to its spot)."));
+    ["NFL", "NBA", "NHL"].forEach(x => { const b = el("button", "day sp-btn", x); b.type = "button"; b.setAttribute("aria-pressed", String(x === SP && !pr.finding));
+      b.addEventListener("click", () => { if (x === pr.sp && !pr.finding) return; pr.autoN++; pr.finding = false; if (x !== pr.sp) propsSport(x); render(); }); spb.append(b); });
+    box.append(spb, el("h2", "pp-h", (pr.finding ? "" : SP + " ") + "player props"), el("p", "fine", "Chance each player goes over his line, live. Picks from KingCap, the cappers and the Computer are pinned on top. Tap a line to use another book's number; the player stays put until you press Enter (or tap Move to its spot)."));
     const ctl = el("div", "pp-ctl");
     const ms = el("select", "pp-sel"); ms.setAttribute("aria-label", "Market");
     ms.append(new Option("All markets", "")); PMKS[SP].forEach(([k, n]) => ms.append(new Option(n, k))); ms.value = pr.mk || "";
-    ms.addEventListener("change", () => { pr.mk = ms.value; lsSet("rl-pmk", ms.value); pr.hold.clear(); propsFill(); });
+    ms.addEventListener("change", () => { pr.mk = ms.value; pr.hold.clear(); propsFill(); });
     const gs = el("select", "pp-sel"); gs.setAttribute("aria-label", "Game");
     gs.append(new Option("All games", "")); (pr.games || []).forEach(g => gs.append(new Option(g.comps.map(abbr).join(" vs "), g.id))); gs.value = pr.gm || "";
     gs.addEventListener("change", () => { pr.gm = gs.value; pr.hold.clear(); propsFill(); });
     ctl.append(ms, gs); box.append(ctl);
     pr.list = el("div", "pp-list"); box.append(pr.list);
     view.append(box);
-    propsFill();
+    propsFill(); if (pr.finding) return;
     if (!pr.rows || Date.now() - pr.at > 30e3) propsBuild().then(() => { if (st.tab === "props") { if (!gs.options.length || gs.options.length < pr.games.length + 1) { gs.replaceChildren(new Option("All games", "")); pr.games.forEach(g => gs.append(new Option(g.comps.map(abbr).join(" vs "), g.id))); gs.value = pr.gm || ""; } if (!propsEditing()) propsFill(); } }).catch(() => {});
   }
   setInterval(() => {
-    if (document.hidden || st.tab !== "props" || !pr.rows) return;
+    if (document.hidden || st.tab !== "props" || !pr.rows || pr.finding) return;
     const live = pr.games.some(g => g.state === "in"), soon = pr.games.some(g => g.state === "pre" && g.start - Date.now() < 30 * 60e3);
     if (live || soon || Date.now() - pr.at > 10 * 60e3) propsBuild().then(() => { if (!propsEditing()) propsFill(); }).catch(() => {});
   }, 30000);
@@ -4950,53 +5074,68 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
 })();
 </script>
 <script>
-/* Dec 10: Christmas lights + snow through Jan 2 ET. Snow skips reduce-motion, pauses in hidden tabs.
-   Dec 11: the 🎄 button (top right) turns lights, snow and Santa off or on; the choice is kept on the device (rl-xmas). */
+/* Christmas through Jan 2 ET. Dec 12: two lit trees with snowmen (no more snow); the 🎄 button (top right) turns
+   everything off or on, and the choice is kept on the device (rl-xmas). */
 (function(){
   const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })), m = d.getMonth() + 1, day = d.getDate();
   if (!((m === 12) || (m === 1 && day <= 2))) return;
   const btn = document.getElementById("xmasBtn");
   let on = true; try { on = localStorage.getItem("rl-xmas") !== "off"; } catch (e) {}
   const motionOk = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  let fx = null;   // the snow + Santa controller, made the first time they're needed
+  let fx = null;   // the trees + Santa controller, made the first time they're needed
   function apply(){
     document.documentElement.classList.toggle("xmas", on);
-    if (btn) { btn.hidden = false; btn.setAttribute("aria-pressed", String(on)); btn.title = on ? "Turn the Christmas lights and snow off" : "Turn the Christmas lights and snow on"; }
-    if (on && motionOk && !fx) fx = startFx();
+    if (btn) { btn.hidden = false; btn.setAttribute("aria-pressed", String(on)); btn.title = on ? "Turn the Christmas decorations off" : "Turn the Christmas decorations on"; }
+    if (on && !fx) fx = startFx();
     if (fx) fx.show(on);
   }
   if (btn) btn.addEventListener("click", () => { on = !on; try { localStorage.setItem("rl-xmas", on ? "on" : "off"); } catch (e) {} apply(); });
   apply();
   function startFx(){
-  const cv = document.createElement("canvas"); cv.id = "xmas-snow"; cv.setAttribute("aria-hidden", "true"); document.body.append(cv);
-  const cx = cv.getContext("2d"); let W = 0, H = 0, flakes = [], raf = 0, last = 0;
-  const size = () => { const r = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
-    const n = W < 700 ? 50 : 90; while (flakes.length < n) flakes.push(mk(true)); flakes.length = n; };
-  const COLS = ["#fff", "#fff", "#fff", "#fff", "#66BB6A", "#43A047", "#FFC21A"];
-  const mk = any => ({ x: Math.random() * W, y: any ? Math.random() * H : -20, r: 10 + Math.random() * 12, v: 18 + Math.random() * 30, w: Math.random() * 6.28, a: .5 + Math.random() * .45, c: COLS[Math.floor(Math.random() * COLS.length)], t: (Math.random() - .5) * .6 });
-  function tick(t){
-    const dt = Math.min(.05, last ? (t - last) / 1000 : 0); last = t;
-    cx.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      f.y += f.v * dt; f.w += dt * 1.2; f.x += Math.sin(f.w) * 12 * dt;
-      if (f.y > H + 20) Object.assign(f, mk(false));
-      cx.globalAlpha = f.a; cx.fillStyle = f.c; cx.font = "700 " + Math.round(f.r) + "px system-ui, sans-serif";
-      cx.save(); cx.translate(f.x, f.y); cx.rotate(f.t + Math.sin(f.w) * .25); cx.fillText("$", 0, 0); cx.restore();
-    }
-    raf = requestAnimationFrame(tick);
+  // the scene: a four-tier tree wrapped in a string of bulbs, a star, and a snowman beside it
+  const COL = ["#FF3B30", "#FFC21A", "#2E9BFF", "#FFF1C9", "#FF8A1F"];
+  const bulb = (x, y, i, r) => { const c = COL[i % COL.length], at = 'cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" fill="' + c + '"'; return '<g class="xm-b b' + (i % 4) + '"><circle ' + at + ' r="' + (r * 2.3).toFixed(1) + '" opacity=".28"/><circle ' + at + ' r="' + r + '"/></g>'; };
+  let uid = 0;
+  function scene(){
+    const id = "xg" + (++uid), T = [[58, 46, 132], [116, 68, 208], [184, 92, 296], [262, 116, 392]];   // each tier: top y, half width, bottom y
+    let tree = "", wire = "", bulbs = "", n = 0;
+    T.slice().reverse().forEach(([t, w, b]) => {
+      const c = 130, k = 5, sx = 2 * w / k, qy = t + (b - t) * .62; let e = "M" + c + " " + t + " Q" + (c + w * .42) + " " + qy + " " + (c + w) + " " + b;
+      for (let i = 0; i < k; i++) e += " q" + (-sx / 2) + " 13 " + (-sx) + " 0";
+      tree += '<path d="' + e + " Q" + (c - w * .42) + " " + qy + " " + c + " " + t + 'Z" fill="url(#' + id + ')" stroke="#0B3B22" stroke-width="1.5"/>';
+    });
+    // one string wound down the tree: each pass hangs from edge to edge
+    [[112, 25], [150, 27], [188, 45], [230, 45], [272, 66], [318, 62], [366, 92]].forEach(([y, w], j) => {
+      const d = j % 2 ? -1 : 1, x0 = 130 - d * w, x1 = 130 + d * w, y0 = y - 9, y1 = y + 7, cy = y + 20;
+      wire += '<path d="M' + x0 + " " + y0 + " Q130 " + cy + " " + x1 + " " + y1 + '" fill="none" stroke="#08160E" stroke-width="1.6"/>';
+      const m = Math.max(3, Math.round(w / 9));
+      for (let i = 0; i <= m; i++) { const u = i / m, v = 1 - u; bulbs += bulb(v * v * x0 + 2 * v * u * 130 + u * u * x1, v * v * y0 + 2 * v * u * cy + u * u * y1 + 3, n++, 3.8); }
+    });
+    const star = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? 8 : 19; return (130 + q * Math.cos(a)).toFixed(1) + "," + (44 + q * Math.sin(a)).toFixed(1); }).join(" ");
+    const snowman = '<g transform="translate(270 0)"><circle cx="0" cy="400" r="39" fill="#F4F8FB"/><circle cx="0" cy="343" r="28" fill="#F4F8FB"/><circle cx="0" cy="299" r="21" fill="#F4F8FB"/>' +
+      '<path d="M26 338 L52 316 M45 321 L53 327 M-26 338 L-50 322" stroke="#7A5536" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<path d="M-20 317 Q0 329 20 317 L19 326 Q0 337 -19 326Z" fill="#D32F2F"/><path d="M8 325 L19 355 L9 358 L1 328Z" fill="#B71C1C"/>' +
+      '<rect x="-24" y="279" width="48" height="6" rx="3" fill="#1B2329" stroke="#5B6B74"/><rect x="-15" y="252" width="30" height="29" rx="2" fill="#1B2329" stroke="#5B6B74"/><rect x="-15" y="271" width="30" height="7" fill="#FFC21A"/>' +
+      '<circle cx="-7" cy="296" r="2.6" fill="#1B2329"/><circle cx="7" cy="296" r="2.6" fill="#1B2329"/><path d="M0 301 L-19 306 L0 307Z" fill="#FF8A1F"/><path d="M-8 311 Q0 316 8 311" stroke="#1B2329" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="0" cy="340" r="2.8" fill="#1B2329"/><circle cx="0" cy="353" r="2.8" fill="#1B2329"/></g>';
+    return '<svg viewBox="0 0 330 446" aria-hidden="true" focusable="false"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E9B5B"/><stop offset="1" stop-color="#12593A"/></linearGradient></defs>' +
+      '<rect x="116" y="388" width="28" height="38" fill="#6B4527"/><ellipse cx="165" cy="440" rx="165" ry="20" fill="#DCE7EE"/>' + tree + wire + bulbs + '<polygon points="' + star + '" fill="#FFD54A" stroke="#E0A100" stroke-width="1.5" stroke-linejoin="round"/>' + snowman + "</svg>";
   }
-  size(); addEventListener("resize", size);
-  let shown = true;
-  const go = () => { cancelAnimationFrame(raf); last = 0; if (shown && document.visibilityState === "visible") raf = requestAnimationFrame(tick); else cx.clearRect(0, 0, W, H); };
-  document.addEventListener("visibilitychange", go); go();
-  // Santa: flies right to left about 6 s after opening, then every 75 s while the tab is visible
+  const add = (cls, html, at) => { const e = document.createElement("div"); e.className = cls; e.setAttribute("aria-hidden", "true"); e.innerHTML = html; (at || document.body).append(e); return e; };
+  add("xm-side l", scene()); add("xm-side r", scene()); add("xm-foot", scene() + scene());
+  // the string under the header: one 120px swag, repeated
+  const swag = [10, 34, 60, 86, 110].map((x, i) => bulb(x, 4 + 9 * (1 - Math.pow((x - 60) / 60, 2)) + 2, i, 2.6)).join("");
+  add("xm-str", '<svg aria-hidden="true"><defs><pattern id="xmsw" width="120" height="20" patternUnits="userSpaceOnUse"><path d="M0 2 Q60 20 120 2" fill="none" stroke="#5B6B74" stroke-width="1.4"/>' + swag + '</pattern></defs><rect width="100%" height="20" fill="url(#xmsw)"/></svg>', document.querySelector("header"));
+  if (!motionOk) return { show(){} };
+  // Santa: flies right to left about 6 s after opening, then every 5 minutes while the tab is visible
   const sa = document.createElement("div"); sa.id = "xmas-santa"; sa.setAttribute("aria-hidden", "true");
   sa.innerHTML = '<span class="bob">🦌🦌🦌🛷🎅<span class="trail">✨💵✨</span></span>';
   document.body.append(sa);
   sa.addEventListener("animationend", e => { if (e.animationName === "xmas-fly") sa.classList.remove("fly"); });
+  let shown = true;
   const fly = () => { if (!shown || document.visibilityState !== "visible" || sa.classList.contains("fly")) return; void sa.offsetWidth; sa.classList.add("fly"); };
-  setTimeout(fly, 6000); setInterval(fly, 75000);
-  return { show(v){ shown = v; cv.style.display = v ? "" : "none"; if (!v) sa.classList.remove("fly"); sa.style.display = v ? "" : "none"; go(); } };
+  setTimeout(fly, 6000); setInterval(fly, 300000);
+  return { show(v){ shown = v; if (!v) sa.classList.remove("fly"); sa.style.display = v ? "" : "none"; } };
   }
 })();
 </script>

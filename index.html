@@ -384,7 +384,7 @@ select.day.older{appearance:auto;padding:6px 10px}select.day.older.on{background
 .cat{display:inline-block;font:600 12px/1.6 var(--f-body);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;vertical-align:2px}
 .meta{color:var(--muted);font-size:14px}
 .fine{color:var(--muted);font-size:13px}
-.hit{color:var(--good)} .miss{color:var(--bad)}
+.hit{color:var(--good)} .miss{color:var(--bad)} #lbTop{color:var(--ink)}
 .agree{color:var(--good);font-weight:600} .disagree{color:var(--bad);font-weight:600}
 .notice{background:color-mix(in srgb,var(--mid) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--mid) 45%,transparent);border-radius:8px;padding:8px 12px;font-size:14px}
 .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
@@ -633,14 +633,6 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 /* no stream tonight (Dec 12) */
 .sw-line.kc-off{display:grid;gap:6px;justify-items:center;text-align:center;margin:8px 0 4px;padding:22px 18px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
 .kc-off b{font:800 clamp(24px,5.4vw,32px)/1.12 var(--f-display);letter-spacing:.01em;text-wrap:balance}
-.kc-off small{font:600 14px/1.4 var(--f-body)}
-.kc-joke{margin:0;font:600 19px/1.35 var(--f-body);text-wrap:balance}
-.kc-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 2px}
-.kc-btn{font:700 14px var(--f-body);color:var(--accent-ink);background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.kc-btn:hover{background:color-mix(in srgb,var(--accent-ink) 10%,transparent)}.kc-btn:focus-visible,.kc-xp:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
-.kc-x{display:grid;gap:6px;justify-items:stretch;width:100%;max-width:520px;text-align:left;margin-top:4px}.kc-xh{font:700 14px var(--f-body)}
-.kc-xp{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:inherit;text-decoration:none;background:color-mix(in srgb,var(--accent-ink) 9%,transparent);border-radius:8px;padding:9px 12px}
-.kc-xt{min-width:0;overflow-wrap:anywhere;font:600 15px/1.4 var(--f-body)}.kc-xp small{flex:none}
 /* the other cappers' bets on Picks (Dec 12) */
 .cap-board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 .cb-head{display:grid;gap:4px;margin-top:8px}.cb-head h2{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0}
@@ -741,7 +733,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-12b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-12c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1035,13 +1027,13 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       // Dec 8c: cards on top, the tapped source's profile (numbers + every bet) under them, then the leaderboard
       if (st.brk === undefined) st.brk = "";
       if (st.brk && !brkSources().some(x => x.key === st.brk)) st.brk = "";
-      // Dec 12: rankings on top, jump buttons, the tapped source's profile right under the cards
+      // Dec 12: What's Hitting on top, the tapped source's profile right under the cards, then the rankings; jump buttons
       const hb = hitBoard(), lb = leaderboard(), pf = sourceProfile(st.brk), ca = hb.querySelector(".hit-after"); lb.id = "lbTop";
-      if (ca) ca.replaceWith(pf); else hb.append(pf);
+      if (ca) ca.replaceWith(pf, lb); else hb.append(pf, lb);
       const jb = el("nav", "jump"); jb.setAttribute("aria-label", "Jump to");
-      [["lbTop", "Rankings"], ["hit", "What's hitting"], ["hitTypes", "By bet type"], ["hitTrend", "Over time"], ["hitAgree", "When they agree"]].forEach(([id, t]) => {
+      [["hit", "What's hitting"], ["lbTop", "Rankings"], ["hitTypes", "By bet type"], ["hitTrend", "Over time"], ["hitAgree", "When they agree"]].forEach(([id, t]) => {
         const b = el("button", "day", t); b.type = "button"; b.addEventListener("click", () => jumpTo($(id))); jb.append(b); });
-      view.append(jb, lb, hb);
+      view.append(jb, hb);
       return;
     }
     const list = st.lists[t] || [];
@@ -1221,13 +1213,6 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     return null;
   }
   const until12 = u => { const m = /^(\d{1,2}):(\d\d)$/.exec(u || ""); return m ? hm12(+m[1] * 60 + +m[2]) : ""; };
-  // jokes, not reports: a random one on each visit
-  const EXCUSES = ["Who pissed him off?", "He's still arguing with the ref from last night.", "The parlay was one leg short, and so is his patience.", "His Wi-Fi took the under.",
-    "He's in a long-term relationship with the hook, and they're fighting.", "He faded himself tonight.", "Load management.", "Listed as questionable, downgraded to out.", "He never recovered from that last bad beat.",
-    "The dog ate his bet slip.", "He's waiting for a better number.", "Coach's decision.", "He went to the buffet at halftime and never came back.", "He hit the over on naps.",
-    "He's reviewing the play in New York.", "Rain delay. Indoors.", "He's hedging between the couch and the recliner.", "Traded to a later time slot for cash considerations.", "His camera pushed.",
-    "He's letting the line move first.", "Somebody told him the Jets were a lock.", "He got a technical for yelling at the TV.", "The microphone asked for a trade.", "He's laying 3 and a half hours of sleep.", "Even the heater needs a night off."];
-  sw.joke = Math.floor(Math.random() * EXCUSES.length);
   const kcToday = () => (st.lists.picks || []).some(x => dayOf(x) === todayET());
   function swFill(node){
     const d = sw.d, ck = d && d.checked ? new Date(d.checked) : null;
@@ -1236,28 +1221,11 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     // Dec 12 (Keith): nothing from KingCap by 7 PM ET. Clears itself when he goes live or his picks arrive
     const wentLive = today && (d.state === "live" || d.state === "ended");
     if (st.loaded && etNow().min >= 1140 && !wentLive && !kcToday()) {
-      const n = etNow(), slot = swSlots(n.dow).find(([a, b]) => n.min >= a && n.min < b), nx = swNext();
-      const xp = (Array.isArray(d && d.x) ? d.x : []).filter(p => p && p.text && p.at && dayKey(new Date(p.at)) === dayKey(new Date())).slice(0, 2);
-      const small = slot ? "Still checking until " + hm12(slot[1]) + " ET, just in case." : nx ? "Next check for his stream: " + nx.at + " ET." : "";
-      const sig = JSON.stringify([small, xp]); if (node.dataset.sig === sig) return;   // unchanged: leave the buttons alone
-      node.dataset.sig = sig;
       node.className = "sw-line kc-off";
-      const joke = el("p", "kc-joke", EXCUSES[sw.joke]), more = el("button", "kc-btn", "Another excuse"), lk = el("a", "kc-btn", "See his latest on X");
-      joke.setAttribute("aria-live", "polite"); more.type = "button";
-      more.addEventListener("click", () => { sw.joke = (sw.joke + 1 + Math.floor(Math.random() * (EXCUSES.length - 1))) % EXCUSES.length; joke.textContent = EXCUSES[sw.joke]; });
-      lk.href = "https://x.com/kingcap702"; lk.target = "_blank"; lk.rel = "noopener";
-      const row = el("div", "kc-btns"); row.append(more, lk);
-      node.replaceChildren(el("b", null, "I guess KingCap is not going live tonight."), joke);
-      if (xp.length) {
-        const box = el("div", "kc-x"); box.append(el("span", "kc-xh", "What he's saying on X"));
-        xp.forEach(p => { const a = el("a", "kc-xp"); a.href = "https://x.com/kingcap702" + (/^\d+$/.test(String(p.id || "")) ? "/status/" + p.id : ""); a.target = "_blank"; a.rel = "noopener";
-          a.append(el("span", "kc-xt", "“" + p.text + "”"), el("small", null, fmtTime(new Date(p.at)) + " ET")); box.append(a); });
-        node.append(box);
-      }
-      node.append(row); if (small) node.append(el("small", null, small));
+      node.replaceChildren(el("b", null, "I guess KingCap is not going live tonight."));
       return;
     }
-    node.replaceChildren(el("i")); node.className = "sw-line"; delete node.dataset.sig;
+    node.replaceChildren(el("i")); node.className = "sw-line";
     let txt;
     if (!stale && d.state === "waiting") { node.classList.add("wait"); txt = "Stream watch: last checked " + fmtTime(ck) + " ET · KingCap isn't live yet · checking every 2 minutes" + (d.until ? " until " + until12(d.until) : ""); }
     else if (!stale && d.state === "live") { node.classList.add("live"); txt = "KingCap is live" + (d.started ? " (since " + fmtTime(new Date(d.started)) + " ET)" : "") + " · last checked " + fmtTime(ck) + " ET · picks follow after the stream"; }

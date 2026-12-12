@@ -1,13 +1,13 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
 nhl,401892909,2026-12-12T18:00Z,Boston Bruins,New Jersey Devils,NJ -155,6.5,+130,-155
 nhl,401892910,2026-12-12T18:00Z,Columbus Blue Jackets,Montreal Canadiens,MTL -125,6.5,+105,-125
-nhl,401892911,2026-12-12T20:30Z,Tampa Bay Lightning,Pittsburgh Penguins,TB -155,6.5,-155,+130
+nhl,401892911,2026-12-12T20:30Z,Tampa Bay Lightning,Pittsburgh Penguins,TB -148,6.5,-148,+124
 nhl,401892912,2026-12-12T20:30Z,Minnesota Wild,Winnipeg Jets,MIN -198,6.5,-198,+164
-nhl,401892913,2026-12-13T00:00Z,Buffalo Sabres,Anaheim Ducks,BUF -135,6.5,-135,+114
+nhl,401892913,2026-12-13T00:00Z,Buffalo Sabres,Anaheim Ducks,BUF -130,6.5,-130,+110
 nhl,401892914,2026-12-13T00:00Z,Toronto Maple Leafs,Vegas Golden Knights,VGK -155,6.5,+130,-155
 nhl,401892915,2026-12-13T00:00Z,Ottawa Senators,Edmonton Oilers,OTT -135,5.5,-135,+114
-nhl,401892916,2026-12-13T00:00Z,Detroit Red Wings,Florida Panthers,FLA -192,5.5,+160,-192
-nhl,401892917,2026-12-13T00:00Z,Chicago Blackhawks,Utah Mammoth,UTAH -205,6.5,+170,-205
+nhl,401892916,2026-12-13T00:00Z,Detroit Red Wings,Florida Panthers,FLA -205,5.5,+170,-205
+nhl,401892917,2026-12-13T00:00Z,Chicago Blackhawks,Utah Mammoth,UTAH -218,6.5,+180,-218
 nhl,401892918,2026-12-13T01:00Z,Dallas Stars,St. Louis Blues,DAL -185,5.5,-185,+154
 nhl,401892919,2026-12-13T02:00Z,Colorado Avalanche,Washington Capitals,COL -148,6.5,-148,+124
 nhl,401892920,2026-12-13T03:00Z,Los Angeles Kings,Vancouver Canucks,LA -265,6.5,-265,+215

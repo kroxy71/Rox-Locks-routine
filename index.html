@@ -49,7 +49,7 @@ img{max-width:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--head)}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--head);color:var(--head-ink)}header .wrap{padding-block:12px 0;display:grid;gap:10px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--head);color:var(--head-ink)}.tagline-g{color:var(--gold);vertical-align:-2px;margin-block:-2px;margin-right:6px}header .wrap{padding-block:12px 0;display:grid;gap:10px}
 .brand{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:100%;margin-inline:auto}
 .brand .mark{grid-column:2;text-align:center;transform-origin:center bottom}
 .brand .brand-r{grid-column:3;justify-self:end}
@@ -133,7 +133,7 @@ details.pk-sec>summary .pk-n{font:700 13px var(--f-body);color:var(--muted);lett
 .sw-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 13.5px/1.4 var(--f-body);color:var(--muted);margin:-2px 0 12px}
 .sw-line i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
 .sw-line.wait i{background:var(--mid)} .sw-line.live{color:var(--ink)} .sw-line.live i{background:var(--bad);animation:swp 1.4s ease-in-out infinite}
-.sw-line.live{white-space:normal;font-size:13.5px}
+.sw-line.live{white-space:normal;font-size:13.5px;flex-wrap:nowrap}
 .sw-line.ended i{background:var(--good)}
 @keyframes swp{50%{opacity:.35}} @media (prefers-reduced-motion:reduce){.sw-line.live i{animation:none}}
 .lb-t tr.lb-pick{cursor:pointer} .lb-t tr.lb-pick:hover td{background:color-mix(in srgb,var(--ink) 5%,transparent)}
@@ -348,6 +348,18 @@ body[data-tab="bot"] #view .tp{margin-bottom:0!important}
 @media (max-width:520px){.tabs{display:flex;justify-content:space-between;gap:2px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:1 1 auto;font-size:14px;letter-spacing:0;padding:10px 2px 9px}}
 @media (max-width:400px){.tab{font-size:13px}}
 @media (max-width:360px){.tab{font-size:12px}}
+/* Dec 12h (Keith): the top buttons spaced out and centered: one row, or two rows of three on phones */
+header .tabs{display:flex;justify-content:center;gap:clamp(14px,3.2vw,36px);max-width:none;overflow:visible}header .tab{flex:0 0 auto;white-space:nowrap;padding-inline:8px}
+@media (max-width:760px){header .tabs{display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;gap:2px 8px}header .tab{font-size:15px;letter-spacing:.03em;padding:8px 4px 7px}}
+@media (max-width:360px){header .tab{font-size:14px;letter-spacing:0;padding-inline:4px}}
+.brand-r{gap:14px}@media (max-width:560px){header .brand-r{gap:8px}}@media (max-width:400px){header .mark{font-size:22px}header .mark small{font-size:10px;letter-spacing:0}}@media (max-width:360px){header .brand-r{gap:4px}header .mark{font-size:20px}}
+/* Dec 12i (Keith): on computers the header uses the whole page width: logo dead center, load time and icons out at the edges, tabs spread wide */
+@media (min-width:761px){header .brand,header .tabs{max-width:none!important;width:100%}header .tabs{justify-content:space-between;gap:8px}}
+@media (min-width:1000px){header .tab{font-size:20px;padding-inline:14px}header .mark{font-size:52px;transform:translateX(-6.8px) skewX(-6deg)}header .wrap{gap:14px}}
+@media (min-width:561px){header .mark small{transform:translateX(8px) skewX(6deg)}}@media (max-width:360px){.tagline-g{display:none}}
+/* the same empty strip on the left as the scrollbar takes on the right, so the page is centered in the whole window */
+@media (min-width:761px){body{padding-left:calc(100vw - 100%)}header{margin-left:calc((100% - 100vw)/2);padding-left:calc((100vw - 100%)/2)}}
+@media (max-width:999.98px){header .live{display:none}}
 main .wrap{padding-block:14px 40px;display:grid;gap:14px}
 .days{grid-column:1/-1;display:flex;justify-content:safe center;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .days::-webkit-scrollbar{display:none}.days:empty{display:none}
@@ -594,7 +606,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
   .brand,.tabs{max-width:640px;margin-inline:auto}
   /* Picks: the Computer on the left, picks on the right, the pair centered under the header */
   main .wrap{grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
-  #bot{display:block;position:sticky;top:126px;max-height:calc(100vh - 146px);overflow-y:auto}
+  #bot{display:block;position:sticky;top:146px;max-height:calc(100vh - 166px);overflow-y:auto}
   #bot:empty{display:none}
 }
 @media (min-width:1340px){.wrap{max-width:1180px}main .wrap{grid-template-columns:340px minmax(0,1fr)}}
@@ -629,10 +641,22 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .upd.old b{color:var(--gold)}.upd.old b::after{content:" ⚠"}.upd:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 .fresh{position:absolute;top:calc(100% + 4px);left:0;z-index:20;width:max-content;max-width:calc(100vw - 32px);display:grid;gap:6px;padding:12px 14px;border-radius:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.3);font:14px/1.35 var(--f-body)}
 .fresh[hidden]{display:none}.fresh>div{display:flex;justify-content:space-between;gap:18px}.fresh span{color:var(--muted)}.fresh b{font-weight:600}.fresh .old b{color:var(--mid)}
-@media (max-width:560px){.brand{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}.brand .live{display:none}.brand-r{gap:6px}.mark{font-size:clamp(28px,8.4vw,36px);white-space:nowrap}.mark small{white-space:normal;font-size:11px;letter-spacing:.04em}}
+@media (max-width:560px){.brand{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}.brand .live{display:none}.brand-r{gap:6px}.mark{font-size:clamp(24px,7.2vw,36px);white-space:nowrap}.mark small{white-space:normal;font-size:11px;letter-spacing:.04em}}
 /* no stream tonight (Dec 12) */
-.sw-line.kc-off{display:grid;gap:6px;justify-items:center;text-align:center;margin:8px 0 4px;padding:22px 18px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
-.kc-off b{font:800 clamp(24px,5.4vw,32px)/1.12 var(--f-display);letter-spacing:.01em;text-wrap:balance}
+.sw-line.kc-big{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center;text-align:center;margin:8px 0 14px;padding:22px 18px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
+.sw-line.kc-wait{background:var(--surface);color:var(--ink);border:2px solid var(--accent)}
+.kc-next{font:700 18px/1.3 var(--f-body);font-variant-numeric:tabular-nums}.kc-msg{font-size:15px}
+.kc-go{font:700 16px var(--f-body);min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}.kc-go:disabled{opacity:.6;cursor:default}
+.kc-go:focus-visible,.kc-chip:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.kc-best{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}.kc-best-h{flex-basis:100%;font-size:14px;color:var(--muted)}
+.kc-chip{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;align-items:center;padding:6px 12px;border:2px solid var(--src);border-radius:10px;background:transparent;color:var(--ink);font:600 15px var(--f-body);font-variant-numeric:tabular-nums;cursor:pointer}
+/* most agreed bet (Dec 12e) */
+.agbox{display:grid;gap:14px;margin:0 0 16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.ag-bet{display:grid;gap:5px;min-width:0}.ag-bet+.ag-bet{border-top:1px solid var(--line);padding-top:14px}
+.ag-bet h2{margin:0;font:600 14px/1.3 var(--f-body);color:var(--muted)}.agb-pick{color:var(--ink);font:800 26px/1.1 var(--f-display);text-wrap:balance;overflow-wrap:anywhere}.ag-game,.ag-idea{margin:0;font-size:15px}.ag-game{color:var(--muted)}.ag-who{display:flex;flex-wrap:wrap;gap:6px}.ag-idea{margin-top:4px}.agbox .fine{margin:0}
+.ag-bet .l3-h{font:800 22px/1.15 var(--f-display);color:var(--ink)}.l3-t{display:grid;gap:8px;min-width:0;border-top:1px solid var(--line);padding-top:12px}.l3-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.l3-legs{list-style:none;margin:0;padding:0;display:grid;gap:8px}.l3-legs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}.l3-legs b{font-weight:700}.l3-legs span{color:var(--muted);font-variant-numeric:tabular-nums}
+.l3-legs .r-hit b{color:var(--good)}.l3-legs .r-miss b{color:var(--bad)}.l3-all{margin:0;font-weight:700}.l3-more{display:grid;gap:12px}.l3-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--accent)}.l3-more[open]>.l3-t{margin-top:12px}
+.kc-big>b{font:800 clamp(24px,5.4vw,32px)/1.12 var(--f-display);letter-spacing:.01em;text-wrap:balance}
 /* the other cappers' bets on Picks (Dec 12) */
 .cap-board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 .cb-head{display:grid;gap:4px;margin-top:8px}.cb-head h2{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0}
@@ -687,9 +711,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
 <header>
   <div class="wrap">
     <div class="brand">
-      <div class="brand-l"><button class="upd" id="upd" type="button" aria-expanded="false" aria-controls="fresh" title="When each part last updated" hidden><small>Updated</small><b id="updT"></b></button>
+      <div class="brand-l"><button class="upd" id="upd" type="button" aria-expanded="false" aria-controls="fresh" title="When the picks were loaded" hidden><small>Picks loaded</small><b id="updT"></b></button>
         <div class="fresh" id="fresh" hidden></div></div>
-      <h1 class="mark">Rox <span>Locks</span><small id="checked">Every capper, graded live.</small></h1>
+      <h1 class="mark">Rox <span>Locks</span><small id="checked"><svg class="tagline-g" viewBox="0 0 24 16" width="21" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 14.5 8 7.5l4.5 4L22 2M16 2h6v6"/></svg>Every capper, graded live.</small></h1>
       <div class="brand-r">
         <span class="live" id="live" hidden><i aria-hidden="true"></i>Live</span>
         <button class="refresh bell" id="alerts" type="button" aria-pressed="false" aria-label="Picks alerts" title="Get an alert when KingCap's picks are in" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
@@ -733,7 +757,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-12d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-12j";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -743,8 +767,8 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   const dayKey = d => new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(d);
   function stamp(){ const t = st.liveAt && (!st.checked || st.liveAt > st.checked) ? st.liveAt : st.checked; if (!t) return; st.stampAt = t; freshness(); }
 
-  // Dec 12: one time in the header (top left) = the last time this page pulled fresh data. Tap it for each feed's own time;
-  // it turns amber when a daily feed (results, Computer) is overdue
+  // Dec 12e: the time in the header (top left) = when picks were last loaded: KingCap's email or the cappers' bets, whichever
+  // is newer. Tap it for each feed's own time; it turns amber when a daily feed (results, Computer) is overdue
   function freshness(){
     const btn = $("upd"), box = $("fresh"); if (!btn || !box) return;
     const now = Date.now(), H = 3600e3, out = [];
@@ -755,13 +779,14 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     add("KingCap's picks", newest("picks"), 0);
     add("Results", re && sc ? (sc > re ? sc : re) : (re || sc), 40);
     add("Computer", st.bot && st.bot.updated ? new Date(st.bot.updated) : null, 36);
-    if (st.capChecked) add("Cappers' bets", st.capChecked, 0);
-    const pulled = [st.loadedAt, sc, st.liveAt, st.capChecked].filter(d => d && !isNaN(d)).sort((a, b) => b - a)[0] || st.checked;
+    const capAt = st.cap && st.cap.loaded ? new Date(st.cap.loaded) : null;
+    if (st.cap) add("Cappers' bets", capAt, 0);
+    const pulled = [newest("picks"), capAt].filter(d => d && !isNaN(d)).sort((a, b) => b - a)[0];
     if (!pulled) return;
     const old = out.some(x => x[2]);
     btn.hidden = false; btn.classList.toggle("old", old);
-    $("updT").textContent = (dayKey(pulled) === dayKey(new Date()) ? "" : fmtDay(pulled) + " ") + fmtTime(pulled);
-    btn.setAttribute("aria-label", "Updated " + fmtTime(pulled) + " ET" + (old ? ", something is overdue" : "") + ". Show each part's time");
+    $("updT").textContent = (dayKey(pulled) === dayKey(new Date()) ? "" : now - pulled < 6 * 24 * H ? new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short" }).format(pulled) + " " : fmtDay(pulled) + " ") + fmtTime(pulled);
+    btn.setAttribute("aria-label", "Picks loaded " + fmtDay(pulled) + " " + fmtTime(pulled) + " ET" + (old ? ", something is overdue" : "") + ". Show each part's time");
     box.replaceChildren(...out.map(([l, t, o]) => { const row = el("div", o ? "old" : ""); row.append(el("span", null, l), el("b", null, t + (o ? " (overdue)" : ""))); return row; }));
   }
   (() => {
@@ -787,7 +812,8 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   }
   const cntOn = !!COUNTER_URL && location.hostname === "kroxy71.github.io" && !lsGet("rl-nocount");
   let devId = lsGet("rl-dev");
-  if (cntOn && !devId) { devId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, "").slice(0, 24); lsSet("rl-dev", devId); }
+  const newDev = () => { devId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, "").slice(0, 24); lsSet("rl-dev", devId); };
+  if (cntOn && !devId) newDev();
   const siteKind = /\/Rox-Locks-uat\//.test(location.pathname) ? "uat" : "live";
   function cnt(kind, tab, secs){
     if (!cntOn) return;
@@ -824,7 +850,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const { key } = await fetch(COUNTER_URL + "/vapid").then(r => r.json());
     let sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(key) });
-    const r = await postJSON("/subscribe", { sub: sub.toJSON(), site: siteKind });
+    const r = await postJSON("/subscribe", { sub: sub.toJSON(), site: siteKind, d: devId || (newDev(), devId) });
     if (!r.ok) throw new Error("subscribe " + r.status);
     paintAlerts(true);
     alertTip("Alerts are on. You'll get one when KingCap's picks are in.");
@@ -843,7 +869,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     });
     // already on: show it, and re-send the subscription so the Worker's copy stays current
     currentSub().then(s => {
-      if (s && Notification.permission === "granted") { paintAlerts(true); postJSON("/subscribe", { sub: s.toJSON(), site: siteKind }).catch(() => {}); }
+      if (s && Notification.permission === "granted") { paintAlerts(true); postJSON("/subscribe", { sub: s.toJSON(), site: siteKind, d: devId || (newDev(), devId) }).catch(() => {}); }
     }).catch(() => {});
   }
   // time on a tab only counts while the page is on screen
@@ -1053,7 +1079,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const n = g.items.length;
     head.append(el("span","when", (n > 1 ? n + " updates · last " : "Sent ") + fmtTime(g.date) + " ET"));
     view.append(head);
-    if (t === "picks" && dayOf(g) === todayET()) view.append(swEl());
+    if (t === "picks" && dayOf(g) === todayET()) view.append(swEl(), agreeCard(), legsCard());
     if (t === "picks") {
       const bar = sportBar(daySports(g)); if (bar) view.append(bar);
       const gl = glance(g); if (gl) view.append(gl); const lv = liveSection(g); if (lv) view.append(lv);
@@ -1212,53 +1238,111 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     }
     return null;
   }
-  const until12 = u => { const m = /^(\d{1,2}):(\d\d)$/.exec(u || ""); return m ? hm12(+m[1] * 60 + +m[2]) : ""; };
   const kcToday = () => (st.lists.picks || []).some(x => dayOf(x) === todayET());
-  function swFill(node){
-    const d = sw.d, ck = d && d.checked ? new Date(d.checked) : null;
-    const today = ck && dayKey(ck) === dayKey(new Date());
-    const stale = !today || (["waiting", "live"].includes(d.state) && Date.now() - ck > 20 * 60e3);
-    // Dec 12 (Keith): nothing from KingCap by 7 PM ET. Clears itself when he goes live or his picks arrive
-    const wentLive = today && (d.state === "live" || d.state === "ended");
-    if (st.loaded && etNow().min >= 1140 && !wentLive && !kcToday()) {
-      node.className = "sw-line kc-off";
-      node.replaceChildren(el("b", null, "I guess KingCap is not going live tonight."));
-      return;
-    }
-    node.replaceChildren(el("i")); node.className = "sw-line";
-    let txt;
-    if (!stale && d.state === "waiting") { node.classList.add("wait"); txt = "Stream watch: last checked " + fmtTime(ck) + " ET · KingCap isn't live yet · checking every 2 minutes" + (d.until ? " until " + until12(d.until) : ""); }
-    else if (!stale && d.state === "live") { node.classList.add("live"); txt = "KingCap is live" + (d.started ? " (since " + fmtTime(new Date(d.started)) + " ET)" : "") + " · last checked " + fmtTime(ck) + " ET · picks follow after the stream"; }
-    else if (today && d.state === "ended") { node.classList.add("ended"); txt = "Stream ended (checked " + fmtTime(ck) + " ET) · the picks email is being written"; }
-    else if (today && d.state === "none") txt = "No KingCap stream today · watched until " + (until12(d.until) || fmtTime(ck) + " ET");
-    else {
-      const nx = swNext();
-      txt = nx && nx.now ? "Stream watch runs from " + nx.at + " ET · no update from it yet" + (ck ? " (last check " + fmtTime(ck) + " ET" + (today ? "" : ", " + fmtDay(ck)) + ")" : "")
-        : (nx ? "Next check for KingCap's stream: " + nx.at + " ET" : "") + (ck ? " · last checked " + fmtTime(ck) + " ET" + (today ? "" : " " + fmtDay(ck)) : "");
-    }
-    node.append(document.createTextNode(txt));
+  // Dec 12e: the Cloudflare worker asks Twitch every 5 minutes: GET /kc-status {live, checked, started}. Until that worker is
+  // pasted into Cloudflare the answer is a 404: the button stays hidden and the banner goes by the watch schedule
+  const kw = { d: null, at: 0, busy: false, msg: "" };
+  function kwLoad(){
+    if (!COUNTER_URL || kw.busy || Date.now() - kw.at < (kw.d ? 55e3 : 10 * 60e3)) return;
+    kw.busy = true;
+    fetch(COUNTER_URL + "/kc-status", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => { kw.d = d && d.checked ? d : null; }).catch(() => { kw.d = null; })
+      .finally(() => { kw.busy = false; kw.at = Date.now(); swPaint(); });
   }
-  function swEl(){ const n = el("div", "sw-line"); swFill(n); swLoad(false); return n; }
+  const kwFresh = () => !!kw.d && Date.now() - Date.parse(kw.d.checked) < 12 * 60e3;
+  // where KingCap's stream stands: live | in (today's picks are here) | ended | off | wait
+  function swState(){
+    const d = sw.d, ck = d && d.checked ? new Date(d.checked) : null, n = etNow();
+    const today = !!ck && dayKey(new Date(ck - 4 * 3600e3)) === todayET();   // a betting day runs to 4 AM, like todayET()
+    const fresh = today && Date.now() - ck < 20 * 60e3;
+    if ((fresh && d.state === "live") || (kwFresh() && kw.d.live)) return { k: "live", since: (fresh && d.state === "live" && d.started) || (kw.d && kw.d.started) || "" };
+    if (kcToday()) return { k: "in" };
+    if (today && (d.state === "ended" || d.state === "live")) return { k: "ended", ck, long: Date.now() - ck > 90 * 60e3 };
+    // Dec 12 (Keith): nothing from KingCap by 7 PM ET. Clears itself when he goes live or his picks arrive
+    if (n.min >= 1140 || n.min < 240) return { k: "off" };
+    return { k: "wait", ck, watching: fresh && d.state === "waiting", n };
+  }
+  function swNextText(s){
+    if (s.watching) return "Checking every 2 minutes · last check " + fmtTime(s.ck) + " ET";
+    if (kwFresh()) { const t = new Date(Date.parse(kw.d.checked) + 5 * 60e3); return t > new Date() ? "Next check: " + fmtTime(t) + " ET" : "Checking again any minute"; }
+    const nx = swNext(); if (!nx) return "";
+    return nx.now ? "Checking now (started " + nx.at + " ET)" : "Next check: " + nx.at.replace(/^today /, "") + " ET";
+  }
+  function swBtn(){
+    const b = el("button", "kc-go", kw.asking ? "Checking Twitch…" : "He's live? Check now"); b.type = "button"; b.disabled = !!kw.asking;
+    b.addEventListener("click", async () => {
+      kw.asking = true; kw.msg = ""; swPaint();
+      try {
+        const r = await postJSON("/kc-check", { site: siteKind }), j = await r.json();
+        if (j.checked) kw.d = j;
+        kw.msg = !r.ok ? "Couldn't check right now. Try again in a minute." : j.live ? (j.run ? "He's live! The picks run just started." : "He's live! The picks run is already on it.") : "Checked Twitch: he's not live yet.";
+      } catch (e) { kw.msg = "Couldn't check right now. Try again in a minute."; }
+      kw.asking = false; kw.at = Date.now(); swPaint();
+    });
+    return b;
+  }
+  // Dec 12e: who had a good night yesterday (KingCap and the regular cappers): 5+ graded legs, 60%+ hit,
+  // not losing money, and at least one winning bet (Top Cheddar went 13-8 on legs on Dec 11 and lost all 4 tickets).
+  // null = still grading, or nothing was graded
+  function goodNight(){
+    if (!st.hist || !st.capChecked) return null;
+    const y = addDay(todayET(), -1), m = new Map();
+    allLegs().filter(l => l.d === y && !l.trial && l.src !== "bot" && graded(l)).forEach(l => { let x = m.get(l.src); if (!x) m.set(l.src, x = { k: l.src, name: l.name, w: 0, l: 0 }); if (l.res === "hit") x.w++; else x.l++; });
+    if (!m.size) return null;
+    return Array.from(m.values()).map(x => { const s = x.k === "kc" ? null : capperStats(x.k, d => d === y); return Object.assign(x, { money: s && s.staked ? s.profit : null, won: !s || s.w > 0 }); })
+      .filter(x => x.won && x.w + x.l >= 5 && x.w / (x.w + x.l) >= 0.6 && (x.money == null || x.money >= 0))
+      .sort((a, b) => (b.w - b.l) - (a.w - a.l) || b.w / (b.w + b.l) - a.w / (a.w + a.l)).slice(0, 3);
+  }
+  function bestRow(list){
+    const box = el("div", "kc-best"); box.append(el("span", "kc-best-h", list.length ? "Best of last night" : "Nobody had a good night last night."));
+    list.forEach(x => {
+      const b = srcStyle(el("button", "kc-chip"), x.k); b.type = "button"; b.title = "See everything " + x.name + " has picked";
+      b.append(el("b", null, x.name), el("span", null, x.w + "-" + x.l + (x.money == null ? "" : " · " + capMoney(x.money))));
+      b.addEventListener("click", () => { setTab("bot", true); selectSource(x.k); }); box.append(b);
+    });
+    return box;
+  }
+  function swFill(node){
+    if (!st.loaded) return;
+    const s = swState(), dow = etNow().dow, best = s.k === "wait" ? goodNight() : null, canAsk = !!kw.d && (s.k === "wait" || s.k === "off");
+    const next = s.k === "wait" ? swNextText(s) : "";
+    const sig = JSON.stringify([s.k, s.since, s.long, next, best, canAsk, kw.msg, kw.asking]); if (node._sig === sig) return; node._sig = sig;
+    const big = (cls, t, sub) => { node.className = "sw-line kc-big " + cls; node.replaceChildren(el("b", null, t)); if (sub) node.append(el("span", "kc-next", sub)); };
+    node.hidden = false;
+    if (s.k === "off") big("kc-off", "I guess KingCap is not going live tonight.");
+    else if (s.k === "wait") big("kc-wait", "Waiting for " + (n => n.dow >= 1 && n.dow <= 5 || n.min >= 1020 ? "tonight's" : "today's")(s.n) + " KingCap live", next);
+    else if (s.k === "ended") big("kc-wait", s.long ? "KingCap went live, but no picks have come through yet." : "The stream's over. The picks are being written.", "Last check " + fmtTime(s.ck) + " ET");
+    else {
+      // live: the ON AIR banner in the header is the big one; picks are in: only a later watch today is worth a line
+      const nx = s.k === "in" ? swNext() : null, more = nx && !nx.now && /^today /.test(nx.at) ? nx.at.slice(6) : "";
+      node.className = "sw-line" + (s.k === "live" ? " live" : ""); node.replaceChildren(el("i"));
+      if (s.k === "live") node.append(document.createTextNode("KingCap is live" + (s.since ? " (since " + fmtTime(new Date(s.since)) + " ET)" : "") + " · picks follow after the stream"));
+      else if (more) node.append(document.createTextNode("KingCap's picks are in · next check for another stream: " + more + " ET"));
+      else node.hidden = true;
+    }
+    if (canAsk) node.append(swBtn());
+    if (kw.msg && (canAsk || s.k === "live")) { const m = el("span", "kc-msg", kw.msg); m.setAttribute("role", "status"); node.append(m); }
+    if (best) node.append(bestRow(best));
+  }
+  const swPaint = () => { document.querySelectorAll("#view .sw-line").forEach(swFill); onAir(); };
+  function swEl(){ const n = el("div", "sw-line"); swFill(n); swLoad(false); kwLoad(); return n; }
   function swLoad(force){
     if (sw.busy || (!force && Date.now() - sw.at < 55e3)) return;
     sw.busy = true;
     getJSON(LIVEP("data/live.json")).catch(() => getJSON("data/live.json")).then(d => { sw.d = d; }).catch(() => {}).finally(() => {
       sw.busy = false; sw.at = Date.now();
-      document.querySelectorAll("#view .sw-line").forEach(swFill);
-      onAir();
+      swPaint();
     });
   }
   // Dec 8: ON AIR banner in the header on every tab while the stream watcher says KingCap is live
   function onAir(){
     const b = document.getElementById("onair"); if (!b) return;
-    const d = sw.d, ck = d && d.checked ? new Date(d.checked) : null;
-    const on = !!(d && d.state === "live" && ck && Date.now() - ck < 20 * 60e3);
+    const s = swState(), on = s.k === "live";
     b.hidden = !on;
-    if (on) document.getElementById("onairSub").textContent = (d.started ? "On since " + fmtTime(new Date(d.started)) + " ET · " : "") + "picks come after the stream · tap to watch";
+    if (on) document.getElementById("onairSub").textContent = (s.since ? "On since " + fmtTime(new Date(s.since)) + " ET · " : "") + "picks come after the stream · tap to watch";
   }
   // checks every minute on any tab during the watch windows (and every 5 minutes otherwise)
-  setInterval(() => { if (document.visibilityState !== "visible") return; const nx = swNext(); if ((nx && nx.now) || (sw.d && sw.d.state === "live") || Date.now() - sw.at > 5 * 60e3) swLoad(true); }, 60000);
-  setTimeout(() => swLoad(false), 1500);
+  setInterval(() => { if (document.visibilityState !== "visible") return; swPaint(); kwLoad(); const nx = swNext(); if ((nx && nx.now) || (sw.d && sw.d.state === "live") || Date.now() - sw.at > 5 * 60e3) swLoad(true); }, 60000);
+  setTimeout(() => { swLoad(false); kwLoad(); }, 1500);
   // ---------- source colors and the "who" filter (Dec 7b) ----------
   const SRCC = { kc: ["FFC21A", "FFC21A"], bot: ["5F6B00", "C0CA33"], bae: ["5E35B1", "B39DDB"], cody: ["1565C0", "64B5F6"], dan: ["00796B", "4DB6AC"],
     ps: ["BF360C", "FF8A65"], jd: ["4E5D6C", "B0BEC5"], debt: ["2E7D32", "81C784"],
@@ -1866,7 +1950,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     } finally { st.capBusy = false; }
     if (st.tab === "results" || st.tab === "bot") render();
     if (st.tab === "center") centerKick(true);
-    if (st.tab === "picks") cbFill();
+    if (st.tab === "picks") { cbFill(); swPaint(); agreeFill(); legsFill(); }
     freshness();
   }
   setInterval(() => { if ((st.tab === "picks" || st.tab === "results" || st.tab === "bot" || st.tab === "center") && document.visibilityState === "visible") capRefresh(); }, 90000);
@@ -3105,7 +3189,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       const od = (c.odds || [])[0] || null, bc = (c.broadcasts || [])[0];
       return { id: e.id, sp, start: new Date(e.date), state: s.state, detail: s.shortDetail || s.description || "", period: +(e.status.period || 0), clock: String(e.status.displayClock || ""),
         odds: od ? { details: String(od.details || ""), ou: od.overUnder != null ? +od.overUnder : null } : null, tv: bc && bc.names && bc.names[0] ? String(bc.names[0]) : "",
-        comps: c.competitors.map(x => ({ team: x.team, score: +x.score || 0, home: x.homeAway === "home", qs: (x.linescores || []).map(q => +q.value || 0) })) };
+        comps: c.competitors.map(x => ({ team: x.team, score: +x.score || 0, lead: (x.leaders || []).map(l => ({ n: l.name, id: String((((l.leaders || [])[0] || {}).athlete || {}).id || ""), name: (((l.leaders || [])[0] || {}).athlete || {}).displayName || "" })).filter(l => l.id), home: x.homeAway === "home", qs: (x.linescores || []).map(q => +q.value || 0) })) };
     });
   }
   // ---------- over chance now (Dec 6): season study in data/overs.json (routine/overs_study.py) ----------
@@ -3827,12 +3911,6 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (gc.src === undefined) gc.src = lsGet("rl-gcsrc") || "";
     const srcSel = who.some(x => x.key === gc.src) ? gc.src : "";
     // Dec 8b: 🤝 when two or more sources are on the same side of the same bet in a game
-    const agKey = it => { const p = it.p, g = it.g; if (!p || !g) return null;
-      if (p.k === "ml" || p.k === "spread") { const i = g.comps.findIndex(x => teamHit(p.team || it.team || "", x.team)); return i < 0 ? null : g.id + "|side|" + i; }
-      if (p.k === "total") return p.ou ? g.id + "|total|" + p.ou : null;
-      if (p.k === "prop") return p.player ? [g.id, "prop", nameKey(p.player), statCanon(g.sp, p.stat), p.ou === "under" ? "under" : "over"].join("|") : null;
-      if (p.k === "atd" || p.k === "atg") return p.player ? [g.id, p.k, nameKey(p.player)].join("|") : null;
-      return null; };
     const agM = new Map();
     const isMine = it => it.src === "cap" && it.ck === MY;
     c.items.forEach(it => { const k = it.src === "cap" && capTrial(it.ck) ? null : agKey(it); it.agKey = k; if (!k || isMine(it)) return; let m = agM.get(k); if (!m) agM.set(k, m = new Map()); m.set(gcKey(it), it.src === "bot" ? "Computer" : it.who); });
@@ -4051,7 +4129,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   function renderToday(view, today){
     st.spEff = ""; liveCur = null;
     const head = el("div", "slip-head"); head.append(el("h2", null, "Today · " + fmtDay(new Date(today + "T12:00:00"))));
-    view.append(head, swEl(), capBoard());
+    view.append(head, swEl(), agreeCard(), legsCard(), capBoard());
   }
 
   // ---------- Dec 8b: every source's legs in one list (What's Hitting, consensus, Today strip) ----------
@@ -4088,6 +4166,108 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     }
     return null;
   }
+  const agKey = it => { const p = it.p, g = it.g; if (!p || !g) return null;
+    if (p.k === "ml" || p.k === "spread") { const i = g.comps.findIndex(x => teamHit(p.team || it.team || "", x.team)); return i < 0 ? null : g.id + "|side|" + i; }
+    if (p.k === "total") return p.ou ? g.id + "|total|" + p.ou : null;
+    if (p.k === "prop") return p.player ? [g.id, "prop", nameKey(p.player), statCanon(g.sp, p.stat), p.ou === "under" ? "under" : "over"].join("|") : null;
+    if (p.k === "atd" || p.k === "atg") return p.player ? [g.id, p.k, nameKey(p.player)].join("|") : null;
+    return null; };
+
+  // ---------- Most agreed bet (Picks, Dec 12e): the bet most sources share in games that haven't started, with a parlay idea ----------
+  const plus = line => (Math.floor(+line) + 1) + "+";
+  function agreeTop(c){
+    const M = new Map(), off = k => { const q = k.split("|"), n = q.length - 1; if (q[1] === "side") q[n] = q[n] === "0" ? "1" : "0"; else if (q[1] === "total" || q[1] === "prop") q[n] = q[n] === "over" ? "under" : "over"; else return ""; return q.join("|"); };
+    c.items.filter(it => it.g && it.g.state === "pre" && it.g.start > new Date() && !(it.src === "cap" && (it.ck === MY || capTrial(it.ck)))).forEach(it => {
+      const k = agKey(it); if (!k) return; let x = M.get(k); if (!x) M.set(k, x = { k, g: it.g, items: [], who: new Map() });
+      x.items.push(it); x.who.set(gcKey(it), it.src === "bot" ? "Computer" : it.src === "kc" ? "KingCap" : it.who); });
+    return Array.from(M.values()).filter(x => x.who.size >= 2).map(x => Object.assign(x, { side: x.k.split("|")[1] === "side", against: (M.get(off(x.k)) || { who: new Map() }).who.size }))
+      .filter(x => x.who.size > x.against).sort((a, b) => b.who.size - a.who.size || a.against - b.against || a.g.start - b.g.start);
+  }
+  function agreeLabel(x){
+    const p = x.items[0].p, L = Array.from(new Set(x.items.map(it => it.p.line).filter(v => v != null).map(Number))).sort((a, b) => a - b);
+    if (x.side) { const t = x.g.comps[+x.k.split("|")[2]].team.displayName, ks = new Set(x.items.map(it => it.p.k));
+      return t + (ks.size > 1 ? " (moneyline or spread)" : ks.has("ml") ? " moneyline" : L.length === 1 ? " " + (L[0] > 0 ? "+" : "") + L[0] : " on the spread"); }
+    if (p.k === "total") return (p.ou === "under" ? "Under " : "Over ") + (L.length ? L.join(" or ") : "the total");
+    if (p.k === "prop") { const sn = PROP_NAME[p.stat] || (PMKN[PC_KEY(x.g.sp, p.stat)] || p.sname || p.stat), nm = String(sn).toLowerCase();
+      return p.player + " " + (p.ou === "under" ? "under " + L.join(" or ") : L.length > 1 ? plus(L[0]) + " to " + plus(L[L.length - 1]) : plus(L[0])) + " " + nm; }
+    return p.player + (p.k === "atd" ? " anytime TD" : " anytime goal");
+  }
+  // a player from the agreed team to pair it with: one the cappers already have, else a team leader who did it in 7+ of his last 10
+  const IDEA = {};
+  async function parlayIdea(x, c){
+    const sp = x.g.sp, cp = x.g.comps[+x.k.split("|")[2]];
+    const fits = p => sp === "NHL" ? p.k === "atg" || (p.k === "prop" && p.ou !== "under" && statCanon(sp, p.stat) === "sog") : sp === "NBA" ? p.k === "prop" && p.ou !== "under" && p.stat === "pts" : sp === "NFL" ? p.k === "atd" : false;
+    const M = new Map();
+    c.items.filter(it => it.g === x.g && it.p.player && fits(it.p) && !(it.src === "cap" && (it.ck === MY || capTrial(it.ck))) && String(it.p.team || it.team || "").split("|").some(t => teamHit(t, cp.team))).forEach(it => {
+      const k = agKey(it); let y = M.get(k); if (!y) M.set(k, y = { k, g: x.g, items: [], who: new Map() }); y.items.push(it); y.who.set(gcKey(it), it.src === "bot" ? "Computer" : it.who); });
+    const top = Array.from(M.values()).sort((a, b) => b.who.size - a.who.size)[0];
+    if (top) { const one = top.items.slice().sort((a, b) => (a.p.line || 0) - (b.p.line || 0))[0].p;
+      return { text: agreeLabel(Object.assign({}, top, { items: [{ p: one }] })), why: "already picked by " + Array.from(top.who.values()).join(", ") }; }
+    const key = sp + x.g.id + x.k; if (IDEA[key] !== undefined) return IDEA[key];
+    const want = { NHL: ["points", "goals"], NBA: ["pointsPerGame"], NFL: ["rushingLeader", "receivingLeader"] }[sp] || [], seen = new Set();
+    for (const n of want) {
+      const l = (cp.lead || []).find(z => z.n === n); if (!l || seen.has(l.id)) continue; seen.add(l.id);
+      let log; try { log = await gameLog(sp, l.id); } catch (e) { continue; }
+      const g10 = log.games.slice(0, 10); if (g10.length < 5 || x.g.start - g10[0].date > (sp === "NFL" ? 16 : 8) * 864e5) continue;   // hasn't played lately: maybe hurt
+      const n10 = f => g10.filter(f).length, ok = h => h / g10.length >= 0.7, out = (t, h) => (IDEA[key] = { text: l.name + " " + t, why: "did it in " + h + " of his last " + g10.length });
+      const lines = sp === "NHL" ? [4, 3, 2].map(v => [v, "sog", v + "+ shots on goal"]) : sp === "NBA" ? [35, 30, 25, 20, 15, 10].map(v => [v, "pts", v + "+ points"]) : [];
+      for (const [v, stat, t] of lines) { const h = n10(g => glVal(g, sp, stat) >= v); if (ok(h)) return out(t, h); }
+      if (sp === "NFL") { const h = n10(g => (parseFloat(g.v.rushingTouchdowns) || 0) + (parseFloat(g.v.receivingTouchdowns) || 0) >= 1); if (h / g10.length >= 0.5) return out("anytime TD", h); }
+    }
+    return (IDEA[key] = null);
+  }
+  function agreeCard(){
+    const box = el("section", "agbox ag-top"), day = todayET(), c = gc.data[day]; box.setAttribute("aria-label", "Most agreed bet"); box.hidden = true;
+    if (!st.net) return box;   // the real data isn't in yet: load() fills this in
+    if (!c || Date.now() - c.at > 5 * 60e3) centerBuild(day).then(() => { if (st.tab === "picks") agreeFill(); }).catch(() => {});
+    const L = c ? agreeTop(c) : []; if (!L.length) return box;
+    box.hidden = false;
+    const top = L[0], team = top.side ? top : L.find(x => x.side);
+    const bet = (x, h) => {
+      const d = el("div", "ag-bet"), who = el("div", "ag-who");
+      d.append(el("h2", null, h), el("b", "agb-pick", agreeLabel(x)), el("p", "ag-game", x.g.comps.map(abbr).join(" @ ") + " · " + fmtTime(x.g.start) + " ET · " + x.who.size + " on it" + (x.against ? ", " + x.against + " against" : "")));
+      x.who.forEach((n, k) => who.append(srcTag(n, k))); d.append(who);
+      if (x.side) { const i = el("p", "ag-idea"); i.hidden = true; d.append(i);
+        parlayIdea(x, c).then(v => { if (!v) return; i.replaceChildren(el("b", null, "Parlay idea: "), document.createTextNode("add " + v.text + " (" + v.why + "). An idea, not a lock. Check that he's playing, and get the same-game price in your sportsbook.")); i.hidden = false; }).catch(() => {}); }
+      return d;
+    };
+    box.append(bet(top, "Most agreed bet")); if (team && team !== top) box.append(bet(team, "Most agreed team"));
+    if (st.hist && st.capChecked) { const a = agreeCounts(allLegs().filter(l => !l.trial)).once, t = o => o.w + "-" + o.l + " (" + pctOf(o.w, o.l) + "%)";
+      if (a.agree.w + a.agree.l) box.append(el("p", "fine", "This season, bets shared by 2 or more went " + t(a.agree) + ". Bets only one had went " + t(a.alone) + ".")); }
+    return box;
+  }
+  const agreeFill = () => document.querySelectorAll("#view .ag-top").forEach(b => b.replaceWith(agreeCard()));
+  // ---------- Strongest legs (Picks, Dec 12f): the 3 likeliest legs of each 8+ leg capper ticket, from data/legs.json (routine/legstudy.py) ----------
+  const bl = { d: null, at: 0, busy: false };
+  function legsLoad(){
+    if (bl.busy || Date.now() - bl.at < 5 * 60e3) return; bl.busy = true;
+    getJSON("data/legs.json").then(d => { bl.d = d; }).catch(() => {}).finally(() => { bl.busy = false; bl.at = Date.now(); if (st.tab === "picks") legsFill(); });
+  }
+  function legsCard(){
+    const box = el("section", "agbox legs3"), today = todayET(); box.setAttribute("aria-label", "Strongest legs"); box.hidden = true;
+    legsLoad();
+    const d = bl.d, B = st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []; if (!d || !Array.isArray(d.tickets)) return box;
+    const all3 = t => t.legs.reduce((a, x) => a * x.p, 1);
+    const L = d.tickets.filter(t => t.date >= today && t.legs.length === 3 && !capGone(t.capper)).map(t => ({ t, b: B.find(b => b.capper === t.capper && b.post === t.post && b.title === t.title) })).filter(x => x.b && x.t.legs.every(l => x.b.legs[l.i]))
+      .sort((a, b) => a.t.date.localeCompare(b.t.date) || all3(b.t) - all3(a.t));
+    if (!L.length) return box;
+    box.hidden = false;
+    const head = el("div", "ag-bet"), r = d.record || {};
+    head.append(el("h2", "l3-h", "Strongest legs on the big tickets"));
+    if (r.tickets) head.append(el("p", "ag-game", "On " + r.tickets + " past tickets, our top 3 legs hit " + Math.round(100 * r.top[0] / r.top[1]) + "% of the time (all legs: " + Math.round(100 * r.all[0] / r.all[1]) + "%). All three hit on " + r.three + " of " + r.tickets + "."));
+    box.append(head);
+    const one = ({ t, b }) => {
+      const e = el("div", "l3-t"), top = el("div", "l3-top"), ul = el("ul", "l3-legs");
+      top.append(srcTag(capName2(t.capper), t.capper), el("span", null, b.legs.length + " legs" + (b.odds ? " · " + b.odds : "") + (t.date !== today ? " · " + fmtDay(new Date(t.date + "T12:00:00")) : "")));
+      t.legs.forEach(x => { const l = b.legs[x.i], li = el("li", "r-" + l.res); li.append(el("b", null, (l.res === "hit" || l.res === "miss" ? CAP_MARK[l.res] + " " : "") + l.text), el("span", null, Math.round(100 * x.p) + "% · " + x.l10[0] + " of last " + x.l10[1])); ul.append(li); });
+      e.append(top, ul, el("p", "l3-all", "All three together: about " + Math.round(100 * all3(t)) + "%")); return e;
+    };
+    L.slice(0, 3).forEach(x => box.append(one(x)));
+    if (L.length > 3) { const m = el("details", "l3-more"); m.open = !!st.l3Open; m.addEventListener("toggle", () => { st.l3Open = m.open; }); m.append(el("summary", null, (L.length - 3) + " more ticket" + (L.length > 4 ? "s" : ""))); L.slice(3).forEach(x => m.append(one(x))); box.append(m); }
+    box.append(el("p", "fine", "The chance comes from how often each player did it before this game, last 10 and season. It doesn't know about injuries, the opponent or the odds you'd get."));
+    return box;
+  }
+  const legsFill = () => document.querySelectorAll("#view .legs3").forEach(b => b.replaceWith(legsCard()));
   const LKIND = { ml: "Moneyline", spread: "Spread", total: "Over/under", prop: "Player props", atd: "Anytime TD", atg: "Anytime goal" };
   const RES_OF = { won: "hit", lost: "miss", push: "push", void: "push" };
   // one row per graded pick (KingCap) or leg (Computer, cappers): { src, name, d, sp, kind, stat, res, key, okey }
@@ -4214,9 +4394,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     wrap.append(el("h3", "hit-h3", "Net wins over time"), svg, el("p", "fine", "Hits minus misses added up day by day (one unit per pick or leg, so it's comparable across everyone; it ignores odds). KingCap, the Computer and the three busiest cappers in the window."));
     return wrap;
   }
-  // when two or more sources were on the same side, how did it go?
-  function consensusRecord(legs){
-    const m = agreeMap(legs), box = el("div", "hit-cons"); box.id = "hitAgree";
+  // picks two or more sources shared vs picks only one had: one result per source per bet
+  function agreeCounts(legs){
+    const m = agreeMap(legs);
     const cnt = { agree: { w: 0, l: 0 }, alone: { w: 0, l: 0 } }, bySp = {};
     const seen = new Set();
     legs.filter(graded).forEach(l => {
@@ -4227,6 +4407,15 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       cnt[grp][l.res === "hit" ? "w" : "l"]++;
       const s = bySp[l.sp] || (bySp[l.sp] = { agree: { w: 0, l: 0 }, alone: { w: 0, l: 0 } }); s[grp][l.res === "hit" ? "w" : "l"]++;
     });
+    // each bet counted once, however many sources had it: won when more of their legs hit than missed (lines can differ)
+    const net = new Map(), once = { agree: { w: 0, l: 0 }, alone: { w: 0, l: 0 } };
+    legs.filter(l => l.key && graded(l)).forEach(l => net.set(l.key, (net.get(l.key) || 0) + (l.res === "hit" ? 1 : -1)));
+    net.forEach((n, k) => { if (n) once[m.get(k).size >= 2 ? "agree" : "alone"][n > 0 ? "w" : "l"]++; });
+    return { m, cnt, bySp, once };
+  }
+  // when two or more sources were on the same side, how did it go?
+  function consensusRecord(legs){
+    const { m, cnt, bySp } = agreeCounts(legs), box = el("div", "hit-cons"); box.id = "hitAgree";
     // split calls: over vs under on the same total or player stat
     let splits = 0, majWon = 0, overWon = 0;
     const done = new Set();
@@ -4982,6 +5171,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     st.bot = bot && typeof bot === "object" ? bot : null;
     // cappers: keep the in-page live grading unless the file itself changed
     if (cappers && Array.isArray(cappers.bets) && (!st.cap || st.cap.err || !Array.isArray(st.cap.bets) || st.capN !== cappers.bets.length || st.cap.to !== cappers.to)) { st.cap = Object.assign({}, cappers); st.capN = cappers.bets.length; myMerge(); }
+    if (cappers && cappers.loaded && st.cap) st.cap.loaded = cappers.loaded;   // the line above only runs when bets were added
     else if (!st.cap || !Array.isArray(st.cap.bets)) myMerge();
     onSlips(slips);
     onEmails(Array.isArray(emails) ? emails : []);
@@ -5015,7 +5205,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       const bu = (bot && bot.updated) || "";
       if (needEmails || bu !== net.botUpd) { net.botUpd = bu; saveBundle(d); }
       capRefresh();
-      return Promise.all([histRun(), parlRun(), refreshBotLive()].map(x => Promise.resolve(x).catch(() => {})));
+      return Promise.all([histRun(), parlRun(), refreshBotLive()].map(x => Promise.resolve(x).catch(() => {}))).then(() => { if (st.tab === "picks") { swPaint(); agreeFill(); } });
     } catch(e) {
       if (!st.loaded) { $("checked").textContent = "Couldn't load"; st.err = { h: "Couldn't load the picks", p: "Check your connection and try again.", retry: true }; render(); }
     }

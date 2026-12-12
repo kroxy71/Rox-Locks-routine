@@ -78,9 +78,9 @@ body.stats-mode main,body.stats-mode footer{display:none}
 body.stats-mode .brand,body.stats-mode .tabs{margin-left:auto;margin-right:auto}
 body[data-tab="bot"] main .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:1020px}
 body[data-tab="props"] main .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:860px}
-body[data-tab="props"] #bot,body[data-tab="props"] #side{display:none}
+body[data-tab="props"] #bot{display:none}
 body[data-tab="center"] main .wrap,body[data-tab="results"] main .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:900px}
-body[data-tab="center"] #bot,body[data-tab="center"] #side,body[data-tab="results"] #bot,body[data-tab="results"] #side{display:none}
+body[data-tab="center"] #bot,body[data-tab="results"] #bot,body[data-tab="bot"] #bot{display:none}
 .gm{margin:0 0 16px}.gm-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.gm-head h3{margin:0}
 .gm-list{display:grid;gap:8px;margin-top:8px}
 .gm-row{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:8px;padding:8px 10px;background:var(--surface);min-width:0}
@@ -133,6 +133,7 @@ details.pk-sec>summary .pk-n{font:700 13px var(--f-body);color:var(--muted);lett
 .sw-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 13.5px/1.4 var(--f-body);color:var(--muted);margin:-2px 0 12px}
 .sw-line i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
 .sw-line.wait i{background:var(--mid)} .sw-line.live{color:var(--ink)} .sw-line.live i{background:var(--bad);animation:swp 1.4s ease-in-out infinite}
+.sw-line.live{white-space:normal;font-size:13.5px}
 .sw-line.ended i{background:var(--good)}
 @keyframes swp{50%{opacity:.35}} @media (prefers-reduced-motion:reduce){.sw-line.live i{animation:none}}
 .lb-t tr.lb-pick{cursor:pointer} .lb-t tr.lb-pick:hover td{background:color-mix(in srgb,var(--ink) 5%,transparent)}
@@ -255,8 +256,6 @@ dialog.pc::backdrop{background:rgba(0,0,0,.5)}
 .pc-t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.pc-t th,.pc-t td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}.pc-t td.up{color:var(--good);font-weight:700}.pc-t td.mut{color:var(--muted)}
 .cap-title{margin:0 0 4px;font:800 26px var(--f-display);letter-spacing:.04em;text-transform:uppercase}
 .cap-intro{margin:0 0 12px;font-size:15px}
-.cap-board{display:grid;gap:10px;margin-bottom:16px}
-@media (min-width:700px){.cap-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cap-card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--edge,var(--accent));border-radius:12px;padding:12px 14px;display:grid;gap:8px;min-width:0;align-content:start}
 .cap-card.kc{--edge:var(--gold)}
 .cap-name{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.cap-name b{font:800 21px var(--f-display);letter-spacing:.03em}.cap-name a{color:var(--accent);font-size:14px}
@@ -343,8 +342,8 @@ body[data-tab="bot"] #view .tp{margin-bottom:0!important}
 @media (max-width:400px){.tab{font-size:13px}}
 @media (max-width:360px){.tab{font-size:12px}}
 main .wrap{padding-block:14px 40px;display:grid;gap:14px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.days::-webkit-scrollbar{display:none}
+.days{grid-column:1/-1;display:flex;justify-content:safe center;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}.days:empty{display:none}
 .day{flex:none;font:600 14px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px;white-space:nowrap}
 .day[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 select.day.older{appearance:auto;padding:6px 10px}select.day.older.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -465,7 +464,6 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .shot{display:block;width:100%;max-width:420px;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .shot-missing{font-size:13px;color:var(--muted)}
 #col{display:grid;gap:14px;min-width:0}
-#side{min-width:0}
 .tp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .tp-head{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:12px 14px;min-height:48px;cursor:pointer}
 .tp-title{font:800 20px var(--f-display);letter-spacing:.05em;text-transform:uppercase}
@@ -587,15 +585,12 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 @media (min-width:1000px){
   .wrap{max-width:1020px}
   .brand,.tabs{max-width:640px;margin-inline:auto}
-  main .wrap{grid-template-columns:minmax(0,640px) 340px;gap:20px;align-items:start}
-  #side{position:sticky;top:126px;max-height:calc(100vh - 146px);overflow-y:auto}
-}
-@media (min-width:1340px){
-  .wrap{max-width:1340px}
-  main .wrap{grid-template-columns:300px minmax(0,640px) 340px}
+  /* Picks: the Computer on the left, picks on the right, the pair centered under the header */
+  main .wrap{grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
   #bot{display:block;position:sticky;top:126px;max-height:calc(100vh - 146px);overflow-y:auto}
   #bot:empty{display:none}
 }
+@media (min-width:1340px){.wrap{max-width:1180px}main .wrap{grid-template-columns:340px minmax(0,1fr)}}
 .lv{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px;min-width:0}
 .lv-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .lv-head h3{margin:0;font:800 19px var(--f-display);letter-spacing:.05em;text-transform:uppercase}
@@ -621,7 +616,29 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .wo-top{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.wo-top b{font-size:15px}.wo-top span{font-size:13px;color:var(--muted)}
 .wo-side{font-size:14px;margin-top:3px;overflow-wrap:anywhere}.wo-side b{font-weight:700}.wo-side .n{color:var(--muted)}
 .wo-tally{font-size:13px;font-weight:700;margin-top:3px}.wo-players{font-size:13px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
-.fresh{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:6px 0 0;font:600 12px/1.3 "Source Sans 3",system-ui,sans-serif;color:var(--head-ink);opacity:.85}.fresh span.old{color:var(--gold);opacity:1}.fresh span.old::before{content:"⚠ "}
+.brand-l{grid-column:1;justify-self:start;position:relative;min-width:0}
+.upd{display:grid;gap:1px;justify-items:start;text-align:left;background:none;border:0;color:var(--head-ink);padding:6px 4px 6px 0;min-height:44px;align-content:center;cursor:pointer;font-family:var(--f-body);white-space:nowrap}
+.upd[hidden]{display:none}.upd small{font-size:12px;line-height:1.2;opacity:.7}.upd b{font-size:15px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
+.upd.old b{color:var(--gold)}.upd.old b::after{content:" ⚠"}.upd:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.fresh{position:absolute;top:calc(100% + 4px);left:0;z-index:20;width:max-content;max-width:calc(100vw - 32px);display:grid;gap:6px;padding:12px 14px;border-radius:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.3);font:14px/1.35 var(--f-body)}
+.fresh[hidden]{display:none}.fresh>div{display:flex;justify-content:space-between;gap:18px}.fresh span{color:var(--muted)}.fresh b{font-weight:600}.fresh .old b{color:var(--mid)}
+@media (max-width:560px){.brand{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}.brand .live{display:none}.brand-r{gap:6px}.mark{font-size:clamp(28px,8.4vw,36px);white-space:nowrap}.mark small{white-space:normal;font-size:11px;letter-spacing:.04em}}
+/* no stream tonight (Dec 12) */
+.sw-line.kc-off{display:grid;gap:6px;justify-items:center;text-align:center;margin:8px 0 4px;padding:22px 18px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
+.kc-off b{font:800 clamp(24px,5.4vw,32px)/1.12 var(--f-display);letter-spacing:.01em;text-wrap:balance}
+.kc-off small{font:600 14px/1.4 var(--f-body)}
+/* the other cappers' bets on Picks (Dec 12) */
+.cap-board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.cb-head{display:grid;gap:4px;margin-top:8px}.cb-head h2{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.cb-count{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;font-size:16px;font-weight:600}
+.cb-sec{border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+.cb-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:48px}
+.cb-sec>summary::-webkit-details-marker{display:none}.cb-sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+.cb-sec>summary::after{content:"▸";color:var(--muted);flex:none}.cb-sec[open]>summary::after{content:"▾"}
+.cb-sec .cb-n{margin-left:auto;text-align:right;font-size:14px;color:var(--muted);min-width:0}.cb-sec .cb-n b{color:var(--ink)}.cb-sec .cb-n .lv{all:unset;color:var(--live);font-weight:700}
+.cb-sec .hit-tag{position:static;flex:none}
+.cb-sec .cap-bets{padding:0 10px 10px}.cb-day{font:600 14px var(--f-body);color:var(--muted);margin:4px 4px 0}
+.cb-sec .cap-bet{background:var(--bg)}.cb-sec .cap-bet.r-live{background:var(--live-bg)}
 .score{display:grid;gap:6px;margin-bottom:12px}.score .fine{margin:0;font-size:12px;color:var(--muted)}
 .rl-site-link,p:has(> a[href*="tinyurl.com/RoxLocks"]){display:none!important}.brk[hidden]{display:none}.brk{display:grid;gap:14px;padding:12px 14px 14px;border-top:1px solid var(--line)}.brk h4{margin:0 0 6px;font:800 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .parl{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:3px}.parl:first-child{border-top:0;padding-top:0}
@@ -669,6 +686,8 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
 <header>
   <div class="wrap">
     <div class="brand">
+      <div class="brand-l"><button class="upd" id="upd" type="button" aria-expanded="false" aria-controls="fresh" title="When each part last updated" hidden><small>Updated</small><b id="updT"></b></button>
+        <div class="fresh" id="fresh" hidden></div></div>
       <h1 class="mark">Rox <span>Locks</span><small id="checked">Every capper, graded live.</small></h1>
       <div class="brand-r">
         <span class="live" id="live" hidden><i aria-hidden="true"></i>Live</span>
@@ -679,7 +698,6 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     </div>
     <a class="onair" id="onair" href="https://www.twitch.tv/kingcap702" target="_blank" rel="noopener" hidden><span class="onair-sign" aria-hidden="true"><i></i>ON AIR</span><span class="onair-t"><b>KingCap is LIVE</b><span id="onairSub">Picks come after the stream · tap to watch</span></span></a>
     <div class="alert-tip" id="alertTip" role="status" hidden></div>
-    <div class="fresh" id="fresh" aria-live="polite"></div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-picks" data-tab="picks" aria-selected="true">Picks</button>
       <button class="tab" role="tab" id="tab-center" data-tab="center" aria-selected="false">Game Center</button>
@@ -692,12 +710,11 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
 </header>
 <main>
   <div class="wrap">
+    <div class="days" id="days" aria-label="Earlier days"></div>
     <aside id="bot" aria-label="Rox Locks Computer"></aside>
     <div id="col">
-      <div class="days" id="days" aria-label="Earlier days"></div>
       <div id="view"><div class="skel"></div><div class="skel"></div></div>
     </div>
-    <aside id="side" aria-label="KingCap accuracy tracker" hidden></aside>
   </div>
 </main>
 <div id="stats"></div>
@@ -715,7 +732,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-11d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-12a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -723,28 +740,35 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   const fmtDay = d => new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",month:"numeric",day:"numeric"}).format(d);
   const fmtTime = d => new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"}).format(d);
   const dayKey = d => new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(d);
-  // Dec 10b: the header line is the tagline now; the last check time sits in the freshness strip
   function stamp(){ const t = st.liveAt && (!st.checked || st.liveAt > st.checked) ? st.liveAt : st.checked; if (!t) return; st.stampAt = t; freshness(); }
 
-  // "data as of" strip: when each feed last updated; amber when a daily feed is overdue
+  // Dec 12: one time in the header (top left) = the last time this page pulled fresh data. Tap it for each feed's own time;
+  // it turns amber when a daily feed (results, Computer) is overdue
   function freshness(){
-    const box = $("fresh"); if (!box) return;
+    const btn = $("upd"), box = $("fresh"); if (!btn || !box) return;
     const now = Date.now(), H = 3600e3, out = [];
-    const newest = k => { const l = st.msgs && st.lastBy && st.lastBy[k]; return l || null; };
-    const add = (label, d, maxH) => {
-      if (!d) { out.push([label + " --", false]); return; }
-      const old = maxH && now - d > maxH * H;
-      out.push([label + " " + fmtDay(d) + " " + fmtTime(d), old]);
-    };
-    add("Picks", newest("picks"), 0);
-    const re = newest("results"), sc = st.scoresAt || null;
+    const newest = k => (st.msgs && st.lastBy && st.lastBy[k]) || null;
+    const add = (label, d, maxH) => { const ok = d && !isNaN(d); out.push([label, ok ? fmtDay(d) + ", " + fmtTime(d) + " ET" : "not yet", !!(ok && maxH && now - d > maxH * H)]); };
+    const sc = st.scoresAt || null, re = newest("results");
+    add("Live scores", sc, 0);
+    add("KingCap's picks", newest("picks"), 0);
     add("Results", re && sc ? (sc > re ? sc : re) : (re || sc), 40);
-    const bu = st.bot && st.bot.updated ? new Date(st.bot.updated) : null;
-    add("Computer", bu && !isNaN(bu) ? bu : null, 36);
-    if (st.stampAt) out.push(["Checked " + fmtTime(st.stampAt) + " ET", false]);
-    box.textContent = "";
-    out.forEach(([t, old]) => { const s = el("span", old ? "old" : "", t); if (old) s.title = "Overdue: this normally updates daily"; box.append(s); });
+    add("Computer", st.bot && st.bot.updated ? new Date(st.bot.updated) : null, 36);
+    if (st.capChecked) add("Cappers' bets", st.capChecked, 0);
+    const pulled = [st.loadedAt, sc, st.liveAt, st.capChecked].filter(d => d && !isNaN(d)).sort((a, b) => b - a)[0] || st.checked;
+    if (!pulled) return;
+    const old = out.some(x => x[2]);
+    btn.hidden = false; btn.classList.toggle("old", old);
+    $("updT").textContent = (dayKey(pulled) === dayKey(new Date()) ? "" : fmtDay(pulled) + " ") + fmtTime(pulled);
+    btn.setAttribute("aria-label", "Updated " + fmtTime(pulled) + " ET" + (old ? ", something is overdue" : "") + ". Show each part's time");
+    box.replaceChildren(...out.map(([l, t, o]) => { const row = el("div", o ? "old" : ""); row.append(el("span", null, l), el("b", null, t + (o ? " (overdue)" : ""))); return row; }));
   }
+  (() => {
+    const btn = $("upd"), box = $("fresh"), set = v => { box.hidden = !v; btn.setAttribute("aria-expanded", String(v)); };
+    btn.addEventListener("click", e => { e.stopPropagation(); freshness(); set(box.hidden); });
+    document.addEventListener("click", e => { if (!box.hidden && !box.contains(e.target)) set(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) { set(false); btn.focus(); } });
+  })();
   // ---- visit counter (Keith's Cloudflare Worker): tab views and time per tab, per device ----
   // personal links: ?u=Jenn tags this device as Jenn (remembered; the tag is removed from the address bar)
   // ?nocount turns counting off on this device for good, ?count turns it back on
@@ -955,7 +979,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     return box;
   }
 
-  function render(){ if (st.tab === "stats") return; renderSide(); renderMain(); sportCss(); renderBotSide(); }
+  function render(){ if (st.tab === "stats") return; renderMain(); sportCss(); renderBotSide(); }
   // Sharp Sheet (sheet/ folder) shown full width in the Stats tab; the frame is created once and kept
   function sizeStats(){ const f = $("stats").firstElementChild; if (f) f.style.height = Math.max(320, window.innerHeight - document.querySelector("header").getBoundingClientRect().height) + "px"; }
   function showStats(on){
@@ -1000,10 +1024,10 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     const n = g.items.length;
     head.append(el("span","when", (n > 1 ? n + " updates · last " : "Sent ") + fmtTime(g.date) + " ET"));
     view.append(head);
-    if (t === "picks" && dayOf(g) === todayET()) view.append(todayStrip(), swEl());
+    if (t === "picks" && dayOf(g) === todayET()) view.append(swEl());
     if (t === "picks") {
       const bar = sportBar(daySports(g)); if (bar) view.append(bar);
-      const sb = scoreboard(); if (sb) view.append(sb); const gl = glance(g); if (gl) view.append(gl); const lv = liveSection(g); if (lv) view.append(lv);
+      const gl = glance(g); if (gl) view.append(gl); const lv = liveSection(g); if (lv) view.append(lv);
       const sl = slipSection(g.key); if (sl) view.append(sl);
     } else { st.spEff = ""; sportCss(); }
     g.items.forEach((item, i) => {
@@ -1017,6 +1041,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     if (t === "picks") {
       const sb2 = view.querySelector(".sport-bar"), fb = foldBtn(() => $("view"), "details.pk-sec", (d, o) => { (st.pkOpen = st.pkOpen || {})[d.dataset.k] = o; });
       if (sb2) sb2.append(fb); else { const r = el("div", "sport-bar"); r.append(fb); view.insertBefore(r, view.querySelector(".mail") || null); }
+      if (dayOf(g) === todayET()) view.append(capBoard());
     }
   }
   // Picks (Dec 7b): each email section ("Strongest picks", "Also recommended", ...) folds open/closed; cards in game-time order
@@ -1077,7 +1102,6 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
       row.addEventListener("click", () => { best.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
       box.append(row);
     }
-    box.append(recordRow());
     return box;
   }
   function record(){
@@ -1160,10 +1184,20 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     return null;
   }
   const until12 = u => { const m = /^(\d{1,2}):(\d\d)$/.exec(u || ""); return m ? hm12(+m[1] * 60 + +m[2]) : ""; };
+  const kcToday = () => (st.lists.picks || []).some(x => dayOf(x) === todayET());
   function swFill(node){
     const d = sw.d, ck = d && d.checked ? new Date(d.checked) : null;
     const today = ck && dayKey(ck) === dayKey(new Date());
     const stale = !today || (["waiting", "live"].includes(d.state) && Date.now() - ck > 20 * 60e3);
+    // Dec 12 (Keith): nothing from KingCap by 7 PM ET. Clears itself when he goes live or his picks arrive
+    const wentLive = today && (d.state === "live" || d.state === "ended");
+    if (st.loaded && etNow().min >= 1140 && !wentLive && !kcToday()) {
+      const n = etNow(), slot = swSlots(n.dow).find(([a, b]) => n.min >= a && n.min < b), nx = swNext();
+      node.className = "sw-line kc-off";
+      node.replaceChildren(el("b", null, "I guess KingCap is not going live tonight. Who pissed him off?"),
+        el("small", null, slot ? "Still checking until " + hm12(slot[1]) + " ET, just in case." : nx ? "Next check for his stream: " + nx.at + " ET." : ""));
+      return;
+    }
     node.replaceChildren(el("i")); node.className = "sw-line";
     let txt;
     if (!stale && d.state === "waiting") { node.classList.add("wait"); txt = "Stream watch: last checked " + fmtTime(ck) + " ET · KingCap isn't live yet · checking every 2 minutes" + (d.until ? " until " + until12(d.until) : ""); }
@@ -1480,23 +1514,6 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     } finally { st.histBusy = false; }
   }
   // season / last 7 days / best bet type, shown above the picks
-  function scoreboard(){
-    const h = st.hist;
-    if (!h) return st.hist0 && st.hist0.length ? el("p", "fine", "Grading the season from ESPN...") : null;
-    const cut = dayKey(new Date(Date.now() - 6 * 864e5));
-    let w7 = 0, l7 = 0;
-    Object.keys(h.byDay).forEach(d => { if (d >= cut) { w7 += h.byDay[d].w; l7 += h.byDay[d].l; } });
-    const bt = Object.keys(h.g.type).map(k => ({ name: k, w: h.g.type[k].w, l: h.g.type[k].l })).filter(x => x.w + x.l >= 10)
-      .sort((a, b) => pctOf(b.w, b.l) - pctOf(a.w, a.l) || (b.w + b.l) - (a.w + a.l))[0];
-    const first = st.hist0.concat(st.base0 || []).reduce((m, x) => x.d < m ? x.d : m, "9999");
-    const box = el("section", "score"), tiles = el("div", "tiles");
-    tiles.append(
-      tile(h.w + "-" + h.l, "Season", pctOf(h.w, h.l) + "% of " + (h.w + h.l) + " graded"),
-      tile(w7 + l7 ? w7 + "-" + l7 : "--", "Last 7 days", w7 + l7 ? pctOf(w7, l7) + "%" : "no graded picks yet"),
-      tile(bt ? pctOf(bt.w, bt.l) + "%" : "--", "Best bet type", bt ? bt.name + " (" + bt.w + "-" + bt.l + ")" : "needs 10 graded"));
-    box.append(tiles, el("p", "fine", "Every KingCap pick since " + first.slice(5).replace("-", "/") + ", graded from ESPN scores and box scores" + (h.none ? " (" + h.none + " with no line to grade)" : "") + ". Hit rate only: it ignores odds, so it is not profit."));
-    return box;
-  }
   const pctOf = (w, l) => (w + l) ? Math.round(100 * w / (w + l)) : 0;
   // hit-rate bars by conviction / bet type / sport, for the Accuracy Tracker tab
   // Dec 7b: the same panel for the Computer or any capper, built from their graded legs
@@ -1722,23 +1739,6 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     panel.style.marginBottom = "16px";
     return panel;
   }
-  function renderSide(){
-    const side = $("side"); side.replaceChildren();
-    const bk = st.tab === "bot" || st.tab === "center" || st.tab === "results" ? null : breakdown();
-    if (!bk) { side.hidden = true; return; }
-    side.hidden = false;
-    if (st.tpOpen == null) st.tpOpen = matchMedia("(min-width:1000px)").matches;
-    // "Where the picks hit" (same panel as the Accuracy Tracker tab), collapsible
-    const panel = bk, old = bk.querySelector(".tp-head"), head = el("button","tp-head"), chev = el("span","chev");
-    head.type = "button";
-    head.append(...Array.from(old.childNodes), chev); old.replaceWith(head);
-    const body = bk.querySelector(".brk");
-    const apply = () => { body.hidden = !st.tpOpen; head.setAttribute("aria-expanded", String(st.tpOpen)); chev.textContent = st.tpOpen ? "▾" : "▸"; };
-    head.addEventListener("click", () => { st.tpOpen = !st.tpOpen; apply(); });
-    apply();
-    panel.append(head, body); side.append(panel);
-  }
-
   // ---------- Cappers: other Instagram cappers' posted bets, graded leg by leg (data/cappers.json) ----------
   // Open capper bets (live: true in cappers.json) are graded here from ESPN while the page is open, like KingCap's picks
   function capStat(p, s){
@@ -1839,8 +1839,10 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     } finally { st.capBusy = false; }
     if (st.tab === "results" || st.tab === "bot") render();
     if (st.tab === "center") centerKick(true);
+    if (st.tab === "picks") cbFill();
+    freshness();
   }
-  setInterval(() => { if ((st.tab === "results" || st.tab === "bot" || st.tab === "center") && document.visibilityState === "visible") capRefresh(); }, 90000);
+  setInterval(() => { if ((st.tab === "picks" || st.tab === "results" || st.tab === "bot" || st.tab === "center") && document.visibilityState === "visible") capRefresh(); }, 90000);
 
   // ---- capper records and bet cards (Dec 7: the Cappers tab is gone; Results and Accuracy use these) ----
   const capMoney = v => (v < 0 ? "−$" : "+$") + Math.abs(v).toFixed(0);
@@ -1882,6 +1884,52 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     det.append(meta);
     return det;
   }
+  // ---- Picks (Dec 12): every other capper's loaded bets for today and later, one folding section per capper ----
+  const CB_SPORT = { NBA: "basketball", NCAAB: "basketball", WNBA: "basketball", NHL: "hockey", NFL: "football", NCAAF: "football", MLB: "baseball" };
+  const CB_EMO = { basketball: "🏀", hockey: "🏒", football: "🏈", baseball: "⚾", soccer: "⚽", mixed: "🔀", other: "🎲" };
+  // whole-bet sport from its legs; bets whose legs can't be graded (no spec) are read from their wording
+  function cbSport(b){
+    const sp = Array.from(new Set(b.legs.map(l => l.spec && CB_SPORT[String(l.spec.sp || "").toUpperCase()]).filter(Boolean)));
+    if (sp.length) return sp.length > 1 ? "mixed" : sp[0];
+    const t = (b.title + " " + b.legs.map(l => l.text).join(" ") + " " + (b.note || "")).toLowerCase();
+    return /soccer|premier league|\bepl\b|\bucl\b/.test(t) ? "soccer" : /goal scorer|goalscorer|\bsaves\b|shots on goal|\bnhl\b|anytime goal/.test(t) ? "hockey"
+      : /\byds\b|yards|touchdown|\btds?\b|\bnfl\b|receptions/.test(t) ? "football" : /rebounds|\bnba\b|threes|\bpoints\b|assists/.test(t) ? "basketball" : "other";
+  }
+  const cbOpen = (() => { try { return new Set(JSON.parse(lsGet("rl-cbopen") || "[]")); } catch (e) { return new Set(); } })(), cbBets = new Set();
+  function capBoard(){
+    const box = el("section", "cap-board"), head = el("div", "cb-head"), today = todayET(); box.setAttribute("aria-label", "Other cappers' bets");
+    box.append(head);
+    if (!st.cap || !Array.isArray(st.cap.bets)) { head.append(el("h2", null, "Other cappers"), el("p", "cb-count", "Loading their bets…")); return box; }
+    const bets = st.cap.bets.filter(b => b.date >= today && b.capper !== MY && !capGone(b.capper));
+    if (!bets.length) { head.append(el("h2", null, "Other cappers"), el("p", "cb-count", "No capper bets loaded yet today.")); return box; }
+    const n = {}; bets.forEach(b => { const k = cbSport(b); n[k] = (n[k] || 0) + 1; });
+    const cnt = el("p", "cb-count");
+    Object.keys(n).sort((a, b) => (a === "mixed" || a === "other") - (b === "mixed" || b === "other") || n[b] - n[a]).forEach(k => cnt.append(el("span", null, CB_EMO[k] + " " + n[k] + " " + k)));
+    head.append(el("h2", null, bets.length + (bets.length === 1 ? " bet" : " bets") + " loaded"), cnt);
+    const by = {}; bets.forEach(b => (by[b.capper] = by[b.capper] || []).push(b));
+    const live = l => l.filter(b => b.res === "live").length, tod = l => l.filter(b => b.date === today).length;
+    Object.keys(by).sort((a, b) => live(by[b]) - live(by[a]) || tod(by[b]) - tod(by[a]) || by[b].length - by[a].length || capName2(a).localeCompare(capName2(b))).forEach(k => {
+      const l = by[k], sec = el("details", "cb-sec"), sm = el("summary"), num = el("span", "cb-n"), c = r => l.filter(b => b.res === r).length;
+      sm.append(srcTag(capName2(k), k)); if (capTrial(k)) sm.append(el("span", "hit-tag trial", "ON TRIAL"));
+      num.append(el("b", null, l.length + (l.length === 1 ? " bet" : " bets")));
+      if (c("live")) num.append(" · ", el("span", "lv", c("live") + " live"));
+      const rest = [c("win") ? c("win") + " won" : "", c("loss") ? c("loss") + " lost" : "", c("pending") ? c("pending") + " to come" : "", c("push") ? c("push") + " push" : "", c("unknown") ? c("unknown") + " not graded" : ""].filter(Boolean).join(" · ");
+      if (rest) num.append(" · " + rest);
+      sm.append(num); sec.append(sm);
+      const wrap = el("div", "cap-bets"); let day = today;
+      l.slice().sort((a, b) => a.date.localeCompare(b.date) || (b.res === "live") - (a.res === "live")).forEach(b => {
+        if (b.date !== day) { day = b.date; wrap.append(el("p", "cb-day", "For " + fmtDay(new Date(day + "T12:00:00")))); }
+        const e = capBetEl(b), key = [b.capper, b.post, b.title].join("|"); e.open = cbBets.has(key); delete e.dataset.sp;   // the sport filter above is for KingCap's picks
+        e.addEventListener("toggle", () => { if (e.open) cbBets.add(key); else cbBets.delete(key); });
+        wrap.append(e);
+      });
+      sec.append(wrap); sec.open = cbOpen.has(k);
+      sec.addEventListener("toggle", () => { if (sec.open) cbOpen.add(k); else cbOpen.delete(k); lsSet("rl-cbopen", JSON.stringify(Array.from(cbOpen))); });
+      box.append(sec);
+    });
+    return box;
+  }
+  const cbFill = () => document.querySelectorAll("#view .cap-board").forEach(b => b.replaceWith(capBoard()));
   // ---- My bets: add / edit / delete / move between devices ----
   const MY_STATS = {
     NBA: [["pts", "points"], ["reb", "rebounds"], ["ast", "assists"], ["threes", "threes"], ["pra", "pts+reb+ast"], ["pr", "pts+reb"], ["pa", "pts+ast"], ["ra", "reb+ast"], ["stl", "steals"], ["blk", "blocks"]],
@@ -2530,13 +2578,15 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
       if (changed) { renderBotSide(); if (st.tab === "bot") renderMain(); }
     } finally { botBusy = false; }
   }
+  // "to win" is profit; the stake comes back on top of it
+  const toWin = b => money(b.stake) + " to win " + money(b.to_win) + " (pays " + money((Number(b.stake) || 0) + (Number(b.to_win) || 0)) + ")";
   function betRow(b){
     const row = el("div","bb"), top = el("div","bb-top"), legs = Array.isArray(b.legs) ? b.legs : [], bs = betState(b);
     const bsp = Array.from(new Set(legs.map(l => spOf(l.sp))));
     if (bsp.length === 1 && bsp[0]) row.dataset.sp = bsp[0];
     top.append(sportChip(legs[0] && legs[0].sp), el("b", null, String(b.title || "")), statusChip(bs.st));
     row.append(top);
-    const parts = [am(b.odds), money(b.stake) + " to win " + money(b.to_win)];
+    const parts = [am(b.odds), toWin(b)];
     if (b.model_p) parts.push("model " + pc(b.model_p));
     if (legs.length === 1 && legs[0].close && legs[0].clv) {
       const c = legs[0].close, ln = c.line != null && legs[0].kind !== "ml" ? (legs[0].kind === "spread" && c.line > 0 ? "+" : "") + c.line + " " : "";
@@ -2648,7 +2698,9 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     return box;
   }
   function botPanel(full){
-    const d = st.bot, box = el("section","bot");
+    // Dec 12 (Keith): beside the picks the panel shows only the Computer's own bets; the Leaderboard profile (full) keeps KingCap and Smart bets
+    const own = st.bot && Array.isArray(st.bot.bets) && !full ? st.bot.bets.filter(b => b.cat !== "kingcap" && b.cat !== "smart") : null;
+    const d = own ? Object.assign({}, st.bot, { bets: own, at_risk: own.reduce((a, b) => a + (b.status === "pending" ? Number(b.stake) || 0 : 0), 0) }) : st.bot, box = el("section","bot");
     const h = el("div","bot-h"); h.append(el("b",null,"Rox Locks Computer"), el("small",null,"paper bets · $1,000 start"));
     box.append(h);
     if (!d || !Array.isArray(d.bets)) {
@@ -2677,6 +2729,8 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
     box.append(el("div","bot-lead " + tone(diff), Math.abs(diff) < 0.005 ? "Even with the public so far" : (diff > 0 ? "Computer leads the public by " : "Public leads the computer by ") + money(Math.abs(diff))));
     const up = d.updated ? new Date(d.updated) : null;
     box.append(el("div","bot-meta", [d.at_risk ? money(d.at_risk) + " at risk" : "", up && !isNaN(up) ? "updated " + fmtDay(up) + ", " + fmtTime(up) + " ET" : ""].filter(Boolean).join(" · ")));
+    box.append(el("div","bot-meta","Only places bets that win at least 1.5x the stake: $25 has to win $37.50 or more."));
+    if (!full) box.append(el("div","bot-meta","The bankroll also includes its KingCap and Smart bets (see Leaderboard)."));
     // Dec 5: the computer waits for KingCap's (and the cappers') picks before betting, up to a deadline (bot.json waiting)
     const wt = d.waiting && d.waiting.until ? new Date(d.waiting.until) : null;
     if (wt && !isNaN(wt) && fmtDay(wt) === fmtDay(new Date())) {
@@ -2707,7 +2761,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
       const ss = betState(shot);
       l.append(el("span",null,"Going for it"), statusChip(ss.st));
       g.append(l, el("div","gfi-c", String(shot.call || shot.title || "").replace(/^\s*going for it\s*[:\-–]\s*/i, "")));
-      g.append(el("div","bb-odds", [am(shot.odds), money(shot.stake) + " to win " + money(shot.to_win), shot.model_p ? "model " + pc(shot.model_p) : ""].filter(Boolean).join(" · ")));
+      g.append(el("div","bb-odds", [am(shot.odds), toWin(shot), shot.model_p ? "model " + pc(shot.model_p) : ""].filter(Boolean).join(" · ")));
       if (ss.st !== "pending") { const sp = betProfit(shot, ss); g.append(el("div","bb-res " + tone(sp), signed(sp) + (ss.prov ? " · from ESPN, bankroll updates next morning" : shot.result ? " · " + shot.result : ""))); }
       if (full && shot.why) g.append(el("div","bb-why", String(shot.why)));
       more.append(g);
@@ -2773,13 +2827,13 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
         t.append(tr, dr);
       });
       more.append(t);
-      more.append(el("div","bot-meta","Every bet the computer placed that day, KingCap and Smart bets included. Tap a day for each pick. Public = $25 on the side most bettors took."));
+      more.append(el("div","bot-meta","Every bet the computer placed that day" + (full ? ", KingCap and Smart bets included" : "") + ". Tap a day for each pick. Public = $25 on the side most bettors took."));
     }
     if (full) {
       const older = bets.filter(b => b.date !== todayKey && b.date !== ydayKey);
       if (older.length) { more.append(el("div","bot-sec","Earlier bets")); older.slice(0, 80).forEach(b => more.append(betRow(b))); }
     }
-    more.append(el("div","bot-meta","KingCap bets = the 5 KingCap picks the computer's model likes best each day, placed right after the picks email. Smart bets = after the picks email the computer blends KingCap's picks with its own model: up to 3 singles and 2 parlays (no two legs from one game), $25 each. Public = $25 on whichever side most bettors took, on the computer's own games. Paper money only; not betting advice."));
+    more.append(el("div","bot-meta",(full ? "KingCap bets = up to 5 KingCap picks a day that the computer's model likes and that clear the 1.5x win line, placed right after the picks email. Smart bets = after the picks email the computer blends KingCap's picks with its own model: up to 3 singles and 2 parlays (no two legs from one game), $25 each. " : "") + "Public = $25 on whichever side most bettors took, on the computer's own games. Paper money only; not betting advice."));
     box.append(tog, more);
     return box;
   }
@@ -3953,15 +4007,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
   function renderToday(view, today){
     st.spEff = ""; liveCur = null;
     const head = el("div", "slip-head"); head.append(el("h2", null, "Today · " + fmtDay(new Date(today + "T12:00:00"))));
-    view.append(head, todayStrip(), swEl());
-    const dow = new Date(today + "T12:00:00").getDay();
-    const note = el("div", "gm-note"); note.style.display = "grid"; note.style.gap = "6px"; note.style.justifyItems = "start";
-    note.append(el("b", null, "No KingCap picks yet today"), el("span", "fine", "They show up here on their own after the stream" + (dow === 0 ? " (usually live around 11 AM ET on Sundays)." : dow >= 1 && dow <= 5 ? " (usually live around 5 PM ET on weekdays)." : ".") + " Earlier picks are one tap away in the day buttons above."));
-    view.append(note);
-    const go = el("button", "btn", "Open Game Center"); go.type = "button";
-    go.addEventListener("click", () => { gb.day = today; setTab("center", true); });
-    note.append(el("span", "fine", "Everyone else's picks for today (the cappers and the Computer), game by game with live over chances, are in Game Center."), go);
-    const sb = scoreboard(); if (sb) view.append(sb);
+    view.append(head, swEl(), capBoard());
   }
 
   // ---------- Dec 8b: every source's legs in one list (What's Hitting, consensus, Today strip) ----------
@@ -4871,7 +4917,7 @@ html.xmas::before{left:0} html.xmas::after{right:0;transform:scaleX(-1);animatio
       const needEmails = force === true || !net.emails || !upd || upd !== net.upd || Date.now() - net.full > 30 * 60e3;
       const [emails, slips, bot, hist, base, graded, cappers, overs] = await Promise.all([needEmails ? getJSON("data/emails.json") : Promise.resolve(net.emails), getJSON("data/slips.json").catch(() => []), getJSON(LIVEP("data/bot.json")).catch(() => null), getJSON(LIVEP("data/history.json")).catch(() => []), getJSON(LIVEP("routine/baseline.json")).catch(() => []), getJSON("data/graded.json").catch(() => null), getJSON("data/cappers.json").catch(() => null), st.overs && !needEmails ? Promise.resolve(st.overs) : getJSON("data/overs.json").catch(() => null)]);
       if (needEmails) { net.full = Date.now(); net.upd = upd; net.emails = emails; }
-      st.net = true; st.fromCache = false;
+      st.net = true; st.fromCache = false; st.loadedAt = new Date();
       const d = { emails, slips, bot, hist, base, graded, cappers, overs };
       applyData(d);
       const bu = (bot && bot.updated) || "";

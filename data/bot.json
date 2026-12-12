@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1735.15,
- "at_risk": 150,
- "updated": "2026-12-11T23:15:06Z",
+ "bankroll": 1638.15,
+ "at_risk": 0,
+ "updated": "2026-12-12T15:11:18Z",
  "record": {
-  "w": 90,
-  "l": 134,
+  "w": 91,
+  "l": 138,
   "p": 0
  },
  "public_record": {
-  "w": 109,
-  "l": 54,
+  "w": 112,
+  "l": 56,
   "p": 0
  },
- "public_bankroll": 809.89,
+ "public_bankroll": 805.04,
  "kingcap_record": {
   "w": 22,
   "l": 14,
-  "p": 0
+  "p": 1
  },
  "kingcap_profit": 86.74,
- "note": "Deadline (6:00 PM ET) passed without KingCap's or the cappers' picks; nothing to grade since this morning. Placed 5 bets, $150 at risk on the 5 games left tonight (NBA Cup final + 4 NHL). No side met the strict single/parlay rules, so the 2 singles and 2 parlays are leans; the parlays used Detroit/Los Angeles instead of Philadelphia so they would not bet against the Flames lean. No NHL goal prop reached +4% edge (best: Stankoven +0.5%, Aho -0.9%), and there were no NFL games, so no props today. Kings-Sharks priced from DraftKings/FanDuel via SharpAPI.",
+ "note": "Waiting for KingCap's picks (bets by 11:00 AM ET). Graded 5 (1-4, -$97.00): Celtics ML won; Flames ML, both Canes parlays (Kings and Red Wings lost) and the longshot (Flames) lost. Public shadow 3-2 (-$4.85). closing lines: 9 legs, 5 bets updated; all time beat 36, even 30, missed 33",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -11602,8 +11602,14 @@
      "book": "FanDuel",
      "model_p": 0.492,
      "implied_p": 0.4717,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Celtics 94-84",
+     "close": {
+      "odds": 130,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 112,
@@ -11614,9 +11620,10 @@
    "edge": 0.0203,
    "sources": "Market 45.5%, Kalshi/Polymarket/ProphetX 45.5%, ESPN 57.1%, OddsShark Spurs 107.5-105.7; sharp money on Boston (44% of money vs 33% of bets); Wembanyama and Harper day-to-day, Kornet, Harris and K. Johnson out for SA",
    "why": "Lean: model 49.2% vs FanDuel +112 (47.2%) in the NBA Cup final, driven by ESPN's 57% and sharp money on Boston, though the market and OddsShark lean Spurs.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 28.0,
+   "result": "Celtics 94-84",
+   "clv": "missed"
   },
   {
    "id": "2026-12-11-2",
@@ -11637,8 +11644,14 @@
      "book": "DraftKings",
      "model_p": 0.3837,
      "implied_p": 0.3704,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Flyers 4-0",
+     "close": {
+      "odds": 180,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 170,
@@ -11649,9 +11662,10 @@
    "edge": 0.0133,
    "sources": "Market 35.6%, Kalshi/Polymarket 35.0%, BettingPros 35.5%, OddsShark Flyers 3.69-2.55; goalies Cooley (.899) vs Woll (.885) +1.5%; sharp money on Calgary (36% of money vs 24% of bets)",
    "why": "Lean: model 38.4% vs DraftKings +170 (37.0%), a small edge from the goalie matchup and sharp money on Calgary.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Flyers 4-0",
+   "clv": "missed"
   },
   {
    "id": "2026-12-11-3",
@@ -11672,8 +11686,14 @@
      "book": "FanDuel",
      "model_p": 0.783,
      "implied_p": 0.8077,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Hurricanes 3-2",
+     "close": {
+      "odds": -395,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -11687,8 +11707,14 @@
      "book": "FanDuel",
      "model_p": 0.5432,
      "implied_p": 0.5781,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Sharks 5-2",
+     "close": {
+      "odds": -120,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 114,
@@ -11699,9 +11725,10 @@
    "edge": -0.0416,
    "sources": "Hurricanes 78.3% (market 77.2%, Kalshi/Polymarket 78.5%, OddsShark 4.29-1.94); Kings 54.3% (market 55.1%, Kalshi/Polymarket 56.2%, OddsShark 3.35-3.15); FanDuel -420 x -137",
    "why": "Lean: no leg reached 65% with a fair price today, so this pairs the two strongest favorites not opposing another bet, Carolina and Los Angeles, model 42.5% vs +114 (46.7%).",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Hurricanes 3-2; Sharks 5-2",
+   "clv": "missed"
   },
   {
    "id": "2026-12-11-4",
@@ -11722,8 +11749,14 @@
      "book": "FanDuel",
      "model_p": 0.783,
      "implied_p": 0.8077,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Hurricanes 3-2",
+     "close": {
+      "odds": -395,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -11737,8 +11770,14 @@
      "book": "FanDuel",
      "model_p": 0.5315,
      "implied_p": 0.5652,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Rangers 5-4",
+     "close": {
+      "odds": -135,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 119,
@@ -11749,9 +11788,10 @@
    "edge": -0.0404,
    "sources": "Hurricanes 78.3%; Red Wings 53.2% (market 54.2%, Kalshi/Polymarket 54.0%, OddsShark 3.21-2.97, Tarasov .909 confirmed vs Korpisalo .894); FanDuel -420 x -130",
    "why": "Lean: Carolina again with Detroit at home, model 41.6% vs +119 (45.6%), filling Keith's two-parlay daily minimum.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Hurricanes 3-2; Rangers 5-4",
+   "clv": "even"
   },
   {
    "id": "2026-12-11-5",
@@ -11773,8 +11813,14 @@
      "book": "FanDuel",
      "model_p": 0.492,
      "implied_p": 0.4717,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Celtics 94-84",
+     "close": {
+      "odds": 130,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -11788,8 +11834,14 @@
      "book": "FanDuel",
      "model_p": 0.3837,
      "implied_p": 0.3731,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Flyers 4-0",
+     "close": {
+      "odds": 180,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -11803,8 +11855,14 @@
      "book": "FanDuel",
      "model_p": 0.783,
      "implied_p": 0.8077,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Hurricanes 3-2",
+     "close": {
+      "odds": -395,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 603,
@@ -11815,9 +11873,10 @@
    "edge": 0.0057,
    "sources": "Celtics 49.2% (+112), Flames 38.4% (+168), Hurricanes 78.3% (-420), all FanDuel; model 14.8% x 7.03 = expected return 1.04",
    "why": "The model's two value underdogs tonight plus Carolina as the anchor; best expected return of any +400 option at 1.04.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "Celtics 94-84; Flyers 4-0; Hurricanes 3-2",
+   "clv": "missed"
   }
  ],
  "public": [
@@ -14605,9 +14664,9 @@
    "pct_bets": 67,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Celtics 94-84"
   },
   {
    "id": "2026-12-11-p2",
@@ -14622,9 +14681,9 @@
    "pct_bets": 51,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 27.0,
+   "result": "Rangers 5-4"
   },
   {
    "id": "2026-12-11-p3",
@@ -14639,9 +14698,9 @@
    "pct_bets": 76,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 12.2,
+   "result": "Flyers 4-0"
   },
   {
    "id": "2026-12-11-p4",
@@ -14656,9 +14715,9 @@
    "pct_bets": 96,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 5.95,
+   "result": "Hurricanes 3-2"
   },
   {
    "id": "2026-12-11-p5",
@@ -14673,9 +14732,9 @@
    "pct_bets": 79,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Sharks 5-2"
   }
  ],
  "days": [
@@ -15635,14 +15694,48 @@
    },
    "bankroll": 1735.15,
    "public_bankroll": 809.89
+  },
+  {
+   "date": "2026-12-11",
+   "bot": {
+    "w": 1,
+    "l": 4,
+    "p": 0,
+    "profit": -97.0
+   },
+   "public": {
+    "w": 3,
+    "l": 2,
+    "p": 0,
+    "profit": -4.85
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 1638.15,
+   "public_bankroll": 805.04
   }
  ],
- "graded_at": "2026-12-11T16:11:18Z",
+ "graded_at": "2026-12-12T15:11:18Z",
  "smart_record": {
   "w": 1,
   "l": 4,
   "p": 0
  },
  "smart_profit": -8.75,
- "waiting": null
+ "waiting": {
+  "until": "2026-12-12T16:00:00Z",
+  "kingcap": 0,
+  "cappers": 1,
+  "at": "2026-12-12T15:11:18Z"
+ }
 }

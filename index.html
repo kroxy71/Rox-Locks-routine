@@ -660,7 +660,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 /* the other cappers' bets on Picks (Dec 12) */
 .cap-board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 .cb-head{display:grid;gap:4px;margin-top:8px}.cb-head h2{font:800 24px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0}
-.cb-count{margin:0;font-size:15px;color:var(--muted)}.cb-bar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}.cb-bar .day{min-height:40px}
+.cb-count{margin:0;font-size:15px;color:var(--muted)}.pk-filter{display:grid;gap:10px;margin:0 0 16px}.pk-filter[hidden]{display:none}.pf-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.pf-row .day{min-height:40px}.pf-n{opacity:.7;font-weight:500}.pk-filter .fine{margin:0;text-align:center}#view.kc-off .kc-part{display:none!important}
 .cb-sec{border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
 .cb-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:48px}
 .cb-sec>summary::-webkit-details-marker{display:none}.cb-sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
@@ -757,7 +757,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-12j";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-12k";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -901,7 +901,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
     if (push) { try { history.replaceState(null, "", "#" + t); } catch(e) { location.hash = t; } }
     document.body.dataset.tab = t;
-    if (t === "picks") st.cbSp = "";
+    if (t === "picks") st.pkDay = st.pkSp = "";   // the day and sport filter starts over on every visit
     if (t === "bot") st.brk = "";   // profiles start closed, so the sections below the cards are in reach
     if (t === "props") propsAuto();
     showStats(t === "stats");
@@ -1043,7 +1043,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   window.addEventListener("resize", sizeStats);
   function renderMain(){
     const t = st.tab, view = $("view"), days = $("days");
-    days.replaceChildren(); view.replaceChildren();
+    days.replaceChildren(); view.replaceChildren(); view.classList.remove("kc-off");
     if (st.err) { view.append(stateBox(st.err)); return; }
     if (!st.loaded) { view.append(el("div","skel"), el("div","skel")); return; }
     if (t === "props") { renderProps(view); return; }
@@ -1079,9 +1079,12 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const n = g.items.length;
     head.append(el("span","when", (n > 1 ? n + " updates · last " : "Sent ") + fmtTime(g.date) + " ET"));
     view.append(head);
-    if (t === "picks" && dayOf(g) === todayET()) view.append(swEl(), agreeCard(), legsCard());
+    const kcNow = t === "picks" && dayOf(g) === todayET();   // today's page: one day + sport filter for his picks and the cappers' (Dec 12k)
+    st.pkKc = kcNow ? daySports(g) : null;
+    if (kcNow) view.append(swEl(), pickFilter(), agreeCard(), legsCard());
     if (t === "picks") {
-      const bar = sportBar(daySports(g)); if (bar) view.append(bar);
+      if (kcNow) { const sp = pkView().sp; st.spEff = sp ? st.pkKc.find(x => leagueOf(x) === sp) || sp : ""; sportCss(); }
+      const bar = kcNow ? el("div", "sport-bar") : sportBar(daySports(g)); if (bar) view.append(bar);
       const gl = glance(g); if (gl) view.append(gl); const lv = liveSection(g); if (lv) view.append(lv);
       const sl = slipSection(g.key); if (sl) view.append(sl);
     } else { st.spEff = ""; sportCss(); }
@@ -1096,7 +1099,10 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (t === "picks") {
       const sb2 = view.querySelector(".sport-bar"), fb = foldBtn(() => $("view"), "details.pk-sec", (d, o) => { (st.pkOpen = st.pkOpen || {})[d.dataset.k] = o; });
       if (sb2) sb2.append(fb); else { const r = el("div", "sport-bar"); r.append(fb); view.insertBefore(r, view.querySelector(".mail") || null); }
-      if (dayOf(g) === todayET()) view.append(capBoard());
+      if (kcNow) {
+        for (let n = view.querySelector(".legs3").nextElementSibling; n; n = n.nextElementSibling) n.classList.add("kc-part");
+        view.append(capBoard()); pkKcShow();
+      }
     }
   }
   // Picks (Dec 7b): each email section ("Strongest picks", "Also recommended", ...) folds open/closed; cards in game-time order
@@ -1950,7 +1956,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     } finally { st.capBusy = false; }
     if (st.tab === "results" || st.tab === "bot") render();
     if (st.tab === "center") centerKick(true);
-    if (st.tab === "picks") { cbFill(); swPaint(); agreeFill(); legsFill(); }
+    if (st.tab === "picks") { swPaint(); pkFill(); }
     freshness();
   }
   setInterval(() => { if ((st.tab === "picks" || st.tab === "results" || st.tab === "bot" || st.tab === "center") && document.visibilityState === "visible") capRefresh(); }, 90000);
@@ -1996,35 +2002,66 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     return det;
   }
   // ---- Picks (Dec 12): every other capper's loaded bets for today and later, one folding section per capper ----
-  const CB_SPORT = { NBA: "basketball", NCAAB: "basketball", WNBA: "basketball", NHL: "hockey", NFL: "football", NCAAF: "football", MLB: "baseball" };
-  const CB_EMO = { basketball: "🏀", hockey: "🏒", football: "🏈", baseball: "⚾", soccer: "⚽", mixed: "🔀", other: "🎲" };
-  // whole-bet sport from its legs; bets whose legs can't be graded (no spec) are read from their wording
-  function cbSport(b){
-    const sp = Array.from(new Set(b.legs.map(l => l.spec && CB_SPORT[String(l.spec.sp || "").toUpperCase()]).filter(Boolean)));
-    if (sp.length) return sp.length > 1 ? "mixed" : sp[0];
+  const LG = { NFL: ["🏈", "NFL"], NCAAF: ["🏈", "College football"], NBA: ["🏀", "NBA"], NCAAB: ["🏀", "College basketball"], WNBA: ["🏀", "WNBA"], NHL: ["🏒", "NHL"], MLB: ["⚾", "MLB"], SOCCER: ["⚽", "Soccer"], OTHER: ["🎲", "Other"] };
+  const leagueOf = x => { x = spOf(x); x = SPALIAS[x] || x; return LG[x] ? x : "OTHER"; };
+  // every league on a bet (a cross-sport parlay has several); legs that can't be graded (no spec) are read from their wording
+  function betSports(b){
+    const set = new Set(b.legs.map(l => l.spec && l.spec.sp ? leagueOf(l.spec.sp) : /soccer|premier league|shots on target/i.test(l.text) ? "SOCCER" : "").filter(Boolean));
+    if (set.size) return Array.from(set);
     const t = (b.title + " " + b.legs.map(l => l.text).join(" ") + " " + (b.note || "")).toLowerCase();
-    return /soccer|premier league|\bepl\b|\bucl\b/.test(t) ? "soccer" : /goal scorer|goalscorer|\bsaves\b|shots on goal|\bnhl\b|anytime goal/.test(t) ? "hockey"
-      : /\byds\b|yards|touchdown|\btds?\b|\bnfl\b|receptions/.test(t) ? "football" : /rebounds|\bnba\b|threes|\bpoints\b|assists/.test(t) ? "basketball" : "other";
+    return [/soccer|premier league|\bepl\b|\bucl\b/.test(t) ? "SOCCER" : /goal scorer|goalscorer|\bsaves\b|shots on goal|\bnhl\b|anytime goal/.test(t) ? "NHL"
+      : /college football|\bcfb\b|\bncaaf\b/.test(t) ? "NCAAF" : /college basketball|\bcbb\b|\bncaab\b/.test(t) ? "NCAAB"
+      : /\byds\b|yards|touchdown|\btds?\b|\bnfl\b|receptions/.test(t) ? "NFL" : /rebounds|\bnba\b|threes|\bpoints\b|assists/.test(t) ? "NBA" : "OTHER"];
+  }
+  // ---- Picks filter (Dec 12k): one day and one sport for the agreed bet, the strongest legs, the Capper Board and KingCap's picks of today ----
+  const pkBets = () => st.cap && Array.isArray(st.cap.bets) ? st.cap.bets.filter(b => b.date >= todayET() && b.capper !== MY && !capGone(b.capper)) : [];
+  const dayName = d => { const t = todayET(); return d === t ? "Today" : d <= addDay(t, 6) ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" }) : fmtDay(new Date(d + "T12:00:00")); };
+  function pkView(){
+    const today = todayET(), all = pkBets(), kc = st.pkKc, cnt = {}, n = {};
+    all.forEach(b => { cnt[b.date] = (cnt[b.date] || 0) + 1; });
+    const days = Object.keys(cnt).sort(); if (kc && !cnt[today]) days.unshift(today);
+    const day = st.pkDay === "all" || days.includes(st.pkDay) ? st.pkDay : days.includes(today) ? today : "all", on = d => day === "all" || d === day;
+    const inDay = all.filter(b => on(b.date)), sp = st.pkSp || "";
+    inDay.forEach(b => betSports(b).forEach(k => { n[k] = (n[k] || 0) + 1; }));
+    if (kc && on(today)) kc.forEach(x => { n[leagueOf(x)] = n[leagueOf(x)] || 0; });
+    if (sp && n[sp] == null) n[sp] = 0;   // the chosen sport stays on the row even when this day has none
+    return { today, all, cnt, days, day, on, inDay, sp, n, kc, bets: sp ? inDay.filter(b => betSports(b).includes(sp)) : inDay };
+  }
+  function pickFilter(){
+    const v = pkView(), box = el("section", "pk-filter"), lg = Object.keys(LG).filter(k => v.n[k] != null); box.setAttribute("aria-label", "Filter by day and sport");
+    const row = (label, key, cur, opts) => { const r = el("div", "pf-row"); r.setAttribute("role", "group"); r.setAttribute("aria-label", label);
+      opts.forEach(([k, t, c]) => { const b = el("button", "day", t); b.type = "button"; b.dataset.k = key + ":" + k; b.setAttribute("aria-pressed", String(k === cur));
+        if (c != null && !v.kc) b.append(" ", el("span", "pf-n", String(c)));   // with his picks on the page a cappers-only count would mislead
+        b.addEventListener("click", () => pkTap(key, k, b)); r.append(b); }); box.append(r); };
+    if (v.days.length > 1) row("Day", "pkDay", v.day, v.days.map(d => [d, dayName(d), v.cnt[d] || 0]).concat([["all", "All", v.all.length]]));
+    if (lg.length > 1 || v.sp) row("Sport", "pkSp", v.sp, [["", "All sports"]].concat(lg.map(k => [k, LG[k].join(" "), v.n[k]])));
+    if (v.kc && !v.on(v.today)) box.append(el("p", "fine", "KingCap's picks are for today."));
+    box.hidden = !box.firstChild; return box;
+  }
+  const pkKcShow = () => { const v = pkView(); $("view").classList.toggle("kc-off", !!v.kc && !v.on(v.today)); };
+  function pkFill(){
+    const a = document.activeElement, k = a && a.closest && a.closest(".pk-filter") ? a.dataset.k : "";
+    document.querySelectorAll("#view .pk-filter").forEach(b => b.replaceWith(pickFilter()));
+    agreeFill(); legsFill(); cbFill(); pkKcShow(); if (k) pkFocus(k);
+  }
+  const pkFocus = k => { const b = Array.from(document.querySelectorAll("#view .pk-filter [data-k]")).find(x => x.dataset.k === k); if (b) b.focus({ preventScroll: true }); };
+  function pkTap(key, k, b){
+    const top = () => { const f = document.querySelector("#view .pk-filter"); return f ? f.getBoundingClientRect().top : 0; }, y = top();
+    st[key] = k; if (st.pkKc) render(); else pkFill();
+    pkFocus(b.dataset.k); window.scrollBy(0, top() - y);
   }
   const cbOpen = (() => { try { return new Set(JSON.parse(lsGet("rl-cbopen") || "[]")); } catch (e) { return new Set(); } })(), cbBets = new Set();
   function capBoard(){
     const box = el("section", "cap-board"), head = el("div", "cb-head"), today = todayET(); box.setAttribute("aria-label", "Other cappers' bets");
     box.append(head);
     if (!st.cap || !Array.isArray(st.cap.bets)) { head.append(el("h2", null, "The Capper Board"), el("p", "cb-count", "Loading their bets…")); return box; }
-    const all = st.cap.bets.filter(b => b.date >= today && b.capper !== MY && !capGone(b.capper));
+    const v = pkView(), bets = v.bets;
     head.append(el("h2", null, "The Capper Board"));
-    if (!all.length) { head.append(el("p", "cb-count", "No capper bets loaded yet today.")); return box; }
-    const n = {}; all.forEach(b => { const k = cbSport(b); n[k] = (n[k] || 0) + 1; });
-    if (st.cbSp && !n[st.cbSp]) st.cbSp = "";
-    const bets = st.cbSp ? all.filter(b => cbSport(b) === st.cbSp) : all;
-    const soon = all.filter(b => b.date > today).length;
-    head.append(el("p", "cb-count", all.length + (all.length === 1 ? " bet" : " bets") + " loaded" + (soon ? " · " + (all.length - soon) + " today, " + soon + " coming up" : "")));
-    const bar = el("div", "cb-bar"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Show one sport");
-    const btn = (k, t) => { const b = el("button", "day", t), on = (st.cbSp || "") === k; b.type = "button"; b.dataset.k = k; b.setAttribute("aria-pressed", String(on));
-      b.addEventListener("click", () => { st.cbSp = k; cbFill(); const nb = document.querySelector('.cb-bar [data-k="' + k + '"]'); if (nb) nb.focus(); }); bar.append(b); };
-    btn("", "All " + all.length);
-    Object.keys(n).sort((a, b) => (a === "mixed" || a === "other") - (b === "mixed" || b === "other") || n[b] - n[a]).forEach(k => btn(k, CB_EMO[k] + " " + k[0].toUpperCase() + k.slice(1) + " " + n[k]));
-    if (Object.keys(n).length > 1) head.append(bar);
+    if (!v.all.length) { head.append(el("p", "cb-count", "No capper bets loaded yet today.")); return box; }
+    const what = v.sp && v.sp !== "OTHER" ? LG[v.sp][1] + " " : "", when = v.day === "all" ? "" : " for " + (v.day === today ? "today" : dayName(v.day));
+    if (!bets.length) { head.append(el("p", "cb-count", "No " + (what || "capper ") + "bets" + when + " yet.")); return box; }
+    const soon = v.day === "all" ? bets.filter(b => b.date > today).length : 0;
+    head.append(el("p", "cb-count", bets.length + " " + what + (bets.length === 1 ? "bet" : "bets") + (when || " loaded") + (soon ? " · " + (bets.length - soon || "none") + " today, " + soon + " coming up" : "")));
     const by = {}; bets.forEach(b => (by[b.capper] = by[b.capper] || []).push(b));
     const live = l => l.filter(b => b.res === "live").length, tod = l => l.filter(b => b.date === today).length;
     Object.keys(by).sort((a, b) => live(by[b]) - live(by[a]) || tod(by[b]) - tod(by[a]) || by[b].length - by[a].length || capName2(a).localeCompare(capName2(b))).forEach(k => {
@@ -3289,8 +3326,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     return r;
   }
   // When a pick has no number, take it from the bet slip he showed that day ("Cole Caufield 3+ shots on goal" -> over 2.5)
-  let slipDay = null;
-  function slipLine(player, stat){
+  function slipLine(player, stat, slipDay){
     const B = String.fromCharCode(92), list = (st.slips && st.slips[slipDay]) || [];
     const re = new RegExp("^(.+?)" + B + "s+(" + B + "d+)" + B + "+" + B + "s+(" + STATWORDS + ")" + B + "b", "i");
     for (const v of list) for (const l of (Array.isArray(v.legs) ? v.legs : [])) {
@@ -3478,7 +3514,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       } else {
         row.val = v + " " + unitN(v, p.sname);
         let line = p.line, assumed = false;
-        if (line == null) { const sl = slipLine(p.player, p.stat); if (sl != null) { line = sl; assumed = "slip"; } }
+        if (line == null) { const sl = slipLine(p.player, p.stat, p.sday); if (sl != null) { line = sl; assumed = "slip"; } }
         if (line == null) { const dk = await dkLine(gg, hit.id, p.stat); if (dk != null) { line = dk; assumed = true; } }
         if (line == null) { row.text = v + " " + unitN(v, p.sname) + " (no line stated)"; row.res = done ? "none" : "live"; }
         else {
@@ -3495,7 +3531,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   }
   const liveCache = {};   // "day" -> { at, rows, live, soon, done, err }
   async function refreshLive(day, picks){
-    slipDay = day;
+    picks.forEach(p => { p.sday = day; });
     const sports = Array.from(new Set(picks.map(p => p.sp)));
     const games = {};
     await Promise.all(sports.map(async sp => { try { games[sp] = await getGames(sp, day); } catch (e) { games[sp] = null; } }));
@@ -3844,7 +3880,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       const [games] = await Promise.all([gamesLoad(day),
         Promise.all(items.filter(it => it.p.player && !it.p.team && !it.team).map(async it => { it.team = await playerTeam(it.p.player, it.p.sp); })),
         Promise.all(["NFL", "NBA", "NHL"].filter(x => items.some(it => it.p.sp === x && it.p.k === "prop")).map(x => propsStudy(x).catch(() => {})))]);
-      slipDay = day;
+      items.forEach(it => { it.p.sday = day; });
       await Promise.all(items.map(async it => {
         it.g = gameFor(it, games);
         if (!it.g) return;
@@ -4127,9 +4163,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     view.append(centerBoard(gb.day));
   }
   function renderToday(view, today){
-    st.spEff = ""; liveCur = null;
+    st.spEff = ""; liveCur = null; st.pkKc = null;
     const head = el("div", "slip-head"); head.append(el("h2", null, "Today · " + fmtDay(new Date(today + "T12:00:00"))));
-    view.append(head, swEl(), agreeCard(), legsCard(), capBoard());
+    view.append(head, swEl(), pickFilter(), agreeCard(), legsCard(), capBoard());
   }
 
   // ---------- Dec 8b: every source's legs in one list (What's Hitting, consensus, Today strip) ----------
@@ -4181,8 +4217,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       const k = agKey(it); if (!k) return; let x = M.get(k); if (!x) M.set(k, x = { k, g: it.g, items: [], who: new Map() });
       x.items.push(it); x.who.set(gcKey(it), it.src === "bot" ? "Computer" : it.src === "kc" ? "KingCap" : it.who); });
     return Array.from(M.values()).filter(x => x.who.size >= 2).map(x => Object.assign(x, { side: x.k.split("|")[1] === "side", against: (M.get(off(x.k)) || { who: new Map() }).who.size }))
-      .filter(x => x.who.size > x.against).sort((a, b) => b.who.size - a.who.size || a.against - b.against || a.g.start - b.g.start);
+      .filter(x => x.who.size > x.against).sort(agreeSort);
   }
+  const agreeSort = (a, b) => b.who.size - a.who.size || a.against - b.against || a.g.start - b.g.start;
   function agreeLabel(x){
     const p = x.items[0].p, L = Array.from(new Set(x.items.map(it => it.p.line).filter(v => v != null).map(Number))).sort((a, b) => a - b);
     if (x.side) { const t = x.g.comps[+x.k.split("|")[2]].team.displayName, ks = new Set(x.items.map(it => it.p.k));
@@ -4217,18 +4254,20 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     return (IDEA[key] = null);
   }
   function agreeCard(){
-    const box = el("section", "agbox ag-top"), day = todayET(), c = gc.data[day]; box.setAttribute("aria-label", "Most agreed bet"); box.hidden = true;
+    const box = el("section", "agbox ag-top"), v = pkView(), today = v.today; box.setAttribute("aria-label", "Most agreed bet"); box.hidden = true;
     if (!st.net) return box;   // the real data isn't in yet: load() fills this in
-    if (!c || Date.now() - c.at > 5 * 60e3) centerBuild(day).then(() => { if (st.tab === "picks") agreeFill(); }).catch(() => {});
-    const L = c ? agreeTop(c) : []; if (!L.length) return box;
+    const L = (v.day === "all" ? Array.from(new Set([today].concat(v.days))).slice(0, 4) : [v.day]).flatMap(day => {
+      const c = gc.data[day]; if (!c || Date.now() - c.at > 5 * 60e3) centerBuild(day).then(() => { if (st.tab === "picks") agreeFill(); }).catch(() => {});
+      return c ? agreeTop(c).map(x => Object.assign(x, { c, day })) : []; }).filter(x => !v.sp || x.g.sp === v.sp).sort(agreeSort);
+    if (!L.length) return box;
     box.hidden = false;
     const top = L[0], team = top.side ? top : L.find(x => x.side);
     const bet = (x, h) => {
       const d = el("div", "ag-bet"), who = el("div", "ag-who");
-      d.append(el("h2", null, h), el("b", "agb-pick", agreeLabel(x)), el("p", "ag-game", x.g.comps.map(abbr).join(" @ ") + " · " + fmtTime(x.g.start) + " ET · " + x.who.size + " on it" + (x.against ? ", " + x.against + " against" : "")));
+      d.append(el("h2", null, h), el("b", "agb-pick", agreeLabel(x)), el("p", "ag-game", x.g.comps.map(abbr).join(" @ ") + " · " + (x.day !== today ? dayName(x.day) + " " : "") + fmtTime(x.g.start) + " ET · " + x.who.size + " on it" + (x.against ? ", " + x.against + " against" : "")));
       x.who.forEach((n, k) => who.append(srcTag(n, k))); d.append(who);
       if (x.side) { const i = el("p", "ag-idea"); i.hidden = true; d.append(i);
-        parlayIdea(x, c).then(v => { if (!v) return; i.replaceChildren(el("b", null, "Parlay idea: "), document.createTextNode("add " + v.text + " (" + v.why + "). An idea, not a lock. Check that he's playing, and get the same-game price in your sportsbook.")); i.hidden = false; }).catch(() => {}); }
+        parlayIdea(x, x.c).then(v => { if (!v) return; i.replaceChildren(el("b", null, "Parlay idea: "), document.createTextNode("add " + v.text + " (" + v.why + "). An idea, not a lock. Check that he's playing, and get the same-game price in your sportsbook.")); i.hidden = false; }).catch(() => {}); }
       return d;
     };
     box.append(bet(top, "Most agreed bet")); if (team && team !== top) box.append(bet(team, "Most agreed team"));
@@ -4248,7 +4287,8 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     legsLoad();
     const d = bl.d, B = st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []; if (!d || !Array.isArray(d.tickets)) return box;
     const all3 = t => t.legs.reduce((a, x) => a * x.p, 1);
-    const L = d.tickets.filter(t => t.date >= today && t.legs.length === 3 && !capGone(t.capper)).map(t => ({ t, b: B.find(b => b.capper === t.capper && b.post === t.post && b.title === t.title) })).filter(x => x.b && x.t.legs.every(l => x.b.legs[l.i]))
+    const v = pkView();
+    const L = d.tickets.filter(t => t.date >= today && v.on(t.date) && t.legs.length === 3 && !capGone(t.capper)).map(t => ({ t, b: B.find(b => b.capper === t.capper && b.post === t.post && b.title === t.title) })).filter(x => x.b && x.t.legs.every(l => x.b.legs[l.i]) && (!v.sp || betSports(x.b).includes(v.sp)))
       .sort((a, b) => a.t.date.localeCompare(b.t.date) || all3(b.t) - all3(a.t));
     if (!L.length) return box;
     box.hidden = false;

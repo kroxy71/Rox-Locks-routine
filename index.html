@@ -292,6 +292,10 @@ dialog.pc::backdrop{background:rgba(0,0,0,.5)}
 .cap-bet summary{list-style:none;cursor:pointer;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
 .cap-bet summary::-webkit-details-marker{display:none}
 .cap-bet summary b{font-size:15px;overflow-wrap:anywhere}
+.tk-c{font-size:13px;font-weight:700;white-space:nowrap}@media (max-width:640px){.tk-w{display:none}}
+.tkh-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:6px}
+.tkh-r{display:flex;align-items:center;gap:8px;min-height:48px;padding:7px 12px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--src);border-radius:10px;cursor:pointer}
+.tkh-n{flex:1;min-width:0;display:block}.tkh-n .mut{display:block;font-size:13px}.tkh-r .mut{color:var(--muted)}.tkh-c{font:800 20px var(--f-display);white-space:nowrap}.tkh-of{font-size:13px;min-width:3em}
 .tk-line{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:2px}.tk-need{font-size:13px;font-weight:700;overflow-wrap:anywhere}
 .tk-b{display:inline-block;font:800 12px var(--f-display);letter-spacing:.05em;color:#1b1b1b;background:var(--gold);border-radius:999px;padding:3px 10px}
 .cap-bet.tk-hit,.cap-bet.tk-one{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--surface))}
@@ -772,7 +776,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-13c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-13d";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1072,7 +1076,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       const hb = hitBoard(), lb = leaderboard(), pf = sourceProfile(st.brk), ca = hb.querySelector(".hit-after"); lb.id = "lbTop";
       if (ca) ca.replaceWith(pf, lb); else hb.append(pf, lb);
       const jb = el("nav", "jump"); jb.setAttribute("aria-label", "Jump to");
-      [["hit", "What's hitting"], ["lbTop", "Rankings"], ["hitTypes", "By bet type"], ["hitTrend", "Over time"], ["hitAgree", "When they agree"]].forEach(([id, t]) => {
+      [["hit", "What's hitting"], ["lbTop", "Rankings"], ["hitTickets", "Full ticket hits"], ["hitTypes", "By bet type"], ["hitTrend", "Over time"], ["hitAgree", "When they agree"]].forEach(([id, t]) => {
         const b = el("button", "day", t); b.type = "button"; b.addEventListener("click", () => jumpTo($(id))); jb.append(b); });
       view.append(jb, hb);
       return;
@@ -1997,14 +2001,16 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   // Dec 13 (Keith): how a source's parlays did bet exactly as posted. One missed leg loses the whole ticket; open, push and
   // ungraded tickets are left out. near = lost by one leg, everything else on it hit (or was void)
   function ticketRec(src, keep){
-    const T = { w: 0, l: 0, near: 0, size: [["2-4 legs", 0, 0], ["5-9 legs", 0, 0], ["10+ legs", 0, 0]] }, ok = d => !keep || keep(d);
-    const add = (won, legs) => { const z = T.size[legs.length >= 10 ? 2 : legs.length >= 5 ? 1 : 0];
+    const T = { w: 0, l: 0, near: 0, best: 0, last: "", size: [["2-4 legs", 0, 0], ["5-9 legs", 0, 0], ["10+ legs", 0, 0]] }, ok = d => !keep || keep(d);
+    const add = (won, legs, d, odds) => { const o = parseInt(odds, 10) || 0, dec = v => v > 0 ? v / 100 : v < 0 ? 100 / -v : 0;
+      if (won) { if (d > T.last) T.last = d; if (!legs.includes("void") && dec(o) > dec(T.best)) T.best = o; }   // a voided leg cuts the payout, so its posted odds don't count as the biggest
+      const z = T.size[legs.length >= 10 ? 2 : legs.length >= 5 ? 1 : 0];
       if (won) { T.w++; z[1]++; } else { T.l++; z[2]++; if (legs.filter(x => x === "miss").length === 1 && legs.every(x => ["miss", "hit", "void", "push"].includes(x))) T.near++; } };
     if (src === "kc") { if (!st.parl && st.parl0 && st.parl0.length) return null;   // still grading
-      (st.parl || []).forEach(x => { if ((x.res === "hit" || x.res === "miss") && x.legs.length > 1 && ok(x.h.d)) add(x.res === "hit", x.legs); }); }
+      (st.parl || []).forEach(x => { if ((x.res === "hit" || x.res === "miss") && x.legs.length > 1 && ok(x.h.d)) add(x.res === "hit", x.legs, x.h.d, x.h.odds); }); }
     else if (src === "bot") (st.bot && Array.isArray(st.bot.bets) ? st.bot.bets : []).forEach(b => { if (!OWNBOT[b.cat] || b.cat === "smart" || (b.legs || []).length < 2 || !ok(b.date)) return;
-      const x = betState(b).st; if (x === "won" || x === "lost") add(x === "won", b.legs.map((_, i) => { const v = legState(b, i).st; return v === "won" ? "hit" : v === "lost" ? "miss" : v; })); });
-    else (st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []).forEach(b => { if (b.capper === src && b.legs.length > 1 && ok(b.date) && (b.res === "win" || b.res === "loss")) add(b.res === "win", b.legs.map(l => l.res)); });
+      const x = betState(b).st; if (x === "won" || x === "lost") add(x === "won", b.legs.map((_, i) => { const v = legState(b, i).st; return v === "won" ? "hit" : v === "lost" ? "miss" : v; }), b.date, b.odds); });
+    else (st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []).forEach(b => { if (b.capper === src && b.legs.length > 1 && ok(b.date) && (b.res === "win" || b.res === "loss")) add(b.res === "win", b.legs.map(l => l.res), b.date, b.odds); });
     return T;
   }
   // one capper's totals over bets whose date passes keep(date)
@@ -2278,6 +2284,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     Object.keys(by).sort((a, b) => live(by[b]) - live(by[a]) || tod(by[b]) - tod(by[a]) || by[b].length - by[a].length || capName2(a).localeCompare(capName2(b))).forEach(k => {
       const l = by[k], sec = el("details", "cb-sec"), sm = el("summary"), num = el("span", "cb-n"), c = r => l.filter(b => b.res === r).length;
       sm.append(srcTag(capName2(k), k)); if (capTrial(k)) sm.append(el("span", "hit-tag trial", "ON TRIAL"));
+      const tw = (ticketRec(k) || {}).w; if (tw) { const tc = el("span", "tk-c", "🎟️ " + tw); tc.append(el("span", "tk-w", " full ticket" + (tw > 1 ? "s" : "") + " hit")); tc.title = "Full tickets hit so far"; tc.setAttribute("aria-label", tw + " full tickets hit"); sm.append(tc); }
       num.append(el("b", null, l.length + (l.length === 1 ? " bet" : " bets")));
       if (c("live")) num.append(" · ", el("span", "lv", c("live") + " live"));
       const rest = [c("win") ? c("win") + " won" : "", c("loss") ? c("loss") + " lost" : "", c("pending") ? c("pending") + " to come" : "", c("push") ? c("push") + " push" : "", c("unknown") ? c("unknown") + " not graded" : ""].filter(Boolean).join(" · ");
@@ -4626,7 +4633,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       c.append(el("b", null, s.name), el("span", "hit-rec", s.w + "-" + s.l + " · " + Math.round(p * 100) + "%"), el("span", "hit-unit", s.src === "kc" ? "picks" : "legs"),
         el("span", "hit-streak " + (last === "hit" ? "up" : "down"), (last === "hit" ? "W" : "L") + k + (k > 1 ? " in a row" : "")));
       const tk = ticketRec(s.src, inWin), tr = el("span", "hit-tk" + (tk && tk.w + tk.l ? "" : " mut"));
-      if (tk && tk.w + tk.l) tr.append("Full tickets ", el("b", null, tk.w + "-" + tk.l)); else tr.textContent = tk ? "No full tickets yet" : "Full tickets: grading…";
+      if (tk && tk.w + tk.l) tr.append("🎟️ ", el("b", null, tk.w + " of " + (tk.w + tk.l)), " full tickets hit"); else tr.textContent = tk ? "No full tickets yet" : "Full tickets: grading…";
       c.append(tr);
       if (money && money.staked) c.append(el("span", "hit-roi " + tone(money.profit), capMoney(money.profit) + " · " + Math.round(100 * money.profit / money.staked) + "% ROI"));
       else c.append(el("span", "hit-roi mut", s.src === "kc" ? "picks, no stakes" : "no stakes logged"));
@@ -4645,7 +4652,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       Array.from(tally(tlegs).values()).sort((a, b) => b.w / (b.w + b.l) - a.w / (a.w + a.l)).forEach(s => { const c = card(s); const sinceD = (st.cap.cappers[s.src] || {}).since; c.append(el("span", "hit-tag trial", "TRIAL")); if (sinceD) c.title += " · on trial since " + sinceD; tc.append(c); });
       box.append(el("h3", "hit-h3", "On trial"), el("p", "fine", "New cappers the weekly scout found. They're tracked for 2 weeks before Keith decides; until then they don't count in the numbers below, the leaderboard or the Computer."), tc);
     }
-    box.append(el("div", "hit-after"));
+    box.append(el("div", "hit-after"), ticketHits());
     // --- what's hitting for everyone ---
     const grp = (f) => { const m = {}; legs.forEach(l => { const k = f(l); if (!k) return; const x = m[k] || (m[k] = { w: 0, l: 0 }); if (l.res === "hit") x.w++; else x.l++; }); return Object.keys(m).map(k => ({ name: k, w: m[k].w, l: m[k].l })).sort((a, b) => (b.w + b.l) - (a.w + a.l)); };
     const bars = el("div", "brk");
@@ -4660,6 +4667,21 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     box.append(hitChart(legs, cut || legs.reduce((m, l) => l.d < m ? l.d : m, today), today));
     // --- consensus record ---
     box.append(consensusRecord(all.filter(l => inWin(l.d))));
+    return box;
+  }
+  // Dec 13d (Keith): how many full tickets each source has hit, all season
+  function ticketHits(){
+    const C = st.cap && st.cap.cappers || {}, box = el("section", "tkh"); box.id = "hitTickets";
+    const L = ["kc", "bot"].concat(Object.keys(C).filter(k => k !== MY && !capGone(k))).map(k => ({ k, t: ticketRec(k), name: k === "kc" ? "KingCap" : k === "bot" ? "Computer" : capName2(k) })).filter(x => x.t && x.t.w + x.t.l)
+      .sort((a, b) => b.t.w - a.t.w || a.t.l - b.t.l || a.name.localeCompare(b.name));
+    if (!L.length) return box;
+    box.append(el("h3", "hit-h3", "Full ticket hits"));
+    const ul = el("div", "tkh-l");
+    L.forEach(x => { const b = srcStyle(el("button", "tkh-r"), x.k), n = x.t.w + x.t.l; b.type = "button"; b.title = "Everything " + x.name + " has picked";
+      const nm = el("span", "tkh-n"); nm.append(el("b", null, x.name)); if (capTrial(x.k)) nm.append(" ", el("small", null, "on trial"));
+      nm.append(el("span", "mut", x.t.w ? [x.t.best ? "Biggest " + (x.t.best > 0 ? "+" : "") + x.t.best : "", "last hit " + fmtDay(new Date(x.t.last + "T12:00:00"))].filter(Boolean).join(" · ") : x.t.near ? x.t.near + " lost by one leg" : "None yet"));
+      b.append(nm, el("span", "tkh-c" + (x.t.w ? "" : " mut"), "🎟️ " + x.t.w), el("span", "tkh-of mut", "of " + n)); b.addEventListener("click", () => selectSource(x.k)); ul.append(b); });
+    box.append(ul, el("p", "fine", "Parlays that hit exactly as posted, out of every finished parlay tracked here (cappers since late November). Single bets aren't counted."));
     return box;
   }
   function hitBar(name, w, l, cls){

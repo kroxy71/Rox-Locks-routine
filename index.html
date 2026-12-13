@@ -772,7 +772,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-13b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-13c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -2221,9 +2221,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   function tkList(){
     const out = [];
     (st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []).forEach(b => { if (!tkNew(b.date) || capGone(b.capper)) return; const k = tkCap(b);
-      if (k) out.push({ k, d: b.date, key: [b.date, b.capper, b.post || "", b.title].join("|"), src: b.capper, who: b.capper === MY ? "You" : capName2(b.capper), title: b.title, odds: b.odds, n: b.legs.length, left: tkLeft(b), b }); });
+      if (k) out.push({ k, d: b.date, key: [b.date, b.capper, b.post || "", b.title].join("|"), src: b.capper, who: b.capper === MY ? "You" : capName2(b.capper), title: b.title, odds: b.odds, n: b.legs.length, hits: b.legs.filter(l => l.res === "hit").length, left: tkLeft(b), b }); });
     (st.parl || []).forEach(x => { if (!tkNew(x.h.d)) return; const k = tkState(x.res, x.legs), i = x.legs.findIndex(v => v === "live" || v === "pending"), L = x.h.legs[i] || {};
-      if (k) out.push({ k, d: x.h.d, key: [x.h.d, "kc", x.h.at || "", x.h.title || ""].join("|"), src: "kc", who: "KingCap", title: x.h.title || x.h.legs.length + "-leg parlay", odds: x.h.odds, n: x.legs.length, left: k === "one" ? "Needs " + (L.text || L.player || L.team || (L.teams || []).join("/")) : "", x }); });
+      if (k) out.push({ k, d: x.h.d, key: [x.h.d, "kc", x.h.at || "", x.h.title || ""].join("|"), src: "kc", who: "KingCap", title: x.h.title || x.h.legs.length + "-leg parlay", odds: x.h.odds, n: x.legs.length, hits: x.legs.filter(v => v === "hit").length, left: k === "one" ? "Needs " + (L.text || L.player || L.team || (L.teams || []).join("/")) : "", x }); });
     return out.sort((a, b) => (b.d > a.d) - (b.d < a.d) || (b.k === "hit") - (a.k === "hit") || b.n - a.n);
   }
   function tkBoard(){
@@ -2249,7 +2249,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const show = fresh.slice(0, 3), go = () => { const l = st.lists.picks || []; st.sel.picks = l[0] && dayOf(l[0]) === todayET() ? l[0].key : "today"; st.selPicked = true; w.replaceChildren(); if (st.tab === "picks") render(); else setTab("picks", true); setTimeout(() => jumpTo($("tkb")), 60); };
     show.forEach((x, i) => {
       const p = el("div", "tk-pop tk-" + x.k), b = el("button", "tk-go"), c = el("button", "tk-x", "✕"); b.type = c.type = "button"; c.setAttribute("aria-label", "Close");
-      b.append(el("b", null, x.k === "hit" ? "🎟️ FULL TICKET HIT!" : "🔥 1 leg away from a full ticket hit"), el("span", null, x.who + " · " + x.title + (x.odds ? " · " + x.odds : "")), el("span", "mut", (x.k === "hit" ? "All " + x.n + " legs are in" : x.left) + (i === 2 && fresh.length > 3 ? " · and " + (fresh.length - 3) + " more on Picks" : "")));
+      b.append(el("b", null, x.k === "hit" ? "🎟️ FULL TICKET HIT!" : "🔥 1 leg away from a full ticket hit"), el("span", null, x.who + " · " + x.title + (x.odds ? " · " + x.odds : "")), el("span", "mut", (x.k === "hit" ? (x.d < todayET() ? "Yesterday · " : "") + (x.hits < x.n ? x.hits + " of " + x.n + " legs hit, the rest voided" : "All " + x.n + " legs hit") : x.left) + (i === 2 && fresh.length > 3 ? " · and " + (fresh.length - 3) + " more on Picks" : "")));
       b.addEventListener("click", go); c.addEventListener("click", () => p.remove()); p.append(b, c); w.append(p); setTimeout(() => p.remove(), x.k === "hit" ? 20000 : 12000);
     });
     while (w.children.length > 3) w.firstChild.remove();

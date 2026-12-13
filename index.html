@@ -292,6 +292,16 @@ dialog.pc::backdrop{background:rgba(0,0,0,.5)}
 .cap-bet summary{list-style:none;cursor:pointer;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
 .cap-bet summary::-webkit-details-marker{display:none}
 .cap-bet summary b{font-size:15px;overflow-wrap:anywhere}
+.tk-line{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:2px}.tk-need{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.tk-b{display:inline-block;font:800 12px var(--f-display);letter-spacing:.05em;color:#1b1b1b;background:var(--gold);border-radius:999px;padding:3px 10px}
+.cap-bet.tk-hit,.cap-bet.tk-one{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--surface))}
+.tkb{display:grid;gap:8px;margin:0 0 14px}.tkb[hidden]{display:none}.tkb h2{margin:0}
+.tk-pops{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:grid;gap:8px;width:min(440px,calc(100vw - 24px))}
+.tk-pop{display:flex;background:var(--gold);color:#1b1b1b;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.45)}.tk-pop .mut{color:#3a2f00}
+.tk-go{flex:1;min-width:0;display:grid;gap:2px;text-align:left;background:none;border:0;color:inherit;font:inherit;font-size:14px;padding:12px 4px 12px 14px;cursor:pointer;overflow-wrap:anywhere}.tk-go b{font:800 19px/1.15 var(--f-display);letter-spacing:.02em}
+.tk-x{flex:none;width:44px;min-height:44px;background:none;border:0;color:inherit;font-size:16px;cursor:pointer}
+@keyframes tkFlash{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 65%,transparent)}}
+@media (prefers-reduced-motion:no-preference){.cap-bet.tk-hit,.cap-bet.tk-one,.tk-pop{animation:tkFlash 1s ease-in-out infinite}}
 .cap-bet .who{font-size:13px;color:var(--muted);grid-column:1}
 .cap-bet .res{grid-row:1 / span 2;grid-column:2;text-align:right;font:800 15px var(--f-display);letter-spacing:.05em;line-height:1.2}
 .cap-bet.r-win .res{color:var(--good)} .cap-bet.r-loss .res{color:var(--bad)} .cap-bet.r-push .res,.cap-bet.r-unknown .res{color:var(--mid)}
@@ -762,7 +772,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-13a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-13b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1086,7 +1096,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     view.append(head);
     const kcNow = t === "picks" && dayOf(g) === todayET();   // today's page: one day + sport filter for his picks and the cappers' (Dec 12k)
     st.pkKc = kcNow ? daySports(g) : null;
-    if (kcNow) view.append(swEl(), pickFilter(), agreeCard(), legsCard());
+    if (kcNow) view.append(swEl(), tkBoard(), pickFilter(), agreeCard(), legsCard());
     if (t === "picks") {
       if (kcNow) { const sp = pkView().sp; st.spEff = sp ? st.pkKc.find(x => leagueOf(x) === sp) || sp : ""; sportCss(); }
       const bar = kcNow ? el("div", "sport-bar") : sportBar(daySports(g)); if (bar) view.append(bar);
@@ -1829,7 +1839,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
         return { h: x, res, legs };
       }));
       try { localStorage.setItem("rlParl2", JSON.stringify(cache)); } catch (e) {}
-      st.parl = out; render();
+      st.parl = out; render(); tkCheck();
     } finally { st.parlBusy = false; }
   }
   function parlayPanel(){
@@ -1978,9 +1988,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (st.tab === "results" || st.tab === "bot") render();
     if (st.tab === "center") centerKick(true);
     if (st.tab === "picks") { swPaint(); pkFill(); }
-    freshness();
+    tkCheck(); freshness();
   }
-  setInterval(() => { if ((st.tab === "picks" || st.tab === "results" || st.tab === "bot" || st.tab === "center") && document.visibilityState === "visible") capRefresh(); }, 90000);
+  setInterval(() => { if (document.visibilityState === "visible") capRefresh(); }, 90000);
 
   // ---- capper records and bet cards (Dec 7: the Cappers tab is gone; Results and Accuracy use these) ----
   const capMoney = v => (v < 0 ? "−$" : "+$") + Math.abs(v).toFixed(0);
@@ -2131,6 +2141,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (b.profit != null && b.res !== "push") res.append(el("small", null, capMoney(b.profit)));
     else if (b.res === "win" && b.legs.some(l => l.res === "void")) res.append(el("small", null, "payout cut by a void leg"));
     sm.append(res); det.append(sm);
+    const tk = tkCap(b); if (tk && (tk === "hit" || tkNew(b.date))) { sm.append(tkBadge(tk, tkLeft(b))); if (tkNew(b.date)) det.classList.add("tk-" + tk); }
     const ul = el("ul", "cap-legs");
     b.legs.forEach(l => { const li = el("li", "l-" + l.res); li.append(el("span", null, CAP_MARK[l.res] || "·"), el("span", null, l.text), el("em", null, l.val || ""));
       const sp2 = l.spec || {}, spx = spOf(sp2.sp), pl = sp2.player || (sp2.players || [])[0];
@@ -2196,6 +2207,60 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     st[key] = k; if (st.pkKc) render(); else pkFill();
     pkFocus(b.dataset.k); window.scrollBy(0, top() - y);
   }
+  // ---------- Full ticket alerts (Dec 13b, Keith): a parlay that hit exactly as posted, or has one leg left with everything else hit ----------
+  // hit: every leg is in (2+ legs). one: 3+ legs, one still open, nothing missed and nothing we can't grade
+  function tkState(res, rs){
+    if (rs.length < 2) return "";
+    if (res === "win" || res === "hit") return "hit";
+    const open = rs.filter(x => x === "live" || x === "pending").length, hit = rs.filter(x => x === "hit").length;
+    return (res === "live" || res === "pending") && rs.length >= 3 && open === 1 && hit >= 2 && rs.every(x => ["hit", "void", "push", "live", "pending"].includes(x)) ? "one" : "";
+  }
+  const tkCap = b => tkState(b.res, b.legs.map(l => l.res)), tkNew = d => d >= addDay(todayET(), -1);   // today's, and yesterday's (Sunday parlays can end on Monday night)
+  const TKW = { hit: "FULL TICKET HIT", one: "1 LEG AWAY from a full ticket hit" };
+  const tkLeft = b => { const l = b.legs.find(x => x.res === "live" || x.res === "pending"); return l ? "Needs " + l.text + (l.val ? " · " + l.val : "") : ""; };
+  function tkList(){
+    const out = [];
+    (st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []).forEach(b => { if (!tkNew(b.date) || capGone(b.capper)) return; const k = tkCap(b);
+      if (k) out.push({ k, d: b.date, key: [b.date, b.capper, b.post || "", b.title].join("|"), src: b.capper, who: b.capper === MY ? "You" : capName2(b.capper), title: b.title, odds: b.odds, n: b.legs.length, left: tkLeft(b), b }); });
+    (st.parl || []).forEach(x => { if (!tkNew(x.h.d)) return; const k = tkState(x.res, x.legs), i = x.legs.findIndex(v => v === "live" || v === "pending"), L = x.h.legs[i] || {};
+      if (k) out.push({ k, d: x.h.d, key: [x.h.d, "kc", x.h.at || "", x.h.title || ""].join("|"), src: "kc", who: "KingCap", title: x.h.title || x.h.legs.length + "-leg parlay", odds: x.h.odds, n: x.legs.length, left: k === "one" ? "Needs " + (L.text || L.player || L.team || (L.teams || []).join("/")) : "", x }); });
+    return out.sort((a, b) => (b.d > a.d) - (b.d < a.d) || (b.k === "hit") - (a.k === "hit") || b.n - a.n);
+  }
+  function tkBoard(){
+    const box = el("section", "tkb"), L = tkList(); box.id = "tkb"; box.setAttribute("aria-label", "Full ticket alerts"); box.hidden = !L.length; if (!L.length) return box;
+    const nh = L.filter(x => x.k === "hit").length, no = L.length - nh;
+    box.append(el("h2", "l3-h", [nh ? nh + " full ticket" + (nh > 1 ? "s" : "") + " hit" : "", no ? no + " one leg away" : ""].filter(Boolean).join(" · ")));
+    const wrap = el("div", "cap-bets"), old = (x, e) => { const t = e.querySelector(".tk-line"); if (t && x.d < todayET()) t.append(el("span", "tk-need", "Yesterday")); }; L.forEach(x => {
+      if (x.b) { const e = capBetEl(x.b); delete e.dataset.sp; e.open = cbBets.has("tk" + x.key); e.addEventListener("toggle", () => { if (e.open) cbBets.add("tk" + x.key); else cbBets.delete("tk" + x.key); }); old(x, e); wrap.append(e); return; }
+      const e = el("details", "cap-bet r-" + (x.k === "hit" ? "win" : "live") + " tk-" + x.k), sm = el("summary"); sm.append(el("b", null, x.title), el("span", "who", "KingCap" + (x.odds ? " · " + x.odds : "") + " · " + x.x.legs.filter(v => v === "hit").length + " of " + x.n + " legs hit"), el("span", "res", x.k === "hit" ? "WON" : "LIVE"), tkBadge(x.k, x.left));
+      const ul = el("ul", "cap-legs"); x.x.h.legs.forEach((l, i) => { const v = x.x.legs[i], li = el("li", "l-" + v); li.append(el("span", null, CAP_MARK[v] || "·"), el("span", null, l.text || l.player || l.team || (l.teams || []).join("/")), el("em")); ul.append(li); });
+      e.append(sm, ul); old(x, e); wrap.append(e);
+    });
+    box.append(wrap); return box;
+  }
+  function tkBadge(k, left){ const r = el("span", "tk-line"); r.append(el("span", "tk-b", (k === "hit" ? "🎟️ " : "🔥 ") + TKW[k])); if (k === "one" && left) r.append(el("span", "tk-need", left)); return r; }
+  // pop up once per ticket and step on this device, on any tab; tap = see the ticket on Picks
+  function tkCheck(){
+    document.querySelectorAll("#view .tkb").forEach(b => b.replaceWith(tkBoard()));
+    let seen; try { seen = JSON.parse(lsGet("rl-tk") || "[]"); } catch (e) { seen = []; } if (!Array.isArray(seen)) seen = [];
+    const id = x => x.key + "|" + x.k, fresh = tkList().filter(x => !seen.includes(id(x))); if (!fresh.length) return;
+    lsSet("rl-tk", JSON.stringify(seen.filter(k => tkNew(k.slice(0, 10))).concat(fresh.map(id))));
+    let w = $("tkPops"); if (!w) { w = el("div", "tk-pops"); w.id = "tkPops"; w.setAttribute("role", "status"); document.body.append(w); }
+    const show = fresh.slice(0, 3), go = () => { const l = st.lists.picks || []; st.sel.picks = l[0] && dayOf(l[0]) === todayET() ? l[0].key : "today"; st.selPicked = true; w.replaceChildren(); if (st.tab === "picks") render(); else setTab("picks", true); setTimeout(() => jumpTo($("tkb")), 60); };
+    show.forEach((x, i) => {
+      const p = el("div", "tk-pop tk-" + x.k), b = el("button", "tk-go"), c = el("button", "tk-x", "✕"); b.type = c.type = "button"; c.setAttribute("aria-label", "Close");
+      b.append(el("b", null, x.k === "hit" ? "🎟️ FULL TICKET HIT!" : "🔥 1 leg away from a full ticket hit"), el("span", null, x.who + " · " + x.title + (x.odds ? " · " + x.odds : "")), el("span", "mut", (x.k === "hit" ? "All " + x.n + " legs are in" : x.left) + (i === 2 && fresh.length > 3 ? " · and " + (fresh.length - 3) + " more on Picks" : "")));
+      b.addEventListener("click", go); c.addEventListener("click", () => p.remove()); p.append(b, c); w.append(p); setTimeout(() => p.remove(), x.k === "hit" ? 20000 : 12000);
+    });
+    while (w.children.length > 3) w.firstChild.remove();
+    if (sweat.on) { sweatBeep(); tkNotify(show); }   // same switch as Live Sweat's alerts
+  }
+  async function tkNotify(L){
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration().catch(() => null) : null;
+    L.forEach(x => { const t = x.k === "hit" ? "🎟️ Full ticket hit!" : "🔥 1 leg away from a full ticket hit", o = { body: x.who + " · " + x.title + (x.left ? " · " + x.left : ""), tag: "tk-" + x.key, icon: "icon-192.png", badge: "favicon-32x32.png", data: { url: location.href.split("#")[0] + "#picks" } };
+      try { if (reg) reg.showNotification(t, o); else new Notification(t, o); } catch (e) {} });
+  }
   const cbOpen = (() => { try { return new Set(JSON.parse(lsGet("rl-cbopen") || "[]")); } catch (e) { return new Set(); } })(), cbBets = new Set();
   function capBoard(){
     const box = el("section", "cap-board"), head = el("div", "cb-head"), today = todayET(); box.setAttribute("aria-label", "Other cappers' bets");
@@ -2217,6 +2282,8 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       if (c("live")) num.append(" · ", el("span", "lv", c("live") + " live"));
       const rest = [c("win") ? c("win") + " won" : "", c("loss") ? c("loss") + " lost" : "", c("pending") ? c("pending") + " to come" : "", c("push") ? c("push") + " push" : "", c("unknown") ? c("unknown") + " not graded" : ""].filter(Boolean).join(" · ");
       if (rest) num.append(" · " + rest);
+      const tkN = q => l.filter(b => tkNew(b.date) && tkCap(b) === q).length, th = tkN("hit"), to = tkN("one");
+      if (th) num.append(" ", el("span", "tk-b", "🎟️ " + (th > 1 ? th + " FULL TICKETS HIT" : "FULL TICKET HIT"))); if (to) num.append(" ", el("span", "tk-b", "🔥 " + (to > 1 ? to + " TICKETS 1 LEG AWAY" : "1 LEG AWAY")));
       sm.append(num); sec.append(sm);
       const wrap = el("div", "cap-bets"); let day = today;
       const order = () => l.slice().sort((a, b) => a.date.localeCompare(b.date) || (b.res === "live") - (a.res === "live") || (betStart(a) === betStart(b) ? 0 : betStart(a) - betStart(b))), shown = order();
@@ -4346,7 +4413,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   function renderToday(view, today){
     st.spEff = ""; liveCur = null; st.pkKc = null;
     const head = el("div", "slip-head"); head.append(el("h2", null, "Today · " + fmtDay(new Date(today + "T12:00:00"))));
-    view.append(head, swEl(), pickFilter(), agreeCard(), legsCard(), capBoard());
+    view.append(head, swEl(), tkBoard(), pickFilter(), agreeCard(), legsCard(), capBoard());
   }
 
   // ---------- Dec 8b: every source's legs in one list (What's Hitting, consensus, Today strip) ----------

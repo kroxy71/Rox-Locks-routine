@@ -1,12 +1,12 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1638.15,
- "at_risk": 250,
- "updated": "2026-12-12T22:22:21Z",
+ "bankroll": 1388.15,
+ "at_risk": 0,
+ "updated": "2026-12-13T16:11:24Z",
  "record": {
   "w": 91,
-  "l": 138,
+  "l": 142,
   "p": 0
  },
  "public_record": {
@@ -18,10 +18,10 @@
  "kingcap_record": {
   "w": 22,
   "l": 14,
-  "p": 1
+  "p": 0
  },
  "kingcap_profit": 86.74,
- "note": "Deadline (11:00 AM ET) passed without KingCap's picks; nothing pending to grade. Placed 4 NHL anytime-goal bets ($200 at risk): longshot Stian Solberg +850, props Boone Jenner +360, Ian Moore +1100, Ethen Frank +600. No ML singles or parlays: no side cleared the 1.5x win line with a 1.5% edge (best was Jazz +190 at +0.9%), and no favorite reached 65% with a fair price. No public shadow bets (no moneyline bets today). NHL ESPN predictor missing; 3 late NHL games priced on DraftKings only.",
+ "note": "Waiting for KingCap's picks (bets by 12:30 PM ET). Graded 6: own 0-4 (-$200, all four NHL anytime-goal props incl. Solberg longshot), Smart 0-2 (-$50, Senators lost 1-0); no public bets pending. Closing lines: 5 legs, 2 bets updated; all time beat 37, even 31, missed 33.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -11898,8 +11898,8 @@
      "book": "FanDuel",
      "model_p": 0.2573,
      "implied_p": 0.1053,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Stian Solberg 0 G"
     }
    ],
    "odds": 850,
@@ -11909,9 +11909,9 @@
    "model_p": 0.2573,
    "edge": 0.152,
    "sources": "NHL stats: 2.18 shots/G, 4 G on 24 shots in 11 GP; model 26% vs FanDuel +850 (10.5%) (DraftKings +650); not on the injury report",
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -50.0,
+   "result": "Stian Solberg 0 G (Ducks lost 3-2 at Sabres)",
    "call": "Going for it: Stian Solberg scores for the Ducks in Buffalo (+850) - $50 pays $425.00",
    "why": "Highest expected return on the board (2.44x): the shot model gives the young defenseman a 26% chance to score and FanDuel pays like it is 10.5%."
   },
@@ -11935,8 +11935,8 @@
      "book": "FanDuel",
      "model_p": 0.3643,
      "implied_p": 0.2174,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Boone Jenner 0 G"
     }
    ],
    "odds": 360,
@@ -11946,9 +11946,9 @@
    "model_p": 0.3643,
    "edge": 0.1469,
    "sources": "NHL stats: 2.34 shots/G, 15 G on 68 shots in 29 GP; model 36% vs FanDuel +360 (21.7%) (DraftKings +310); not on the injury report",
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -50.0,
+   "result": "Boone Jenner 0 G (Capitals won 2-0 at Avalanche)",
    "why": "Shot model gives Boone Jenner a 36% chance to score against a price that implies 21.7%, a 14.7-point edge."
   },
   {
@@ -11971,8 +11971,8 @@
      "book": "FanDuel",
      "model_p": 0.1982,
      "implied_p": 0.0833,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Ian Moore 0 G"
     }
    ],
    "odds": 1100,
@@ -11982,9 +11982,9 @@
    "model_p": 0.1982,
    "edge": 0.1149,
    "sources": "NHL stats: 2.08 shots/G, 3 G on 27 shots in 13 GP; model 20% vs FanDuel +1100 (8.3%) (DraftKings +900); not on the injury report",
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -50.0,
+   "result": "Ian Moore 0 G (Ducks lost 3-2 at Sabres)",
    "why": "Shot model gives Ian Moore a 20% chance to score against a price that implies 8.3%, a 11.5-point edge."
   },
   {
@@ -12007,8 +12007,8 @@
      "book": "DraftKings",
      "model_p": 0.2471,
      "implied_p": 0.1429,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Ethen Frank 0 G"
     }
    ],
    "odds": 600,
@@ -12018,9 +12018,9 @@
    "model_p": 0.2471,
    "edge": 0.1042,
    "sources": "NHL stats: 2.2 shots/G, 2 G on 11 shots in 5 GP; model 25% vs DraftKings +600 (14.3%); not on the injury report",
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -50.0,
+   "result": "Ethen Frank 0 G (Capitals won 2-0 at Avalanche)",
    "why": "Shot model gives Ethen Frank a 25% chance to score against a price that implies 14.3%, a 10.4-point edge."
   },
   {
@@ -12030,8 +12030,8 @@
      "sp": "NHL",
      "game": "Edmonton Oilers @ Ottawa Senators",
      "start": "2026-12-13T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Oilers 1-0 at Senators",
      "kind": "ml",
      "sel": "Ottawa Senators ML",
      "team": "Ottawa Senators",
@@ -12039,7 +12039,13 @@
      "odds": -142,
      "book": "FanDuel",
      "model_p": 0.5934,
-     "implied_p": 0.5868
+     "implied_p": 0.5868,
+     "close": {
+      "odds": -148,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -12053,8 +12059,14 @@
      "book": "DraftKings",
      "model_p": 0.5712,
      "implied_p": 0.5652,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Magic 118-100 at 76ers",
+     "close": {
+      "odds": -125,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 202,
@@ -12069,9 +12081,10 @@
    "placed": "2026-12-12T22:22:21Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25.0,
+   "result": "Lost: Senators fell 1-0 to Oilers",
+   "clv": "even"
   },
   {
    "title": "3-leg Smart parlay: Ottawa Senators + Washington Wizards + Nashville Predators",
@@ -12080,8 +12093,8 @@
      "sp": "NHL",
      "game": "Edmonton Oilers @ Ottawa Senators",
      "start": "2026-12-13T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Oilers 1-0 at Senators",
      "kind": "ml",
      "sel": "Ottawa Senators ML",
      "team": "Ottawa Senators",
@@ -12089,7 +12102,13 @@
      "odds": -142,
      "book": "FanDuel",
      "model_p": 0.5934,
-     "implied_p": 0.5868
+     "implied_p": 0.5868,
+     "close": {
+      "odds": -148,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -12103,8 +12122,14 @@
      "book": "DraftKings",
      "model_p": 0.5028,
      "implied_p": 0.5025,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Hornets 96-90 at Wizards",
+     "close": {
+      "odds": 105,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -12118,8 +12143,14 @@
      "book": "FanDuel",
      "model_p": 0.6343,
      "implied_p": 0.6403,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Predators 3-2 at Kraken",
+     "close": {
+      "odds": -198,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 430,
@@ -12134,9 +12165,10 @@
    "placed": "2026-12-12T22:22:21Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25.0,
+   "result": "Lost: Senators fell 1-0 to Oilers",
+   "clv": "beat"
   }
  ],
  "public": [
@@ -15943,7 +15975,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 1,
+    "p": 0,
     "profit": 59.75
    },
    "smart": {
@@ -15983,14 +16015,48 @@
    },
    "bankroll": 1638.15,
    "public_bankroll": 805.04
+  },
+  {
+   "date": "2026-12-12",
+   "bot": {
+    "w": 0,
+    "l": 4,
+    "p": 0,
+    "profit": -200.0
+   },
+   "public": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
+    "w": 0,
+    "l": 2,
+    "p": 0,
+    "profit": -50.0
+   },
+   "bankroll": 1388.15,
+   "public_bankroll": 805.04
   }
  ],
- "graded_at": "2026-12-12T15:11:18Z",
+ "graded_at": "2026-12-13T16:11:15Z",
  "smart_record": {
   "w": 1,
-  "l": 4,
+  "l": 6,
   "p": 0
  },
- "smart_profit": -8.75,
- "waiting": null
+ "smart_profit": -58.75,
+ "waiting": {
+  "until": "2026-12-13T17:30:00Z",
+  "kingcap": 0,
+  "cappers": 43,
+  "at": "2026-12-13T16:11:24Z"
+ }
 }

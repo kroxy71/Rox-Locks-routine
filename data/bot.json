@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1388.15,
- "at_risk": 0,
- "updated": "2026-12-13T16:11:24Z",
+ "at_risk": 50,
+ "updated": "2026-12-13T17:30:29Z",
  "record": {
   "w": 91,
   "l": 142,
@@ -21,7 +21,7 @@
   "p": 0
  },
  "kingcap_profit": 86.74,
- "note": "Waiting for KingCap's picks (bets by 12:30 PM ET). Graded 6: own 0-4 (-$200, all four NHL anytime-goal props incl. Solberg longshot), Smart 0-2 (-$50, Senators lost 1-0); no public bets pending. Closing lines: 5 legs, 2 bets updated; all time beat 37, even 31, missed 33.",
+ "note": "Deadline 12:30 PM ET passed without KingCap's picks (59 capper bets in). Graded earlier today, nothing pending. Only the longshot today: Dolphins +980 ($50). No other bet cleared the 1.5x win line with enough edge: no ML dog at +150 to +300 had a 1.5% edge (Chargers +144 and Bucs +115 had model edges but short prices), no parlay (only the Spurs qualified as a leg), no NFL TD or NHL goal prop at +150 or longer had a 4% edge. Public shadow: Bears ML -1800 (98% of bets). $50 at risk.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -12169,6 +12169,42 @@
    "profit": -25.0,
    "result": "Lost: Senators fell 1-0 to Oilers",
    "clv": "beat"
+  },
+  {
+   "id": "2026-12-13-1",
+   "date": "2026-12-13",
+   "placed": "2026-12-13T17:30:17Z",
+   "cat": "longshot",
+   "title": "Dolphins ML",
+   "call": "Going for it: the 1-11 Dolphins upset the 10-2 Bears (+980) - $50 pays $490.00",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "ml",
+     "game": "Chicago Bears @ Miami Dolphins",
+     "start": "2026-12-13T18:00:00Z",
+     "sel": "Miami Dolphins ML",
+     "team": "Miami Dolphins",
+     "opp": "Chicago Bears",
+     "odds": 980,
+     "book": "FanDuel",
+     "model_p": 0.1052,
+     "implied_p": 0.0926,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 980,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 490.0,
+   "model_p": 0.1052,
+   "edge": 0.0126,
+   "sources": "Market 9%, Kalshi/Polymarket/ProphetX 7.5%, ESPN 6%, OddsShark CHI 26.5-14.3 (15% floor), sharp money on Miami (14% of money on 2% of bets); line moved Bears -5.5 to -16.5 with QB Kyle McCord starting",
+   "why": "Highest expected return of any +400 shot today (1.14): model 10.5% vs FanDuel +980 (9.3%), with OddsShark and sharp money nudging Miami above the market.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -15027,6 +15063,23 @@
    "status": "lost",
    "profit": -25,
    "result": "Sharks 5-2"
+  },
+  {
+   "id": "2026-12-13-p1",
+   "date": "2026-12-13",
+   "sp": "NFL",
+   "game": "Chicago Bears @ Miami Dolphins",
+   "start": "2026-12-13T18:00:00Z",
+   "sel": "Chicago Bears ML",
+   "team": "Chicago Bears",
+   "opp": "Miami Dolphins",
+   "odds": -1800,
+   "pct_bets": 98,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "days": [
@@ -16053,10 +16106,5 @@
   "p": 0
  },
  "smart_profit": -58.75,
- "waiting": {
-  "until": "2026-12-13T17:30:00Z",
-  "kingcap": 0,
-  "cappers": 43,
-  "at": "2026-12-13T16:11:24Z"
- }
+ "waiting": null
 }

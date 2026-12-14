@@ -311,10 +311,13 @@ dialog.pc::backdrop{background:rgba(0,0,0,.5)}
 .cap-bet summary .form{grid-column:1/-1}
 .tk-past{justify-self:start;min-height:44px;padding:0 14px;font:600 14px var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;cursor:pointer;text-align:left}
 .slip-pop{position:fixed;z-index:95;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.45);overflow:hidden}
-.slip-pop .fine{position:absolute;inset:14px 14px auto;margin:0} .slip-pop .slip-f{position:relative;width:100%;height:100%;border:0;display:block}
-.slip-btn{min-height:44px;padding:0 14px;font:600 14px var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.slip-pop .slip-w{position:absolute;inset:14px 14px auto;margin:0} .slip-pop .slip-f{position:relative;width:100%;height:100%;border:0;display:block}
+.slip-chip{font:700 13px/1 var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--muted);border-radius:999px;padding:6px 10px;margin-left:4px;cursor:pointer;white-space:nowrap}.slip-chip:hover,.slip-chip:focus-visible{border-color:var(--accent)}
+@media (pointer:coarse){.slip-chip{min-height:40px;padding:0 14px}}
+.slip-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:15px;cursor:pointer}
+.slip-c{padding:14px;max-height:calc(100vh - 24px);overflow:auto;display:grid;gap:6px;justify-items:start;color:var(--ink);font-size:14px}.slip-c .slip-t{font-size:17px;padding-right:34px}.slip-c .slip-o{margin:0;font-weight:700}.slip-c a{color:var(--accent)}.slip-c .fine{position:static;margin:0}
+.slip-l{list-style:none;margin:4px 0;padding:0;width:100%}.slip-l li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:6px;padding:6px 0;border-top:1px solid var(--line)}.slip-l em{font-style:normal;color:var(--muted)}.slip-l .l-hit span:first-child{color:var(--good)}.slip-l .l-miss span:first-child{color:var(--bad)}
 .hits-sec{margin-top:12px}.hits-sec h3{margin:0 0 8px}
-.slip-in{flex:1 0 100%}.slip-in[hidden]{display:none}.slip-in .slip-f{width:100%;height:560px;border:0;border-radius:10px;display:block}
 .lk{margin:14px 0 18px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.lk[hidden]{display:none}
 .lk-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}.lk-h h3{margin:0}
 .lk-l{list-style:none;margin:8px 0 0;padding:0}.lk-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line)}
@@ -789,7 +792,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-14b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-14c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1400,7 +1403,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   // ---------- source colors and the "who" filter (Dec 7b) ----------
   const SRCC = { kc: ["FFC21A", "FFC21A"], bot: ["5F6B00", "C0CA33"], bae: ["5E35B1", "B39DDB"], cody: ["1565C0", "64B5F6"], dan: ["00796B", "4DB6AC"],
     ps: ["BF360C", "FF8A65"], jd: ["4E5D6C", "B0BEC5"], debt: ["2E7D32", "81C784"],
-    matty: ["00838F", "4DD0E1"], chedz: ["B71C1C", "FF5252"], rio: ["6D4C41", "BCAAA4"], brookie: ["1A237E", "8C9EFF"], joke: ["424242", "E0E0E0"], stim: ["AD5A00", "FFA040"], cafe: ["795500", "D4A94A"], prodigy: ["01579B", "81D4FA"], mc: ["33691E", "AED581"], me: ["6200EA", "B388FF"] };
+    matty: ["00838F", "4DD0E1"], chedz: ["B71C1C", "FF5252"], rio: ["6D4C41", "BCAAA4"], brookie: ["1A237E", "8C9EFF"], joke: ["424242", "E0E0E0"], stim: ["AD5A00", "FFA040"], cafe: ["795500", "D4A94A"], prodigy: ["01579B", "81D4FA"], mc: ["33691E", "AED581"], propking: ["0277BD", "4FC3F7"], bardown: ["A84300", "FFB74D"], ontapp: ["00695C", "80CBC4"], floor: ["3949AB", "9FA8DA"], me: ["6200EA", "B388FF"] };
   const SRC_FB = [["5D4037", "BCAAA4"], ["283593", "9FA8DA"], ["37474F", "90A4AE"]];
   function srcStyle(node, key){
     let c = SRCC[key];
@@ -2186,26 +2189,36 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   // refuses to embed posts from our three Instagram cappers (tested Dec 14: "may have been removed" while the post is up), so those stay a link ----
   const slipUrl = b => "https://platform.twitter.com/embed/Tweet.html?dnt=true&id=" + encodeURIComponent(b.post) + "&theme=" + (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   function slipFrame(info, b){ const f = el("iframe", "slip-f"); f.title = "Post by " + info.name; f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"); f.src = slipUrl(b); return f; }
-  const slipPop = { box: null, on: 0, off: 0 }, slipShown = new Set(), canHover = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
-  function slipClose(){ clearTimeout(slipPop.on); clearTimeout(slipPop.off); if (slipPop.box) { slipPop.box.remove(); slipPop.box = null; } }
-  const slipLater = () => { clearTimeout(slipPop.on); clearTimeout(slipPop.off); slipPop.off = setTimeout(slipClose, 300); };
-  function slipOpen(a, info, b){
+  const slipPop = { box: null, on: 0, off: 0, key: "", pin: false }, canHover = () => matchMedia("(any-hover: hover)").matches, slipKey = b => [b.capper, b.post, b.title].join("|");
+  function slipClose(){ clearTimeout(slipPop.on); clearTimeout(slipPop.off); if (slipPop.box) slipPop.box.remove(); slipPop.box = null; slipPop.key = ""; slipPop.pin = false; }
+  const slipLater = () => { clearTimeout(slipPop.on); clearTimeout(slipPop.off); if (!slipPop.pin) slipPop.off = setTimeout(slipClose, 300); };
+  // Instagram: the ticket as we saved it, since the post itself can't be shown here
+  function slipCopy(info, b){
+    const c = el("div", "slip-c"), ul = el("ul", "slip-l"), a = el("a", null, "Open the post on Instagram");
+    c.append(srcTag(info.name, b.capper), el("b", "slip-t", b.title), el("p", "slip-o", [b.odds, b.stake ? "$" + (b.stake % 1 ? (+b.stake).toFixed(2) : b.stake) : "", CAP_RES[b.res] || ""].filter(Boolean).join(" · ")));
+    b.legs.forEach(l => { const li = el("li", "l-" + l.res); li.append(el("span", null, CAP_MARK[l.res] || "·"), el("span", null, l.text), el("em", null, l.val || "")); ul.append(li); });
+    a.href = "https://www.instagram.com/p/" + b.post + "/"; a.target = "_blank"; a.rel = "noopener";
+    c.append(ul); if (b.note) c.append(el("p", "fine", b.note)); c.append(el("p", "fine", "Our copy of the ticket. Instagram doesn't let other sites show this post."), a); return c;
+  }
+  function slipOpen(a, info, b, pin){
     slipClose(); if (!a.isConnected) return;
-    const box = slipPop.box = el("div", "slip-pop"), r = a.getBoundingClientRect(), W = Math.min(380, innerWidth - 24), H = Math.min(580, innerHeight - 24);
-    box.style.width = W + "px"; box.style.height = H + "px";
-    box.style.left = Math.max(12, Math.min(innerWidth - W - 12, r.right + W + 20 < innerWidth ? r.right + 8 : r.left - W - 8)) + "px"; box.style.top = Math.max(12, Math.min(innerHeight - H - 12, r.top - H / 2)) + "px";
-    box.append(el("p", "fine", "Loading the post…"), slipFrame(info, b));
-    box.addEventListener("mouseenter", () => clearTimeout(slipPop.off)); box.addEventListener("mouseleave", slipLater); document.body.append(box);
+    const x = info.site === "x", box = slipPop.box = el("div", "slip-pop"), q = a.getBoundingClientRect(), W = Math.min(380, innerWidth - 24); slipPop.key = slipKey(b); slipPop.pin = !!pin;
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Bet slip from " + info.name); box.style.width = W + "px";
+    if (x) { box.style.height = Math.min(580, innerHeight - 24) + "px"; box.append(el("p", "fine slip-w", "Loading the post…"), slipFrame(info, b)); } else box.append(slipCopy(info, b));
+    const cl = el("button", "slip-x", "✕"); cl.type = "button"; cl.setAttribute("aria-label", "Close"); cl.addEventListener("click", slipClose); box.append(cl); document.body.append(box);
+    const H = box.offsetHeight; box.style.left = Math.max(12, Math.min(innerWidth - W - 12, q.right + W + 20 < innerWidth ? q.right + 8 : q.left - W - 8)) + "px"; box.style.top = Math.max(12, Math.min(innerHeight - H - 12, q.top - H / 2)) + "px";
+    box.addEventListener("mouseenter", () => clearTimeout(slipPop.off)); box.addEventListener("mouseleave", slipLater);
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") slipClose(); });
-  document.addEventListener("pointerdown", e => { if (slipPop.box && !slipPop.box.contains(e.target)) slipClose(); });
-  function slipHook(a, meta, info, b){
-    if (canHover()) { const go = () => { clearTimeout(slipPop.off); clearTimeout(slipPop.on); slipPop.on = setTimeout(() => slipOpen(a, info, b), 300); };
-      a.addEventListener("mouseenter", go); a.addEventListener("mouseleave", slipLater); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) go(); }); a.addEventListener("blur", slipLater); return; }
-    const key = b.capper + "|" + b.post, t = el("button", "slip-btn"), hold = el("div", "slip-in"); t.type = "button";
-    const draw = () => { const on = slipShown.has(key); t.textContent = on ? "Hide slip" : "Show slip"; t.setAttribute("aria-expanded", String(on)); hold.replaceChildren(); hold.hidden = !on; if (on) whenSeen(hold, () => { if (!hold.firstChild && slipShown.has(key)) hold.append(slipFrame(info, b)); }); };
-    t.addEventListener("click", () => { if (slipShown.has(key)) slipShown.delete(key); else { slipShown.clear(); slipShown.add(key); document.querySelectorAll(".slip-in").forEach(x => { if (x !== hold && !x.hidden && x.slipOff) x.slipOff(); }); } draw(); });
-    hold.slipOff = draw; draw(); meta.append(t, hold);
+  document.addEventListener("pointerdown", e => { if (slipPop.box && !slipPop.box.contains(e.target) && !(e.target.closest && e.target.closest(".slip-chip"))) slipClose(); });
+  function slipHover(a, info, b){
+    a.addEventListener("pointerenter", e => { if (e.pointerType === "touch" || !canHover()) return; clearTimeout(slipPop.off); clearTimeout(slipPop.on); if (slipPop.key === slipKey(b) || slipPop.pin) return; slipPop.on = setTimeout(() => slipOpen(a, info, b), 250); });
+    a.addEventListener("pointerleave", slipLater);
+  }
+  // the chip on every capper card: point at it to peek, tap or click to keep it open
+  function slipChip(info, b){
+    const c = el("button", "slip-chip", "🧾 See slip"); c.type = "button"; c.setAttribute("aria-haspopup", "dialog"); slipHover(c, info, b);
+    c.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (slipPop.key === slipKey(b) && slipPop.pin) slipClose(); else if (slipPop.key === slipKey(b)) slipPop.pin = true; else slipOpen(c, info, b, true); }); return c;
   }
   function capBetEl(b){
     const C = st.cap, info = (C.cappers || {})[b.capper] || { name: b.capper };
@@ -2214,6 +2227,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (bsp.length === 1 && bsp[0] !== "?") det.dataset.sp = bsp[0];
     const hit = b.legs.filter(l => l.res === "hit").length;
     sm.append(el("b", null, b.title), whoLine(b.capper, info.name, b.odds, b.stake, hit + " of " + b.legs.length + " legs hit"), formLine(b.capper));
+    if (b.capper !== MY && b.post && !info.test) sm.querySelector(".who").append(" ", slipChip(info, b));
     const res = el("span", "res", CAP_RES[b.res] || b.res);
     if (b.profit != null && b.res !== "push") res.append(el("small", null, capMoney(b.profit)));
     else if (b.res === "win" && b.legs.some(l => l.res === "void")) res.append(el("small", null, "payout cut by a void leg"));
@@ -2228,7 +2242,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     det.append(ul); if (glShow(b)) betLines(b, det, sm, ul);
     const meta = el("div", "cap-meta");
     if (b.capper !== MY) { const a = el("a", null, "See the post");
-      a.href = info.site === "x" ? "https://x.com/" + info.handle + "/status/" + b.post : "https://www.instagram.com/p/" + b.post + "/"; a.target = "_blank"; a.rel = "noopener"; meta.append(a); if (b.post && info.site === "x") slipHook(a, meta, info, b); }
+      a.href = info.site === "x" ? "https://x.com/" + info.handle + "/status/" + b.post : "https://www.instagram.com/p/" + b.post + "/"; a.target = "_blank"; a.rel = "noopener"; meta.append(a); if (b.post) slipHover(a, info, b); }
     if (b.note) meta.append(el("span", null, b.note));
     if (b.capper === MY) meta.append(myActs(b));
     else if (b.legs.length > 1) meta.append(trackBtn(() => myTrack(b.legs.map(l => ({ text: l.text, spec: l.spec })), { day: b.date, who: info.name, odds: b.odds, title: b.title }), true));

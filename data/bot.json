@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1388.15,
- "at_risk": 50,
- "updated": "2026-12-13T17:30:29Z",
+ "bankroll": 1338.15,
+ "at_risk": 0,
+ "updated": "2026-12-14T16:11:04Z",
  "record": {
   "w": 91,
-  "l": 142,
+  "l": 143,
   "p": 0
  },
  "public_record": {
-  "w": 112,
+  "w": 113,
   "l": 56,
   "p": 0
  },
- "public_bankroll": 805.04,
+ "public_bankroll": 806.43,
  "kingcap_record": {
   "w": 22,
   "l": 14,
-  "p": 0
+  "p": 1
  },
  "kingcap_profit": 86.74,
- "note": "Deadline 12:30 PM ET passed without KingCap's picks (59 capper bets in). Graded earlier today, nothing pending. Only the longshot today: Dolphins +980 ($50). No other bet cleared the 1.5x win line with enough edge: no ML dog at +150 to +300 had a 1.5% edge (Chargers +144 and Bucs +115 had model edges but short prices), no parlay (only the Spurs qualified as a leg), no NFL TD or NHL goal prop at +150 or longer had a 4% edge. Public shadow: Bears ML -1800 (98% of bets). $50 at risk.",
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 1 (0-1, -$50.00): Dolphins +980 longshot lost, Bears 29-23; public Bears ML won +$1.39. closing lines: 1 legs, 1 bets updated; all time beat 38, even 31, missed 33",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -12190,8 +12190,14 @@
      "book": "FanDuel",
      "model_p": 0.1052,
      "implied_p": 0.0926,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Bears 29-23",
+     "close": {
+      "odds": 890,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 980,
@@ -12202,9 +12208,10 @@
    "edge": 0.0126,
    "sources": "Market 9%, Kalshi/Polymarket/ProphetX 7.5%, ESPN 6%, OddsShark CHI 26.5-14.3 (15% floor), sharp money on Miami (14% of money on 2% of bets); line moved Bears -5.5 to -16.5 with QB Kyle McCord starting",
    "why": "Highest expected return of any +400 shot today (1.14): model 10.5% vs FanDuel +980 (9.3%), with OddsShark and sharp money nudging Miami above the market.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50.0,
+   "result": "Bears 29-23",
+   "clv": "beat"
   }
  ],
  "public": [
@@ -15077,9 +15084,9 @@
    "pct_bets": 98,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 1.39,
+   "result": "Bears 29-23"
   }
  ],
  "days": [
@@ -16028,7 +16035,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 0,
+    "p": 1,
     "profit": 59.75
    },
    "smart": {
@@ -16097,14 +16104,48 @@
    },
    "bankroll": 1388.15,
    "public_bankroll": 805.04
+  },
+  {
+   "date": "2026-12-13",
+   "bot": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -50.0
+   },
+   "public": {
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "profit": 1.39
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 1338.15,
+   "public_bankroll": 806.43
   }
  ],
- "graded_at": "2026-12-13T16:11:15Z",
+ "graded_at": "2026-12-14T16:11:04Z",
  "smart_record": {
   "w": 1,
   "l": 6,
   "p": 0
  },
  "smart_profit": -58.75,
- "waiting": null
+ "waiting": {
+  "until": "2026-12-14T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-14T16:11:04Z"
+ }
 }

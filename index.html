@@ -4250,16 +4250,16 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (r.val) rt.append(el("span", "gc-val", r.val));
     if (GRES[res]) rt.append(el("span", "gc-res", GRES[res]));
     top.append(rt); row.append(top);
-    const bits = []; let money = "";
+    const bits = [], money = t => el("b", "who-b", t), join = L => { const f = document.createDocumentFragment(); L.forEach((x, i) => f.append(i ? " · " : "", x)); return f; };
     if (r.text) bits.push(r.text);
     const usd = v => "$" + (v % 1 ? (+v).toFixed(2) : v);
-    if (it.par) bits.push("leg of " + (it.src === "kc" ? "his" : it.src === "bot" ? "its" : "their") + " " + it.par.n + "-leg parlay" + (it.par.odds ? " (" + it.par.odds + ")" : "") + (it.par.stake ? " · " + usd(it.par.stake) : ""));
-    else if (it.odds || it.stake) bits.push(money = [it.odds, it.stake ? usd(it.stake) : ""].filter(Boolean).join(" · "));
+    if (it.par) bits.push("leg of " + (it.src === "kc" ? "his" : it.src === "bot" ? "its" : "their") + " " + it.par.n + "-leg parlay", ...[it.par.odds, it.par.stake ? usd(it.par.stake) : ""].filter(Boolean).map(money));
+    else if (it.odds || it.stake) bits.push(...[it.odds, it.stake ? usd(it.stake) : ""].filter(Boolean).map(money));
     if (it.chance != null && res === "live" || it.chance != null && res === "pending") bits.push((it.p.ou === "under" ? "Under" : "Over") + " chance ≈ " + Math.round(it.chance * 100) + "%");
     if (r.oc && it.p.k === "total") bits.push(r.oc.t.replace(/ · games .*$/, ""));
     // lineMove() is written for KingCap ("his"); everyone else gets neutral wording
     if (r.move) bits.push(it.src === "kc" ? r.move : r.move.replace("(his ", "(picked at ").replace("moved his way", "moved the pick's way").replace("moved against him", "moved against the pick").replace("same as his", "same as picked"));
-    if (bits.length) { const sub = el("div", "gc-sub"); bits.forEach((t, i) => sub.append(i ? " · " : "", money && t === money ? el("b", "who-b", t) : t)); row.append(sub); }
+    if (bits.length) { const sub = el("div", "gc-sub"); sub.append(join(bits)); row.append(sub); }
     const hot = (r.oc && r.oc.hot && it.p.k === "total") || (it.chance != null && it.chance >= OC_HOT && res === "live");
     if (r.near && res === "live") { row.classList.add("near"); rt.prepend(nearBadge(r.near)); row.append(el("div", "gc-sub near-t", r.near)); }
     else if (hot) { row.classList.add("oc-hot"); if ((r.oc && r.oc.against) || (it.chance != null && it.p.ou === "under")) row.classList.add("oc-against"); rt.prepend(el("span", "oc-badge", it.p.ou === "under" ? "UNDER LIKELY" : "OVER LIKELY")); }
@@ -5647,7 +5647,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     st.parl0 = hv.filter(x => x.t === "parlay" && Array.isArray(x.legs));
     st.bot = bot && typeof bot === "object" ? bot : null;
     // cappers: keep the in-page live grading unless the file itself changed
-    if (cappers && Array.isArray(cappers.bets) && (!st.cap || st.cap.err || !Array.isArray(st.cap.bets) || st.capN !== cappers.bets.length || st.cap.to !== cappers.to)) { st.cap = Object.assign({}, cappers, { bets: capOnce(cappers.bets) }); st.capN = cappers.bets.length; myMerge(); }
+    if (cappers && Array.isArray(cappers.bets) && (!st.cap || st.cap.err || !Array.isArray(st.cap.bets) || st.capN !== cappers.bets.length || st.cap.to !== cappers.to || st.capWho !== JSON.stringify(cappers.cappers))) { st.capWho = JSON.stringify(cappers.cappers); st.cap = Object.assign({}, cappers, { bets: capOnce(cappers.bets) }); st.capN = cappers.bets.length; myMerge(); }
     if (cappers && cappers.loaded && st.cap) st.cap.loaded = cappers.loaded;   // the line above only runs when bets were added
     else if (!st.cap || !Array.isArray(st.cap.bets)) myMerge();
     onSlips(slips);

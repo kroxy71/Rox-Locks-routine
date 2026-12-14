@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1338.15,
- "at_risk": 0,
- "updated": "2026-12-14T16:11:04Z",
+ "at_risk": 200,
+ "updated": "2026-12-14T23:17:18Z",
  "record": {
   "w": 91,
   "l": 143,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": 86.74,
- "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 1 (0-1, -$50.00): Dolphins +980 longshot lost, Bears 29-23; public Bears ML won +$1.39. closing lines: 1 legs, 1 bets updated; all time beat 38, even 31, missed 33",
+ "note": "Deadline passed without KingCap's picks (cappers 40). Placed 5 bets ($200 at risk): Steelers ML +225, longshot Chris Rodriguez Jr. TD +700, Abdullah TD +700, Freiermuth TD +460, Podkolzin goal +270. Short card: no other ML side cleared the edge and +150 win line, and no parlay of 0.65+ legs reached +150 (only Sharks and Mavericks qualified, -105). Public: Jaguars ML (86% of bets). No grading needed (no pending bets).",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -12212,6 +12212,186 @@
    "profit": -50.0,
    "result": "Bears 29-23",
    "clv": "beat"
+  },
+  {
+   "id": "2026-12-14-1",
+   "date": "2026-12-14",
+   "placed": "2026-12-14T23:16:45Z",
+   "cat": "ml",
+   "title": "Steelers ML",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "ml",
+     "game": "Pittsburgh Steelers @ Jacksonville Jaguars",
+     "start": "2026-12-15T01:15:00Z",
+     "sel": "Pittsburgh Steelers ML",
+     "team": "Pittsburgh Steelers",
+     "opp": "Jacksonville Jaguars",
+     "odds": 225,
+     "book": "FanDuel",
+     "model_p": 0.3449,
+     "implied_p": 0.3077,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 225,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 56.25,
+   "model_p": 0.3449,
+   "edge": 0.0372,
+   "sources": "Market 30.3%, Kalshi/Poly/ProphetX 29.7%, ESPN 32.7%, OddsShark JAX 20.9-17.6 (40%), BettingPros 30.6%; sharp money on PIT (48% of money vs 14% of bets); model 34.5% vs FanDuel +225 (30.8%)",
+   "why": "The model gives Pittsburgh a 34.5% chance at +225 (30.8%), with sharp money and OddsShark leaning toward the Steelers in a low total, rainy game.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-14-2",
+   "date": "2026-12-14",
+   "placed": "2026-12-14T23:16:45Z",
+   "cat": "longshot",
+   "title": "Chris Rodriguez Jr. anytime TD",
+   "call": "Going for it: Chris Rodriguez Jr. scores a TD (+700) - $50 pays $350.00",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "atd",
+     "game": "Pittsburgh Steelers @ Jacksonville Jaguars",
+     "start": "2026-12-15T01:15:00Z",
+     "sel": "Chris Rodriguez Jr. anytime TD",
+     "team": "Jacksonville Jaguars",
+     "opp": "Pittsburgh Steelers",
+     "player": "Chris Rodriguez Jr.",
+     "odds": 700,
+     "book": "FanDuel",
+     "model_p": 0.423,
+     "implied_p": 0.125,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 700,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 350.0,
+   "model_p": 0.423,
+   "edge": 0.298,
+   "sources": "nflverse: 7 TDs in 12 G (3 in last 4), Jaguars goal-line back (6 of 8 goal-line snaps with Tuten out), Tuten Questionable; no Covers projection, season model 42.3% vs FanDuel +700 (12.5%); expected return 0.423 x 8.0 = 3.38",
+   "why": "Rodriguez is Jacksonville's short-yardage back with 7 TDs in 12 games, and with Tuten questionable the +700 price looks far too long.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-14-3",
+   "date": "2026-12-14",
+   "placed": "2026-12-14T23:16:45Z",
+   "cat": "prop",
+   "title": "Ameer Abdullah anytime TD",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "atd",
+     "game": "Pittsburgh Steelers @ Jacksonville Jaguars",
+     "start": "2026-12-15T01:15:00Z",
+     "sel": "Ameer Abdullah anytime TD",
+     "team": "Jacksonville Jaguars",
+     "opp": "Pittsburgh Steelers",
+     "player": "Ameer Abdullah",
+     "odds": 700,
+     "book": "FanDuel",
+     "model_p": 0.2225,
+     "implied_p": 0.125,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 700,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 350.0,
+   "model_p": 0.2225,
+   "edge": 0.0975,
+   "sources": "Covers 0.37 TDs (30.9%), nflverse 0 TD in 11 G (2%); model 22.2% vs FanDuel +700 (12.5%) (DraftKings +650); Tuten Questionable",
+   "why": "Covers projects Abdullah for 0.37 TDs with Tuten questionable, far above what +700 implies.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-14-4",
+   "date": "2026-12-14",
+   "placed": "2026-12-14T23:16:45Z",
+   "cat": "prop",
+   "title": "Pat Freiermuth anytime TD",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "atd",
+     "game": "Pittsburgh Steelers @ Jacksonville Jaguars",
+     "start": "2026-12-15T01:15:00Z",
+     "sel": "Pat Freiermuth anytime TD",
+     "team": "Pittsburgh Steelers",
+     "opp": "Jacksonville Jaguars",
+     "player": "Pat Freiermuth",
+     "odds": 460,
+     "book": "FanDuel",
+     "model_p": 0.2684,
+     "implied_p": 0.1786,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 460,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 230.0,
+   "model_p": 0.2684,
+   "edge": 0.0898,
+   "sources": "Covers 0.20 TDs (18.1%), nflverse 7 TD in 12 G (2 in last 4) -> season 40.5%; +2% for Dan's Free Picks (atd); model 26.8% vs FanDuel +460 (17.9%) (DraftKings +500)",
+   "why": "Freiermuth has 7 touchdowns in 12 games and is the Steelers' red-zone tight end, so +460 undervalues him.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-14-5",
+   "date": "2026-12-14",
+   "placed": "2026-12-14T23:16:45Z",
+   "cat": "prop",
+   "title": "Vasily Podkolzin anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Edmonton Oilers @ Montreal Canadiens",
+     "start": "2026-12-15T00:30:00Z",
+     "sel": "Vasily Podkolzin anytime goal",
+     "team": "Edmonton Oilers",
+     "opp": "Montreal Canadiens",
+     "player": "Vasily Podkolzin",
+     "odds": 270,
+     "book": "FanDuel",
+     "model_p": 0.343,
+     "implied_p": 0.2703,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 270,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 67.5,
+   "model_p": 0.343,
+   "edge": 0.0727,
+   "sources": "NHL stats: 1.94 shots/G, 17 G on 68 shots in 35 GP; model 34.3% vs FanDuel +270 (27.0%) (DraftKings +280); not on the injury report; Montreal starts Jakub Dobes",
+   "why": "Podkolzin has 17 goals in 35 games on a high shooting rate, and +270 prices him well below the model.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -15087,6 +15267,23 @@
    "status": "won",
    "profit": 1.39,
    "result": "Bears 29-23"
+  },
+  {
+   "id": "2026-12-14-p1",
+   "date": "2026-12-14",
+   "sp": "NFL",
+   "game": "Pittsburgh Steelers @ Jacksonville Jaguars",
+   "start": "2026-12-15T01:15:00Z",
+   "sel": "Jacksonville Jaguars ML",
+   "team": "Jacksonville Jaguars",
+   "opp": "Pittsburgh Steelers",
+   "odds": -275,
+   "pct_bets": 86,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "days": [
@@ -16142,10 +16339,5 @@
   "p": 0
  },
  "smart_profit": -58.75,
- "waiting": {
-  "until": "2026-12-14T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 0,
-  "at": "2026-12-14T16:11:04Z"
- }
+ "waiting": null
 }

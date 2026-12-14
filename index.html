@@ -313,6 +313,7 @@ dialog.pc::backdrop{background:rgba(0,0,0,.5)}
 .slip-pop{position:fixed;z-index:95;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.45);overflow:hidden}
 .slip-pop .fine{position:absolute;inset:14px 14px auto;margin:0} .slip-pop .slip-f{position:relative;width:100%;height:100%;border:0;display:block}
 .slip-btn{min-height:44px;padding:0 14px;font:600 14px var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.hits-sec{margin-top:12px}.hits-sec h3{margin:0 0 8px}
 .slip-in{flex:1 0 100%}.slip-in[hidden]{display:none}.slip-in .slip-f{width:100%;height:560px;border:0;border-radius:10px;display:block}
 .lk{margin:14px 0 18px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.lk[hidden]{display:none}
 .lk-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}.lk-h h3{margin:0}
@@ -788,7 +789,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-14a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-14b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -950,7 +951,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     return "";
   }
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
-    st.selPicked = false; st.sel.picks = (st.lists.picks || [])[0] && st.lists.picks[0].key; st.resDay = ""; gb.day = "";
+    st.selPicked = false; st.sel.picks = (st.lists.picks || [])[0] && st.lists.picks[0].key; st.resHits = false; st.resDay = ""; gb.day = "";
     setTab(b.dataset.tab, true);
   }));
   window.addEventListener("hashchange", () => setTab(location.hash.slice(1), false));
@@ -1470,8 +1471,16 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     capKeys.forEach(k => who.push({ key: k, name: capName2(k) }));
     if (st.resSrc === undefined) st.resSrc = lsGet("rl-ressrc") || "";
     const sel = who.some(x => x.key === st.resSrc) ? st.resSrc : "";
-    view.append(whoBar(who, sel, k => { st.resSrc = k; lsSet("rl-ressrc", k); render(); }, [foldBtn(() => $("view"), "details.res-sec", (d, o) => { (st.resOpen = st.resOpen || {})[d.dataset.src] = o; })]));
-    const show = k => !sel || sel === k;
+    const show = k => !sel || sel === k, hits = dayHits(day).filter(x => show(x.src) && (!st.spEff || x.sps.includes(leagueOf(st.spEff))));
+    const hb = el("button", "day sp-btn hits-btn", "🎟️ Full ticket hits (" + hits.length + ")"); hb.type = "button"; hb.setAttribute("aria-pressed", String(!!st.resHits));
+    hb.addEventListener("click", () => { st.resHits = !st.resHits; render(); const n = document.querySelector("#view .hits-btn"); if (n) n.focus({ preventScroll: true }); });
+    view.append(whoBar(who, sel, k => { st.resSrc = k; lsSet("rl-ressrc", k); render(); }, st.resHits ? [hb] : [hb, foldBtn(() => $("view"), "details.res-sec", (d, o) => { (st.resOpen = st.resOpen || {})[d.dataset.src] = o; })]));
+    if (st.resHits) {
+      liveCur = null; const sec = el("section", "hits-sec"); sec.setAttribute("aria-label", "Full ticket hits");
+      sec.append(el("h3", "l3-h", hits.length ? hits.length + " full ticket" + (hits.length > 1 ? "s" : "") + " hit" : "No full ticket hits" + (sel || st.spEff ? " with this filter" : " this day")));
+      if (hits.length) { const w = el("div", "cap-bets"); hits.forEach(x => w.append(tkCard(x))); sec.append(w, el("p", "fine", "Parlays where every leg came in, biggest odds first.")); }
+      view.append(sec); return;
+    }
     const topMark = view.lastChild;   // Dec 11: cappers with live bets get moved up to here, above KingCap
     // KingCap first (he is the main one), graded the way this tab always has
     if (show("kc")) {
@@ -2314,25 +2323,34 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     return out.sort((a, b) => (b.d > a.d) - (b.d < a.d) || (b.k === "hit") - (a.k === "hit") || b.n - a.n);
   }
   function tkBoard(){
-    const box = el("section", "tkb"), L = tkList(); box.id = "tkb"; box.setAttribute("aria-label", "Full ticket alerts"); const past = tkCleared() ? tkPast() : 0; box.hidden = !L.length && !past;
-    const pastBtn = () => { if (!past) return; const b = el("button", "tk-past", "🎟️ Yesterday: " + past + " full ticket" + (past > 1 ? "s" : "") + " hit · see Results"); b.type = "button"; b.addEventListener("click", () => { st.resDay = addDay(todayET(), -1); setTab("results", true); }); box.append(b); };
+    const box = el("section", "tkb"), L = tkList(); box.id = "tkb"; box.setAttribute("aria-label", "Full ticket alerts"); const past = tkCleared() ? tkPast(L) : 0; box.hidden = !L.length && !past;
+    const pastBtn = () => { if (!past) return; const b = el("button", "tk-past", "🎟️ Yesterday: " + past + " full ticket" + (past > 1 ? "s" : "") + " hit · see them all"); b.type = "button"; b.addEventListener("click", () => { st.resDay = addDay(todayET(), -1); st.resHits = true; st.resSrc = ""; st.sport = ""; setTab("results", true); window.scrollTo(0, 0); }); box.append(b); };
     if (!L.length) { pastBtn(); return box; }
     const nh = L.filter(x => x.k === "hit").length, no = L.length - nh;
     box.append(el("h2", "l3-h", [nh ? nh + " full ticket" + (nh > 1 ? "s" : "") + " hit" : "", no ? no + " one leg away" : ""].filter(Boolean).join(" · ")));
-    const wrap = el("div", "cap-bets"), old = (x, e) => { const t = e.querySelector(".tk-line"); if (t && x.d < todayET()) t.append(el("span", "tk-need", "Yesterday")); }; L.forEach(x => {
-      if (x.b) { const e = capBetEl(x.b); delete e.dataset.sp; e.open = cbBets.has("tk" + x.key); e.addEventListener("toggle", () => { if (e.open) cbBets.add("tk" + x.key); else cbBets.delete("tk" + x.key); }); old(x, e); wrap.append(e); return; }
-      const e = el("details", "cap-bet r-" + (x.k === "hit" ? "win" : "live") + " tk-" + x.k), sm = el("summary"); sm.append(el("b", null, x.title), whoLine("kc", "KingCap", x.odds, 0, x.x.legs.filter(v => v === "hit").length + " of " + x.n + " legs hit"), formLine("kc"), el("span", "res", x.k === "hit" ? "WON" : "LIVE"), tkBadge(x.k, x.left));
-      const ul = el("ul", "cap-legs"); x.x.h.legs.forEach((l, i) => { const v = x.x.legs[i], li = el("li", "l-" + v); li.append(el("span", null, CAP_MARK[v] || "·"), el("span", null, l.text || l.player || l.team || (l.teams || []).join("/")), el("em")); ul.append(li); });
-      e.append(sm, ul); old(x, e); wrap.append(e);
-    });
+    const wrap = el("div", "cap-bets"); L.forEach(x => wrap.append(tkCard(x, true)));
     box.append(wrap); pastBtn(); return box;
   }
-  // yesterday's hits that are off the board now
-  function tkPast(){
-    const y = addDay(todayET(), -1), on = new Set(tkList().map(x => x.key));
-    return (st.cap && st.cap.bets || []).filter(b => b.date === y && !capGone(b.capper) && tkCap(b) === "hit" && !on.has([b.date, b.capper, b.post || "", b.title].join("|"))).length
-      + (st.parl || []).filter(x => x.h.d === y && tkState(x.res, x.legs) === "hit" && !on.has([x.h.d, "kc", x.h.at || "", x.h.title || ""].join("|"))).length;
+  // one ticket as a card: a capper's bet, KingCap's parlay or the Computer's
+  function tkCard(x, dated){
+    if (x.bot) { const e = betRow(x.bot); e.prepend(srcTag("Computer", "bot")); return e; }
+    const old = e => { const t = e.querySelector(".tk-line"); if (dated && t && x.d < todayET()) t.append(el("span", "tk-need", "Yesterday")); return e; };
+    if (x.b) { const e = capBetEl(x.b); delete e.dataset.sp; e.open = cbBets.has("tk" + x.key); e.addEventListener("toggle", () => { if (e.open) cbBets.add("tk" + x.key); else cbBets.delete("tk" + x.key); }); return old(e); }
+    const e = el("details", "cap-bet r-" + (x.k === "hit" ? "win" : "live") + (tkNew(x.d) ? " tk-" + x.k : "")), sm = el("summary"); sm.append(el("b", null, x.title), whoLine("kc", "KingCap", x.odds, 0, x.x.legs.filter(v => v === "hit").length + " of " + x.n + " legs hit"), formLine("kc"), el("span", "res", x.k === "hit" ? "WON" : "LIVE"), tkBadge(x.k, x.left));
+    const ul = el("ul", "cap-legs"); x.x.h.legs.forEach((l, i) => { const v = x.x.legs[i], li = el("li", "l-" + v); li.append(el("span", null, CAP_MARK[v] || "·"), el("span", null, l.text || l.player || l.team || (l.teams || []).join("/")), el("em")); ul.append(li); });
+    e.append(sm, ul); return old(e);
   }
+  // Dec 14b (Keith): every full ticket (2+ legs) that hit on one day, biggest odds first: cappers, KingCap and the Computer
+  function dayHits(d){
+    const out = [];
+    (st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []).forEach(b => { if (b.date === d && !capGone(b.capper) && tkCap(b) === "hit") out.push({ k: "hit", d, key: [b.date, b.capper, b.post || "", b.title].join("|"), src: b.capper, odds: b.odds, b, sps: betSports(b) }); });
+    (st.parl || []).forEach(x => { if (x.h.d === d && tkState(x.res, x.legs) === "hit") out.push({ k: "hit", d, key: [d, "kc", x.h.at || "", x.h.title || ""].join("|"), src: "kc", title: x.h.title || x.h.legs.length + "-leg parlay", odds: x.h.odds, n: x.legs.length, x, sps: x.h.legs.map(l => l.sp || x.h.sp).filter(Boolean).map(leagueOf) }); });
+    (st.bot && Array.isArray(st.bot.bets) ? st.bot.bets : []).forEach(b => { if (b.date === d && OWNBOT[b.cat] && b.cat !== "smart" && (b.legs || []).length > 1 && betState(b).st === "won") out.push({ k: "hit", d, key: [d, "bot", b.id || b.title || out.length].join("|"), src: "bot", odds: b.odds, bot: b, sps: b.legs.map(l => leagueOf(l.sp)) }); });
+    const pay = o => { o = parseInt(o, 10) || 0; return o > 0 ? o / 100 : o < 0 ? 100 / -o : 0; };
+    return out.sort((a, b) => pay(b.odds) - pay(a.odds));
+  }
+  // how many tickets hit yesterday, once they are off the board
+  function tkPast(L){ const on = new Set(L.map(x => x.key)), H = dayHits(addDay(todayET(), -1)); return H.some(x => !on.has(x.key)) ? H.length : 0; }
   function tkBadge(k, left){ const r = el("span", "tk-line"); r.append(el("span", "tk-b", (k === "hit" ? "🎟️ " : "🔥 ") + TKW[k])); if (k === "one" && left) r.append(el("span", "tk-need", left)); return r; }
   // pop up once per ticket and step on this device, on any tab; tap = see the ticket on Picks
   function tkCheck(){

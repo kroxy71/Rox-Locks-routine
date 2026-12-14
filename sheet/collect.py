@@ -234,7 +234,7 @@ for sp in SPORTS:
                        away_ml=((od.get('moneyline') or {}).get('away') or {}).get('close', {}).get('odds', '') if isinstance(od.get('moneyline'), dict) else ''))
     write(os.path.join(OUT, f'{sp}_upcoming.csv'), up, ['sport', 'game_id', 'date', 'home', 'away', 'spread_detail', 'over_under', 'home_ml', 'away_ml'])
     meta[sp] = dict(games=len(games), team_rows=len(teams), player_rows=len(players), upcoming=len(up),
-                    first=games[0]['date'][:10], last=games[-1]['date'][:10])
+                    first=games[0]['date'][:10] if games else '', last=games[-1]['date'][:10] if games else '')   # Dec 14: a sport with no games must not stop the others; publish.py keeps its old files
     print(sp, meta[sp])
 json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
 

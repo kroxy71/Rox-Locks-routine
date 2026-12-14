@@ -60,7 +60,14 @@ the Computer (routine/experts.py) before its deadlines.
 | rio | Rio | x.com/RioStaysTrue (site "x"; added Dec 7) |
 | brookie | BrookieJ | x.com/BrookieJ07 (site "x"; added Dec 7) |
 | joke | Joke | x.com/Jokeeee_ (site "x"; added Dec 7; skip his group promos) |
+| propking | NHL Prop King | x.com/NHLPropKing (site "x"; trial from Dec 14; only named picks with odds; skip projection lists and the ladder) |
+| bardown | Bardown | x.com/BardownVision (site "x"; trial from Dec 14; often posts close to puck drop, so check the post time) |
+| ontapp | OnTappBets | x.com/OnTappBets (site "x"; trial from Dec 14; skip "VIP ... CASHED" posts, they come after the game) |
+| floor | TheBettingFloor | x.com/TheBettingFloor (site "x"; trial from Dec 14; skip recaps, they mix in VIP bets never posted free) |
 | stim | StimmSimm | x.com/stimsimm (DROPPED Dec 10 by Keith: posted mostly winners, no pre-game bets; skip) |
+
+Many of these four post singles as plain text with units and no slip: one bet per pick, title = the pick, `stake: null`, units in `note`.
+Log each pick once, even if it is posted again later in a "full card".
 
 A new capper needs an entry in `cappers` in `data/cappers.json` (name, handle, style, and `"site": "x"` for X).
 capfetch reads every capper in that list, trial ones included (`"dropped": true` ones are skipped).

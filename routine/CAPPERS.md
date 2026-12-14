@@ -55,7 +55,7 @@ the Computer (routine/experts.py) before its deadlines.
 | ps | ParlayScience | x.com/ParlayScience (site "x") |
 | jd | JDGoldboys | x.com/JDGoldboys (site "x"; added Dec 5, fill in name/style from the profile) |
 | matty | mattycoverss | x.com/mattycoverss (site "x"; added Dec 5) |
-| debt | InDebtBet | x.com/InDebtBet (site "x"; added Dec 5) |
+| debt | InDebtBet | x.com/InDebtBet (DROPPED Dec 14 by Keith: legs 17-50, no full ticket in 16; skip) |
 | chedz | Top Cheddar | x.com/Chedzz (site "x"; added Dec 7; several NHL/NBA parlays a day) |
 | rio | Rio | x.com/RioStaysTrue (site "x"; added Dec 7) |
 | brookie | BrookieJ | x.com/BrookieJ07 (site "x"; added Dec 7) |

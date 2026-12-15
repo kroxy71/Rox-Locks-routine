@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1138.15,
- "at_risk": 50,
- "updated": "2026-12-15T22:38:58Z",
+ "at_risk": 250,
+ "updated": "2026-12-15T23:06:40Z",
  "record": {
   "w": 91,
   "l": 147,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": 86.74,
- "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 7 (0-6-1, -$200): own 0-4 +1 void (-$150; Chris Rodriguez Jr. did not play, longshot void), Smart 0-2 (-$50); public Jaguars ML won (+$9.09). closing lines: 6 legs, 3 bets updated; all time beat 39, even 33, missed 33",
+ "note": "Placed 4 bets, $200 at risk (all NHL anytime-goal; longshot Sean Walker +1000). No ML singles or parlays: no underdog had a +1.5% edge at +150 to +300 and no 2-4 leg parlay of 65%+ sides reached +150. No public comparison bets (no moneyline bets today). ESPN predictor missing for NHL. No grading needed (graded earlier today, no game final since); KingCap's picks are in (11).",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -12661,6 +12661,151 @@
    "status": "pending",
    "profit": null,
    "result": ""
+  },
+  {
+   "id": "2026-12-15-1",
+   "date": "2026-12-15",
+   "placed": "2026-12-15T23:06:28Z",
+   "cat": "longshot",
+   "title": "Sean Walker anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Carolina Hurricanes @ Columbus Blue Jackets",
+     "start": "2026-12-16T00:00Z",
+     "sel": "Sean Walker anytime goal",
+     "team": "Carolina Hurricanes",
+     "opp": "Columbus Blue Jackets",
+     "player": "Sean Walker",
+     "odds": 1000,
+     "book": "FanDuel",
+     "model_p": 0.1953,
+     "implied_p": 0.0909,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 1000,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 500.0,
+   "model_p": 0.1953,
+   "edge": 0.1044,
+   "sources": "NHL stats: 2.1 shots/G, 7 G in 32 GP; shot model 20% vs FanDuel +1000 (9%); not on RotoWire/ESPN injury lists",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "call": "Going for it: Sean Walker scores for Carolina in Columbus (+1000) - $50 pays $500.00",
+   "why": "Highest expected return on the board (model 19.5% x 11.0 = 2.15): Walker is shooting 2.1 times a game and has 7 goals, while FanDuel prices him at 9%."
+  },
+  {
+   "id": "2026-12-15-2",
+   "date": "2026-12-15",
+   "placed": "2026-12-15T23:06:28Z",
+   "cat": "prop",
+   "title": "Ethen Frank anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Washington Capitals @ Dallas Stars",
+     "start": "2026-12-16T02:30Z",
+     "sel": "Ethen Frank anytime goal",
+     "team": "Washington Capitals",
+     "opp": "Dallas Stars",
+     "player": "Ethen Frank",
+     "odds": 750,
+     "book": "FanDuel",
+     "model_p": 0.2212,
+     "implied_p": 0.1176,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 750,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 375.0,
+   "model_p": 0.2212,
+   "edge": 0.1036,
+   "sources": "NHL stats: 2.0 shots/G, 2 G in 6 GP; shot model 22% vs FanDuel +750 (12%); not on RotoWire/ESPN injury lists",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "why": "The shot-volume model gives Ethen Frank a 22% chance to score against a 12% price, an edge of 10.4 points."
+  },
+  {
+   "id": "2026-12-15-3",
+   "date": "2026-12-15",
+   "placed": "2026-12-15T23:06:28Z",
+   "cat": "prop",
+   "title": "Luke Hughes anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "New York Rangers @ New Jersey Devils",
+     "start": "2026-12-16T00:00Z",
+     "sel": "Luke Hughes anytime goal",
+     "team": "New Jersey Devils",
+     "opp": "New York Rangers",
+     "player": "Luke Hughes",
+     "odds": 400,
+     "book": "DraftKings",
+     "model_p": 0.3029,
+     "implied_p": 0.2,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 400,
+   "book": "DraftKings",
+   "stake": 50,
+   "to_win": 200.0,
+   "model_p": 0.3029,
+   "edge": 0.1029,
+   "sources": "NHL stats: 2.3 shots/G, 13 G in 33 GP, PP1; shot model 30% vs DraftKings +400 (20%); not on RotoWire/ESPN injury lists",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "why": "The shot-volume model gives Luke Hughes a 30% chance to score against a 20% price, an edge of 10.3 points."
+  },
+  {
+   "id": "2026-12-15-4",
+   "date": "2026-12-15",
+   "placed": "2026-12-15T23:06:28Z",
+   "cat": "prop",
+   "title": "Mark Jankowski anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Carolina Hurricanes @ Columbus Blue Jackets",
+     "start": "2026-12-16T00:00Z",
+     "sel": "Mark Jankowski anytime goal",
+     "team": "Carolina Hurricanes",
+     "opp": "Columbus Blue Jackets",
+     "player": "Mark Jankowski",
+     "odds": 450,
+     "book": "FanDuel",
+     "model_p": 0.2809,
+     "implied_p": 0.1818,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 450,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 225.0,
+   "model_p": 0.2809,
+   "edge": 0.0991,
+   "sources": "NHL stats: 1.75 shots/G, 11 G in 28 GP; shot model 28% vs FanDuel +450 (18%); not on RotoWire/ESPN injury lists",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "why": "The shot-volume model gives Mark Jankowski a 28% chance to score against a 18% price, an edge of 9.9 points."
   }
  ],
  "public": [
@@ -16637,10 +16782,5 @@
   "p": 0
  },
  "smart_profit": -108.75,
- "waiting": {
-  "until": "2026-12-15T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 0,
-  "at": "2026-12-15T16:11:21Z"
- }
+ "waiting": null
 }

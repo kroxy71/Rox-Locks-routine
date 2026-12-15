@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1338.15,
- "at_risk": 250,
- "updated": "2026-12-15T00:17:04Z",
+ "bankroll": 1138.15,
+ "at_risk": 0,
+ "updated": "2026-12-15T16:11:21Z",
  "record": {
   "w": 91,
-  "l": 143,
-  "p": 0
+  "l": 147,
+  "p": 1
  },
  "public_record": {
-  "w": 113,
+  "w": 114,
   "l": 56,
   "p": 0
  },
- "public_bankroll": 806.43,
+ "public_bankroll": 815.52,
  "kingcap_record": {
   "w": 22,
   "l": 14,
   "p": 1
  },
  "kingcap_profit": 86.74,
- "note": "Deadline passed without KingCap's picks (cappers 40). Placed 5 bets ($200 at risk): Steelers ML +225, longshot Chris Rodriguez Jr. TD +700, Abdullah TD +700, Freiermuth TD +460, Podkolzin goal +270. Short card: no other ML side cleared the edge and +150 win line, and no parlay of 0.65+ legs reached +150 (only Sharks and Mavericks qualified, -105). Public: Jaguars ML (86% of bets). No grading needed (no pending bets).",
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 7 (0-6-1, -$200): own 0-4 +1 void (-$150; Chris Rodriguez Jr. did not play, longshot void), Smart 0-2 (-$50); public Jaguars ML won (+$9.09). closing lines: 6 legs, 3 bets updated; all time beat 39, even 33, missed 33",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -12232,8 +12232,14 @@
      "book": "FanDuel",
      "model_p": 0.3449,
      "implied_p": 0.3077,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Jaguars 27-9",
+     "close": {
+      "odds": 225,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 225,
@@ -12244,9 +12250,10 @@
    "edge": 0.0372,
    "sources": "Market 30.3%, Kalshi/Poly/ProphetX 29.7%, ESPN 32.7%, OddsShark JAX 20.9-17.6 (40%), BettingPros 30.6%; sharp money on PIT (48% of money vs 14% of bets); model 34.5% vs FanDuel +225 (30.8%)",
    "why": "The model gives Pittsburgh a 34.5% chance at +225 (30.8%), with sharp money and OddsShark leaning toward the Steelers in a low total, rainy game.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Jaguars 27-9",
+   "clv": "even"
   },
   {
    "id": "2026-12-14-2",
@@ -12269,8 +12276,8 @@
      "book": "FanDuel",
      "model_p": 0.423,
      "implied_p": 0.125,
-     "status": "pending",
-     "result": ""
+     "status": "void",
+     "result": "Did not play"
     }
    ],
    "odds": 700,
@@ -12281,9 +12288,9 @@
    "edge": 0.298,
    "sources": "nflverse: 7 TDs in 12 G (3 in last 4), Jaguars goal-line back (6 of 8 goal-line snaps with Tuten out), Tuten Questionable; no Covers projection, season model 42.3% vs FanDuel +700 (12.5%); expected return 0.423 x 8.0 = 3.38",
    "why": "Rodriguez is Jacksonville's short-yardage back with 7 TDs in 12 games, and with Tuten questionable the +700 price looks far too long.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "void",
+   "profit": 0,
+   "result": "Void: Chris Rodriguez Jr. did not play"
   },
   {
    "id": "2026-12-14-3",
@@ -12305,8 +12312,8 @@
      "book": "FanDuel",
      "model_p": 0.2225,
      "implied_p": 0.125,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 TD"
     }
    ],
    "odds": 700,
@@ -12317,9 +12324,9 @@
    "edge": 0.0975,
    "sources": "Covers 0.37 TDs (30.9%), nflverse 0 TD in 11 G (2%); model 22.2% vs FanDuel +700 (12.5%) (DraftKings +650); Tuten Questionable",
    "why": "Covers projects Abdullah for 0.37 TDs with Tuten questionable, far above what +700 implies.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "0 TD"
   },
   {
    "id": "2026-12-14-4",
@@ -12341,8 +12348,8 @@
      "book": "FanDuel",
      "model_p": 0.2684,
      "implied_p": 0.1786,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 TD"
     }
    ],
    "odds": 460,
@@ -12353,9 +12360,9 @@
    "edge": 0.0898,
    "sources": "Covers 0.20 TDs (18.1%), nflverse 7 TD in 12 G (2 in last 4) -> season 40.5%; +2% for Dan's Free Picks (atd); model 26.8% vs FanDuel +460 (17.9%) (DraftKings +500)",
    "why": "Freiermuth has 7 touchdowns in 12 games and is the Steelers' red-zone tight end, so +460 undervalues him.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "0 TD"
   },
   {
    "id": "2026-12-14-5",
@@ -12377,8 +12384,8 @@
      "book": "FanDuel",
      "model_p": 0.343,
      "implied_p": 0.2703,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 G"
     }
    ],
    "odds": 270,
@@ -12389,9 +12396,9 @@
    "edge": 0.0727,
    "sources": "NHL stats: 1.94 shots/G, 17 G on 68 shots in 35 GP; model 34.3% vs FanDuel +270 (27.0%) (DraftKings +280); not on the injury report; Montreal starts Jakub Dobes",
    "why": "Podkolzin has 17 goals in 35 games on a high shooting rate, and +270 prices him well below the model.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 G"
   },
   {
    "title": "2-leg Smart parlay: Edmonton Oilers + San Jose Sharks",
@@ -12408,8 +12415,14 @@
      "book": "FanDuel",
      "model_p": 0.5017,
      "implied_p": 0.4902,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Canadiens 4-1",
+     "close": {
+      "odds": 100,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -12423,8 +12436,14 @@
      "book": "FanDuel",
      "model_p": 0.6883,
      "implied_p": 0.6875,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Sharks 5-2",
+     "close": {
+      "odds": -218,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 197,
@@ -12439,9 +12458,10 @@
    "placed": "2026-12-15T00:17:04Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Canadiens 4-1; Sharks 5-2",
+   "clv": "even"
   },
   {
    "title": "3-leg Smart parlay: Edmonton Oilers + Dallas Mavericks + Colorado Avalanche",
@@ -12458,8 +12478,14 @@
      "book": "FanDuel",
      "model_p": 0.5017,
      "implied_p": 0.4902,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Canadiens 4-1",
+     "close": {
+      "odds": 100,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -12473,8 +12499,14 @@
      "book": "DraftKings",
      "model_p": 0.7421,
      "implied_p": 0.7462,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Mavericks 119-104",
+     "close": {
+      "odds": -305,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -12488,8 +12520,14 @@
      "book": "FanDuel",
      "model_p": 0.6091,
      "implied_p": 0.6154,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Mammoth 3-2",
+     "close": {
+      "odds": -155,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 344,
@@ -12504,9 +12542,10 @@
    "placed": "2026-12-15T00:17:04Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Canadiens 4-1; Mavericks 119-104; Mammoth 3-2",
+   "clv": "beat"
   }
  ],
  "public": [
@@ -15396,9 +15435,9 @@
    "pct_bets": 86,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 9.09,
+   "result": "Jaguars 27-9"
   }
  ],
  "days": [
@@ -16445,14 +16484,48 @@
    },
    "bankroll": 1338.15,
    "public_bankroll": 806.43
+  },
+  {
+   "date": "2026-12-14",
+   "bot": {
+    "w": 0,
+    "l": 4,
+    "p": 1,
+    "profit": -150
+   },
+   "public": {
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "profit": 9.09
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
+    "w": 0,
+    "l": 2,
+    "p": 0,
+    "profit": -50
+   },
+   "bankroll": 1138.15,
+   "public_bankroll": 815.52
   }
  ],
- "graded_at": "2026-12-14T16:11:04Z",
+ "graded_at": "2026-12-15T16:11:21Z",
  "smart_record": {
   "w": 1,
-  "l": 6,
+  "l": 8,
   "p": 0
  },
- "smart_profit": -58.75,
- "waiting": null
+ "smart_profit": -108.75,
+ "waiting": {
+  "until": "2026-12-15T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-15T16:11:21Z"
+ }
 }

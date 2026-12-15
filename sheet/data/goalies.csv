@@ -1,11 +1,6 @@
 date,home,away,home_goalie,home_status,away_goalie,away_status
-2026-12-14,Ottawa Senators,Buffalo Sabres,Samuel Ersson,Confirmed,Colten Ellis,Confirmed
-2026-12-14,Philadelphia Flyers,Florida Panthers,Joseph Woll,Confirmed,Akira Schmid,Confirmed
-2026-12-14,Montreal Canadiens,Edmonton Oilers,Jakub Dobes,Confirmed,Devon Levi,Confirmed
-2026-12-14,Colorado Avalanche,Utah Mammoth,Scott Wedgewood,Confirmed,Karel Vejmelka,Likely
-2026-12-14,San Jose Sharks,Vancouver Canucks,Yaroslav Askarov,Likely,Kevin Lankinen,Likely
 2026-12-15,Columbus Blue Jackets,Carolina Hurricanes,Jet Greaves,,Pyotr Kochetkov,
-2026-12-15,Boston Bruins,Florida Panthers,Jeremy Swayman,,Akira Schmid,
+2026-12-15,Boston Bruins,Florida Panthers,Jeremy Swayman,,Jacob Markstrom,Confirmed
 2026-12-15,Pittsburgh Penguins,Tampa Bay Lightning,Sergei Murashov,,Andrei Vasilevskiy,
 2026-12-15,New Jersey Devils,New York Rangers,Connor Hellebuyck,,Dylan Garand,
 2026-12-15,Buffalo Sabres,Calgary Flames,Colten Ellis,,Devin Cooley,
@@ -18,7 +13,7 @@ date,home,away,home_goalie,home_status,away_goalie,away_status
 2026-12-16,Philadelphia Flyers,New York Rangers,Joseph Woll,,Dylan Garand,
 2026-12-16,Anaheim Ducks,Vancouver Canucks,Ville Husso,,Kevin Lankinen,
 2026-12-16,Colorado Avalanche,New York Islanders,Scott Wedgewood,,Ilya Sorokin,
-2026-12-16,Vegas Golden Knights,San Jose Sharks,Carter Hart,,Alex Nedeljkovic,
+2026-12-16,Vegas Golden Knights,San Jose Sharks,Carter Hart,,Yaroslav Askarov,
 2026-12-17,Tampa Bay Lightning,Calgary Flames,Andrei Vasilevskiy,,Devin Cooley,
 2026-12-17,Pittsburgh Penguins,Los Angeles Kings,Sergei Murashov,,Anton Forsberg,
 2026-12-17,Columbus Blue Jackets,Seattle Kraken,Jet Greaves,,Philipp Grubauer,
@@ -27,3 +22,11 @@ date,home,away,home_goalie,home_status,away_goalie,away_status
 2026-12-17,New Jersey Devils,Toronto Maple Leafs,Connor Hellebuyck,,Anthony Stolarz,
 2026-12-17,Edmonton Oilers,Dallas Stars,Devon Levi,,Jake Oettinger,
 2026-12-17,Utah Mammoth,Carolina Hurricanes,Karel Vejmelka,,Pyotr Kochetkov,
+2026-12-18,Ottawa Senators,Chicago Blackhawks,Samuel Ersson,,Spencer Knight,
+2026-12-18,Pittsburgh Penguins,Seattle Kraken,Sergei Murashov,,Philipp Grubauer,
+2026-12-18,Philadelphia Flyers,Detroit Red Wings,Joseph Woll,,Daniil Tarasov,
+2026-12-18,New York Rangers,Nashville Predators,Dylan Garand,,Juuse Saros,
+2026-12-18,Buffalo Sabres,Montreal Canadiens,Colten Ellis,,Jakub Dobes,
+2026-12-18,Minnesota Wild,Anaheim Ducks,Jesper Wallstedt,,Ville Husso,
+2026-12-18,Colorado Avalanche,Carolina Hurricanes,Scott Wedgewood,,Pyotr Kochetkov,
+2026-12-18,Vegas Golden Knights,New York Islanders,Carter Hart,,Ilya Sorokin,

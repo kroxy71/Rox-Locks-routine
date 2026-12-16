@@ -14,9 +14,10 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAP = os.path.join(REPO, 'data', 'cappers.json')
-KINDS = {'p', 'pu', 'ml', 'spread', 'total', 'td'}
+KINDS = {'p', 'pu', 'ml', 'spread', 'total', 'td', 'ttotal', 'margin', 'first'}
 STATS = {'pts', 'reb', 'ast', 'pra', 'pr', 'pa', 'ra', 'stl', 'blk', 'threes', 'sog', 'atg', 'hpts', 'rec', 'recyds', 'rushyds',
-         'passyds', 'rushrecyds', 'passrushyds', 'passtd', 'longrec', 'td'}
+         'passyds', 'rushrecyds', 'passrushyds', 'passtd', 'longrec', 'td',
+         'sv', 'bs', 'patt', 'pcmp', 'dd', 'td3'}
 SPORTS = {'NFL', 'NCAAF', 'NBA', 'NCAAB', 'NHL', 'MLB', 'WNBA'}
 
 
@@ -47,10 +48,18 @@ def check(b, caps):
             errs.append('leg %d: p needs a numeric min (over 18.5 -> min 19)' % (i + 1))
         if s.get('k') == 'pu' and not isinstance(s.get('line'), (int, float)):
             errs.append('leg %d: pu needs a numeric line' % (i + 1))
-        if s.get('k') in ('ml', 'spread') and not s.get('team'):
+        if s.get('k') in ('ml', 'spread', 'ttotal', 'margin') and not s.get('team'):
             errs.append('leg %d: needs team' % (i + 1))
         if s.get('k') == 'total' and not (s.get('a') and s.get('b') and s.get('ou') in ('over', 'under')):
             errs.append('leg %d: total needs a, b, ou, line' % (i + 1))
+        if s.get('k') == 'ttotal' and not (s.get('ou') in ('over', 'under') and isinstance(s.get('line'), (int, float))):
+            errs.append('leg %d: ttotal needs ou and a numeric line' % (i + 1))
+        if s.get('k') == 'margin' and not (isinstance(s.get('min'), (int, float)) and isinstance(s.get('max'), (int, float, type(None)))):
+            errs.append('leg %d: margin needs a numeric min (and max, unless it is open-ended)' % (i + 1))
+        if s.get('k') == 'first' and not (s.get('sp') == 'NHL' and s.get('player')):
+            errs.append('leg %d: first (first goal of the game) is NHL only and needs player' % (i + 1))
+        if s.get('stat') in ('dd', 'td3') and (s.get('k') != 'p' or s.get('min') != 1):
+            errs.append('leg %d: dd / td3 is always k "p" with min 1' % (i + 1))
     return errs
 
 

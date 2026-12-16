@@ -115,8 +115,12 @@ skips duplicates. Bet fields: `capper, post, date, title, odds ("+499" or null),
   - `{"k":"total","sp":"NBA","a":"Team A","b":"Team B","ou":"over","line":224.5}`
   - `{"k":"td","sp":"NFL","players":["..."]}` anytime TD
   - stats: pts reb ast pra pr pa ra stl blk threes sog atg hpts (NHL points; never use pts for hockey) rec recyds rushyds passyds rushrecyds passrushyds passtd longrec
+    patt pcmp (pass attempts, completions) sv bs (NHL goalie saves, blocked shots) dd td3 (double-double, triple-double: always `"k":"p"`, `"min":1`)
+  - `{"k":"ttotal","sp":"NHL","team":"Nashville Predators","ou":"over","line":2.5}` one team's total
+  - `{"k":"margin","sp":"NCAAB","team":"Drake Bulldogs","min":1,"max":10}` win by 1-10 (leave `max` out for "win by 11+")
+  - `{"k":"first","sp":"NHL","player":"..."}` first goal of the game (NHL only)
   - sp: NFL NCAAF NBA NCAAB NHL MLB. College teams: check the ESPN scoreboard for which sport and game it is.
-  - Quarter, half, first-scorer, soccer and anything else the list cannot express: leave the spec out (shows "?").
+  - Quarter, half, first TD, first basket, power play points, soccer and anything else the list cannot express: leave the spec out (shows "?").
 
 ## Scouting (Monday 11 AM run)
 

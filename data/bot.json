@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 888.15,
- "at_risk": 0,
- "updated": "2026-12-16T22:51:03Z",
+ "at_risk": 175,
+ "updated": "2026-12-16T23:06:01Z",
  "record": {
   "w": 91,
   "l": 151,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": 86.74,
- "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 6 (0-6, -$250): own NHL goal props 0-4 -$200 (longshot Sean Walker missed), Smart parlays 0-2 -$50 (Blues lost 2-1 to Jets). closing lines: 5 legs, 2 bets updated; all time beat 41, even 33, missed 33",
+ "note": "Deadline passed with KingCap's picks in (16 picks, 43 capper bets). No new games went final since the 11 AM grading. Placed 4 NHL anytime-goal bets, $175 at risk: longshot Ben Hutton +1700 ($50), Devon Toews +575 ($50), Ian Moore +1000 ($50), Stian Solberg +550 ($25). No ML singles or parlays: no underdog from +150 to +300 cleared the edge and source rules, and only the Knicks qualified as a parlay leg. No public comparison bets (no moneyline bets on the card). Odds from SharpAPI FanDuel/DraftKings (ESPN DraftKings filled in 3 NBA games).",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -12838,6 +12838,151 @@
    "profit": -50.0,
    "result": "0 goals (1 shot)",
    "why": "The shot-volume model gives Mark Jankowski a 28% chance to score against a 18% price, an edge of 9.9 points."
+  },
+  {
+   "id": "2026-12-16-1",
+   "date": "2026-12-16",
+   "placed": "2026-12-16T23:05:49Z",
+   "cat": "longshot",
+   "title": "Ben Hutton anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "New York Islanders @ Colorado Avalanche",
+     "start": "2026-12-17T02:00Z",
+     "sel": "Ben Hutton anytime goal",
+     "team": "New York Islanders",
+     "opp": "Colorado Avalanche",
+     "player": "Ben Hutton",
+     "odds": 1700,
+     "book": "FanDuel",
+     "model_p": 0.1198,
+     "implied_p": 0.0556,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 1700,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 850.0,
+   "model_p": 0.1198,
+   "edge": 0.0643,
+   "sources": "NHL stats: 1.5 shots/G, 2 G in 18 GP; shot model 12% vs FanDuel +1700 (6%), DraftKings +1500; dressed in each of his last two games, not on RotoWire/ESPN injury lists",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "call": "Going for it: Ben Hutton scores for the Islanders in Colorado (+1700) - $50 pays $850.00",
+   "why": "Highest expected return on the board (model 12.0% x 18.0 = 2.16): the shot model rates the defenseman well above FanDuel's 5.6% price, though he has only 2 goals this season."
+  },
+  {
+   "id": "2026-12-16-2",
+   "date": "2026-12-16",
+   "placed": "2026-12-16T23:05:49Z",
+   "cat": "prop",
+   "title": "Devon Toews anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "New York Islanders @ Colorado Avalanche",
+     "start": "2026-12-17T02:00Z",
+     "sel": "Devon Toews anytime goal",
+     "team": "Colorado Avalanche",
+     "opp": "New York Islanders",
+     "player": "Devon Toews",
+     "odds": 575,
+     "book": "FanDuel",
+     "model_p": 0.2593,
+     "implied_p": 0.1481,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 575,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 287.5,
+   "model_p": 0.2593,
+   "edge": 0.1111,
+   "sources": "NHL stats: 1.94 shots/G, 11 G in 33 GP; shot model 26% vs FanDuel +575 (15%), DraftKings +550; dressed in each of his last two games, not on RotoWire/ESPN injury lists",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "why": "The shot-volume model gives Devon Toews a 26% chance to score for Colorado against a 15% price, an edge of 11.1 points."
+  },
+  {
+   "id": "2026-12-16-3",
+   "date": "2026-12-16",
+   "placed": "2026-12-16T23:05:49Z",
+   "cat": "prop",
+   "title": "Ian Moore anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Vancouver Canucks @ Anaheim Ducks",
+     "start": "2026-12-17T02:00Z",
+     "sel": "Ian Moore anytime goal",
+     "team": "Anaheim Ducks",
+     "opp": "Vancouver Canucks",
+     "player": "Ian Moore",
+     "odds": 1000,
+     "book": "FanDuel",
+     "model_p": 0.1767,
+     "implied_p": 0.0909,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 1000,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 500.0,
+   "model_p": 0.1767,
+   "edge": 0.0858,
+   "sources": "NHL stats: 1.87 shots/G, 3 G in 15 GP; shot model 18% vs FanDuel +1000 (9%), DraftKings +900; dressed in each of his last two games, not on RotoWire/ESPN injury lists",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "why": "The shot-volume model gives Ian Moore a 18% chance to score for Anaheim against a 9% price, an edge of 8.6 points."
+  },
+  {
+   "id": "2026-12-16-4",
+   "date": "2026-12-16",
+   "placed": "2026-12-16T23:05:49Z",
+   "cat": "prop",
+   "title": "Stian Solberg anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Vancouver Canucks @ Anaheim Ducks",
+     "start": "2026-12-17T02:00Z",
+     "sel": "Stian Solberg anytime goal",
+     "team": "Anaheim Ducks",
+     "opp": "Vancouver Canucks",
+     "player": "Stian Solberg",
+     "odds": 550,
+     "book": "FanDuel",
+     "model_p": 0.2329,
+     "implied_p": 0.1538,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 550,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 137.5,
+   "model_p": 0.2329,
+   "edge": 0.0791,
+   "sources": "NHL stats: 2.08 shots/G, 4 G in 13 GP; shot model 23% vs FanDuel +550 (15%), DraftKings +550; dressed in each of his last two games, not on RotoWire/ESPN injury lists",
+   "status": "pending",
+   "profit": null,
+   "result": "",
+   "why": "The shot-volume model gives Stian Solberg a 23% chance to score for Anaheim against a 15% price, an edge of 7.9 points."
   }
  ],
  "public": [
@@ -16843,10 +16988,5 @@
   "p": 0
  },
  "smart_profit": -158.75,
- "waiting": {
-  "until": "2026-12-16T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 0,
-  "at": "2026-12-16T16:01:36Z"
- }
+ "waiting": null
 }

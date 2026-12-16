@@ -1,19 +1,8 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nhl,401892931,2026-12-16T00:00Z,Boston Bruins,Florida Panthers,BOS -115,6.5,-115,-105
-nhl,401892932,2026-12-16T00:00Z,Buffalo Sabres,Calgary Flames,BUF -162,6.5,-162,+136
-nhl,401892934,2026-12-16T00:00Z,New Jersey Devils,New York Rangers,NJ -225,6.5,-225,+185
-nhl,401892935,2026-12-16T00:00Z,Pittsburgh Penguins,Tampa Bay Lightning,TB -130,6.5,+110,-130
-nhl,401892936,2026-12-16T00:00Z,Columbus Blue Jackets,Carolina Hurricanes,CAR -265,6.5,+215,-265
-nhl,401892933,2026-12-16T00:30Z,Detroit Red Wings,Los Angeles Kings,DET -112,5.5,-112,-108
-nhl,401892937,2026-12-16T01:00Z,St. Louis Blues,Winnipeg Jets,STL -130,6.5,-130,+110
-nhl,401892938,2026-12-16T01:00Z,Nashville Predators,Seattle Kraken,NSH -218,6.5,-218,+180
-nhl,401892939,2026-12-16T01:00Z,Minnesota Wild,Toronto Maple Leafs,MIN -192,5.5,-192,+160
-nhl,401892940,2026-12-16T02:00Z,Utah Mammoth,New York Islanders,UTAH -130,6.5,-130,+110
-nhl,401892941,2026-12-16T02:30Z,Dallas Stars,Washington Capitals,DAL -122,6.5,-122,+102
-nhl,401892942,2026-12-17T00:30Z,Philadelphia Flyers,New York Rangers,,,,
-nhl,401892943,2026-12-17T02:00Z,Colorado Avalanche,New York Islanders,,,,
-nhl,401892944,2026-12-17T02:00Z,Anaheim Ducks,Vancouver Canucks,,,,
-nhl,401892945,2026-12-17T03:00Z,Vegas Golden Knights,San Jose Sharks,,,,
+nhl,401892942,2026-12-17T00:30Z,Philadelphia Flyers,New York Rangers,PHI -148,5.5,-148,+124
+nhl,401892943,2026-12-17T02:00Z,Colorado Avalanche,New York Islanders,COL -265,6.5,-265,+215
+nhl,401892944,2026-12-17T02:00Z,Anaheim Ducks,Vancouver Canucks,ANA -265,6.5,-265,+215
+nhl,401892945,2026-12-17T03:00Z,Vegas Golden Knights,San Jose Sharks,VGK -230,6.5,-230,+190
 nhl,401892946,2026-12-18T00:00Z,Boston Bruins,St. Louis Blues,,,,
 nhl,401892947,2026-12-18T00:00Z,Tampa Bay Lightning,Calgary Flames,,,,
 nhl,401892949,2026-12-18T00:00Z,Pittsburgh Penguins,Los Angeles Kings,,,,

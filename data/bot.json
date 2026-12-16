@@ -1,12 +1,12 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1138.15,
- "at_risk": 250,
- "updated": "2026-12-15T23:06:40Z",
+ "bankroll": 888.15,
+ "at_risk": 0,
+ "updated": "2026-12-16T16:01:36Z",
  "record": {
   "w": 91,
-  "l": 147,
+  "l": 151,
   "p": 1
  },
  "public_record": {
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": 86.74,
- "note": "Placed 4 bets, $200 at risk (all NHL anytime-goal; longshot Sean Walker +1000). No ML singles or parlays: no underdog had a +1.5% edge at +150 to +300 and no 2-4 leg parlay of 65%+ sides reached +150. No public comparison bets (no moneyline bets today). ESPN predictor missing for NHL. No grading needed (graded earlier today, no game final since); KingCap's picks are in (11).",
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 6 (0-6, -$250): own NHL goal props 0-4 -$200 (longshot Sean Walker missed), Smart parlays 0-2 -$50 (Blues lost 2-1 to Jets). closing lines: 5 legs, 2 bets updated; all time beat 41, even 33, missed 33",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -12562,8 +12562,14 @@
      "book": "FanDuel",
      "model_p": 0.5428,
      "implied_p": 0.5349,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Jets 2-1 Blues",
+     "close": {
+      "odds": -115,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     },
     {
      "sp": "NHL",
@@ -12577,8 +12583,14 @@
      "book": "FanDuel",
      "model_p": 0.5399,
      "implied_p": 0.5413,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Bruins 4-3 Panthers",
+     "close": {
+      "odds": -125,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 245,
@@ -12593,9 +12605,10 @@
    "placed": "2026-12-15T22:38:58Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25.0,
+   "result": "St. Louis Blues ML: Jets 2-1 Blues; Florida Panthers ML: Bruins 4-3 Panthers",
+   "clv": "beat"
   },
   {
    "title": "3-leg Smart parlay: St. Louis Blues + Nashville Predators + Carolina Hurricanes",
@@ -12612,8 +12625,14 @@
      "book": "FanDuel",
      "model_p": 0.5428,
      "implied_p": 0.5349,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Jets 2-1 Blues",
+     "close": {
+      "odds": -115,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     },
     {
      "sp": "NHL",
@@ -12627,8 +12646,14 @@
      "book": "DraftKings",
      "model_p": 0.6826,
      "implied_p": 0.6855,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Kraken 8-2 Predators",
+     "close": {
+      "odds": -230,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -12642,8 +12667,14 @@
      "book": "FanDuel",
      "model_p": 0.7124,
      "implied_p": 0.7183,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Hurricanes 8-2 Blue Jackets",
+     "close": {
+      "odds": -278,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 280,
@@ -12658,9 +12689,10 @@
    "placed": "2026-12-15T22:38:58Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25.0,
+   "result": "St. Louis Blues ML: Jets 2-1 Blues; Nashville Predators ML: Kraken 8-2 Predators; Carolina Hurricanes ML: Hurricanes 8-2 Blue Jackets",
+   "clv": "beat"
   },
   {
    "id": "2026-12-15-1",
@@ -12682,8 +12714,8 @@
      "book": "FanDuel",
      "model_p": 0.1953,
      "implied_p": 0.0909,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals (2 shots)"
     }
    ],
    "odds": 1000,
@@ -12693,9 +12725,9 @@
    "model_p": 0.1953,
    "edge": 0.1044,
    "sources": "NHL stats: 2.1 shots/G, 7 G in 32 GP; shot model 20% vs FanDuel +1000 (9%); not on RotoWire/ESPN injury lists",
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -50.0,
+   "result": "0 goals (2 shots)",
    "call": "Going for it: Sean Walker scores for Carolina in Columbus (+1000) - $50 pays $500.00",
    "why": "Highest expected return on the board (model 19.5% x 11.0 = 2.15): Walker is shooting 2.1 times a game and has 7 goals, while FanDuel prices him at 9%."
   },
@@ -12719,8 +12751,8 @@
      "book": "FanDuel",
      "model_p": 0.2212,
      "implied_p": 0.1176,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals (2 shots)"
     }
    ],
    "odds": 750,
@@ -12730,9 +12762,9 @@
    "model_p": 0.2212,
    "edge": 0.1036,
    "sources": "NHL stats: 2.0 shots/G, 2 G in 6 GP; shot model 22% vs FanDuel +750 (12%); not on RotoWire/ESPN injury lists",
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -50.0,
+   "result": "0 goals (2 shots)",
    "why": "The shot-volume model gives Ethen Frank a 22% chance to score against a 12% price, an edge of 10.4 points."
   },
   {
@@ -12755,8 +12787,8 @@
      "book": "DraftKings",
      "model_p": 0.3029,
      "implied_p": 0.2,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals (3 shots)"
     }
    ],
    "odds": 400,
@@ -12766,9 +12798,9 @@
    "model_p": 0.3029,
    "edge": 0.1029,
    "sources": "NHL stats: 2.3 shots/G, 13 G in 33 GP, PP1; shot model 30% vs DraftKings +400 (20%); not on RotoWire/ESPN injury lists",
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -50.0,
+   "result": "0 goals (3 shots)",
    "why": "The shot-volume model gives Luke Hughes a 30% chance to score against a 20% price, an edge of 10.3 points."
   },
   {
@@ -12791,8 +12823,8 @@
      "book": "FanDuel",
      "model_p": 0.2809,
      "implied_p": 0.1818,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals (1 shot)"
     }
    ],
    "odds": 450,
@@ -12802,9 +12834,9 @@
    "model_p": 0.2809,
    "edge": 0.0991,
    "sources": "NHL stats: 1.75 shots/G, 11 G in 28 GP; shot model 28% vs FanDuel +450 (18%); not on RotoWire/ESPN injury lists",
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -50.0,
+   "result": "0 goals (1 shot)",
    "why": "The shot-volume model gives Mark Jankowski a 28% chance to score against a 18% price, an edge of 9.9 points."
   }
  ],
@@ -16773,14 +16805,48 @@
    },
    "bankroll": 1138.15,
    "public_bankroll": 815.52
+  },
+  {
+   "date": "2026-12-15",
+   "bot": {
+    "w": 0,
+    "l": 4,
+    "p": 0,
+    "profit": -200.0
+   },
+   "public": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
+    "w": 0,
+    "l": 2,
+    "p": 0,
+    "profit": -50.0
+   },
+   "bankroll": 888.15,
+   "public_bankroll": 815.52
   }
  ],
- "graded_at": "2026-12-15T16:11:21Z",
+ "graded_at": "2026-12-16T16:01:36Z",
  "smart_record": {
   "w": 1,
-  "l": 8,
+  "l": 10,
   "p": 0
  },
- "smart_profit": -108.75,
- "waiting": null
+ "smart_profit": -158.75,
+ "waiting": {
+  "until": "2026-12-16T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-16T16:01:36Z"
+ }
 }

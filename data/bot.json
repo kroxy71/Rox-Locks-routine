@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 713.15,
- "at_risk": 50,
- "updated": "2026-12-17T22:59:00Z",
+ "at_risk": 150,
+ "updated": "2026-12-17T23:06:10Z",
  "record": {
   "w": 91,
   "l": 155,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": 86.74,
- "note": "Waiting for KingCap's picks (bets by Thu 6:00 PM ET). Graded 4 (0-4, -$175.00): all four Dec 16 NHL anytime-goal props lost (Hutton, Toews, Moore, Solberg scored 0). closing lines: 0 legs, 0 bets updated; all time beat 41, even 33, missed 33.",
+ "note": "No grading needed (nothing final since this morning). Placed 3 bets, all on 49ers @ Chargers: longshot Kyle Juszczyk anytime TD +700 ($50), props Justin Herbert TD +400 and Ladd McConkey TD +190 ($25 each); $100 of own bets, $150 at risk with Smart. No ML singles or parlays: no underdog cleared the edge/source rules at +150 to +300 and only Carolina met the parlay leg bar. No public shadow bets (no moneyline bets today). NHL goal props skipped: the NHL stats API rejected every season query. KingCap's picks arrived (7) but no kingcap bets are on the card yet.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -13099,6 +13099,115 @@
    "status": "pending",
    "profit": null,
    "result": ""
+  },
+  {
+   "id": "2026-12-17-1",
+   "date": "2026-12-17",
+   "placed": "2026-12-17T23:06:00Z",
+   "cat": "longshot",
+   "title": "Kyle Juszczyk anytime TD",
+   "call": "Going for it: Kyle Juszczyk scores a TD for the 49ers (+700) - $50 pays $350.00",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "atd",
+     "game": "San Francisco 49ers @ Los Angeles Chargers",
+     "start": "2026-12-18T01:15Z",
+     "sel": "Kyle Juszczyk anytime TD",
+     "team": "San Francisco 49ers",
+     "opp": "Los Angeles Chargers",
+     "player": "Kyle Juszczyk",
+     "odds": 700,
+     "book": "FanDuel",
+     "model_p": 0.253,
+     "implied_p": 0.125,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 700,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 350.0,
+   "model_p": 0.253,
+   "edge": 0.128,
+   "sources": "nflverse 3 TD in 9 G (1 in last 4), 2.1 touches/G, season model 25% vs FanDuel +700 (12.5%); expected return 2.02; no Covers projection",
+   "why": "The fullback has scored 3 times in 9 games and the model makes him a 25% shot, twice what +700 implies.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-17-2",
+   "date": "2026-12-17",
+   "placed": "2026-12-17T23:06:00Z",
+   "cat": "prop",
+   "title": "Justin Herbert anytime TD",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "atd",
+     "game": "San Francisco 49ers @ Los Angeles Chargers",
+     "start": "2026-12-18T01:15Z",
+     "sel": "Justin Herbert anytime TD",
+     "team": "Los Angeles Chargers",
+     "opp": "San Francisco 49ers",
+     "player": "Justin Herbert",
+     "odds": 400,
+     "book": "FanDuel",
+     "model_p": 0.2503,
+     "implied_p": 0.2,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 400,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 100.0,
+   "model_p": 0.2503,
+   "edge": 0.0503,
+   "sources": "Covers proj 0.21 TDs (19%), nflverse 3 rush TD in 12 G, all 3 in last 4 (26%); blend 21% +4% experts (Dan's Free Picks, Cody Brown, Rio) = 25% vs FanDuel +400 (20%)",
+   "why": "Herbert has run in a touchdown in three of his last four games and the model rates him 25% against a 20% price.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-17-3",
+   "date": "2026-12-17",
+   "placed": "2026-12-17T23:06:00Z",
+   "cat": "prop",
+   "title": "Ladd McConkey anytime TD",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "atd",
+     "game": "San Francisco 49ers @ Los Angeles Chargers",
+     "start": "2026-12-18T01:15Z",
+     "sel": "Ladd McConkey anytime TD",
+     "team": "Los Angeles Chargers",
+     "opp": "San Francisco 49ers",
+     "player": "Ladd McConkey",
+     "odds": 190,
+     "book": "FanDuel",
+     "model_p": 0.3906,
+     "implied_p": 0.3448,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 190,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 47.5,
+   "model_p": 0.3906,
+   "edge": 0.0458,
+   "sources": "Covers proj 0.44 TDs (36%), nflverse 4 TD in 10 G (3 in last 4), 28% target share (34%); blend 35% +4% experts (JD (GoldBoys), Rio, Dan's Free Picks) = 39% vs FanDuel +190 (34.5%)",
+   "why": "McConkey has 3 TDs in his last 4 games and leads the Chargers in targets, so the model has him at 39% against a 34.5% price.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -17133,10 +17242,5 @@
   "p": 0
  },
  "smart_profit": -158.75,
- "waiting": {
-  "until": "2026-12-17T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 4,
-  "at": "2026-12-17T16:01:22Z"
- }
+ "waiting": null
 }

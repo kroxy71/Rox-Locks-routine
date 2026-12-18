@@ -60,6 +60,7 @@ the Computer (routine/experts.py) before its deadlines.
 | rio | Rio | x.com/RioStaysTrue (DROPPED Dec 18 by Keith: 0-11, 36% of legs hit; skip) |
 | brookie | BrookieJ | x.com/BrookieJ07 (site "x"; added Dec 7) |
 | joke | Joke | x.com/Jokeeee_ (DROPPED Dec 18 by Keith: 2-5, mostly promos; skip) |
+| cafe | The Parlay Cafe | x.com/theparlaycafe (site "x"; trial from Dec 8, kept by Keith Dec 18; pre-game SGP slips and his $10-to-$10K ladder) |
 | propking | NHL Prop King | x.com/NHLPropKing (site "x"; trial from Dec 14; only named picks with odds; skip projection lists and the ladder) |
 | bardown | Bardown | x.com/BardownVision (site "x"; trial from Dec 14; often posts close to puck drop, so check the post time) |
 | ontapp | OnTappBets | x.com/OnTappBets (site "x"; trial from Dec 14; skip "VIP ... CASHED" posts, they come after the game) |

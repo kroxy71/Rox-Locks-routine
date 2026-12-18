@@ -723,6 +723,11 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .pk-ag{margin:6px 0 10px} .pka-list{display:grid;gap:6px;margin-top:8px}
 .pka-row{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:7px 10px;background:var(--surface);min-width:0}
 .pka-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap} .pka-row .ag-who{margin-top:4px} .pka-row .ag-res{margin:4px 0 0}
+.tdec{margin-top:10px} .tdec-w{overflow-x:auto} .tdec-t{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+.tdec-t th{text-align:left;font:700 12px var(--f-display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:4px 8px;border-bottom:1px solid var(--line)}
+.tdec-t td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap} .tdec-t td{color:var(--ink)} .tdec-t tr.t-up td:first-child{box-shadow:inset 3px 0 var(--good)} .tdec-t tr.t-lo td:first-child{box-shadow:inset 3px 0 var(--bad)}
+.tdec-t td.down{color:var(--bad)} .tdec-t td.soon{color:var(--gold);font-weight:700} .tdec-t td.lo{color:var(--bad);font-weight:700} .tdec-t td.up{color:var(--good)}
+.tk-more .tk-go b{font-size:14px}
 .brk-d > summary{list-style:none} .brk-d > summary::-webkit-details-marker{display:none} .brk-d .tp-when.up{color:var(--good)} .brk-d .tp-when.lo{color:var(--bad)}
 .brk-caret{margin-left:auto;color:var(--muted);transition:transform .15s} .brk-d[open] .brk-caret{transform:rotate(180deg)}
 .brk-f > summary{list-style:none;cursor:pointer;border-radius:6px} .brk-f > summary::-webkit-details-marker{display:none} .brk-f > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -808,7 +813,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-18a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-18b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -2413,8 +2418,17 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   function popAdd(cls, title, line, sub, go, ms){
     const w = popW(), p = el("div", "tk-pop " + cls), b = el("button", "tk-go"), c = el("button", "tk-x", "✕"); b.type = c.type = "button"; c.setAttribute("aria-label", "Close");
     b.append(el("b", null, title), el("span", null, line)); if (sub) b.append(el("span", "mut", sub));
-    b.addEventListener("click", go); c.addEventListener("click", () => p.remove()); p.append(b, c); w.append(p); setTimeout(() => p.remove(), ms);
-    while (w.children.length > 3) (w.querySelector(".scr-pop") || w.firstChild).remove();
+    b.addEventListener("click", go); c.addEventListener("click", () => p.remove()); p.append(b, c); p._go = go; w.insertBefore(p, w.querySelector(".tk-more")); setTimeout(() => p.remove(), ms);
+    // Dec 18 (Keith): busy nights: 3 cards at most; older ones fold into one pill instead of piling up
+    const cards = () => Array.from(w.children).filter(x => !x.classList.contains("tk-more"));
+    while (cards().length > 3) { const old = cards().find(x => x.classList.contains("scr-pop")) || cards()[0], og = old._go; old.remove(); popMore(w, og); }
+  }
+  function popMore(w, go){
+    let m = w.querySelector(".tk-more");
+    if (!m) { m = el("div", "tk-pop tk-more"); const b = el("button", "tk-go"), c = el("button", "tk-x", "✕"); b.type = c.type = "button"; c.setAttribute("aria-label", "Close"); m.append(b, c); c.addEventListener("click", () => m.remove()); m._n = 0; w.append(m); }
+    m._n++; m._go = go || m._go; const b = m.querySelector(".tk-go"); b.replaceChildren(el("b", null, "+" + m._n + " more alert" + (m._n > 1 ? "s" : "")), el("span", "mut", "tap to see the newest"));
+    b.onclick = () => { m.remove(); if (m._go) m._go(); };
+    clearTimeout(m._t); m._t = setTimeout(() => m.remove(), 30000);
   }
   // pop up once per ticket and step on this device, on any tab; tap = see the ticket on Picks
   function tkCheck(){
@@ -3281,12 +3295,15 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       const sa = betAgg(smAll);
       vs.append(el("span","n","Smart bets"), el("span", tone(sa.profit), signed(sa.profit)), el("span","r", recTxt(sa)));
     }
+    // Dec 18 (Keith): the win line came off and new limits went on; this row shows whether the new rules work
+    const RULES = "2026-12-18", nw = betAgg(d.bets.filter(b => b.cat !== "kingcap" && b.cat !== "smart" && b.date >= RULES));
+    vs.append(el("span","n","Since Dec 18 rules"), el("span", tone(nw.profit), nw.n ? signed(nw.profit) : "—"), el("span","r", nw.n ? recTxt(nw) : "no settled bets yet"));
     box.append(vs);
     const diff = bank - pub;
     box.append(el("div","bot-lead " + tone(diff), Math.abs(diff) < 0.005 ? "Even with the public so far" : (diff > 0 ? "Computer leads the public by " : "Public leads the computer by ") + money(Math.abs(diff))));
     const up = d.updated ? new Date(d.updated) : null;
     box.append(el("div","bot-meta", [d.at_risk ? money(d.at_risk) + " at risk" : "", up && !isNaN(up) ? "updated " + fmtDay(up) + ", " + fmtTime(up) + " ET" : ""].filter(Boolean).join(" · ")));
-    box.append(el("div","bot-meta","Only places bets that win at least 1.5x the stake: $25 has to win $37.50 or more."));
+    box.append(el("div","bot-meta","Since Dec 18: every sport, at most 2 of its own bets per sport a day, goal and TD props blended with the market (+500 or shorter, no defensemen)."));
     if (!full) box.append(el("div","bot-meta","The bankroll also includes its KingCap and Smart bets (see Leaderboard)."));
     // Dec 5: the computer waits for KingCap's (and the cappers') picks before betting, up to a deadline (bot.json waiting)
     const wt = d.waiting && d.waiting.until ? new Date(d.waiting.until) : null;
@@ -3619,10 +3636,25 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   }
 
   // Dec 7: a 15 s limit, so one stalled ESPN request can't hold up a whole board that waits on many of them
+  // Dec 18: a finished game's box score never changes, so it's kept on this device (Cache API, newest 400, the parts the
+  // page doesn't use dropped) instead of being downloaded again on every visit: most of the ~200 ESPN calls per load were these
+  const ESPN_FIN = "rl-espn-final-1", ESPN_DROP = ["news", "article", "videos", "standings", "seasonseries", "lastFiveGames", "againstTheSpread", "winprobability", "drives", "ticketsInfo", "broadcasts", "wallclockAvailable", "format"];
+  let espnPuts = 0;
   async function espnJSON(u){
+    const fin = /\/summary\?event=\d+$/.test(u) && typeof caches !== "undefined";
+    if (fin) { try { const hit = await (await caches.open(ESPN_FIN)).match(u); if (hit) return await hit.json(); } catch (e) {} }
     const ac = typeof AbortController === "function" ? new AbortController() : null, t = ac ? setTimeout(() => ac.abort(), 15e3) : 0;
-    try { const r = await fetch(u, ac ? { cache: "no-store", signal: ac.signal } : { cache: "no-store" }); if (!r.ok) throw new Error("ESPN " + r.status); return await r.json(); }
+    let j;
+    try { const r = await fetch(u, ac ? { cache: "no-store", signal: ac.signal } : { cache: "no-store" }); if (!r.ok) throw new Error("ESPN " + r.status); j = await r.json(); }
     finally { if (t) clearTimeout(t); }
+    const cp = fin && j && j.header && (j.header.competitions || [])[0], done = cp && cp.status && cp.status.type && cp.status.type.completed;
+    // kept once the game started 6+ hours ago (a few hours after the final), so late stat fixes come through first
+    if (done && cp.date && Date.now() - new Date(cp.date) > 6 * 3600e3) (async () => { try {
+      const c = await caches.open(ESPN_FIN), k = Object.assign({}, j); ESPN_DROP.forEach(x => delete k[x]);
+      await c.put(u, new Response(JSON.stringify(k), { headers: { "Content-Type": "application/json" } }));
+      if (++espnPuts % 25 === 0) { const ks = await c.keys(); if (ks.length > 400) await Promise.all(ks.slice(0, ks.length - 400).map(r => c.delete(r))); }
+    } catch (e) {} })();
+    return j;
   }
   // where to watch: the national channels; without one, the first local channel of each team (team apps only when there's nothing else)
   const TVN = { "NHL Net": "NHL Network", "USA Net": "USA", "Tele": "Telemundo" };
@@ -4443,9 +4475,12 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     box.append(head);
     if (!c) { box.append(el("p", "fine", "Loading games from ESPN and matching everyone's picks…")); return; }
     const sports = GC_SP.filter(s => c.games.some(g => g.sp === s));
+    if (day === today && lsGet("rl-gspday") !== today) {   // Dec 18: no sport tapped today: the one with the most live games that have picks, else All
+      const nLive = s => c.games.filter(g => g.sp === s && g.state === "in" && c.items.some(it => it.g === g)).length, best = sports.slice().sort((a, b) => nLive(b) - nLive(a))[0];
+      gb.sp = best && nLive(best) ? best : ""; }
     const spEff = sports.includes(gb.sp) ? gb.sp : "";
     const bar = el("div", "sport-bar"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Filter games");
-    if (sports.length > 1) ["", ...sports].forEach(s => { const b = el("button", "day sp-btn", s || "All"); b.type = "button"; b.setAttribute("aria-pressed", String(s === spEff)); b.addEventListener("click", () => { gb.sp = s; lsSet("rl-gsp", s); centerFill(box, day); }); bar.append(b); });
+    if (sports.length > 1) ["", ...sports].forEach(s => { const b = el("button", "day sp-btn", s || "All"); b.type = "button"; b.setAttribute("aria-pressed", String(s === spEff)); b.addEventListener("click", () => { gb.sp = s; lsSet("rl-gsp", s); lsSet("rl-gspday", todayET()); centerFill(box, day); }); bar.append(b); });
     const pb = el("button", "day sp-btn", "Only games with picks"); pb.type = "button"; pb.setAttribute("aria-pressed", String(gc.picksOnly));
     pb.addEventListener("click", () => { gc.picksOnly = !gc.picksOnly; lsSet("rl-gcall", gc.picksOnly ? "" : "1"); centerFill(box, day); });
     // Dec 10b: games start collapsed to one summary line; live games and games with my bets open by themselves
@@ -5007,7 +5042,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (tlegs.length) {
       const tc = el("div", "hit-cards trial");
       Array.from(tally(tlegs).values()).sort((a, b) => b.w / (b.w + b.l) - a.w / (a.w + a.l)).forEach(s => { const c = card(s); const sinceD = (st.cap.cappers[s.src] || {}).since; c.append(el("span", "hit-tag trial", "TRIAL")); if (sinceD) c.title += " · on trial since " + sinceD; tc.append(c); });
-      box.append(el("h3", "hit-h3", "On trial"), el("p", "fine", "New cappers the weekly scout found. They're tracked for 2 weeks before Keith decides; until then they don't count in the numbers below, the leaderboard or the Computer."), tc);
+      box.append(el("h3", "hit-h3", "On trial"), el("p", "fine", "New cappers the weekly scout found. They're tracked for 2 weeks before Keith decides; until then they don't count in the numbers below, the leaderboard or the Computer."), tc, trialDecide());
     }
     box.append(el("div", "hit-after"), ticketHits());
     // --- what's hitting for everyone ---
@@ -5024,6 +5059,31 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     box.append(hitChart(legs, cut || legs.reduce((m, l) => l.d < m ? l.d : m, today), today));
     // --- consensus record ---
     box.append(consensusRecord(all.filter(l => inWin(l.d))));
+    return box;
+  }
+  // Dec 18 (Keith): each trial capper since their start, next to the regular cappers over the same days, with the decision date
+  function trialDecide(){
+    const C = st.cap && st.cap.cappers || {}, today = todayET(), T = Object.keys(C).filter(k => capTrial(k) && !capGone(k) && C[k].since);
+    const box = el("section", "tdec"); if (!T.length) return box;
+    const legs = allLegs().filter(graded), rate = L => { const w = L.filter(l => l.res === "hit").length; return { w, l: L.length - w }; };
+    const regs = Object.keys(C).filter(k => k !== MY && !capTrial(k) && !capGone(k));
+    const regOn = since => { const L = legs.filter(l => regs.includes(l.src) && l.d >= since), r = rate(L); let st2 = 0, pr = 0; regs.forEach(k => { const s = capperStats(k, d => d >= since && d <= today); st2 += s.staked; pr += s.profit; }); return { r, roi: st2 ? pr / st2 : null }; };
+    box.append(el("h3", "hit-h3", "Trial check: keep or drop?"));
+    const tb = el("table", "tdec-t"), hd = el("tr"); ["Capper", "Decide", "Legs hit", "Regulars' legs", "Bets", "Profit", "Full tickets"].forEach(t => hd.append(el("th", null, t))); const th = el("thead"); th.append(hd); tb.append(th);
+    const body = el("tbody");
+    T.sort((a, b) => C[a].since.localeCompare(C[b].since)).forEach(k => {
+      const since = C[k].since, dec = addDay(since, 14), left = Math.round((new Date(dec + "T12:00:00") - new Date(today + "T12:00:00")) / 864e5);
+      const mine = rate(legs.filter(l => l.src === k && l.d >= since)), reg = regOn(since), s = capperStats(k, d => d >= since), tk = ticketRec(k, d => d >= since) || { w: 0, l: 0 };
+      const pm = pctOf(mine.w, mine.l), pr = pctOf(reg.r.w, reg.r.l), roi = s.staked ? s.profit / s.staked : null;
+      const ahead = mine.w + mine.l >= 10 && pm >= pr && (roi == null || reg.roi == null || roi >= reg.roi), behind = mine.w + mine.l >= 10 && pm < pr && (roi != null && reg.roi != null && roi < reg.roi);
+      const tr = el("tr", ahead ? "t-up" : behind ? "t-lo" : ""), nm = el("td"); nm.append(srcStyle(el("b", "ts-src", capName2(k)), k), el("small", "mut", " since " + fmtDay(new Date(since + "T12:00:00"))));
+      tr.append(nm, el("td", left < 0 ? "lo" : left <= 3 ? "soon" : "", left < 0 ? "overdue (" + fmtDay(new Date(dec + "T12:00:00")) + ")" : left === 0 ? "today" : fmtDay(new Date(dec + "T12:00:00")) + " · " + left + "d"),
+        el("td", null, mine.w + mine.l ? mine.w + "-" + mine.l + " (" + pm + "%)" : "—"), el("td", "mut", reg.r.w + reg.r.l ? pr + "%" + (reg.roi != null ? " · " + Math.round(reg.roi * 100) + "% ROI" : "") : "—"),
+        el("td", null, s.w + s.l ? s.w + "-" + s.l : "—"), el("td", s.staked ? tone(s.profit) : "mut", s.staked ? capMoney(s.profit) + " (" + Math.round(roi * 100) + "%)" : "no stakes"), el("td", null, tk.w + tk.l ? tk.w + " of " + (tk.w + tk.l) : "—"));
+      tr.title = ahead ? "Ahead of the regulars on hit rate" + (roi != null ? " and ROI" : "") : behind ? "Behind the regulars on hit rate and ROI" : "Too close or too few legs to call";
+      body.append(tr); });
+    tb.append(body); const wrap = el("div", "tdec-w"); wrap.append(tb); box.append(wrap);
+    box.append(el("p", "fine", "Since each one's trial start. Regulars = every non-trial capper over the same days. Green row = at least as good as the regulars on legs hit and ROI (10+ legs); red = worse on both. Decide = 2 weeks after the start. Numbers to help decide, not a verdict."));
     return box;
   }
   // Dec 13d (Keith): how many full tickets each source has hit, all season
@@ -5909,6 +5969,10 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     return r.json();
   }
   function checkBuild(){
+    // Dec 18: build.txt (a few bytes) first; only when it differs is the whole page fetched to confirm
+    fetch("build.txt?b=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").catch(() => "").then(t => { if (t.trim() !== BUILD) checkBuildFull(); });
+  }
+  function checkBuildFull(){
     fetch(location.pathname + "?b=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {
       const m = /const BUILD = "([^"]+)"/.exec(t);
       if (!m || m[1] === BUILD) return;

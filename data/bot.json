@@ -1,12 +1,12 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 713.15,
- "at_risk": 150,
- "updated": "2026-12-17T23:06:10Z",
+ "bankroll": 1047.58,
+ "at_risk": 0,
+ "updated": "2026-12-18T16:01:24Z",
  "record": {
-  "w": 91,
-  "l": 155,
+  "w": 92,
+  "l": 157,
   "p": 1
  },
  "public_record": {
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": 86.74,
- "note": "No grading needed (nothing final since this morning). Placed 3 bets, all on 49ers @ Chargers: longshot Kyle Juszczyk anytime TD +700 ($50), props Justin Herbert TD +400 and Ladd McConkey TD +190 ($25 each); $100 of own bets, $150 at risk with Smart. No ML singles or parlays: no underdog cleared the edge/source rules at +150 to +300 and only Carolina met the parlay leg bar. No public shadow bets (no moneyline bets today). NHL goal props skipped: the NHL stats API rejected every season query. KingCap's picks arrived (7) but no kingcap bets are on the card yet.",
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 5 (2-3, +$334.43): longshot Kyle Juszczyk anytime TD +700 hit (+$350), Herbert and McConkey TD props lost; Smart 1-1 +$34.43 (49ers -10 pushed at 31-21, parlay paid on 2 legs). Bankroll back over $1,000. closing lines: 5 legs, 2 bets updated; all time beat 41, even 34, missed 34",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -12999,8 +12999,14 @@
      "book": "DraftKings",
      "model_p": 0.5564,
      "implied_p": 0.5536,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Trail Blazers 108-100",
+     "close": {
+      "odds": -127,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -13014,8 +13020,14 @@
      "book": "FanDuel",
      "model_p": 0.6577,
      "implied_p": 0.6575,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Mammoth 1-0",
+     "close": {
+      "odds": -185,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 175,
@@ -13030,9 +13042,10 @@
    "placed": "2026-12-17T22:59:00Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Trail Blazers 108-100; Mammoth 1-0",
+   "clv": "even"
   },
   {
    "title": "3-leg Smart parlay: San Francisco 49ers -10 + Portland Trail Blazers + Edmonton Oilers",
@@ -13041,8 +13054,8 @@
      "sp": "NFL",
      "game": "San Francisco 49ers @ Los Angeles Chargers",
      "start": "2026-12-18T01:15Z",
-     "status": "pending",
-     "result": "",
+     "status": "push",
+     "result": "49ers 31-21 (won by 10)",
      "kind": "spread",
      "sel": "San Francisco 49ers -10",
      "team": "San Francisco 49ers",
@@ -13051,7 +13064,13 @@
      "odds": -107,
      "book": "DraftKings",
      "model_p": 0.5054,
-     "implied_p": 0.5169
+     "implied_p": 0.5169,
+     "close": {
+      "odds": -112,
+      "line": -9.5,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -13065,8 +13084,14 @@
      "book": "DraftKings",
      "model_p": 0.5564,
      "implied_p": 0.5536,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Trail Blazers 108-100",
+     "close": {
+      "odds": -127,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -13080,8 +13105,14 @@
      "book": "FanDuel",
      "model_p": 0.5334,
      "implied_p": 0.5349,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Oilers 5-1",
+     "close": {
+      "odds": -105,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 553,
@@ -13096,9 +13127,10 @@
    "placed": "2026-12-17T22:59:00Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 59.43,
+   "result": "49ers 31-21 (won by 10); Trail Blazers 108-100; Oilers 5-1",
+   "clv": "missed"
   },
   {
    "id": "2026-12-17-1",
@@ -13121,8 +13153,8 @@
      "book": "FanDuel",
      "model_p": 0.253,
      "implied_p": 0.125,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "1 TD (49ers 31-21)"
     }
    ],
    "odds": 700,
@@ -13133,9 +13165,9 @@
    "edge": 0.128,
    "sources": "nflverse 3 TD in 9 G (1 in last 4), 2.1 touches/G, season model 25% vs FanDuel +700 (12.5%); expected return 2.02; no Covers projection",
    "why": "The fullback has scored 3 times in 9 games and the model makes him a 25% shot, twice what +700 implies.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 350.0,
+   "result": "1 TD (49ers 31-21)"
   },
   {
    "id": "2026-12-17-2",
@@ -13157,8 +13189,8 @@
      "book": "FanDuel",
      "model_p": 0.2503,
      "implied_p": 0.2,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 TDs (2 passing)"
     }
    ],
    "odds": 400,
@@ -13169,9 +13201,9 @@
    "edge": 0.0503,
    "sources": "Covers proj 0.21 TDs (19%), nflverse 3 rush TD in 12 G, all 3 in last 4 (26%); blend 21% +4% experts (Dan's Free Picks, Cody Brown, Rio) = 25% vs FanDuel +400 (20%)",
    "why": "Herbert has run in a touchdown in three of his last four games and the model rates him 25% against a 20% price.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 TDs (2 passing)"
   },
   {
    "id": "2026-12-17-3",
@@ -13193,8 +13225,8 @@
      "book": "FanDuel",
      "model_p": 0.3906,
      "implied_p": 0.3448,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 TDs"
     }
    ],
    "odds": 190,
@@ -13205,9 +13237,9 @@
    "edge": 0.0458,
    "sources": "Covers proj 0.44 TDs (36%), nflverse 4 TD in 10 G (3 in last 4), 28% target share (34%); blend 35% +4% experts (JD (GoldBoys), Rio, Dan's Free Picks) = 39% vs FanDuel +190 (34.5%)",
    "why": "McConkey has 3 TDs in his last 4 games and leads the Chargers in targets, so the model has him at 39% against a 34.5% price.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 TDs"
   }
  ],
  "public": [
@@ -17233,14 +17265,48 @@
    },
    "bankroll": 713.15,
    "public_bankroll": 815.52
+  },
+  {
+   "date": "2026-12-17",
+   "bot": {
+    "w": 1,
+    "l": 2,
+    "p": 0,
+    "profit": 300.0
+   },
+   "public": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "profit": 34.43
+   },
+   "bankroll": 1047.58,
+   "public_bankroll": 815.52
   }
  ],
- "graded_at": "2026-12-17T16:01:15Z",
+ "graded_at": "2026-12-18T16:01:16Z",
  "smart_record": {
-  "w": 1,
-  "l": 10,
+  "w": 2,
+  "l": 11,
   "p": 0
  },
- "smart_profit": -158.75,
- "waiting": null
+ "smart_profit": -124.32,
+ "waiting": {
+  "until": "2026-12-18T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-18T16:01:24Z"
+ }
 }

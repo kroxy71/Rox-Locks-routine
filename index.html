@@ -356,6 +356,11 @@ dialog.pc::backdrop{background:rgba(0,0,0,.5)}
 .my-leg.locked .my-lock{margin:0;font-size:15px;color:var(--ink)}
 .gc-pick.tap{cursor:pointer} .gc-pick.tap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gc-pick .gc-caret{color:var(--muted);font-size:12px;margin-left:4px}
+.gc-legs{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px;font-size:13px}
+.gc-legs li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;min-width:0}
+.gc-legs .gl-m{width:1em;text-align:center;font-weight:800;color:var(--muted)} .gc-legs .l-hit .gl-m{color:var(--good)} .gc-legs .l-miss .gl-m{color:var(--bad)} .gc-legs .l-live .gl-m{color:var(--live)}
+.gc-legs .gl-t{font-weight:600;min-width:0;overflow-wrap:anywhere} .gc-legs em{font-style:normal;color:var(--muted);font-size:12px}
+.gc-legs .gl-near{font:800 10.5px var(--f-display);letter-spacing:.05em;color:#1b1b1b;background:var(--gold);border-radius:999px;padding:1px 7px}
 .gc-exp{margin-top:6px;cursor:auto} .gc-exp .cap-bet{border-left-width:3px}
 .gc-exp .gx-h{font-size:13px;color:var(--muted);margin:0 0 4px}
 .cap-legs li span:first-child{flex:none;width:16px;font-weight:800;text-align:center}
@@ -714,6 +719,15 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:24px}
 .parl.hit .parl-res{color:var(--good)}.parl.miss .parl-res{color:var(--bad)}
 .parl-meta{font-size:12px;color:var(--muted)}
 .parl-legs{list-style:none;margin:2px 0 0;padding:0;font-size:13px;display:grid;gap:1px}.parl-legs li.hit{color:var(--good)}.parl-legs li.miss{color:var(--bad)}
+.prof-tk{border:1px solid var(--line);border-radius:10px;padding:0 10px;margin:10px 0;background:var(--surface)} .prof-tk > summary{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:10px 0;cursor:pointer;min-height:44px} .prof-tk .cap-bets{padding-bottom:10px}
+.pk-ag{margin:6px 0 10px} .pka-list{display:grid;gap:6px;margin-top:8px}
+.pka-row{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:7px 10px;background:var(--surface);min-width:0}
+.pka-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap} .pka-row .ag-who{margin-top:4px} .pka-row .ag-res{margin:4px 0 0}
+.brk-d > summary{list-style:none} .brk-d > summary::-webkit-details-marker{display:none} .brk-d .tp-when.up{color:var(--good)} .brk-d .tp-when.lo{color:var(--bad)}
+.brk-caret{margin-left:auto;color:var(--muted);transition:transform .15s} .brk-d[open] .brk-caret{transform:rotate(180deg)}
+.brk-f > summary{list-style:none;cursor:pointer;border-radius:6px} .brk-f > summary::-webkit-details-marker{display:none} .brk-f > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brk-f > summary .nm::before{content:"▸ ";color:var(--muted)} .brk-f[open] > summary .nm::before{content:"▾ "} .brk-f > summary .brow{font-weight:700}
+.brk-k{padding-left:14px;border-left:2px solid var(--line);margin:2px 0 6px 4px} .brk-f.sub > summary .brow{font-weight:600;font-size:13px}
 .brow{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 0;font-size:14px}.brow .nm{overflow-wrap:anywhere}
 .bar{position:relative;height:12px;border-radius:6px;background:color-mix(in srgb,var(--ink) 9%,var(--surface));overflow:hidden}.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--muted);border-radius:6px}.bar i.up{background:var(--good)}.bar i.lo{background:var(--bad)}
 .brow .num.up,.brk-rec.up{color:var(--good)}.brow .num.lo,.brk-rec.lo{color:var(--bad)}
@@ -794,7 +808,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-15a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-18a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1118,7 +1132,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     view.append(head);
     const kcNow = t === "picks" && dayOf(g) === todayET();   // today's page: one day + sport filter for his picks and the cappers' (Dec 12k)
     st.pkKc = kcNow ? daySports(g) : null;
-    if (kcNow) view.append(swEl(), tkBoard(), scorerBoard(), pickFilter(), agreeCard(), legsCard());
+    if (kcNow) view.append(swEl(), tkBoard(), scorerBoard(), pickFilter(), othersAgree(), agreeCard(), legsCard());
     if (t === "picks") {
       if (kcNow) { const sp = pkView().sp; st.spEff = sp ? st.pkKc.find(x => leagueOf(x) === sp) || sp : ""; sportCss(); }
       const bar = kcNow ? el("div", "sport-bar") : sportBar(daySports(g)); if (bar) view.append(bar);
@@ -1784,10 +1798,11 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const isKc = src === "kc", srcs = brkSources(), nameOf = (srcs.find(x => x.key === src) || { name: src }).name;
     const h = isKc ? st.hist : legHist(src);
     if (!h) return null;
-    const panel = el("section", "tp"), head = el("div", "tp-head"), wrap = el("div", "brk");
-    panel.id = "brk";
-    head.append(el("span", "tp-title", "Where " + (isKc ? "KingCap" : src === "bot" ? "the Computer" : nameOf) + "'s picks hit"), el("span", "tp-when", "line = 50%"));
+    // Dec 18 (Keith): starts closed; inside, each sport opens to its bet types, and player props open to the prop types
+    const panel = el("details", "tp brk-d"), head = el("summary", "tp-head"), wrap = el("div", "brk");
+    panel.id = "brk"; const bo = st.brkOpen || (st.brkOpen = {}); panel.open = !!bo[src]; panel.addEventListener("toggle", () => { bo[src] = panel.open; });
     const tone2 = (w, l) => w > l ? "up" : w < l ? "lo" : "";
+    head.append(el("span", "tp-title", "Where " + (isKc ? "KingCap" : src === "bot" ? "the Computer" : nameOf) + "'s picks hit"), el("span", "tp-when " + tone2(h.w, h.l), h.w + h.l ? h.w + "-" + h.l + " (" + pctOf(h.w, h.l) + "%)" : ""), el("span", "brk-caret", "▾"));
     const days = Object.keys(h.byDay).sort();
     const top = el("div");
     const big = el("div", "brk-rec " + tone2(h.w, h.l)); big.append(h.w + "-" + h.l + (h.push ? "-" + h.push : "") + " ", el("small", null, "(" + pctOf(h.w, h.l) + "%)"));
@@ -1803,26 +1818,38 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       r.append(el("span", "nm", name), bar, el("span", "num " + tone2(w, l), w + "-" + l + " · " + pc + "%"));
       return r;
     };
-    (isKc ? [["conv", "By conviction", false], ["type", "By bet type", true], ["prop", "By prop type", true], ["sport", "By sport", true]]
-      : [["type", "By bet type", true], ["prop", "By prop type", true], ["sport", "By sport", true], ["shape", "Single bets vs parlay legs", true]]).forEach(([k, title, sort]) => {
-      let rows = Object.keys(h.g[k] || {}).map(n => ({ name: n, w: h.g[k][n].w, l: h.g[k][n].l })).filter(x => x.w + x.l > 0);
-      if (k === "conv") { const o = { High: 0, Medium: 1, Low: 2 }; rows.sort((a, b) => (o[a.name] ?? 9) - (o[b.name] ?? 9)); }
-      else if (sort) rows.sort((a, b) => (b.w + b.l) - (a.w + a.l));
-      if (!rows.length) return;
-      const g = el("div"); g.append(el("h4", null, title));
-      rows.forEach(x => {
-        const n = x.w + x.l, r = barRow(x.name, x.w, x.l, n < 15 ? "small" : "");
-        if (n < 15) r.title = "Small sample (" + n + " picks)";
-        g.append(r);
-      });
-      wrap.append(g);
-    });
+    // a closed row with a bar; open shows what's under it
+    const sk = st.brkSp || (st.brkSp = new Set());
+    const fold = (id, name, w, l, kids, cls) => { const d = el("details", "brk-f" + (cls ? " " + cls : "")), sm = el("summary"), n = w + l, r = barRow(name, w, l, n < 15 ? "small" : "");
+      if (n < 15) r.title = "Small sample (" + n + ")"; sm.append(r); d.append(sm); d.open = sk.has(src + "|" + id);
+      const draw = () => { if (d.children.length < 2) { const b = el("div", "brk-k"); kids(b); d.append(b); } };
+      if (d.open) draw(); d.addEventListener("toggle", () => { if (d.open) { sk.add(src + "|" + id); draw(); } else sk.delete(src + "|" + id); }); return d; };
+    const wl = L => { let w = 0, l = 0; L.forEach(x => { if (x.res === "hit") w++; else if (x.res === "miss") l++; }); return [w, l]; };
+    const groupBy = (L, f) => { const m = new Map(); L.forEach(x => { const k = f(x); if (!k) return; (m.get(k) || m.set(k, []).get(k)).push(x); }); return Array.from(m.entries()).map(([k, v]) => ({ k, v, wl: wl(v) })).filter(x => x.wl[0] + x.wl[1]).sort((a, b) => (b.wl[0] + b.wl[1]) - (a.wl[0] + a.wl[1])); };
+    const TYPE = k => LKIND[k] || (k === "h1" ? "1st half" : "Other");
+    const mine = allLegs().filter(x => x.src === src && (x.res === "hit" || x.res === "miss"));
+    const bySp = groupBy(mine, x => x.sp || "Other");
+    if (bySp.length) { const g = el("div"); g.append(el("h4", null, "By sport, then bet type"));
+      bySp.forEach(S => g.append(fold("sp|" + S.k, S.k, S.wl[0], S.wl[1], b => {
+        groupBy(S.v, x => TYPE(x.kind)).forEach(T => {
+          const props = T.v.filter(x => x.kind === "prop" && x.stat), P = groupBy(props, x => CSTAT[x.stat] || PROP_NAME[x.stat] || ({ sv: "Saves", ga: "Goals against" })[x.stat] || x.stat);
+          if (P.length > 1 || (P.length === 1 && P[0].k !== T.k)) b.append(fold("sp|" + S.k + "|" + T.k, T.k, T.wl[0], T.wl[1], b2 => P.forEach(Q => { const r = barRow(Q.k, Q.wl[0], Q.wl[1], "dy" + (Q.wl[0] + Q.wl[1] < 15 ? " small" : "")); b2.append(r); }), "sub"));
+          else b.append(barRow(T.k, T.wl[0], T.wl[1], "dy" + (T.wl[0] + T.wl[1] < 15 ? " small" : "")));
+        });
+      })));
+      wrap.append(g); }
+    const more = el("div"); more.append(el("h4", null, "More ways to slice it"));
+    const flat = (k, title) => { const rows = Object.keys(h.g[k] || {}).map(n => ({ name: n, w: h.g[k][n].w, l: h.g[k][n].l })).filter(x => x.w + x.l > 0); if (!rows.length) return;
+      if (k === "conv") { const o = { High: 0, Medium: 1, Low: 2 }; rows.sort((a, b) => (o[a.name] ?? 9) - (o[b.name] ?? 9)); } else rows.sort((a, b) => (b.w + b.l) - (a.w + a.l));
+      const w = rows.reduce((a, x) => a + x.w, 0), l = rows.reduce((a, x) => a + x.l, 0);
+      more.append(fold("f|" + k, title, w, l, b => rows.forEach(x => b.append(barRow(x.name, x.w, x.l, "dy" + (x.w + x.l < 15 ? " small" : "")))))); };
+    if (isKc) flat("conv", "By conviction"); else flat("shape", "Single bets vs parlay legs");
     // by week (Sunday-Saturday), newest first, each day underneath (tap a week to open it)
     const weeks = {};
     days.forEach(d => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() - x.getUTCDay()); const k = x.toISOString().slice(0, 10); (weeks[k] = weeks[k] || []).push(d); });
     const wkeys = Object.keys(weeks).sort().reverse();
     if (wkeys.length) {
-      const g = el("div"); g.append(el("h4", null, "By week"));
+      const g = el("div");
       st.wkOpen = st.wkOpen || { [wkeys[0]]: true };
       wkeys.forEach(k => {
         const ds = weeks[k].slice().sort().reverse();
@@ -1836,8 +1863,10 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
         g.append(wr);
         if (st.wkOpen[k]) ds.forEach(d => g.append(barRow(dl(d), h.byDay[d].w, h.byDay[d].l, "dy")));
       });
-      wrap.append(g);
+      const wk = el("details", "brk-f"), ws = el("summary"); ws.append(barRow("By week", h.w, h.l, "")); wk.open = sk.has(src + "|wk");
+      wk.addEventListener("toggle", () => { if (wk.open) sk.add(src + "|wk"); else sk.delete(src + "|wk"); }); wk.append(ws, g); more.append(wk);
     }
+    if (more.children.length > 1) wrap.append(more);
     wrap.append(el("p", "fine", isKc ? "Green = over 50%, red = under 50%. Graded from ESPN final scores and box scores; a line KingCap states is used, otherwise the line from his bet slip or DraftKings. Only firm picks count. Faded rows have fewer than 15 graded picks, so treat them as noise."
       : "Green = over 50%, red = under 50%. Each leg of every posted bet, graded from ESPN (the Computer's from its own settled bets). Legs typed \u201cOther\u201d were read from slips before bet types were recorded. Faded rows have fewer than 15 graded legs, so treat them as noise."));
     if (!h.w && !h.l) wrap.append(el("p", "fine", "No graded legs yet."));
@@ -2355,7 +2384,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (!L.length) { pastBtn(); return box; }
     const nh = L.filter(x => x.k === "hit").length, no = L.length - nh;
     box.append(el("h2", "l3-h", [nh ? nh + " full ticket" + (nh > 1 ? "s" : "") + " hit" : "", no ? no + " one leg away" : ""].filter(Boolean).join(" · ")));
-    const wrap = el("div", "cap-bets"); L.forEach(x => wrap.append(tkCard(x, true)));
+    const wrap = el("div", "cap-bets"); L.forEach(x => { const e = tkCard(x, true); e.dataset.tk = x.key; wrap.append(e); });
     box.append(wrap); pastBtn(); return box;
   }
   // one ticket as a card: a capper's bet, KingCap's parlay or the Computer's
@@ -2393,9 +2422,12 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     let seen; try { seen = JSON.parse(lsGet("rl-tk") || "[]"); } catch (e) { seen = []; } if (!Array.isArray(seen)) seen = [];
     const id = x => x.key + "|" + x.k, fresh = tkList().filter(x => !seen.includes(id(x))); if (!fresh.length) return;
     lsSet("rl-tk", JSON.stringify(seen.filter(k => tkNew(k.slice(0, 10))).concat(fresh.map(id))));
-    const show = fresh.slice(0, 3), go = () => { const l = st.lists.picks || []; st.sel.picks = l[0] && dayOf(l[0]) === todayET() ? l[0].key : "today"; st.selPicked = true; popW().replaceChildren(); if (st.tab === "picks") render(); else setTab("picks", true); setTimeout(() => jumpTo($("tkb")), 60); };
+    // Dec 18 (Keith): a tap opens that ticket itself on Picks, flashed, not just the top of the board
+    const show = fresh.slice(0, 3), go = x => { const l = st.lists.picks || []; st.sel.picks = l[0] && dayOf(l[0]) === todayET() ? l[0].key : "today"; st.selPicked = true; popW().replaceChildren(); if (st.tab === "picks") render(); else setTab("picks", true);
+      setTimeout(() => { const e = Array.from(document.querySelectorAll("#tkb [data-tk]")).find(z => z.dataset.tk === x.key); if (!e) return jumpTo($("tkb"));
+        if (e.tagName === "DETAILS") e.open = true; jumpTo(e); e.classList.add("pp-flash"); setTimeout(() => e.classList.remove("pp-flash"), 2200); }, 80); };
     show.forEach((x, i) => popAdd("tk-" + x.k, x.k === "hit" ? "🎟️ FULL TICKET HIT!" : "🔥 1 leg away from a full ticket hit", x.who + " · " + x.title + (x.odds ? " · " + x.odds : ""),
-      (x.k === "hit" ? (x.d < todayET() ? "Yesterday · " : "") + (x.hits < x.n ? x.hits + " of " + x.n + " legs hit, the rest voided" : "All " + x.n + " legs hit") : x.left) + (i === 2 && fresh.length > 3 ? " · and " + (fresh.length - 3) + " more on Picks" : ""), go, x.k === "hit" ? 20000 : 12000));
+      (x.k === "hit" ? (x.d < todayET() ? "Yesterday · " : "") + (x.hits < x.n ? x.hits + " of " + x.n + " legs hit, the rest voided" : "All " + x.n + " legs hit") : x.left) + (i === 2 && fresh.length > 3 ? " · and " + (fresh.length - 3) + " more on Picks" : ""), () => go(x), x.k === "hit" ? 20000 : 12000));
     if (sweat.on) { sweatBeep(); tkNotify(show); }   // same switch as Live Sweat's alerts
   }
   async function tkNotify(L){
@@ -2421,7 +2453,8 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     Object.keys(by).sort((a, b) => live(by[b]) - live(by[a]) || tod(by[b]) - tod(by[a]) || by[b].length - by[a].length || capName2(a).localeCompare(capName2(b))).forEach(k => {
       const l = by[k], sec = el("details", "cb-sec"), sm = el("summary"), num = el("span", "cb-n"), c = r => l.filter(b => b.res === r).length;
       sm.append(srcTag(capName2(k), k)); if (capTrial(k)) sm.append(el("span", "hit-tag trial", "ON TRIAL"));
-      const tw = (ticketRec(k) || {}).w; if (tw) { const tc = el("span", "tk-c", "🎟️ " + tw); tc.append(el("span", "tk-w", " full ticket" + (tw > 1 ? "s" : "") + " hit")); tc.title = "Full tickets hit so far"; tc.setAttribute("aria-label", tw + " full tickets hit"); sm.append(tc); }
+      const tw = (ticketRec(k) || {}).w; if (tw) { const tc = el("span", "tk-c", "🎟️ " + tw); tc.append(el("span", "tk-w", " full ticket" + (tw > 1 ? "s" : "") + " hit")); tc.title = "Full tickets hit so far · tap to see them"; tc.setAttribute("aria-label", tw + " full tickets hit, see them"); tc.setAttribute("role", "link"); tc.tabIndex = 0;
+        const goTk = e => { e.preventDefault(); e.stopPropagation(); setTab("bot", true); selectSource(k, "profTk"); }; tc.addEventListener("click", goTk); tc.addEventListener("keydown", e => { if (e.key === "Enter") goTk(e); }); sm.append(tc); }
       num.append(el("b", null, l.length + (l.length === 1 ? " bet" : " bets")));
       if (c("live")) num.append(" · ", el("span", "lv", c("live") + " live"));
       const rest = [c("win") ? c("win") + " won" : "", c("loss") ? c("loss") + " lost" : "", c("pending") ? c("pending") + " to come" : "", c("push") ? c("push") + " push" : "", c("unknown") ? c("unknown") + " not graded" : ""].filter(Boolean).join(" · ");
@@ -2640,7 +2673,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   const gcExpKey = it => [gcKey(it), (it.bet && (it.bet.post || it.bet.id || it.bet.title)) || "", (it.g && it.g.id) || "", it.p.label || ""].join("|");
   function gcExpPanel(it){
     const box = el("div", "gc-exp");
-    if (it.src === "cap" && it.bet) { const d = capBetEl(it.bet); d.open = true; box.append(d); return box; }
+    if (it.src === "cap" && it.bet) { [it].concat(it.also || []).forEach(x => { const d = capBetEl(x.bet); d.open = true; box.append(d); }); return box; }
     const usd = v => "$" + (v % 1 ? (+v).toFixed(2) : v);
     const c = gc.data[gc.day] || { items: [], lost: [] }, all = (c.items || []).concat(c.lost || []);
     const sib = it.bet ? all.filter(x => x.bet === it.bet) : [it];
@@ -4311,7 +4344,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   function centerPickRow(it){
     const r = it.row || { res: "pending" }, res = r.res || "pending";
     const row = el("div", "gc-pick r-" + res + " s-" + it.src), top = el("div", "gc-top");
-    srcStyle(row, gcKey(it));
+    srcStyle(row, gcKey(it)); row.dataset.sw = swKeyOf(it); row.dataset.tk = [it].concat(it.also || []).map(tkKeyOf).join("~");
     const lab = el("b", "gc-lab", it.p.label || "");
     if (it.p.player && it.g) lab.append(injBadge([it.p.player], [it.g]));
     top.append(srcStyle(el("span", "gc-who", it.who + (it.src === "kc" && it.tag ? " · " + it.tag : "")), gcKey(it)), lab);
@@ -4324,7 +4357,11 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const bits = [], money = t => el("b", "who-b", t), join = L => { const f = document.createDocumentFragment(); L.forEach((x, i) => f.append(i ? " · " : "", x)); return f; };
     if (r.text) bits.push(r.text);
     const usd = v => "$" + (v % 1 ? (+v).toFixed(2) : v);
-    if (it.par) bits.push("leg of " + (it.src === "kc" ? "his" : it.src === "bot" ? "its" : "their") + " " + it.par.n + "-leg parlay", ...[it.par.odds, it.par.stake ? usd(it.par.stake) : ""].filter(Boolean).map(money));
+    const also = it.also || [];
+    const tkName = x => (x.par ? x.par.n + "-leg" : "single") + (x.par ? (x.par.odds ? " " + x.par.odds : "") : x.odds ? " " + x.odds : "");
+    if (also.length) { const f = document.createDocumentFragment(); f.append("on " + (also.length + 1) + " of " + (it.src === "kc" ? "his" : it.src === "bot" ? "its" : "their") + " tickets: ");   // Dec 18: one row, every ticket it's on
+      [it].concat(also).forEach((x, i) => f.append(i ? ", " : "", money(tkName(x)))); bits.push(f); }
+    else if (it.par) bits.push("leg of " + (it.src === "kc" ? "his" : it.src === "bot" ? "its" : "their") + " " + it.par.n + "-leg parlay", ...[it.par.odds, it.par.stake ? usd(it.par.stake) : ""].filter(Boolean).map(money));
     else if (it.odds || it.stake) bits.push(...[it.odds, it.stake ? usd(it.stake) : ""].filter(Boolean).map(money));
     if (it.chance != null && res === "live" || it.chance != null && res === "pending") bits.push((it.p.ou === "under" ? "Under" : "Over") + " chance ≈ " + Math.round(it.chance * 100) + "%");
     if (r.oc && it.p.k === "total") bits.push(r.oc.t.replace(/ · games .*$/, ""));
@@ -4335,6 +4372,67 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (r.near && res === "live" && (it.p.k === "total" || nearOk(it.g, it.chance))) { row.className += " near" + (it.p.k === "total" ? " near-go" : nearGo(it.chance)); rt.prepend(nearBadge(r.near)); row.append(el("div", "gc-sub near-t", r.near)); }
     else if (hot) { row.classList.add("oc-hot"); if ((r.oc && r.oc.against) || (it.chance != null && it.p.ou === "under")) row.classList.add("oc-against"); rt.prepend(el("span", "oc-badge", it.p.ou === "under" ? "UNDER LIKELY" : "OVER LIKELY")); }
     gcTap(row, it);
+    return row;
+  }
+  // Dec 18 (Keith): one row per ticket. Legs of one parlay in the same game are one row; the same pick on several of one
+  // source's tickets is one row that names them. tkKeyOf = the key tkList uses, so alerts can find the row
+  const tkKeyOf = it => { const b = it.bet; if (!b) return ""; if (it.src === "cap") return [b.date, b.capper, b.post || "", b.title].join("|");
+    if (it.src === "kc") return [b.d, "kc", b.at || "", b.title || ""].join("|"); return [b.date, "bot", b.id || b.title || ""].join("|"); };
+  const swKeyOf = it => { const pk = pickKey(it.p, ""); return "p|" + (it.g ? it.g.id : "") + "|" + (pk ? pk.k + "|" + (it.p.line == null ? "" : it.p.line) : it.p.label || ""); };
+  function centerRows(mine){
+    const tk = new Map(), rows = [], done = new Set(), pk = new Map();
+    mine.forEach(it => { delete it.also; if (it.par && it.bet) { let t = tk.get(it.bet); if (!t) tk.set(it.bet, t = []); t.push(it); } });
+    mine.forEach(it => {
+      const t = it.par && it.bet ? tk.get(it.bet) : null;
+      if (t && t.length > 1) { if (!done.has(it.bet)) { done.add(it.bet); rows.push({ t: "tk", items: t, it: t[0] }); } return; }
+      const k = gcKey(it) + "|" + swKeyOf(it), had = pk.get(k);
+      if (had) { had.it.also.push(it); return; }
+      it.also = []; const r = { t: "pk", it }; pk.set(k, r); rows.push(r);
+    });
+    // a pick that is also a leg inside one of the same source's ticket rows here goes on that leg line, not its own row
+    const inTk = new Map(); rows.forEach(r => { if (r.t === "tk") r.items.forEach(x => { x.also = []; inTk.set(gcKey(x) + "|" + swKeyOf(x), x); }); });
+    return rows.filter(r => { if (r.t !== "tk") { const x = inTk.get(gcKey(r.it) + "|" + swKeyOf(r.it)); if (x) { x.also.push(r.it, ...r.it.also); return false; } } return true; });
+  }
+  // the legs in this game: a miss loses it, then live, then still to play, else hit
+  const tkRes = L => { const rs = L.map(it => (it.row || {}).res || "pending"); return rs.includes("miss") ? "miss" : rs.includes("live") ? "live" : rs.some(r => r === "pending" || r === "none") ? "pending" : rs.includes("hit") ? "hit" : "push"; };
+  // the whole ticket (legs on other games too): { k: hit | one | lost | "", left }
+  function tkWhole(it){
+    const b = it.bet;
+    if (it.src === "cap") { const k = tkCap(b); return { k: k || (b.res === "loss" ? "lost" : ""), left: k === "one" ? tkLeft(b) : "" }; }
+    if (it.src === "kc") { const x = (st.parl || []).find(z => z.h === b); if (!x) return { k: "" }; const k = tkState(x.res, x.legs); return { k: k || (x.res === "miss" ? "lost" : "") }; }
+    const s = betState(b).st; return { k: s === "won" ? "hit" : s === "lost" ? "lost" : "" };
+  }
+  function centerTicketRow(r){
+    const it = r.it, b = it.bet || {}, L = r.items, res = tkRes(L), n = it.par.n, w = tkWhole(it), key = "tk|" + tkKeyOf(it), open = gcExp.has(key);
+    const row = el("div", "gc-pick gc-tk tap r-" + (w.k === "hit" ? "hit" : w.k === "lost" ? "miss" : res) + " s-" + it.src), top = el("div", "gc-top");
+    srcStyle(row, gcKey(it)); row.dataset.tk = tkKeyOf(it);
+    const lab = el("b", "gc-lab", it.par.title && !/^parlay$/i.test(it.par.title) ? it.par.title : n + "-leg parlay");
+    lab.append(el("span", "gc-caret", open ? "▲" : "▼"));
+    top.append(srcStyle(el("span", "gc-who", it.who + (it.src === "kc" && it.tag ? " · " + it.tag : "")), gcKey(it)), lab);
+    const rt = el("span", "gc-rt");
+    if (w.k === "one") rt.append(nearBadge(TKW.one)); else if (w.k === "hit") rt.append(el("span", "gc-res", "WON")); else if (w.k === "lost") rt.append(el("span", "gc-res", "LOST")); else if (GRES[res]) rt.append(el("span", "gc-res", GRES[res]));
+    top.append(rt); row.append(top);
+    const usd = v => "$" + (v % 1 ? (+v).toFixed(2) : v), sub = el("div", "gc-sub");
+    sub.append([L.length < n ? L.length + " of its " + n + " legs in this game" : n + " legs, all in this game", ...[it.par.odds, it.par.stake ? usd(it.par.stake) : ""].filter(Boolean)].join(" · "));
+    row.append(sub);
+    if (w.k === "one" && w.left) row.append(el("div", "gc-sub near-t", "1 LEG AWAY · " + w.left));
+    if (open) row.append(gcExpPanel(Object.assign({}, it, { also: [] })));
+    else { const ul = el("ul", "gc-legs");
+      L.forEach(x => { const rr = x.row || {}, rs = rr.res || "pending", li = el("li", "l-" + (rs === "none" ? "pending" : rs)); li.dataset.sw = swKeyOf(x);
+        const t = el("span", "gl-t", x.p.label || ""); if (x.p.player && x.g) t.append(injBadge([x.p.player], [x.g]));
+        if (x.agree && x.agree.length) { const a = el("span", "gc-agree", "🤝 " + (x.agree.length + 1)); a.title = "Also on it: " + x.agree.join(", "); t.append(" ", a); }
+        const extra = [rr.val || "", (x.also || []).length ? "also on " + x.also.map(z => (z.par ? z.par.n + "-leg" : "single") + (z.par ? (z.par.odds ? " " + z.par.odds : "") : z.odds ? " " + z.odds : "")).join(", ") : "", x.chance != null && (rs === "live" || rs === "pending") ? (x.p.ou === "under" ? "under " : "over ") + Math.round(x.chance * 100) + "%" : ""].filter(Boolean).join(" · ");
+        li.append(el("span", "gl-m", CAP_MARK[rs] || "·"), t, el("em", null, extra));
+        if (rr.near && rs === "live" && (x.p.k === "total" || nearOk(x.g, x.chance))) { li.classList.add("near"); li.append(el("span", "gl-near", rr.near)); }
+        ul.append(li); });
+      row.append(ul); }
+    row.tabIndex = 0; row.setAttribute("role", "button"); row.setAttribute("aria-expanded", String(open));
+    row.setAttribute("aria-label", it.who + ": " + lab.firstChild.textContent + ". " + (open ? "Hide" : "Show") + " the whole ticket");
+    const flip = e => { if (e.target.closest(".gc-exp, a, button, summary") && e.target !== row) return;
+      if (gcExp.has(key)) gcExp.delete(key); else gcExp.add(key);
+      const nr = centerTicketRow(r); row.replaceWith(nr); nr.focus(); };
+    row.addEventListener("click", flip);
+    row.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === row) { e.preventDefault(); flip(e); } });
     return row;
   }
   function centerFill(box, day){
@@ -4420,18 +4518,20 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
         const autoOpen = gc.allOpen || (g.state === "in") || mine.some(it => it.src === "cap" && it.ck === MY);
         const isOpen = gc.fold[g.id] != null ? gc.fold[g.id] : autoOpen;
         const cnt = k => mine.filter(it => it.row && it.row.res === k).length, agr = mine.filter(it => it.agree && it.agree.length).length;
-        const sum = [mine.length + (mine.length === 1 ? " pick" : " picks"), agr ? "🤝 " + agr + " agree" : "", cnt("hit") ? cnt("hit") + " hit" : "", cnt("miss") ? cnt("miss") + " missed" : "", cnt("live") ? cnt("live") + " live" : ""].filter(Boolean).join(" · ");
+        const rows = centerRows(mine), nTk = rows.filter(r => r.t === "tk").length;
+        const sum = [(nTk ? nTk + (nTk === 1 ? " ticket · " : " tickets · ") : "") + mine.length + (mine.length === 1 ? " pick" : " picks"), agr ? "🤝 " + agr + " agree" : "", cnt("hit") ? cnt("hit") + " hit" : "", cnt("miss") ? cnt("miss") + " missed" : "", cnt("live") ? cnt("live") + " live" : ""].filter(Boolean).join(" · ");
         const fb = el("button", "gc-fold"); fb.type = "button"; fb.setAttribute("aria-expanded", String(isOpen));
         fb.append(el("span", null, sum), el("span", "gc-caret", isOpen ? "Hide ▲" : "Show ▼"));
         fb.addEventListener("click", () => { gc.fold[g.id] = !isOpen; centerFill(box, day); });
         card.append(fb);
         if (!isOpen) { card.classList.add("folded"); list.append(card); return; }
         const pl = el("div", "gc-picks"), RANK = { live: 0, hit: 1, miss: 1, push: 1 };
-        const ord = mine.length > 10 ? mine.slice().sort((a, b) => (RANK[(a.row || {}).res] ?? 2) - (RANK[(b.row || {}).res] ?? 2) || SRC_ORDER[a.src] - SRC_ORDER[b.src]) : mine;
+        const rres = r => r.t === "tk" ? tkRes(r.items) : (r.it.row || {}).res;
+        const ord = rows.length > 10 ? rows.slice().sort((a, b) => (RANK[rres(a)] ?? 2) - (RANK[rres(b)] ?? 2) || SRC_ORDER[a.it.src] - SRC_ORDER[b.it.src]) : rows;
         const open = gc.open[g.id] || ord.length <= 10;
-        (open ? ord : ord.slice(0, 8)).forEach(it => pl.append(centerPickRow(it)));
+        (open ? ord : ord.slice(0, 8)).forEach(r => pl.append(r.t === "tk" ? centerTicketRow(r) : centerPickRow(r.it)));
         if (ord.length > 10) {
-          const b = el("button", "gc-more", open ? "Show fewer" : "Show all " + ord.length + " picks on this game"); b.type = "button";
+          const b = el("button", "gc-more", open ? "Show fewer" : "Show all " + ord.length + " bets on this game"); b.type = "button";
           b.addEventListener("click", () => { gc.open[g.id] = !open; centerFill(box, day); });
           pl.append(b);
         }
@@ -4449,6 +4549,13 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       const ul = el("ul"); lost.forEach(it => ul.append(el("li", null, it.who + ": " + (it.p.label || "") + (it.par ? " (parlay leg)" : "")))); d.append(ul); box.append(d);
     }
     box.append(el("p", "fine", "Picks from KingCap (data/history.json), the Rox Locks Computer and the Instagram/X cappers, graded live from ESPN. Over chance = how often games this season in the same spot (score after the last finished quarter or period against the DraftKings total) went over; NFL player props use the Props tab study. History, not a guarantee." + (c.at ? " Checked " + fmtTime(new Date(c.at)) + " ET." : "")));
+  }
+  function gcGoPick(gid, sw){
+    const card = () => document.querySelector('.gc-game[data-gid="' + gid + '"]'); let cd = card();
+    if (cd && (cd.classList.contains("folded") || (sw && !cd.querySelector('[data-sw="' + CSS.escape(sw) + '"]'))) && gc.box && gc.box.isConnected) { gc.fold[gid] = true; gc.open[gid] = true; centerFill(gc.box, gc.day); cd = card(); }
+    if (!cd) return;
+    const leg = sw ? cd.querySelector('[data-sw="' + CSS.escape(sw) + '"]') : null, t = leg ? leg.closest(".gc-pick") || leg : cd;
+    t.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); t.classList.add("pp-flash"); setTimeout(() => t.classList.remove("pp-flash"), 2200);
   }
   // ---------- Live sweat (Dec 8): everything live that is 75%+ likely or 1 away, in one list, with alerts ----------
   function sweatList(c){
@@ -4594,9 +4701,8 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       row.append(badge, who, t);
       if (x.trial) row.append(el("span", "hit-tag trial sweat-tr", "TRIAL"));
       if (x.pct != null) row.append(el("span", "sweat-pct", Math.round(x.pct * 100) + "%"));
-      row.addEventListener("click", () => { let cd = document.querySelector('.gc-game[data-gid="' + x.g.id + '"]');
-        if (cd && cd.classList.contains("folded")) { const fb = cd.querySelector(".gc-fold"); if (fb) fb.click(); cd = document.querySelector('.gc-game[data-gid="' + x.g.id + '"]'); }
-        if (cd) { cd.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); cd.classList.add("pp-flash"); setTimeout(() => cd.classList.remove("pp-flash"), 2200); } });
+      // Dec 18 (Keith): straight to the pick's own row (its ticket), not just the game
+      row.addEventListener("click", () => { gcGoPick(x.g.id, x.key); });
       ul.append(row);
     });
     box.append(ul);
@@ -4643,7 +4749,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   function renderToday(view, today){
     st.spEff = ""; liveCur = null; st.pkKc = null;
     const head = el("div", "slip-head"); head.append(el("h2", null, "Today · " + fmtDay(new Date(today + "T12:00:00"))));
-    view.append(head, swEl(), tkBoard(), scorerBoard(), pickFilter(), agreeCard(), legsCard(), capBoard());
+    view.append(head, swEl(), tkBoard(), scorerBoard(), pickFilter(), othersAgree(), agreeCard(), legsCard(), capBoard());
   }
 
   // ---------- Dec 8b: every source's legs in one list (What's Hitting, consensus, Today strip) ----------
@@ -4771,7 +4877,35 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       if (a.agree.w + a.agree.l) box.append(el("p", "fine", "This season, bets shared by 2 or more went " + t(a.agree) + ". Bets only one had went " + t(a.alone) + ".")); }
     return box;
   }
-  const agreeFill = () => document.querySelectorAll("#view .ag-top").forEach(b => b.replaceWith(agreeCard(b.dataset.day)));
+  const agreeFill = () => { document.querySelectorAll("#view .ag-top").forEach(b => b.replaceWith(agreeCard(b.dataset.day))); document.querySelectorAll("#view .pk-ag").forEach(b => b.replaceWith(othersAgree())); };
+  // Dec 18 (Keith): "Others agree" on Picks: every bet 2+ sources share for the day and sport the filter shows, not just the top one
+  function othersAgree(){
+    const box = el("section", "pk-ag"), v = pkView(), today = v.today; box.setAttribute("aria-label", "Bets others agree on");
+    const days = v.day !== "all" ? [v.day] : v.days.length ? v.days.slice(0, 7) : [today], sp = v.sp;
+    let L = [], wait = false;
+    days.forEach(day => { const c = gc.data[day]; if (!c) { wait = true; return; }
+      L = L.concat(agreeTop(c, true).filter(x => !sp || x.g.sp === sp).map(x => Object.assign(x, { c, day }))); });
+    const up = x => x.g.state === "pre" ? 0 : x.g.state === "in" ? 1 : 2;
+    L.sort((a, b) => a.day.localeCompare(b.day) || b.who.size - a.who.size || up(a) - up(b) || a.g.start - b.g.start);
+    if (st.pkAg === undefined) st.pkAg = lsGet("rl-pkagree") === "1";
+    const btn = el("button", "day sp-btn ctl-btn", "🤝 Others agree" + (L.length ? " (" + L.length + ")" : "")); btn.type = "button"; btn.setAttribute("aria-pressed", String(!!st.pkAg));
+    btn.title = "Every bet two or more sources (KingCap, the Computer, the cappers) are on";
+    btn.addEventListener("click", () => { st.pkAg = !st.pkAg; lsSet("rl-pkagree", st.pkAg ? "1" : ""); const y = btn.getBoundingClientRect().top; agreeFill(); const nb = document.querySelector("#view .pk-ag button"); if (nb) { nb.focus({ preventScroll: true }); window.scrollBy(0, nb.getBoundingClientRect().top - y); } });
+    box.append(btn);
+    if (!st.pkAg) return box;
+    const list = el("div", "pka-list");
+    if (!L.length) list.append(el("p", "fine", wait ? "Checking the games…" : "Nobody agrees on a" + (sp && sp !== "OTHER" ? " " + LG[sp][1] : "") + " bet " + (days.length === 1 && days[0] === today ? "today" : "here") + " yet. This fills in as KingCap, the Computer and the cappers post."));
+    let day0 = "";
+    L.forEach(x => {
+      if (days.length > 1 && x.day !== day0) { day0 = x.day; list.append(el("p", "cb-day", dayName(x.day))); }
+      const r = el("div", "pka-row"), top = el("div", "pka-top"), who = el("div", "ag-who"), res = agreeRes(x);
+      const b = el("b", "agb-pick", agreeLabel(x)); if (x.items[0].p.player) b.append(injBadge([x.items[0].p.player], [x.g]));
+      top.append(el("span", "gc-agree", "🤝 " + x.who.size), b); r.append(top, gameLine(x.g));
+      x.who.forEach((n, k) => who.append(srcTag(n, k))); if (x.against) who.append(el("span", "mut", " · " + x.against + " against")); r.append(who);
+      if (res) r.append(res); list.append(r);
+    });
+    box.append(list); return box;
+  }
   // ---------- Strongest legs (Picks, Dec 12f): the 3 likeliest legs of each 8+ leg capper ticket, from data/legs.json (routine/legstudy.py) ----------
   const bl = { d: null, at: 0, busy: false };
   function legsLoad(){
@@ -4903,7 +5037,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     L.forEach(x => { const b = srcStyle(el("button", "tkh-r"), x.k), n = x.t.w + x.t.l; b.type = "button"; b.title = "Everything " + x.name + " has picked";
       const nm = el("span", "tkh-n"); nm.append(el("b", null, x.name)); if (capTrial(x.k)) nm.append(" ", el("small", null, "on trial"));
       nm.append(el("span", "mut", x.t.w ? [x.t.best ? "Biggest " + (x.t.best > 0 ? "+" : "") + x.t.best : "", "last hit " + fmtDay(new Date(x.t.last + "T12:00:00"))].filter(Boolean).join(" · ") : x.t.near ? x.t.near + " lost by one leg" : "None yet"));
-      b.append(nm, el("span", "tkh-c" + (x.t.w ? "" : " mut"), "🎟️ " + x.t.w), el("span", "tkh-of mut", "of " + n)); b.addEventListener("click", () => selectSource(x.k)); ul.append(b); });
+      b.append(nm, el("span", "tkh-c" + (x.t.w ? "" : " mut"), "🎟️ " + x.t.w), el("span", "tkh-of mut", "of " + n)); b.title = x.name + "'s full tickets that hit"; b.addEventListener("click", () => selectSource(x.k, "profTk")); ul.append(b); });
     box.append(ul, el("p", "fine", "Parlays that hit exactly as posted, out of every finished parlay tracked here (cappers since late November). Single bets aren't counted."));
     return box;
   }
@@ -4999,10 +5133,28 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   // ---------- Source profile (Accuracy, Dec 8c): tap a card -> that source's numbers and every bet they gave out ----------
   function jumpTo(p){ if (!p) return; const hb = document.querySelector("header");
     window.scrollTo({ top: window.scrollY + p.getBoundingClientRect().top - (hb ? hb.getBoundingClientRect().bottom : 0) - 22, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
-  function selectSource(k){
-    st.brk = k || ""; render();
+  // to: a section of the profile to land on (Dec 18: "profTk", the source's full ticket hits, opened)
+  function selectSource(k, to){
+    st.brk = k || ""; st.profTo = k && to || ""; render();
     if (!k) return;
-    setTimeout(() => jumpTo($("prof")), 0);
+    setTimeout(() => { const t = to && $(to); if (t && t.tagName === "DETAILS") t.open = true; jumpTo(t || $("prof")); if (t) { t.classList.add("pp-flash"); setTimeout(() => t.classList.remove("pp-flash"), 2200); } }, 0);
+  }
+  // Dec 18 (Keith): every parlay a source hit exactly as posted, newest first, as ticket cards
+  function profTickets(src){
+    const out = [];
+    if (src === "kc") (st.parl || []).forEach(x => { if (x.res === "hit" && x.legs.length > 1) out.push({ d: x.h.d, odds: x.h.odds, mk: () => tkCard({ k: "hit", d: x.h.d, key: "", src: "kc", title: x.h.title || x.h.legs.length + "-leg parlay", odds: x.h.odds, n: x.legs.length, x }) }); });
+    else if (src === "bot") (st.bot && Array.isArray(st.bot.bets) ? st.bot.bets : []).forEach(b => { if (OWNBOT[b.cat] && b.cat !== "smart" && (b.legs || []).length > 1 && betState(b).st === "won") out.push({ d: b.date, odds: am(b.odds), mk: () => betRow(b) }); });
+    else (st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []).forEach(b => { if (b.capper === src && b.legs.length > 1 && b.res === "win") out.push({ d: b.date, odds: b.odds, mk: () => capBetEl(b) }); });
+    return out.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+  }
+  function profTkBox(src, tk){
+    const L = profTickets(src), d = el("details", "prof-tk"), sm = el("summary"); d.id = "profTk"; d.open = st.profTo === "profTk";
+    sm.append(el("b", null, "🎟️ Full tickets hit (" + L.length + ")"), el("span", "mut", L.length ? (tk && tk.best ? "biggest " + (tk.best > 0 ? "+" : "") + tk.best + " · " : "") + "newest first" : tk && tk.near ? "none yet · " + tk.near + " lost by one leg" : "none yet"));
+    d.append(sm); const body = el("div", "cap-bets"), N = 15;
+    const draw = n => { body.replaceChildren(); L.slice(0, n).forEach(x => { const day = el("p", "cb-day", fmtDay(new Date(x.d + "T12:00:00"))); body.append(day, x.mk()); });
+      if (L.length > n) { const m = el("button", "gc-more", "Show " + Math.min(N, L.length - n) + " more"); m.type = "button"; m.addEventListener("click", () => draw(n + N)); body.append(m); } };
+    if (d.open) draw(N); else d.addEventListener("toggle", () => { if (d.open && !body.firstChild) draw(N); });
+    d.append(body); return d;
   }
   // every bet a source gave out, as { d, sps, types, res, mk() }; res is win / loss / push / open / other
   function profileBets(src){
@@ -5054,6 +5206,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     sum.append(tile(tn ? tk.w + "-" + tk.l : tk ? "—" : "…", "full tickets won-lost", tn ? Math.round(100 * tk.w / tn) + "% · " + tk.near + " lost by one leg" : tk ? "no finished parlays yet" : "grading"));
     box.append(sum);
     if (tn) box.append(el("p", "fine", "Full tickets = every parlay bet exactly as posted; one miss loses it. " + tk.size.filter(z => z[1] + z[2]).map(z => z[0] + ": " + z[1] + "-" + z[2]).join(" · ")));
+    if (tn) box.append(profTkBox(src, tk));
     if (src === "bot") box.append(botPanel(true));
     const bd = breakdown(src); if (bd) box.append(bd);
     // every bet, filtered

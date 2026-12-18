@@ -14,7 +14,9 @@ import json
 import os
 import subprocess
 
-MIN_WIN = 1.5
+# Dec 18 2026 (Keith): the win line is OFF. Since Dec 11 it kept favorites, KingCap bets and most parlays out and
+# left mostly long-odds NHL goal props (3-30, -$690). 0 lets every price through; set 1.5 again to turn it back on.
+MIN_WIN = 0
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 

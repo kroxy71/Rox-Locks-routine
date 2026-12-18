@@ -52,14 +52,14 @@ the Computer (routine/experts.py) before its deadlines.
 | bae | Parlay Bae | instagram.com/parlaybaex |
 | cody | Cody Brown | instagram.com/codybrownpicks |
 | dan | Dan's Free Picks | instagram.com/dangambleai |
-| ps | ParlayScience | x.com/ParlayScience (site "x") |
+| ps | ParlayScience | x.com/ParlayScience (DROPPED Dec 18 by Keith: bets 12-32, crowding the page; skip) |
 | jd | JDGoldboys | x.com/JDGoldboys (site "x"; added Dec 5, fill in name/style from the profile) |
-| matty | mattycoverss | x.com/mattycoverss (site "x"; added Dec 5) |
+| matty | mattycoverss | x.com/mattycoverss (DROPPED Dec 18 by Keith: 0-16, no full ticket; skip) |
 | debt | InDebtBet | x.com/InDebtBet (DROPPED Dec 14 by Keith: legs 17-50, no full ticket in 16; skip) |
 | chedz | Top Cheddar | x.com/Chedzz (site "x"; added Dec 7; several NHL/NBA parlays a day) |
-| rio | Rio | x.com/RioStaysTrue (site "x"; added Dec 7) |
+| rio | Rio | x.com/RioStaysTrue (DROPPED Dec 18 by Keith: 0-11, 36% of legs hit; skip) |
 | brookie | BrookieJ | x.com/BrookieJ07 (site "x"; added Dec 7) |
-| joke | Joke | x.com/Jokeeee_ (site "x"; added Dec 7; skip his group promos) |
+| joke | Joke | x.com/Jokeeee_ (DROPPED Dec 18 by Keith: 2-5, mostly promos; skip) |
 | propking | NHL Prop King | x.com/NHLPropKing (site "x"; trial from Dec 14; only named picks with odds; skip projection lists and the ladder) |
 | bardown | Bardown | x.com/BardownVision (site "x"; trial from Dec 14; often posts close to puck drop, so check the post time) |
 | ontapp | OnTappBets | x.com/OnTappBets (site "x"; trial from Dec 14; skip "VIP ... CASHED" posts, they come after the game) |

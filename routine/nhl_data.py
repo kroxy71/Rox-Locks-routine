@@ -140,8 +140,10 @@ def toi(games):
             return
         rows, start = [], 0
         while True:
-            q = urllib.parse.quote('gameDate="%s" and gameTypeId=2' % d)
-            r = get(STATS + 'skater/timeonice?isAggregate=false&isGame=true&limit=100&start=%d&sort=playerId&cayenneExp=%s' % (start, q))
+            # Dec 19 2026: the NHL stopped accepting gameDate="D" and sort=playerId (HTTP 400 since Dec 16); a date range and a JSON sort work
+            q = urllib.parse.quote('gameDate<="%s 23:59:59" and gameDate>="%s" and gameTypeId=2' % (d, d))   # this order exactly, or 400
+            srt = urllib.parse.quote('[{"property":"playerId","direction":"ASC"}]')
+            r = get(STATS + 'skater/timeonice?isAggregate=false&isGame=true&limit=100&start=%d&sort=%s&cayenneExp=%s' % (start, srt, q))
             rows += [[x['gameId'], x['playerId'], x['skaterFullName'], x['teamAbbrev'], x['timeOnIce'], x['ppTimeOnIce'], x['shTimeOnIce']] for x in r['data']]
             start += 100
             if start >= r['total']:

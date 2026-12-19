@@ -552,7 +552,7 @@ footer{font-size:13.5px;color:var(--muted);text-align:center;padding-bottom:24px
 .vd{font:700 12.5px/1.9 var(--f-body);letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:0 9px;color:#fff;white-space:nowrap;justify-self:end;background:var(--muted)}
 .vd.vd-agree{background:var(--good)} .vd.vd-disagree{background:var(--bad)}
 @media (max-width:480px){.site{grid-template-columns:minmax(0,1fr) auto}.site-d{grid-column:1/-1;order:3}}
-.gt-panel{margin-top:12px}.gt-panel .cb-day{margin:10px 0 4px}.gt-panel .gt-note{padding:8px 0 0}.gt-past>summary{cursor:pointer;font:700 15.5px var(--f-body);margin-top:8px;color:var(--muted)}
+.gt-jump{align-self:flex-start;margin-top:8px;border:0;border-radius:999px;background:var(--gold);color:#1a1400;font:800 15px var(--f-body);padding:6px 14px;min-height:36px;cursor:pointer;white-space:nowrap}.gt-jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.gt-j-l{color:#b00020}.gt-panel{margin-top:12px;scroll-margin-top:90px}.gt-panel .cb-day{margin:10px 0 4px}.gt-panel .gt-note{padding:8px 0 0}.gt-past>summary{cursor:pointer;font:700 15.5px var(--f-body);margin-top:8px;color:var(--muted)}
 .bot{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 .bot-h{display:flex;flex-direction:column;gap:1px}
 .bot-h b{font:800 19px var(--f-display);letter-spacing:.06em;text-transform:uppercase}
@@ -814,7 +814,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-19a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-19b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1801,6 +1801,22 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     box.append(gtNote());
     return box;
   }
+  // the gold "🥅 Goal bets" button in the Computer's header: record since the restart, live picks, a tap jumps to the box
+  function goalJump(){
+    const b = el("button", "gt-jump"); b.type = "button";
+    const d = st.gt, ok = d && st.cap && Array.isArray(st.cap.bets);
+    b.append("🥅 Goal bets");
+    if (ok) {
+      const s = capperStats(GT, x => x >= (d.from || "")), today = todayET(), L = st.cap.bets.filter(x => x.capper === GT && x.date === today);
+      if (s.w + s.l) b.append(el("span", "gt-j-r", " " + s.w + "-" + s.l + " " + capMoney(s.profit)));
+      const lv = L.filter(x => x.res === "live").length, up = L.filter(x => x.res === "pending").length;
+      if (lv) b.append(el("span", "gt-j-l", " · " + lv + " live")); else if (up) b.append(el("span", "gt-j-u", " · " + up + " today"));
+    }
+    b.title = "Our anytime goal bets: see the picks and record";
+    b.addEventListener("click", e => { e.preventDefault(); const t = document.querySelector("#view .gt-panel") || document.querySelector(".gt-panel"); if (!t) return;
+      t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); t.classList.add("pp-flash"); setTimeout(() => t.classList.remove("pp-flash"), 2200); });
+    return b;
+  }
   const myStore = () => mySave(((st.cap && st.cap.bets) || []).filter(b => b.capper === MY));
   // ---- My bets sync (Dec 10b): through Keith's Cloudflare worker, keyed by a private code saved here as rl-sync.
   // Bets merge by post id and the newer `upd` wins (upd changes only when Keith saves, edits or tracks; grading stays per device).
@@ -2536,7 +2552,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     });
     return box;
   }
-  const cbFill = () => { document.querySelectorAll("#view .cap-board").forEach(b => b.replaceWith(capBoard())); document.querySelectorAll(".gt-panel").forEach(b => b.replaceWith(goalPanel())); };
+  const cbFill = () => { document.querySelectorAll("#view .cap-board").forEach(b => b.replaceWith(capBoard())); document.querySelectorAll(".gt-panel").forEach(b => b.replaceWith(goalPanel())); document.querySelectorAll(".gt-jump").forEach(b => b.replaceWith(goalJump())); };
   // ---- My bets: add / edit / delete / move between devices ----
   const MY_STATS = {
     NBA: [["pts", "points"], ["reb", "rebounds"], ["ast", "assists"], ["threes", "threes"], ["pra", "pts+reb+ast"], ["pr", "pts+reb"], ["pa", "pts+ast"], ["ra", "reb+ast"], ["stl", "steals"], ["blk", "blocks"]],
@@ -3318,6 +3334,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const own = st.bot && Array.isArray(st.bot.bets) && !full ? st.bot.bets.filter(b => b.cat !== "kingcap" && b.cat !== "smart") : null;
     const d = own ? Object.assign({}, st.bot, { bets: own, at_risk: own.reduce((a, b) => a + (b.status === "pending" ? Number(b.stake) || 0 : 0), 0) }) : st.bot, box = el("section","bot");
     const h = el("div","bot-h"); h.append(el("b",null,"Rox Locks Computer"), el("small",null,"paper bets · $1,000 start"));
+    h.append(goalJump());   // Dec 19b (Keith): the goal bets box is below the whole Computer box; this jumps to it
     box.append(h);
     if (!d || !Array.isArray(d.bets)) {
       box.append(el("p","bot-empty","The computer makes its own picks from odds, prediction markets, models and public betting data, after KingCap and the other cappers post their picks (by 11 AM ET Saturday, 12:30 PM Sunday, 6 PM weekdays). Its first bets will show up here."));

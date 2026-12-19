@@ -18,12 +18,12 @@
   "last": "2026-12-19"
  },
  "ncaaf": {
-  "games": 902,
-  "team_rows": 1804,
-  "player_rows": 21856,
-  "upcoming": 0,
+  "games": 908,
+  "team_rows": 1816,
+  "player_rows": 21990,
+  "upcoming": 19,
   "first": "2026-08-29",
-  "last": "2026-12-12"
+  "last": "2026-12-19"
  },
  "nba": {
   "games": 411,

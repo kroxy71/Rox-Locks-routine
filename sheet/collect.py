@@ -105,6 +105,12 @@ def team_row(sp, t):
                 faceoff_pct=num(st.get('faceoffPercent')), pim=num(st.get('penaltyMinutes')))
 
 
+def wk(e):
+    """Week number; postseason games (ESPN restarts them at 1) become 21, 22, ... so they sort after the regular season."""
+    n = (e.get('week') or {}).get('number', '')
+    return 20 + int(n) if n != '' and e.get('season', {}).get('type') == 3 else n
+
+
 def process(sp, e):
     path = SPORTS[sp][0]
     sm = get(f"{BASE}{path}/summary?event={e['id']}")
@@ -116,7 +122,7 @@ def process(sp, e):
     hid, aid = home['team']['id'], away['team']['id']
     pc = (sm.get('pickcenter') or [{}])[0]
     detail = comp['status']['type'].get('shortDetail', '')
-    g = dict(sport=sp, game_id=e['id'], date=e['date'], week=(e.get('week') or {}).get('number', ''),
+    g = dict(sport=sp, game_id=e['id'], date=e['date'], week=wk(e),
              home=home['team']['displayName'], away=away['team']['displayName'],
              home_abbr=home['team']['abbreviation'], away_abbr=away['team']['abbreviation'],
              home_score=int(float(home.get('score', 0))), away_score=int(float(away.get('score', 0))),
@@ -203,8 +209,10 @@ def write(path, rows, cols):
 meta = {'built_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'source': 'ESPN public JSON (site.api.espn.com)'}
 for sp in SPORTS:
     evs = events_for(sp)
-    final = [e for e in evs.values() if e['status']['type']['completed'] and e.get('season', {}).get('type') == 2]
-    upcoming = [e for e in evs.values() if not e['status']['type']['completed'] and e.get('season', {}).get('type') == 2]
+    # Dec 19 2026: regular season (2) plus postseason (3: bowls, the college playoff, NFL and NBA/NHL playoffs); the slate was empty once bowls began
+    keep = lambda e: e.get('season', {}).get('type') in (2, 3)
+    final = [e for e in evs.values() if e['status']['type']['completed'] and keep(e)]
+    upcoming = [e for e in evs.values() if not e['status']['type']['completed'] and keep(e)]
     with cf.ThreadPoolExecutor(6) as ex:
         res = [r for r in ex.map(lambda e: process(sp, e), final) if r]
     games = sorted((r[0] for r in res), key=lambda g: g['date'])

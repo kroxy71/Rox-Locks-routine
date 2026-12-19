@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Collect NFL, NCAAF, NHL and NBA 2026 regular-season game, team and player stats from ESPN's public JSON."""
-import json, os, sys, csv, datetime, concurrent.futures as cf, urllib.request, re, time
+import json, os, sys, csv, datetime, concurrent.futures as cf, urllib.request, urllib.parse, re, time
 
 OUT = sys.argv[1]
 CACHE = os.path.join(OUT, 'cache'); os.makedirs(CACHE, exist_ok=True)
@@ -462,14 +462,62 @@ def write_nfl_adv(out):
     return len(out_rows)
 
 
+NFLV_TEAM = {'LA': 'LAR', 'WAS': 'WSH'}   # nflverse team codes that differ from ESPN's
+
+
+def write_nfl_eff(out):
+    """Dec 19 2026 (Keith): team efficiency from nflverse play-by-play, the numbers rbsdm.com and NFL Savant show:
+    EPA per play and success rate on offense and defense (pass and run plays, regular season), QB CPOE, and the last 4 games."""
+    import gzip
+    yr = SPORTS['nfl'][1].year
+    raw = None
+    for i in range(3):
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(f'https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{yr}.csv.gz', headers=H), timeout=120).read()
+            break
+        except Exception:
+            time.sleep(2 + i)
+    if not raw:
+        return 'nflverse pbp unavailable'
+    O, Dd = {}, {}   # team -> week -> [plays, epa, success, pass plays, pass epa, rush plays, rush epa, cpoe sum, cpoe n]
+    for r in csv.DictReader(gzip.decompress(raw).decode('utf8').splitlines()):
+        if r.get('season_type') != 'REG' or not r.get('epa') or not (r.get('pass') == '1' or r.get('rush') == '1') or not r.get('posteam'):
+            continue
+        e, w, ps = float(r['epa']), int(r['week']), r.get('pass') == '1'
+        v = [1, e, float(r.get('success') or 0), ps, e if ps else 0, not ps, 0 if ps else e, float(r['cpoe']) if r.get('cpoe') else 0, 1 if r.get('cpoe') else 0]
+        for side, t in ((O, r['posteam']), (Dd, r['defteam'])):
+            a = side.setdefault(NFLV_TEAM.get(t, t), {}).setdefault(w, [0.0] * 9)
+            for k in range(9):
+                a[k] += v[k]
+    tot = lambda W, ws: [sum(W[w][k] for w in ws) for k in range(9)]
+    rows = []
+    for t in sorted(O):
+        ws = sorted(O[t]); l4 = ws[-4:]; o, d, o4 = tot(O[t], ws), tot(Dd.get(t, {}), sorted(Dd.get(t, {}))), tot(O[t], l4)
+        dws = sorted(Dd.get(t, {}))[-4:]; d4 = tot(Dd.get(t, {}), dws)
+        r4 = lambda x: round(x, 3)
+        rows.append(dict(team=t, gp=len(ws), off_epa=r4(o[1] / o[0]), off_sr=r4(o[2] / o[0]), off_pass_epa=r4(o[4] / max(o[3], 1)), off_rush_epa=r4(o[6] / max(o[5], 1)),
+                         def_epa=r4(d[1] / max(d[0], 1)), def_sr=r4(d[2] / max(d[0], 1)), def_pass_epa=r4(d[4] / max(d[3], 1)), def_rush_epa=r4(d[6] / max(d[5], 1)),
+                         cpoe=round(o[7] / max(o[8], 1), 1), l4_off_epa=r4(o4[1] / max(o4[0], 1)), l4_def_epa=r4(d4[1] / max(d4[0], 1)), last_week=ws[-1]))
+    write(os.path.join(out, 'nfl_eff.csv'), rows, list(rows[0].keys()) if rows else ['team'])
+    return len(rows)
+
+
 def write_nhl_skaters(out):
     """Season skater stats from the NHL's own public stats API."""
     y = SPORTS['nhl'][1].year
-    u = f'https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=false&isGame=false&limit=-1&cayenneExp=seasonId={y}{y + 1}%20and%20gameTypeId=2'
-    txt = fetch_text(u)
-    if not txt:
-        return 'NHL stats API unavailable'
-    data = json.loads(txt).get('data', [])
+    # Dec 19 2026: since Dec 16 the NHL only answers a sorted, paged query with the season as a range, in this exact order
+    srt = urllib.parse.quote('[{"property":"points","direction":"DESC"},{"property":"goals","direction":"DESC"},{"property":"playerId","direction":"ASC"}]')
+    q = urllib.parse.quote(f'gameTypeId=2 and seasonId<={y}{y + 1} and seasonId>={y}{y + 1}')
+    data, start = [], 0
+    while True:
+        txt = fetch_text(f'https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=false&isGame=false&sort={srt}&start={start}&limit=100&cayenneExp={q}')
+        if not txt:
+            return 'NHL stats API unavailable'
+        j = json.loads(txt)
+        data += j.get('data', [])
+        start += 100
+        if start >= (j.get('total') or 0):
+            break
     rows = [dict(player_id=d['playerId'], name=d['skaterFullName'], team=(d.get('teamAbbrevs') or '').split(',')[-1].strip(), pos=d.get('positionCode', ''),
                  gp=d['gamesPlayed'], goals=d['goals'], assists=d['assists'], shots=d['shots'], pp_goals=d.get('ppGoals', 0),
                  toi_pg=round((d.get('timeOnIcePerGame') or 0) / 60, 2)) for d in data if d.get('gamesPlayed')]
@@ -479,3 +527,4 @@ def write_nhl_skaters(out):
 
 print('nflverse players', write_nfl_adv(OUT))
 print('nhl skaters', write_nhl_skaters(OUT))
+print('nfl team efficiency', write_nfl_eff(OUT))

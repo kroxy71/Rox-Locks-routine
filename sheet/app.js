@@ -35,6 +35,7 @@
     jobs.push(optCsv('dk_props.csv').then((rows) => ['dk', 'dk', rows]));
     jobs.push(optCsv('nfl_adv.csv').then((rows) => ['advnfl', 'adv', rows]));
     jobs.push(optCsv('nhl_skaters.csv').then((rows) => ['advnhl', 'adv', rows]));
+    jobs.push(optCsv('nfl_eff.csv').then((rows) => ['eff', 'eff', rows]));   // Dec 19: nflverse play-by-play team efficiency
     jobs.push(fetch('data/nhl_xg.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['xg', 'xg', x]));
     jobs.push(optCsv('dimers.csv').then((rows) => ['dimers', 'dimers', rows]));
     jobs.push(optCsv('bpi.csv').then((rows) => ['bpi', 'bpi', rows]));
@@ -47,6 +48,7 @@
       else if (sp === 'gk') gkRows = rows;
       else if (sp === 'advnfl') S.adv.nfl = rows;
       else if (sp === 'advnhl') S.adv.nhl = rows;
+      else if (sp === 'eff') { S.eff = {}; rows.forEach((r) => { S.eff[r.team] = r; }); }
       else if (sp === 'xg') S.xg = rows;
       else if (sp === 'bpi') { S.bpi = {}; rows.forEach((r) => { S.bpi[String(r.game_id)] = { h: +r.home_pct, a: +r.away_pct }; }); }
       else if (sp === 'dimers') {
@@ -726,7 +728,16 @@
       { k: 'off', h: 'Offence rating', n: 1, v: (t) => t.off, f: (t) => (t.off >= 0 ? '+' : '') + t.off.toFixed(d) }, { k: 'def', h: 'Defence rating', n: 1, v: (t) => -t.def, f: (t) => (t.def <= 0 ? '+' : '') + (-t.def).toFixed(d) },
       { k: 'net', h: 'Net rating', n: 1, v: (t) => t.net, f: (t) => (t.net >= 0 ? '+' : '') + t.net.toFixed(d) }
     ];
-    return '<p class="lede">Ratings measure how many ' + (nfl ? 'points' : 'goals') + ' a team adds to (offence) or takes from (defence) the league average in a typical game, after adjusting for opponents and home advantage. They are pulled toward zero because about ' + Math.round(M.goals.n * 2 / M.teams.length) + ' games per team is still a small sample.</p>' + table('teams', cols, (S.sp === 'ncaaf' ? M.teams.filter((t) => t.gp >= 3) : M.teams), S.players.sort, 'teams');
+    // Dec 19 (Keith): NFL efficiency from nflverse play-by-play (what rbsdm.com shows). Defense: lower EPA allowed is better.
+    const E = (t) => (S.eff || {})[abbr(M, t.name)], ev = (k) => (t) => { const e = E(t); return e ? +e[k] : -99; }, sg = (x, dd) => (x >= 0 ? '+' : '\u2212') + Math.abs(x).toFixed(dd);
+    if (S.sp === 'nfl' && S.eff) cols.push(
+      { k: 'oepa', h: 'Off EPA/play', n: 1, v: ev('off_epa'), f: (t) => E(t) ? sg(+E(t).off_epa, 3) : '' },
+      { k: 'osr', h: 'Off success %', n: 1, v: ev('off_sr'), f: (t) => E(t) ? (100 * E(t).off_sr).toFixed(1) : '' },
+      { k: 'depa', h: 'Def EPA/play', n: 1, v: (t) => (E(t) ? -E(t).def_epa : -99), f: (t) => E(t) ? sg(+E(t).def_epa, 3) : '' },
+      { k: 'dsr', h: 'Def success %', n: 1, v: (t) => (E(t) ? -E(t).def_sr : -99), f: (t) => E(t) ? (100 * E(t).def_sr).toFixed(1) : '' },
+      { k: 'cpoe', h: 'QB CPOE', n: 1, v: ev('cpoe'), f: (t) => E(t) ? sg(+E(t).cpoe, 1) : '' },
+      { k: 'l4', h: 'Off EPA last 4', n: 1, v: ev('l4_off_epa'), f: (t) => E(t) ? sg(+E(t).l4_off_epa, 3) : '' });
+    return '<p class="lede">Ratings measure how many ' + (nfl ? 'points' : 'goals') + ' a team adds to (offence) or takes from (defence) the league average in a typical game, after adjusting for opponents and home advantage. They are pulled toward zero because about ' + Math.round(M.goals.n * 2 / M.teams.length) + ' games per team is still a small sample.' + (S.sp === 'nfl' && S.eff ? ' <b>EPA/play</b> = points added per pass or run play vs an average play; <b>success %</b> = plays that kept the offense on schedule; <b>CPOE</b> = completion % above expected (all from nflverse play-by-play, regular season).' : '') + '</p>' + table('teams', cols, (S.sp === 'ncaaf' ? M.teams.filter((t) => t.gp >= 3) : M.teams), S.players.sort, 'teams');
   }
 
   /* ---------- Players ---------- */

@@ -814,7 +814,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-19b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-19c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1805,7 +1805,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   function goalJump(){
     const b = el("button", "gt-jump"); b.type = "button";
     const d = st.gt, ok = d && st.cap && Array.isArray(st.cap.bets);
-    b.append("🥅 Goal bets");
+    b.append("🥅 Anytime Goal Bets");
     if (ok) {
       const s = capperStats(GT, x => x >= (d.from || "")), today = todayET(), L = st.cap.bets.filter(x => x.capper === GT && x.date === today);
       if (s.w + s.l) b.append(el("span", "gt-j-r", " " + s.w + "-" + s.l + " " + capMoney(s.profit)));

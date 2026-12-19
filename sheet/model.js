@@ -454,6 +454,33 @@
     return lines;
   }
 
-  const API = { isFb, isPts, recText, tgtOf, CFG, normName, goalieFactor, parseCSV, buildSport, gameModel, betProb, propProb, gameReasoning, PROPS, statVal, eligibleRows, amToProb, probToAm, pct, mean, sd, Phi, pois, envFactor };
+  /* ---------- Suggestions (Dec 19, Keith): the Parlay tab's "Suggested legs", shared by the page, the replay record and the daily log ---------- */
+  const lead = (sp) => (isFb(sp) ? { key: 'atd', ms: 1 } : sp === 'nhl' ? { key: 'atg', ms: 1 } : { key: 'pts', ms: 20, line: 19.5 });
+  function topScorers(M, gm, isOut) {
+    const L = lead(M.sp), list = [];
+    for (const p of Object.values(M.players)) {
+      if (p.team !== gm.home && p.team !== gm.away) continue;
+      if (M.sp === 'nhl' && p.pos === 'G') continue;
+      if (isOut && isOut(M.sp, p)) continue;
+      const rows = eligibleRows(M.sp, p); if (rows.length < 2) continue;
+      if (isFb(M.sp) && !rows.some((r) => (r.rush_att || 0) + tgtOf(r) > 0)) continue;
+      const r = propProb(M, p, L.key, 'over', L.line || 0.5, gm); list.push({ p, pr: r.p });
+    }
+    list.sort((a, b) => b.pr - a.pr);
+    return list.slice(0, 4);
+  }
+  // up: games to choose from; opt.isOut(sp, player) skips injured players; opt.all = every game in up (the replay), else the next slate only
+  function suggest(M, up, opt) {
+    opt = opt || {}; const sp = M.sp;
+    const games = up.slice().sort((a, b) => (a.date < b.date ? -1 : 1)).slice(0, opt.all ? up.length : sp === 'ncaaf' ? 40 : isFb(sp) ? 16 : 30);
+    const wins = games.map((g) => { const gm = gameModel(M, g); const home = gm.homeWin >= 0.5; return { g, team: home ? g.home : g.away, p: home ? gm.homeWin : gm.awayWin }; }).sort((a, b) => b.p - a.p).slice(0, 6);
+    const sc = [];
+    games.forEach((g) => { const gm = gameModel(M, g); topScorers(M, gm, opt.isOut).slice(0, 2).forEach((s) => sc.push({ g, p: s.p, pr: s.pr })); });
+    sc.sort((a, b) => b.pr - a.pr);
+    const seen = new Set(); const uniq = sc.filter((s) => (seen.has(s.p.id) ? false : (seen.add(s.p.id), true)));
+    return { wins, scorers: uniq.slice(0, 6) };
+  }
+
+  const API = { lead, topScorers, suggest, isFb, isPts, recText, tgtOf, CFG, normName, goalieFactor, parseCSV, buildSport, gameModel, betProb, propProb, gameReasoning, PROPS, statVal, eligibleRows, amToProb, probToAm, pct, mean, sd, Phi, pois, envFactor };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KCModel = API;
 })(typeof window !== 'undefined' ? window : this);

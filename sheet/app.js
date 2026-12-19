@@ -35,7 +35,8 @@
     jobs.push(optCsv('dk_props.csv').then((rows) => ['dk', 'dk', rows]));
     jobs.push(optCsv('nfl_adv.csv').then((rows) => ['advnfl', 'adv', rows]));
     jobs.push(optCsv('nhl_skaters.csv').then((rows) => ['advnhl', 'adv', rows]));
-    jobs.push(optCsv('nfl_eff.csv').then((rows) => ['eff', 'eff', rows]));   // Dec 19: nflverse play-by-play team efficiency
+    jobs.push(optCsv('nfl_eff.csv').then((rows) => ['eff', 'eff', rows]));
+    jobs.push(fetch('data/suggest_log.json').then((r) => (r.ok ? r.json() : [])).catch(() => []).then((x) => ['slog', 'slog', x]));   // Dec 19: suggestions saved each morning   // Dec 19: nflverse play-by-play team efficiency
     jobs.push(fetch('data/nhl_xg.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['xg', 'xg', x]));
     jobs.push(optCsv('dimers.csv').then((rows) => ['dimers', 'dimers', rows]));
     jobs.push(optCsv('bpi.csv').then((rows) => ['bpi', 'bpi', rows]));
@@ -50,6 +51,7 @@
       else if (sp === 'advnhl') S.adv.nhl = rows;
       else if (sp === 'eff') { S.eff = {}; rows.forEach((r) => { S.eff[r.team] = r; }); }
       else if (sp === 'xg') S.xg = rows;
+      else if (sp === 'slog') S.slog = Array.isArray(rows) ? rows : [];
       else if (sp === 'bpi') { S.bpi = {}; rows.forEach((r) => { S.bpi[String(r.game_id)] = { h: +r.home_pct, a: +r.away_pct }; }); }
       else if (sp === 'dimers') {
         // Dimers.com's free per-game win probabilities (scraped - no public API), shown as an outside reference only, never blended into the model
@@ -131,20 +133,7 @@
     if (p < 0.02) return 'longer than +4900'; if (p > 0.98) return 'shorter than -4900';
     const a = K.probToAm(p); return a == null ? '-' : (a > 0 ? '+' + a : String(a));
   }
-  function topScorers(M, gm) {
-    const ld = LEAD(M.sp), key = ld.key;
-    const list = [];
-    for (const p of Object.values(M.players)) {
-      if (p.team !== gm.home && p.team !== gm.away) continue;
-      if (M.sp === 'nhl' && p.pos === 'G') continue;
-      if (isOut(M.sp, p)) continue;
-      const rows = K.eligibleRows(M.sp, p); if (rows.length < 2) continue;
-      if (FB(M.sp) && !rows.some((r) => (r.rush_att || 0) + K.tgtOf(r) > 0)) continue;
-      const r = K.propProb(M, p, key, 'over', ld.line || 0.5, gm); list.push({ p, pr: r.p });
-    }
-    list.sort((a, b) => b.pr - a.pr);
-    return list.slice(0, 4);
-  }
+  const topScorers = (M, gm) => K.topScorers(M, gm, isOut);   // Dec 19: shared with model.js
 
   /* ---------- Slate ---------- */
   function lean(gm) { // model on its own vs the market, in win-probability points
@@ -383,16 +372,7 @@
     el.innerHTML = '<div class="wrap slip-in"><div class="slip-t"><b>' + n + '-leg parlay</b><span>Chance ' + pc(m.p, 1) + ' &middot; fair odds ' + fairOdds(m.p) + '</span></div><button type="button" class="btn" data-tab="parlay">View parlay</button></div>';
   }
   function addBtn(attrs, label, cls) { return '<button type="button" class="add ' + (cls || '') + '" ' + attrs + '>' + label + '</button>'; }
-  function legSuggestions() {
-    const out = []; const sp = S.sp, M = S.M[sp];
-    const up = S.U[sp].slice().sort((a, b) => (a.date < b.date ? -1 : 1)).slice(0, sp === 'ncaaf' ? 40 : FB(sp) ? 16 : 30);
-    const wins = up.map((g) => { const gm = K.gameModel(M, g); const home = gm.homeWin >= 0.5; return { g, team: home ? g.home : g.away, p: home ? gm.homeWin : gm.awayWin }; }).sort((a, b) => b.p - a.p).slice(0, 6);
-    const sc = [];
-    up.forEach((g) => { const gm = K.gameModel(M, g); topScorers(M, gm).slice(0, 2).forEach((s) => sc.push({ g, p: s.p, pr: s.pr })); });
-    sc.sort((a, b) => b.pr - a.pr);
-    const seen = new Set(); const uniq = sc.filter((s) => (seen.has(s.p.id) ? false : (seen.add(s.p.id), true)));
-    return { wins, scorers: uniq.slice(0, 6) };
-  }
+  function legSuggestions() { return K.suggest(S.M[S.sp], S.U[S.sp], { isOut }); }   // Dec 19: the logic lives in model.js, shared with the record and the daily log
   function renderParlay() {
     const legs = S.parlay; let h = '<div class="lab">';
     h += '<section class="card"><div class="pl-head"><h2>Your parlay</h2>' + (legs.length ? '<button type="button" class="btn ghost" id="pl-clear">Clear all</button>' : '') + '</div>';
@@ -555,12 +535,13 @@
     const by = {}; games.forEach((g) => { const k = FB(sp) ? 'w' + String(g.week).padStart(2, '0') : dayKey(g.date); (by[k] = by[k] || []).push(g); });
     const slots = Object.keys(by).sort().map((k) => by[k]);
     const pgByGame = {}; R.player_games.forEach((r) => { (pgByGame[r.game_id] = pgByGame[r.game_id] || []).push(r); });
-    const out = { win: [], winModel: [], winMkt: [], total: [], props: [], bets: [], nGames: 0, from: null, to: null, favRight: 0, mktFavRight: 0, mktN: 0 };
+    const out = { win: [], winModel: [], winMkt: [], total: [], props: [], bets: [], sugg: [], nGames: 0, from: null, to: null, favRight: 0, mktFavRight: 0, mktN: 0 };
     const minPrior = sp === 'ncaaf' ? 200 : FB(sp) ? 32 : sp === 'nba' ? 100 : 64; // a few games per team before testing starts
     const prior = []; const ids = new Set();
     for (const slot of slots) {
       if (prior.length >= minPrior) {
         const Mb = K.buildSport(sp, prior, R.team_games.filter((r) => ids.has(r.game_id)), R.player_games.filter((r) => ids.has(r.game_id)));
+        out.sugg.push(gradeSugg(sp, K.suggest(Mb, slot, { all: true }), pgByGame, Mb));   // Dec 19: what the Parlay tab would have suggested for this week / day
         for (const g of slot) {
           const gm = K.gameModel(Mb, g); const y = g.home_score > g.away_score ? 1 : 0;
           out.nGames++; out.from = out.from || g.date; out.to = g.date;
@@ -588,6 +569,59 @@
       slot.forEach((g) => { prior.push(g); ids.add(g.game_id); });
     }
     return out;
+  }
+  // grade one slot's suggestions: winners from the final score, scorers from the box score (TD / goal / 20+ points)
+  function gradeSugg(sp, sg, pgByGame, M) {
+    const L = K.lead(sp), date = (sg.wins[0] || sg.scorers[0] || { g: {} }).g.date;
+    const wins = sg.wins.map((w) => { const g = w.g, hs = +g.home_score, as = +g.away_score, done = isFinite(hs) && isFinite(as) && (hs || as);
+      return { name: abbr(M, w.team) + ' to win', sub: abbr(M, g.away) + ' @ ' + abbr(M, g.home), p: w.p, hit: done ? (w.team === g.home ? hs > as : as > hs) : null }; });
+    const scorers = sg.scorers.map((x) => { const row = (pgByGame[x.g.game_id] || []).find((r) => String(r.player_id) === String(x.p.id));
+      return { name: x.p.name, sub: abbr(M, x.p.team) + ' · ' + abbr(M, x.g.away) + ' @ ' + abbr(M, x.g.home), p: x.pr, hit: row ? K.statVal(sp, L.key, row) >= L.ms : null, played: !!row }; });
+    return { date, wins, scorers };
+  }
+  function suggRecord(sp, list) {
+    const all = (k) => list.flatMap((s) => s[k]).filter((x) => x.hit != null);
+    const rec = (a) => ({ n: a.length, w: a.filter((x) => x.hit).length, avg: a.length ? a.reduce((t, x) => t + x.p, 0) / a.length : 0 });
+    const par = (k, n) => { const ok = list.filter((s) => s[k].length >= n && s[k].slice(0, n).every((x) => x.hit != null)); return { n: ok.length, w: ok.filter((s) => s[k].slice(0, n).every((x) => x.hit)).length }; };
+    return { sc: rec(all('scorers')), wi: rec(all('wins')), p3: par('wins', 3), p2: par('scorers', 2) };
+  }
+  // the lists really shown each morning (data/suggest_log.json, saved by snapshot.cjs from Dec 20), graded from the box scores; each pick counted once
+  function savedSugg(sp) {
+    const R = S.raw[sp], L = K.lead(sp), M = S.M[sp], seen = new Set(), G = {}, PG = {};
+    R.games.forEach((g) => { G[String(g.game_id)] = g; }); R.player_games.forEach((r) => { PG[String(r.game_id) + '|' + String(r.player_id)] = r; });
+    return (S.slog || []).filter((e) => e.sp === sp).map((e) => {
+      const wins = e.wins.filter((w) => !seen.has('w' + w.gid + w.team) && seen.add('w' + w.gid + w.team)).map((w) => { const g = G[w.gid];
+        return { name: w.ab + ' to win', sub: w.game, p: w.p, hit: g ? (w.team === g.home ? +g.home_score > +g.away_score : +g.away_score > +g.home_score) : null }; });
+      const scorers = e.scorers.filter((x) => !seen.has('s' + x.gid + x.id) && seen.add('s' + x.gid + x.id)).map((x) => { const row = PG[x.gid + '|' + x.id], g = G[x.gid];
+        return { name: x.name, sub: x.team + ' · ' + x.game, p: x.p, hit: row ? K.statVal(sp, L.key, row) >= L.ms : null, played: g ? !!row : true }; });
+      return { date: e.day + 'T12:00:00', wins, scorers };
+    }).filter((s) => s.wins.length || s.scorers.length);
+  }
+  function suggHtml(sp, B) {
+    const saved = savedSugg(sp);
+    return (saved.length ? suggBlock(sp, saved, true) : '') + suggBlock(sp, (B.sugg || []).filter((s) => s.date), false);
+  }
+  function suggBlock(sp, list, real) {
+    const L = K.lead(sp), what = FB(sp) ? 'touchdown' : sp === 'nhl' ? 'goal' : '20+ points';
+    if (!list.length) return '';
+    const R = suggRecord(sp, list), slot = FB(sp) ? 'week' : 'day';
+    const tile = (k, b, s) => '<div class="card tile"><span class="k">' + k + '</span><b>' + b + '</b><span>' + s + '</span></div>';
+    const slotR = real ? 'morning' : slot;
+    let h = '<section class="card acc"' + (real ? ' id="sugg-real"' : ' id="sugg-rec"') + '><h2>' + (real ? 'Saved each morning: the suggestions as shown' : 'Suggestions record: the likely ' + (FB(sp) ? 'TD scorers' : sp === 'nhl' ? 'goal scorers' : '20-point scorers') + ' and parlay legs') + '</h2>' +
+      '<p class="note" style="margin-top:0">' + (real ? 'The exact lists the Parlay tab showed, saved at the 6 AM refresh since Dec 20 and graded from the box scores. A player picked again on a later morning counts once.' : 'Each ' + slot + ', the Parlay tab suggests the 6 most likely winners and the 6 most likely ' + what + ' scorers. Here is how those did, ' + slot + ' by ' + slot + ', this season.') + '</p>';
+    h += '<section class="tiles">' + tile('Likely ' + (FB(sp) ? 'TD' : sp === 'nhl' ? 'goal' : '20-pt') + ' scorers', R.sc.w + '-' + (R.sc.n - R.sc.w), R.sc.n ? pc(R.sc.w / R.sc.n) + ' hit · model said ' + pc(R.sc.avg) : '') +
+      tile('Likely winners', R.wi.w + '-' + (R.wi.n - R.wi.w), R.wi.n ? pc(R.wi.w / R.wi.n) + ' hit · model said ' + pc(R.wi.avg) : '') +
+      tile('Top 3 winners parlay', R.p3.w + ' of ' + R.p3.n, R.p3.n ? pc(R.p3.w / R.p3.n) + ' of ' + slotR + 's hit' : '') +
+      tile('Top 2 scorers parlay', R.p2.w + ' of ' + R.p2.n, R.p2.n ? pc(R.p2.w / R.p2.n) + ' of ' + slotR + 's hit' : '') + '</section>';
+    const mark = (x) => (x.hit == null ? '<span class="sg-m">·</span>' : x.hit ? '<span class="sg-m up">✓</span>' : '<span class="sg-m dn">✗</span>');
+    const li = (x) => '<li>' + mark(x) + '<div><b>' + esc(x.name) + '</b><span>' + esc(x.sub) + ' · ' + pc(x.p) + (x.played === false && x.hit == null ? ' · no box score' : '') + '</span></div></li>';
+    h += '<h3 class="mini">' + (FB(sp) ? 'Week' : 'Day') + ' by ' + slot + ', newest first</h3>' + list.slice().reverse().map((s, i) => {
+      const r = suggRecord(sp, [s]);
+      return '<details class="sg-day"' + (i ? '' : ' open') + '><summary><b>' + esc(FB(sp) && !real ? 'Week of ' + fmtShort.format(new Date(s.date)) : fmtShort.format(new Date(s.date))) + '</b> · scorers ' + r.sc.w + '-' + (r.sc.n - r.sc.w) + ' · winners ' + r.wi.w + '-' + (r.wi.n - r.wi.w) + '</summary>' +
+        '<div class="sg-cols"><ul class="sugg">' + s.scorers.map(li).join('') + '</ul><ul class="sugg">' + s.wins.map(li).join('') + '</ul></div></details>';
+    }).join('');
+    if (!real) h += '<p class="note">Rebuilt by replaying the model on past games: each ' + slot + ' uses only the games before it. It leaves out the injury and goalie news and the betting-line blend the live page uses for upcoming games, so the live suggestions can differ a little. The exact list shown each morning is saved from Dec 20 on.</p>';
+    return h + '</section>';
   }
   /* ---------- Model Bets: the side the model would have bet in every game, graded ---------- */
   const VALUE_EDGE = 0.02; // a "value bet" = model chance at least 2 points above the price's implied chance
@@ -694,6 +728,7 @@
     const B = ensureBt(sp, 'acc');
     if (!B) return h + '<p class="empty">Running the test on every game so far. This takes a few seconds...</p>'; if (B.error) return h + '<p class="empty err">The test did not finish (' + esc(B.error) + ').</p>';
     const cw = calib(B.win), cm = calib(B.winModel), ck = calib(B.winMkt), ct = calib(B.total), cp = calib(B.props);
+    h += suggHtml(sp, B);
     h += '<section class="tiles">' +
       '<div class="card tile"><span class="k">Games tested</span><b>' + B.nGames + '</b><span>' + (B.from ? esc(fmtShort.format(new Date(B.from))) + ' to ' + esc(fmtShort.format(new Date(B.to))) : '') + '</span></div>' +
       '<div class="card tile"><span class="k">Picked the winner</span><b>' + pc(B.favRight / Math.max(1, B.nGames)) + '</b><span>Market favorite: ' + (B.mktN ? pc(B.mktFavRight / B.mktN) : '-') + '</span></div>' +

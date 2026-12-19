@@ -79,7 +79,24 @@ def main():
         with open(os.path.join(DATA, 'meta.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(meta, f, indent=1)
     print('publish: %s %s' % ('would copy' if dry else 'copied', ', '.join(ok)))
+    if not dry:
+        print('publish: ' + snapshot())
     return 0
+
+
+def snapshot():
+    """Dec 19 2026 (Keith): save this morning's Parlay-tab suggestions to sheet/data/suggest_log.json (sheet/snapshot.cjs,
+    the same model.js code as the page) so the Accuracy tab can grade the lists really shown. Never stops the publish."""
+    import subprocess
+    node = shutil.which('node')
+    if not node:
+        return 'suggestions log skipped (no node)'
+    try:
+        r = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'snapshot.cjs'), DATA],
+                           capture_output=True, text=True, timeout=300)
+        return ((r.stdout or '') + (r.stderr or '')).strip()[-300:] or 'suggestions log: no output'
+    except Exception as e:  # noqa: BLE001
+        return 'suggestions log failed: %s' % str(e)[:120]
 
 
 if __name__ == '__main__':

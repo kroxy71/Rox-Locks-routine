@@ -62,10 +62,10 @@ the Computer (routine/experts.py) before its deadlines.
 | joke | Joke | x.com/Jokeeee_ (DROPPED Dec 18 by Keith: 2-5, mostly promos; skip) |
 | cafe | The Parlay Cafe | x.com/theparlaycafe (site "x"; trial from Dec 8, kept by Keith Dec 18; pre-game SGP slips and his $10-to-$10K ladder) |
 | mc | MCbets | x.com/MCbets__ (site "x"; trial from Dec 8, kept by Keith Dec 18; long-shot slips with stakes shown) |
-| propking | NHL Prop King | x.com/NHLPropKing (site "x"; trial from Dec 14; only named picks with odds; skip projection lists and the ladder) |
-| bardown | Bardown | x.com/BardownVision (site "x"; trial from Dec 14; often posts close to puck drop, so check the post time) |
-| ontapp | OnTappBets | x.com/OnTappBets (site "x"; trial from Dec 14; skip "VIP ... CASHED" posts, they come after the game) |
-| floor | TheBettingFloor | x.com/TheBettingFloor (site "x"; trial from Dec 14; skip recaps, they mix in VIP bets never posted free) |
+| propking | NHL Prop King | x.com/NHLPropKing (site "x"; trial from Dec 14, off trial Dec 19 by Keith; only named picks with odds; skip projection lists and the ladder) |
+| bardown | Bardown | x.com/BardownVision (DROPPED Dec 19 by Keith; skip) |
+| ontapp | OnTappBets | x.com/OnTappBets (site "x"; trial from Dec 14, off trial Dec 19 by Keith; skip "VIP ... CASHED" posts, they come after the game) |
+| floor | TheBettingFloor | x.com/TheBettingFloor (DROPPED Dec 19 by Keith; skip) |
 | stim | StimmSimm | x.com/stimsimm (DROPPED Dec 10 by Keith: posted mostly winners, no pre-game bets; skip) |
 
 Many of these four post singles as plain text with units and no slip: one bet per pick, title = the pick, `stake: null`, units in `note`.

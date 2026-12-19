@@ -13,8 +13,8 @@
   const perSp = (f) => { const o = {}; SPS.forEach((sp) => { o[sp] = f(); }); return o; };
   const $ = (s, el) => (el || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const S = { sp: 'nfl', tab: 'slate', M: {}, U: {}, meta: {}, lab: {}, parlay: [], players: { cat: {}, q: '', sort: {}, sel: null }, games: { team: '' } };
-  const TABS = [['slate', 'Slate'], ['props', 'Bets'], ['lab', 'Bet Lab'], ['parlay', 'Parlay'], ['teams', 'Teams'], ['players', 'Players'], ['games', 'Games'], ['track', 'Model Bets'], ['acc', 'Accuracy']];
+  const S = { sp: 'nfl', tab: 'slate', M: {}, U: {}, meta: {}, lab: {}, parlay: [], xgv: { v: 'tonight', w: '10' }, players: { cat: {}, q: '', sort: {}, sel: null }, games: { team: '' } };
+  const TABS = [['slate', 'Slate'], ['props', 'Bets'], ['lab', 'Bet Lab'], ['parlay', 'Parlay'], ['teams', 'Teams'], ['players', 'Players'], ['xg', 'Expected goals'], ['games', 'Games'], ['track', 'Model Bets'], ['acc', 'Accuracy']];
   const fmtET = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   const fmtDay = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric' });
   const fmtShort = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
@@ -35,6 +35,7 @@
     jobs.push(optCsv('dk_props.csv').then((rows) => ['dk', 'dk', rows]));
     jobs.push(optCsv('nfl_adv.csv').then((rows) => ['advnfl', 'adv', rows]));
     jobs.push(optCsv('nhl_skaters.csv').then((rows) => ['advnhl', 'adv', rows]));
+    jobs.push(fetch('data/nhl_xg.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['xg', 'xg', x]));
     jobs.push(optCsv('dimers.csv').then((rows) => ['dimers', 'dimers', rows]));
     jobs.push(optCsv('bpi.csv').then((rows) => ['bpi', 'bpi', rows]));
     jobs.push(fetch('data/teams.csv').then((r) => (r.ok ? r.text() : '')).then((x) => ['teams', 'teams', x ? K.parseCSV(x) : []]).catch(() => ['teams', 'teams', []]));
@@ -46,6 +47,7 @@
       else if (sp === 'gk') gkRows = rows;
       else if (sp === 'advnfl') S.adv.nfl = rows;
       else if (sp === 'advnhl') S.adv.nhl = rows;
+      else if (sp === 'xg') S.xg = rows;
       else if (sp === 'bpi') { S.bpi = {}; rows.forEach((r) => { S.bpi[String(r.game_id)] = { h: +r.home_pct, a: +r.away_pct }; }); }
       else if (sp === 'dimers') {
         // Dimers.com's free per-game win probabilities (scraped - no public API), shown as an outside reference only, never blended into the model
@@ -802,6 +804,41 @@
     h += table(tid, cols, list.slice(0, 400), S.players.sort, 'players');
     return h;
   }
+  /* ---------- Expected goals (Dec 13): our own numbers from the NHL's public shot data, data/nhl_xg.json from routine/nhl_picks.py ---------- */
+  function renderXg() {
+    const X = S.xg, V = S.xgv; if (!X || !X.skaters) return '<p class="empty">The expected-goals numbers have not loaded yet. Check back later today.</p>';
+    const tonight = X.day === dayKey(new Date().toISOString()) && X.tonight.length, views = [['tonight', 'Today'], ['sk', 'Players'], ['te', 'Teams'], ['go', 'Goalies']];
+    const seg = (key, opts) => '<div class="seg-ctl">' + opts.map(([k, l]) => '<button type="button" data-xg="' + key + ':' + k + '" class="' + (V[key] === k ? 'on' : '') + '" aria-pressed="' + (V[key] === k) + '">' + l + '</button>').join('') + '</div>';
+    const sgn = (v, d) => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(d), q = S.players.q.trim().toLowerCase(), find = (r) => !q || r.n.toLowerCase().includes(q) || r.t.toLowerCase().includes(q);
+    const search = '<label class="f grow">Search<input id="p-q" type="search" placeholder="Player or team" value="' + esc(S.players.q) + '"></label>';
+    const win = V.v === 'te' || V.v === 'go' ? (V.w === '5' ? '10' : V.w) : V.w, num = (k, h, d, f) => ({ k, h, n: 1, v: (r) => r[k], f: (r) => (f ? f(r[k]) : r[k].toFixed(d || 0)) });
+    const sk = (s, w) => { const z = s[w === '5' ? 4 : w === '10' ? 5 : 6]; return { id: s[0], n: s[1], t: s[2], pos: s[3], gp: z[0], xg: z[1], g: z[2], due: z[1] - z[2], sog: z[3] / z[0], att: z[4] / z[0], big: z[5], toi: z[6], pp: z[7] }; };
+    const who = { k: 'n', h: 'Player', v: (r) => r.n, f: (r) => r.n }, team = { k: 't', h: 'Team', v: (r) => r.t, f: (r) => r.t };
+    let h = '', rows, cols, id = 'xg-' + V.v, first;
+    if (V.v === 'tonight') {
+      const by = {}; X.skaters.forEach((s) => { by[s[0]] = s; });
+      rows = (tonight ? X.tonight : []).filter((o) => by[o.id]).map((o) => { const a = parseInt(o.odds, 10); return Object.assign(sk(by[o.id], '10'), { odds: a, p: 100 * o.p, need: 100 * (a > 0 ? 100 / (a + 100) : -a / (100 - a)), pick: o.pick, t: by[o.id][2] + (o.home ? ' v ' : ' at ') + o.opp }); }).filter(find);
+      cols = [{ k: 'n', h: 'Player', v: (r) => r.n, f: (r) => r.n + (r.pick ? ' \u2605' : '') }, num('due', 'Due', 1, (v) => sgn(v, 1)),
+        { k: 'odds', h: 'Goal odds', n: 1, v: (r) => -r.need, f: (r) => (r.odds > 0 ? '+' : '') + r.odds }, num('need', 'Price needs', 0, (v) => v.toFixed(0) + '%'), num('p', 'Our chance', 0, (v) => v.toFixed(0) + '%'), num('xg', 'xG last 10', 1), num('g', 'Goals last 10'), num('pp', 'PP min/G', 1), { k: 't', h: 'Game', v: (r) => r.t, f: (r) => r.t }];
+      first = 'due'; h = '<p class="lede">Today\'s players with a DraftKings goal price, saved at ' + esc(fmtTime.format(new Date(X.updated))) + ' ET. <b>Due</b> is expected goals minus real goals over the last 10 games, the kind of player Top Cheddar likes. A \u2605 is one of today\'s Goal Test picks.</p><p class="note">Being due isn\'t enough by itself. Betting every high-xG, low-goal player at long odds lost 6% in our test of this season and last.</p>';
+    } else if (V.v === 'sk') {
+      rows = X.skaters.map((s) => sk(s, win)).filter(find); first = 'xg';
+      cols = [who, { k: 't', h: 'Team', v: (r) => r.t, f: (r) => r.t + ' ' + r.pos }, num('gp', 'GP'), num('xg', 'xG', 1), num('g', 'Goals'), num('due', 'Due', 1, (v) => sgn(v, 1)), num('big', 'Big chances'), num('sog', 'Shots/G', 1), num('att', 'Attempts/G', 1), num('toi', 'TOI/G', 1), num('pp', 'PP min/G', 1)];
+      h = '<p class="lede">How many goals each player\'s shots should have produced. <b>Due</b> is expected minus real goals: plus means he has been unlucky, minus means he has been hot. A big chance is a shot that goes in 15% of the time or more. Empty-net goals count as goals but have no xG.</p>';
+    } else if (V.v === 'te') {
+      rows = X.teams.map((s) => { const z = s[win === '10' ? 1 : 2]; return { n: s[0], t: s[0], gp: z[0], sf: z[1], xgf: z[2], bf: z[3], sa: z[4], xga: z[5], ba: z[6] }; }).filter(find); first = 'xga';
+      cols = [{ k: 'n', h: 'Team', v: (r) => r.n, f: (r) => r.n }, num('gp', 'GP'), num('sa', 'Shots allowed', 1), num('xga', 'xG allowed', 2), num('ba', 'Big chances allowed', 1), num('sf', 'Shots', 1), num('xgf', 'xG', 2), num('bf', 'Big chances', 1)];
+      h = '<p class="lede">Per game. The teams at the top give up the most expected goals, so their opponents get the best looks.</p>';
+    } else {
+      rows = X.goalies.map((s) => { const z = s[win === '10' ? 3 : 4]; return { n: s[1], t: s[2], gp: z[0], xga: z[1], ga: z[2], sv: z[2] + z[3] ? z[3] / (z[2] + z[3]) : 0, gsax: z[1] - z[2] }; }).filter(find); first = 'gsax';
+      cols = [who, team, num('gp', 'GP'), num('gsax', 'Goals saved above expected', 1, (v) => sgn(v, 1)), num('xga', 'xG faced', 1), num('ga', 'Goals allowed'), num('sv', 'Save %', 3)];
+      h = '<p class="lede">Goals saved above expected compares each goalie with an average one facing the same shots. Plus is good. Empty-net goals don\'t count against him.</p>';
+    }
+    if (!S.players.sort[id]) S.players.sort[id] = { key: first, dir: 'desc' };
+    const wins = V.v === 'tonight' ? '' : seg('w', (V.v === 'sk' ? [['5', 'Last 5']] : []).concat([['10', 'Last 10'], ['0', 'Season']])).replace(/class="" aria-pressed="false"(?=>Last 10)/, V.w === '5' && V.v !== 'sk' ? 'class="on" aria-pressed="true"' : '$&');
+    return '<div class="toolbar">' + seg('v', views) + wins + search + '</div>' + h + (rows.length ? table(id, cols, rows, S.players.sort, '') : '<p class="empty">' + (q ? 'Nobody matches that search.' : 'No goal prices for today yet. They are saved around 9 AM ET on game days.') + '</p>') +
+      '<p class="note">Our own expected goals, worked out from the NHL\'s public shot data: distance, angle, shot type, rebounds and power plays. ' + X.games + ' games through ' + esc(fmtShort.format(new Date(X.through + 'T12:00:00Z'))) + '. Other sites use their own formulas, so their numbers differ a little. Top Cheddar also uses <a href="https://hockeystats.com" target="_blank" rel="noopener">HockeyStats</a>, <a href="https://moneypuck.com" target="_blank" rel="noopener">MoneyPuck</a> and <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener">Natural Stat Trick</a>.</p>';
+  }
   function playerPanel(M, p) {
     const rows = K.eligibleRows(M.sp, p); const nfl = FB(M.sp), nba = M.sp === 'nba';
     const head = nba ? ['Date', 'Opp', 'Min', 'Points', 'Reb', 'Ast', 'Threes', 'Steals', 'Blocks', 'FG', '+/-'] : nfl ? ['Date', 'Opp', 'Rec', 'Rec yds', 'Rush', 'Rush yds', 'Pass yds', 'TD'] : (p.pos === 'G' ? ['Date', 'Opp', 'Saves', 'SA', 'GA'] : ['Date', 'Opp', 'G', 'A', 'Shots', 'TOI']);
@@ -846,7 +883,7 @@
     document.documentElement.setAttribute('data-sport', sp);
     document.querySelectorAll('.sp [data-sp]').forEach((b) => { b.classList.toggle('on', b.dataset.sp === sp); b.setAttribute('aria-pressed', b.dataset.sp === sp); });
     renderTabs();
-    const fn = { slate: renderSlate, props: renderProps, lab: renderLab, parlay: renderParlay, teams: renderTeams, players: renderPlayers, games: renderGames, track: renderTrack, acc: renderAcc }[S.tab];
+    const fn = { slate: renderSlate, props: renderProps, lab: renderLab, parlay: renderParlay, teams: renderTeams, players: renderPlayers, xg: renderXg, games: renderGames, track: renderTrack, acc: renderAcc }[S.tab];
     try { view.innerHTML = fn(); } catch (err) { view.innerHTML = '<p class="empty err">Something went wrong drawing this section (' + esc(err.message) + '). Try another tab or reload.</p>'; if (window.console) console.error(err); }
     if (S.tab === 'lab') updateLabResults();
     if (S.tab === 'parlay') updateParlaySummary();
@@ -863,7 +900,7 @@
     if (announce) flash(PALETTES[name] + ' color scheme');
   }
   function renderTabs() {
-    $('#tabs').innerHTML = TABS.map(([k, l]) => '<button type="button" data-tab="' + k + '" class="' + (S.tab === k ? 'on' : '') + '" role="tab" aria-selected="' + (S.tab === k) + '">' + l + (k === 'parlay' && S.parlay.length ? ' <span class="count-pill">' + S.parlay.length + '</span>' : '') + '</button>').join('');
+    $('#tabs').innerHTML = TABS.filter(([k]) => k !== 'xg' || S.sp === 'nhl').map(([k, l]) => '<button type="button" data-tab="' + k + '" class="' + (S.tab === k ? 'on' : '') + '" role="tab" aria-selected="' + (S.tab === k) + '">' + l + (k === 'parlay' && S.parlay.length ? ' <span class="count-pill">' + S.parlay.length + '</span>' : '') + '</button>').join('');
   }
   function handleAdd(ad) {
     const d = ad.dataset; const kind = d.add; let ok = false;
@@ -884,8 +921,8 @@
     if (ok) { renderTabs(); renderSlip(); if (S.tab === 'parlay') render(); }
   }
   function setHash() { try { history.replaceState(null, '', '#' + S.sp + '-' + S.tab); } catch (e) { /* ignore */ } }
-  function readHash() { const m = (location.hash || '').replace('#', '').match(/^(nfl|ncaaf|nhl|nba)-(slate|props|lab|parlay|teams|players|games|track|acc)$/); if (m) { S.sp = m[1]; S.tab = m[2]; return true; } return false; }
-  function go(sp, tab) { S.sp = sp || S.sp; S.tab = tab || S.tab; store.set('kc-sp', S.sp); setHash(); render(); window.scrollTo(0, 0); }
+  function readHash() { const m = (location.hash || '').replace('#', '').match(/^(nfl|ncaaf|nhl|nba)-(slate|props|lab|parlay|teams|players|xg|games|track|acc)$/); if (m) { S.sp = m[1]; S.tab = m[2] === 'xg' && m[1] !== 'nhl' ? 'slate' : m[2]; return true; } return false; }
+  function go(sp, tab) { S.sp = sp || S.sp; S.tab = tab || S.tab; if (S.tab === 'xg' && S.sp !== 'nhl') S.tab = 'slate'; store.set('kc-sp', S.sp); setHash(); render(); window.scrollTo(0, 0); }
 
   // Rox Locks (the page around this one) opens a sport on its board, with the Bets filters back to everything
   window.ssOpen = (sp) => { if (S.M && S.M[sp]) { S.props = {}; go(sp, 'slate'); } };
@@ -901,6 +938,7 @@
       if (t.closest('#pl-clear')) { S.parlay = []; saveParlay(); return render(); }
       const card = t.closest('[data-game]'); if (card) { const L = S.lab[S.sp] || (S.lab[S.sp] = labDefaults()); L.gameId = card.dataset.game; L.btype = 'win'; L.line = ''; L.team = ''; L.pteam = ''; return go(null, 'lab'); }
       const th = t.closest('th[data-k]'); if (th) { const id = th.closest('table').dataset.tid; const cur = S.players.sort[id] || {}; const numeric = th.classList.contains('n'); S.players.sort[id] = { key: th.dataset.k, dir: cur.key === th.dataset.k ? (cur.dir === 'desc' ? 'asc' : 'desc') : (numeric ? 'desc' : 'asc') }; return render(); }
+      const xb = t.closest('[data-xg]'); if (xb) { const [k, v] = xb.dataset.xg.split(':'); S.xgv[k] = v; return render(); }
       const cb = t.closest('[data-cat]'); if (cb) { S.players.cat[S.sp] = cb.dataset.cat; S.players.sel = null; return render(); }
       const pr = t.closest('tr[data-pid]'); if (pr) { S.players.sel = pr.dataset.pid; render(); window.scrollTo(0, 0); return; }
       if (t.closest('#p-close')) { S.players.sel = null; return render(); }

@@ -334,7 +334,36 @@ def tables(day):
         h = np.array(H[-n:] if n else H, float)
         return [len(h), r2(h[:, 0].sum() * k), int(h[:, 1].sum()), int(h[:, 2].sum())]
     go = [[pid, last[pid][2], last[pid][0], gc(H, 10), gc(H, 0)] for pid, H in GK.items() if len(H) >= 3 and pid in last]
-    return {'sk': sk, 'te': te, 'go': go, 'games': games}
+    return {'sk': sk, 'te': te, 'go': go, 'games': games, 'mp': moneypuck()}
+
+
+def moneypuck():
+    """MoneyPuck's season numbers per skater (Dec 19, Keith): id -> (games, MoneyPuck xG, power-play minutes). Downloaded once a day; {} if it fails.
+    Tested Dec 19: MoneyPuck's per-shot xG in place of ours did not improve the goal model (H4 goals +9.8% vs +13.4%), so it is shown, not used."""
+    y = D.SEASONS[-1][:4]
+    f = os.path.join(D.OUT, 'moneypuck', 'skaters_%s_%s.csv' % (y, D.today()))
+    try:
+        if not os.path.exists(f):
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            req = urllib.request.Request('https://moneypuck.com/moneypuck/playerData/seasonSummary/%s/regular/skaters.csv' % y, headers={'User-Agent': 'Mozilla/5.0'})
+            b = urllib.request.urlopen(req, timeout=60).read()
+            with open(f, 'wb') as h:
+                h.write(b)
+            for old in os.listdir(os.path.dirname(f)):   # keep only today's copy
+                if old.startswith('skaters_') and old != os.path.basename(f):
+                    os.remove(os.path.join(os.path.dirname(f), old))
+        out, pp = {}, {}
+        import csv
+        with open(f, encoding='utf-8') as h:
+            for r in csv.DictReader(h):
+                if r['situation'] == '5on4':
+                    pp[int(r['playerId'])] = float(r['icetime']) / 60
+                elif r['situation'] == 'all':
+                    out[int(r['playerId'])] = (int(float(r['games_played'])), float(r['I_F_xGoals']))
+        return {k: (g, x, pp.get(k, 0.0)) for k, (g, x) in out.items()}
+    except Exception as e:
+        print('MoneyPuck not read: %s' % str(e)[:80])
+        return {}
 
 
 def why(o, tb):
@@ -349,6 +378,9 @@ def why(o, tb):
         by = sorted(te, key=lambda t: -te[t][5])   # xG allowed a game, last 10
         r = by.index(o['opp']) + 1
         out.append('%s allow the %s-most chances (last 10)' % (o['opp'], ordinal(r)))
+    mp = (tb.get('mp') or {}).get(o['pid'])
+    if mp and mp[0]:
+        out.append('MoneyPuck: %.2f xG and %.1f PP min a game' % (mp[1] / mp[0], mp[2] / mp[0]))
     gk = o.get('gk')
     if gk:
         g = next((x for x in tb['go'] if x[0] == gk[0]), None)

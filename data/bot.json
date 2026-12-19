@@ -2,12 +2,12 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1126.86,
- "at_risk": 0,
- "updated": "2026-12-19T15:01:37Z",
+ "at_risk": 75,
+ "updated": "2026-12-19T16:10:21Z",
  "record": {
   "w": 93,
   "l": 159,
-  "p": 1
+  "p": 0
  },
  "public_record": {
   "w": 118,
@@ -18,10 +18,10 @@
  "kingcap_record": {
   "w": 25,
   "l": 16,
-  "p": 1
+  "p": 0
  },
  "kingcap_profit": 105.12,
- "note": "Waiting for KingCap's picks (bets by 11:00 AM ET). Graded 3 own (1-2, -$56.03): Heat+Suns parlay won, Wolves ML and Thunder/Islanders/Flyers longshot lost; KingCap 3-2 +$18.38; Smart 3-1 +$116.93; public 4-2 +$9.64. closing lines: 14 legs, 8 bets updated; all time beat 46, even 36, missed 35",
+ "note": "Deadline passed (Sat 11:00 AM ET) without KingCap's picks; 20 capper bets used as the Experts source. No new grading (nothing went final since 10:01 AM). Placed 2 bets, $75 at risk: Kyle Connor anytime goal (+150, edge 4.2%) and the daily longshot Eagles ML (+544). Short card: no ML single passed (best was Bulls +210, over the +200 cap; Lakers, Bruins, Texas Tech had 2+ sources below the price), no parlay legs at 65% with edge >= -1.5%. NFL: no anytime TD 4 points over the market (best DeVonta Smith +1.5%). NBA: no side with edge >= 0.015 inside the odds range. NCAAF: Iowa/Tennessee, Boise/Texas, Texas Tech/Miami all priced at or above the model. Public: Seahawks ML -720 (96% of bets).",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -13855,6 +13855,78 @@
    "profit": 88.54,
    "result": "Flyers 5-2; Wild 3-2; Predators 5-1",
    "clv": "even"
+  },
+  {
+   "id": "2026-12-19-1",
+   "date": "2026-12-19",
+   "placed": "2026-12-19T16:10:01Z",
+   "cat": "prop",
+   "title": "Kyle Connor anytime goal",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Dallas Stars @ Winnipeg Jets",
+     "start": "2026-12-20T00:00:00Z",
+     "sel": "Kyle Connor anytime goal",
+     "team": "Winnipeg Jets",
+     "opp": "Dallas Stars",
+     "player": "Kyle Connor",
+     "odds": 150,
+     "book": "FanDuel",
+     "model_p": 0.4415,
+     "implied_p": 0.4,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 150,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 37.5,
+   "model_p": 0.4415,
+   "edge": 0.0415,
+   "sources": "4.03 shots/G, 25 G in 36 GP, player model 48% blended 50/50 with FanDuel +150 (40%) = 44%; DraftKings +135; Dallas goalie Oettinger unconfirmed",
+   "why": "Connor is the NHL's volume shooter on today's slate and even after trusting the market half-way he rates about 4 points above the +150 price.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-19-2",
+   "date": "2026-12-19",
+   "placed": "2026-12-19T16:10:01Z",
+   "cat": "longshot",
+   "title": "Eagles ML",
+   "call": "Going for it: the Eagles upset the Seahawks (+544) - $50 pays $272.00",
+   "legs": [
+    {
+     "sp": "NFL",
+     "kind": "ml",
+     "game": "Seattle Seahawks @ Philadelphia Eagles",
+     "start": "2026-12-19T22:00:00Z",
+     "sel": "Philadelphia Eagles ML",
+     "team": "Philadelphia Eagles",
+     "opp": "Seattle Seahawks",
+     "odds": 544,
+     "book": "DraftKings",
+     "model_p": 0.2097,
+     "implied_p": 0.1553,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 544,
+   "book": "DraftKings",
+   "stake": 50,
+   "to_win": 272.0,
+   "model_p": 0.2097,
+   "edge": 0.0544,
+   "sources": "Market 15%, Kalshi/Polymarket 15.5%, ESPN 12%, OddsShark 25.75-17.30 (25%), BettingPros 16%; Parlay Prodigy on Seattle; sharp money on Eagles (14% of money vs 4% of bets)",
+   "why": "The daily shot: at +544 the Eagles have the best expected return of any long shot today (model 21% vs 15.5% implied), helped by OddsShark's 8-point projection and a sliver of sharp money.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -16849,6 +16921,23 @@
    "status": "won",
    "profit": 16.23,
    "result": "Flyers 5-2"
+  },
+  {
+   "id": "2026-12-19-p1",
+   "date": "2026-12-19",
+   "sp": "NFL",
+   "game": "Seattle Seahawks @ Philadelphia Eagles",
+   "start": "2026-12-19T22:00:00Z",
+   "sel": "Seattle Seahawks ML",
+   "team": "Seattle Seahawks",
+   "opp": "Philadelphia Eagles",
+   "odds": -720,
+   "pct_bets": 96,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "days": [
@@ -17797,7 +17886,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 1,
+    "p": 0,
     "profit": 59.75
    },
    "smart": {
@@ -17901,7 +17990,7 @@
    "bot": {
     "w": 0,
     "l": 4,
-    "p": 1,
+    "p": 0,
     "profit": -150
    },
    "public": {
@@ -18049,10 +18138,5 @@
   "p": 0
  },
  "smart_profit": -7.39,
- "waiting": {
-  "until": "2026-12-19T16:00:00Z",
-  "kingcap": 0,
-  "cappers": 5,
-  "at": "2026-12-19T15:01:37Z"
- }
+ "waiting": null
 }

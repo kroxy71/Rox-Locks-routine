@@ -31,7 +31,8 @@ for (const sp of SPS) {
   const ab = (t) => M.abbr[t] || t;
   log.push({ day: today, sp, at: new Date().toISOString(),
     wins: sg.wins.map((w) => ({ team: w.team, ab: ab(w.team), gid: String(w.g.game_id), date: w.g.date, game: ab(w.g.away) + ' @ ' + ab(w.g.home), p: +w.p.toFixed(4) })),
-    scorers: sg.scorers.map((s) => ({ id: String(s.p.id), name: s.p.name, team: ab(s.p.team), gid: String(s.g.game_id), date: s.g.date, game: ab(s.g.away) + ' @ ' + ab(s.g.home), p: +s.pr.toFixed(4) })) });
+    scorers: sg.scorers.map((s) => ({ id: String(s.p.id), name: s.p.name, team: ab(s.p.team), gid: String(s.g.game_id), date: s.g.date, game: ab(s.g.away) + ' @ ' + ab(s.g.home), p: +s.pr.toFixed(4) })),
+    yards: (sg.yards || []).map((Y) => ({ key: Y.key, ms: Y.ms, list: Y.list.map((s) => ({ id: String(s.p.id), name: s.p.name, team: ab(s.p.team), gid: String(s.g.game_id), date: s.g.date, game: ab(s.g.away) + ' @ ' + ab(s.g.home), p: +s.pr.toFixed(4) })) })) });
   added++;
 }
 fs.writeFileSync(logFile, JSON.stringify(log));

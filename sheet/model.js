@@ -469,6 +469,30 @@
     list.sort((a, b) => b.pr - a.pr);
     return list.slice(0, 4);
   }
+  // Dec 19 (Keith): football yardage suggestions, each "X or more yards" at a common betting line
+  const YARD_SUGG = [
+    { key: 'rec_yds', ms: 60, h: 'Most likely 60+ receiving yards', short: '60+ rec yds' },
+    { key: 'rush_yds', ms: 50, h: 'Most likely 50+ rushing yards', short: '50+ rush yds' },
+    { key: 'rushrec_yds', ms: 75, h: 'Most likely 75+ rush + receiving yards', short: '75+ rush+rec yds' },
+    { key: 'pass_yds', ms: 250, h: 'Most likely 250+ passing yards', short: '250+ pass yds' }
+  ];
+  function yardFits(key, rows) {
+    const avg = (f) => rows.reduce((s, r) => s + f(r), 0) / Math.max(1, rows.length);
+    if (key === 'pass_yds') return avg((r) => r.pass_att || 0) >= 10;
+    if (key === 'rec_yds') return avg(tgtOf) >= 2;
+    if (key === 'rush_yds') return avg((r) => r.rush_att || 0) >= 3;
+    return avg((r) => (r.rush_att || 0) + tgtOf(r)) >= 2.5;
+  }
+  function topYards(M, gm, Y, isOut) {
+    const list = [];
+    for (const p of Object.values(M.players)) {
+      if (p.team !== gm.home && p.team !== gm.away) continue;
+      if (isOut && isOut(M.sp, p)) continue;
+      const rows = eligibleRows(M.sp, p); if (rows.length < 2 || !yardFits(Y.key, rows)) continue;
+      const r = propProb(M, p, Y.key, 'over', Y.ms - 0.5, gm); if (r.p != null && !isNaN(r.p)) list.push({ p, pr: r.p });
+    }
+    return list.sort((a, b) => b.pr - a.pr).slice(0, 2);
+  }
   // up: games to choose from; opt.isOut(sp, player) skips injured players; opt.all = every game in up (the replay), else the next slate only
   function suggest(M, up, opt) {
     opt = opt || {}; const sp = M.sp;
@@ -478,9 +502,14 @@
     games.forEach((g) => { const gm = gameModel(M, g); topScorers(M, gm, opt.isOut).slice(0, 2).forEach((s) => sc.push({ g, p: s.p, pr: s.pr })); });
     sc.sort((a, b) => b.pr - a.pr);
     const seen = new Set(); const uniq = sc.filter((s) => (seen.has(s.p.id) ? false : (seen.add(s.p.id), true)));
-    return { wins, scorers: uniq.slice(0, 6) };
+    const yards = !isFb(sp) ? [] : YARD_SUGG.map((Y) => {
+      const l = []; games.forEach((g) => { const gm = gameModel(M, g); topYards(M, gm, Y, opt.isOut).forEach((x) => l.push({ g, p: x.p, pr: x.pr })); });
+      l.sort((a, b) => b.pr - a.pr); const sn = new Set();
+      return Object.assign({}, Y, { list: l.filter((x) => (sn.has(x.p.id) ? false : (sn.add(x.p.id), true))).slice(0, 6) });
+    });
+    return { wins, scorers: uniq.slice(0, 6), yards };
   }
 
-  const API = { lead, topScorers, suggest, isFb, isPts, recText, tgtOf, CFG, normName, goalieFactor, parseCSV, buildSport, gameModel, betProb, propProb, gameReasoning, PROPS, statVal, eligibleRows, amToProb, probToAm, pct, mean, sd, Phi, pois, envFactor };
+  const API = { YARD_SUGG, lead, topScorers, suggest, isFb, isPts, recText, tgtOf, CFG, normName, goalieFactor, parseCSV, buildSport, gameModel, betProb, propProb, gameReasoning, PROPS, statVal, eligibleRows, amToProb, probToAm, pct, mean, sd, Phi, pois, envFactor };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KCModel = API;
 })(typeof window !== 'undefined' ? window : this);

@@ -386,7 +386,8 @@
     const nm = SPN[S.sp];
     h += '<section class="card"><h2>Suggested legs (' + nm + ')</h2><p class="note" style="margin-top:0">The model\'s most likely outcomes on the upcoming slate. Even strong legs compound: three 70% legs all hit only about 34% of the time.</p>' +
       '<h3 class="mini">Most likely winners</h3><ul class="sugg">' + sg.wins.map((w) => '<li><div><b>' + esc(w.team) + ' to win</b><span>' + esc(abbr(S.M[S.sp], w.g.away)) + ' @ ' + esc(abbr(S.M[S.sp], w.g.home)) + ' &middot; ' + esc(fmtET.format(new Date(w.g.date))) + '</span></div><em>' + pc(w.p) + '</em>' + addBtn('data-add="win" data-sp="' + S.sp + '" data-game="' + esc(w.g.game_id) + '" data-team="' + esc(w.team) + '"', '+ Add') + '</li>').join('') + '</ul>' +
-      '<h3 class="mini">' + LEAD(S.sp).h + '</h3><ul class="sugg">' + sg.scorers.map((s) => '<li><div><b>' + esc(s.p.name) + '</b><span>' + esc(abbr(S.M[S.sp], s.p.team)) + ' &middot; ' + esc(abbr(S.M[S.sp], s.g.away)) + ' @ ' + esc(abbr(S.M[S.sp], s.g.home)) + '</span></div><em>' + pc(s.pr) + '</em>' + addBtn('data-add="prop" data-sp="' + S.sp + '" data-game="' + esc(s.g.game_id) + '" data-pid="' + esc(s.p.id) + '" ' + leadAttrs(S.sp), '+ Add') + '</li>').join('') + '</ul></section>';
+      '<h3 class="mini">' + LEAD(S.sp).h + '</h3><ul class="sugg">' + sg.scorers.map((s) => '<li><div><b>' + esc(s.p.name) + '</b><span>' + esc(abbr(S.M[S.sp], s.p.team)) + ' &middot; ' + esc(abbr(S.M[S.sp], s.g.away)) + ' @ ' + esc(abbr(S.M[S.sp], s.g.home)) + '</span></div><em>' + pc(s.pr) + '</em>' + addBtn('data-add="prop" data-sp="' + S.sp + '" data-game="' + esc(s.g.game_id) + '" data-pid="' + esc(s.p.id) + '" ' + leadAttrs(S.sp), '+ Add') + '</li>').join('') + '</ul>' +
+      (sg.yards || []).filter((Y) => Y.list.length).map((Y) => '<h3 class="mini">' + esc(Y.h) + '</h3><ul class="sugg">' + Y.list.map((s) => '<li><div><b>' + esc(s.p.name) + '</b><span>' + esc(abbr(S.M[S.sp], s.p.team)) + ' &middot; ' + esc(abbr(S.M[S.sp], s.g.away)) + ' @ ' + esc(abbr(S.M[S.sp], s.g.home)) + '</span></div><em>' + pc(s.pr) + '</em>' + addBtn('data-add="prop" data-sp="' + S.sp + '" data-game="' + esc(s.g.game_id) + '" data-pid="' + esc(s.p.id) + '" data-key="' + Y.key + '" data-line="' + (Y.ms - 0.5) + '" data-ms="' + Y.ms + '"', '+ Add') + '</li>').join('') + '</ul>').join('') + '</section>';
     return h + '</div>';
   }
   function updateParlaySummary() {
@@ -577,13 +578,16 @@
       return { name: abbr(M, w.team) + ' to win', sub: abbr(M, g.away) + ' @ ' + abbr(M, g.home), p: w.p, hit: done ? (w.team === g.home ? hs > as : as > hs) : null }; });
     const scorers = sg.scorers.map((x) => { const row = (pgByGame[x.g.game_id] || []).find((r) => String(r.player_id) === String(x.p.id));
       return { name: x.p.name, sub: abbr(M, x.p.team) + ' · ' + abbr(M, x.g.away) + ' @ ' + abbr(M, x.g.home), p: x.pr, hit: row ? K.statVal(sp, L.key, row) >= L.ms : null, played: !!row }; });
-    return { date, wins, scorers };
+    const yards = (sg.yards || []).map((Y) => ({ key: Y.key, h: Y.short, list: Y.list.map((x) => { const row = (pgByGame[x.g.game_id] || []).find((r) => String(r.player_id) === String(x.p.id));
+      return { name: x.p.name, sub: abbr(M, x.p.team) + ' · ' + abbr(M, x.g.away) + ' @ ' + abbr(M, x.g.home), p: x.pr, hit: row ? K.statVal(sp, Y.key, row) >= Y.ms : null, played: !!row, got: row ? K.statVal(sp, Y.key, row) : null }; }) }));
+    return { date, wins, scorers, yards };
   }
   function suggRecord(sp, list) {
     const all = (k) => list.flatMap((s) => s[k]).filter((x) => x.hit != null);
     const rec = (a) => ({ n: a.length, w: a.filter((x) => x.hit).length, avg: a.length ? a.reduce((t, x) => t + x.p, 0) / a.length : 0 });
     const par = (k, n) => { const ok = list.filter((s) => s[k].length >= n && s[k].slice(0, n).every((x) => x.hit != null)); return { n: ok.length, w: ok.filter((s) => s[k].slice(0, n).every((x) => x.hit)).length }; };
-    return { sc: rec(all('scorers')), wi: rec(all('wins')), p3: par('wins', 3), p2: par('scorers', 2) };
+    const yd = K.YARD_SUGG.map((Y) => ({ h: Y.short, r: rec(list.flatMap((s) => ((s.yards || []).find((y) => y.key === Y.key) || { list: [] }).list).filter((x) => x.hit != null)) })).filter((y) => y.r.n);
+    return { sc: rec(all('scorers')), wi: rec(all('wins')), p3: par('wins', 3), p2: par('scorers', 2), yd };
   }
   // the lists really shown each morning (data/suggest_log.json, saved by snapshot.cjs from Dec 20), graded from the box scores; each pick counted once
   function savedSugg(sp) {
@@ -594,8 +598,10 @@
         return { name: w.ab + ' to win', sub: w.game, p: w.p, hit: g ? (w.team === g.home ? +g.home_score > +g.away_score : +g.away_score > +g.home_score) : null }; });
       const scorers = e.scorers.filter((x) => !seen.has('s' + x.gid + x.id) && seen.add('s' + x.gid + x.id)).map((x) => { const row = PG[x.gid + '|' + x.id], g = G[x.gid];
         return { name: x.name, sub: x.team + ' · ' + x.game, p: x.p, hit: row ? K.statVal(sp, L.key, row) >= L.ms : null, played: g ? !!row : true }; });
-      return { date: e.day + 'T12:00:00', wins, scorers };
-    }).filter((s) => s.wins.length || s.scorers.length);
+      const yards = (e.yards || []).map((Y) => ({ key: Y.key, h: (K.YARD_SUGG.find((z) => z.key === Y.key) || { short: Y.key }).short, list: Y.list.filter((x) => !seen.has(Y.key + x.gid + x.id) && seen.add(Y.key + x.gid + x.id)).map((x) => { const row = PG[x.gid + '|' + x.id], g = G[x.gid];
+        return { name: x.name, sub: x.team + ' · ' + x.game, p: x.p, hit: row ? K.statVal(sp, Y.key, row) >= Y.ms : null, played: g ? !!row : true, got: row ? K.statVal(sp, Y.key, row) : null }; }) }));
+      return { date: e.day + 'T12:00:00', wins, scorers, yards };
+    }).filter((s) => s.wins.length || s.scorers.length || s.yards.some((y) => y.list.length));
   }
   function suggHtml(sp, B) {
     const saved = savedSugg(sp);
@@ -608,17 +614,19 @@
     const tile = (k, b, s) => '<div class="card tile"><span class="k">' + k + '</span><b>' + b + '</b><span>' + s + '</span></div>';
     const slotR = real ? 'morning' : slot;
     let h = '<section class="card acc"' + (real ? ' id="sugg-real"' : ' id="sugg-rec"') + '><h2>' + (real ? 'Saved each morning: the suggestions as shown' : 'Suggestions record: the likely ' + (FB(sp) ? 'TD scorers' : sp === 'nhl' ? 'goal scorers' : '20-point scorers') + ' and parlay legs') + '</h2>' +
-      '<p class="note" style="margin-top:0">' + (real ? 'The exact lists the Parlay tab showed, saved at the 6 AM refresh since Dec 20 and graded from the box scores. A player picked again on a later morning counts once.' : 'Each ' + slot + ', the Parlay tab suggests the 6 most likely winners and the 6 most likely ' + what + ' scorers. Here is how those did, ' + slot + ' by ' + slot + ', this season.') + '</p>';
+      '<p class="note" style="margin-top:0">' + (real ? 'The exact lists the Parlay tab showed, saved at the 6 AM refresh since Dec 20 and graded from the box scores. A player picked again on a later morning counts once.' : 'Each ' + slot + ', the Parlay tab suggests the 6 most likely winners and the 6 most likely ' + what + ' scorers' + (FB(sp) ? ', plus the 6 most likely to reach 60+ receiving, 50+ rushing, 75+ rush + receiving and 250+ passing yards' : '') + '. Here is how those did, ' + slot + ' by ' + slot + ', this season.') + '</p>';
     h += '<section class="tiles">' + tile('Likely ' + (FB(sp) ? 'TD' : sp === 'nhl' ? 'goal' : '20-pt') + ' scorers', R.sc.w + '-' + (R.sc.n - R.sc.w), R.sc.n ? pc(R.sc.w / R.sc.n) + ' hit · model said ' + pc(R.sc.avg) : '') +
       tile('Likely winners', R.wi.w + '-' + (R.wi.n - R.wi.w), R.wi.n ? pc(R.wi.w / R.wi.n) + ' hit · model said ' + pc(R.wi.avg) : '') +
       tile('Top 3 winners parlay', R.p3.w + ' of ' + R.p3.n, R.p3.n ? pc(R.p3.w / R.p3.n) + ' of ' + slotR + 's hit' : '') +
-      tile('Top 2 scorers parlay', R.p2.w + ' of ' + R.p2.n, R.p2.n ? pc(R.p2.w / R.p2.n) + ' of ' + slotR + 's hit' : '') + '</section>';
+      tile('Top 2 scorers parlay', R.p2.w + ' of ' + R.p2.n, R.p2.n ? pc(R.p2.w / R.p2.n) + ' of ' + slotR + 's hit' : '') +
+      R.yd.map((y) => tile('Likely ' + y.h, y.r.w + '-' + (y.r.n - y.r.w), pc(y.r.w / y.r.n) + ' hit · model said ' + pc(y.r.avg))).join('') + '</section>';
     const mark = (x) => (x.hit == null ? '<span class="sg-m">·</span>' : x.hit ? '<span class="sg-m up">✓</span>' : '<span class="sg-m dn">✗</span>');
-    const li = (x) => '<li>' + mark(x) + '<div><b>' + esc(x.name) + '</b><span>' + esc(x.sub) + ' · ' + pc(x.p) + (x.played === false && x.hit == null ? ' · no box score' : '') + '</span></div></li>';
+    const li = (x) => '<li>' + mark(x) + '<div><b>' + esc(x.name) + '</b><span>' + esc(x.sub) + ' · ' + pc(x.p) + (x.got != null ? ' · had ' + x.got : '') + (x.played === false && x.hit == null ? ' · no box score' : '') + '</span></div></li>';
     h += '<h3 class="mini">' + (FB(sp) ? 'Week' : 'Day') + ' by ' + slot + ', newest first</h3>' + list.slice().reverse().map((s, i) => {
       const r = suggRecord(sp, [s]);
-      return '<details class="sg-day"' + (i ? '' : ' open') + '><summary><b>' + esc(FB(sp) && !real ? 'Week of ' + fmtShort.format(new Date(s.date)) : fmtShort.format(new Date(s.date))) + '</b> · scorers ' + r.sc.w + '-' + (r.sc.n - r.sc.w) + ' · winners ' + r.wi.w + '-' + (r.wi.n - r.wi.w) + '</summary>' +
-        '<div class="sg-cols"><ul class="sugg">' + s.scorers.map(li).join('') + '</ul><ul class="sugg">' + s.wins.map(li).join('') + '</ul></div></details>';
+      return '<details class="sg-day"' + (i ? '' : ' open') + '><summary><b>' + esc(FB(sp) && !real ? 'Week of ' + fmtShort.format(new Date(s.date)) : fmtShort.format(new Date(s.date))) + '</b> · scorers ' + r.sc.w + '-' + (r.sc.n - r.sc.w) + ' · winners ' + r.wi.w + '-' + (r.wi.n - r.wi.w) + r.yd.map((y) => ' · ' + y.h.replace(/^\d+\+ /, '') + ' ' + y.r.w + '-' + (y.r.n - y.r.w)).join('') + '</summary>' +
+        '<div class="sg-cols"><div><h4 class="sg-h">' + (FB(sp) ? 'Anytime TD' : sp === 'nhl' ? 'Anytime goal' : '20+ points') + '</h4><ul class="sugg">' + s.scorers.map(li).join('') + '</ul></div><div><h4 class="sg-h">To win</h4><ul class="sugg">' + s.wins.map(li).join('') + '</ul></div>' +
+        (s.yards || []).filter((y) => y.list.length).map((y) => '<div><h4 class="sg-h">' + esc(y.h) + '</h4><ul class="sugg">' + y.list.map(li).join('') + '</ul></div>').join('') + '</div></details>';
     }).join('');
     if (!real) h += '<p class="note">Rebuilt by replaying the model on past games: each ' + slot + ' uses only the games before it. It leaves out the injury and goalie news and the betting-line blend the live page uses for upcoming games, so the live suggestions can differ a little. The exact list shown each morning is saved from Dec 20 on.</p>';
     return h + '</section>';

@@ -24,6 +24,7 @@ import math
 import os
 import re
 import sys
+import urllib.request
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -136,14 +137,39 @@ def starts(day):
     return {t: sorted(v) for t, v in out.items()}
 
 
-def starter(team, probable, day, last, S):
-    """tonight's goalie for team: (NHL id, name, where it came from) or None"""
+def dfo_goalies(day):
+    """Daily Faceoff's starting goalies: team -> (name, 'Confirmed' | 'Likely' | 'Unconfirmed'); {} if the page can't be read"""
+    try:
+        req = urllib.request.Request('https://www.dailyfaceoff.com/starting-goalies/' + day, headers={'User-Agent': 'Mozilla/5.0'})
+        raw = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+        rows = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S).group(1))['props']['pageProps'].get('data') or []
+    except Exception as e:
+        print('Daily Faceoff goalies not read: %s' % str(e)[:80])
+        return {}
+    out = {}
+    for r in rows:
+        for side in ('home', 'away'):
+            t, nm = M.TEAM.get(r.get(side + 'TeamName') or ''), r.get(side + 'GoalieName')
+            if t and nm:
+                out[t] = (nm, r.get(side + 'NewsStrengthName') or 'Unconfirmed')
+    return out
+
+
+def starter(team, probable, day, last, S, dfo=None):
+    """tonight's goalie for team: (NHL id, name, where it came from) or None.
+    Dec 19 (Keith): Daily Faceoff "Confirmed" first, then ESPN's probable, then Daily Faceoff's likely pick, then recent starts"""
     gs = {pid: v[2] for pid, v in last.items() if v[1] == 'G' and v[0] == team}
-    if probable:
-        f = M.fold(probable)
+
+    def find(name):
+        f = M.fold(name)
         hit = [pid for pid, nm in gs.items() if M.fold(nm) == f] or [pid for pid, nm in gs.items() if M.fold(nm).split()[-1:] == f.split()[-1:]]
-        if len(hit) == 1:
-            return hit[0], gs[hit[0]], 'ESPN probable'
+        return hit[0] if len(hit) == 1 else None
+    df = (dfo or {}).get(team)
+    for name, where in ((df[0], 'Daily Faceoff confirmed') if df and df[1] == 'Confirmed' else (None, ''), (probable, 'ESPN probable'),
+                        (df[0], 'Daily Faceoff ' + (df[1] or 'unconfirmed').lower()) if df else (None, '')):
+        pid = find(name) if name else None
+        if pid:
+            return pid, gs[pid], where
     st = S.get(team) or []
     if not st:
         return None
@@ -160,13 +186,14 @@ def starter(team, probable, day, last, S):
 def offers_today(games, day):
     R, last = roster(day)
     S = starts(day)
+    dfo = dfo_goalies(day)
     px = {e['id']: goal_prices(e['id']) for e in games}
     names = espn_names({a for p in px.values() for a in p})
     up, off, lost = [], [], 0
     for n, e in enumerate(games):
         box, gks = [], {}
         for t in (e['home'], e['away']):   # tonight's goalies, so the model knows who the shooters face
-            s = starter(t, e.get('gk', {}).get(t), day, last, S)
+            s = starter(t, e.get('gk', {}).get(t), day, last, S, dfo)
             if s:
                 gks[t] = s
                 box.append([s[0], s[1], t, 'G', 0, 0, 0, '0:00', 1])
@@ -327,7 +354,7 @@ def why(o, tb):
         g = next((x for x in tb['go'] if x[0] == gk[0]), None)
         if g and g[4][0]:
             n, xga, ga, sv = g[4]
-            out.append('vs %s %s, %d GP' % (gk[1], ('.%03d' % round(1000 * sv / (sv + ga))) if sv + ga else '', n) + (', %+.1f goals saved vs expected' % (xga - ga)) + ('' if gk[2] == 'ESPN probable' else ' (goalie not confirmed: %s)' % gk[2]))
+            out.append('vs %s %s, %d GP' % (gk[1], ('.%03d' % round(1000 * sv / (sv + ga))) if sv + ga else '', n) + (', %+.1f goals saved vs expected' % (xga - ga)) + ('' if gk[2] in ('ESPN probable', 'Daily Faceoff confirmed') else ' (goalie not confirmed: %s)' % gk[2]))
         else:
             out.append('vs %s (few games this season)' % gk[1])
     return ' · '.join(out)

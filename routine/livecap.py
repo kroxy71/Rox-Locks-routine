@@ -109,6 +109,36 @@ def until_epoch(hhmm):
     return t.timestamp()
 
 
+def push_status(a):
+    """Dec 19 2026: tell the page (data/live.json) right away when the stream starts or ends, so a run starting meanwhile backs off."""
+    if not a.run:
+        return
+    try:
+        subprocess.run(['python3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'livestatus.py'),
+                        '--run', a.run, '--cap', os.path.join(a.out, 'cap')], timeout=90, capture_output=True)
+    except Exception as ex:
+        print('livestatus push failed:', str(ex)[:100])
+
+
+def posted_deadline(deadline):
+    """Dec 19 2026: KingCap's posted live time (data/kclive.json, written by Keith's PC). If it is due soon after the watch would end,
+    keep watching until 45 minutes after it. -> new deadline or None."""
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        subprocess.run(['git', '-C', repo, 'fetch', '-q', 'origin', 'main'], timeout=60, capture_output=True)
+        r = subprocess.run(['git', '-C', repo, 'show', 'origin/main:data/kclive.json'], timeout=30, capture_output=True, text=True)
+        k = json.loads(r.stdout or '{}')
+        now = datetime.datetime.now(ET)
+        if k.get('date') != now.strftime('%Y-%m-%d') or not k.get('at'):
+            return None
+        due = until_epoch(k['at'])
+        if deadline - 1800 <= due <= deadline + 4500:
+            return max(deadline, due + 2700)
+    except Exception as ex:
+        print('posted time check failed:', str(ex)[:100])
+    return None
+
+
 def watch(a):
     cap = os.path.join(a.out, 'cap')
     os.makedirs(cap, exist_ok=True)
@@ -129,11 +159,19 @@ def watch(a):
     idx = 0
     stream_epoch = None
     ever_live = False
+    extended = False
     while True:
         url, ep = live_info() if a.source is None else (a.source, int(time.time()))
         if not url:
             if ever_live:
                 break                      # was live, now offline: the stream ended
+            if time.time() > min(deadline, max_wait) and a.extend and not extended:
+                extended = True
+                nd = posted_deadline(deadline)
+                if nd:
+                    deadline = nd
+                    print('he posted a live time; watching until', datetime.datetime.fromtimestamp(nd, ET).strftime('%H:%M'))
+                    continue
             if time.time() > min(deadline, max_wait):
                 status(cap, state='none')
                 open(os.path.join(cap, 'DONE'), 'w').write('no stream')
@@ -148,6 +186,8 @@ def watch(a):
         run_offset = max(0, time.time() - stream_epoch) if a.source is None else 0
         first = idx
         status(cap, state='live', stream_epoch=stream_epoch, first_offset=runs[0][0] if runs else run_offset)
+        if not runs:
+            push_status(a)
         cmd = [ffmpeg(), '-nostdin', '-loglevel', 'error', '-i', url, '-vn', '-c:a', 'copy', '-f', 'segment',
                '-segment_time', str(SEG), '-segment_format', 'adts', '-segment_start_number', str(idx),
                os.path.join(cap, 'seg_%04d.aac')]
@@ -213,6 +253,8 @@ def merge(out, vid):
 
 def src_url(vid):
     """v<id> = a Twitch archive; x<id> = an X (Twitter) live broadcast replay (Dec 19 2026: he turned off Twitch archives)."""
+    if vid.startswith('r'):
+        raise RuntimeError('r<epoch> is our own live recording: there is no replay video to read')
     return 'https://x.com/i/broadcasts/' + vid[1:] if vid.startswith('x') else 'https://www.twitch.tv/videos/' + vid.lstrip('v')
 
 
@@ -231,9 +273,12 @@ def fill(a):
     tr = Transcriber()
     if missing > 90:                          # the recording began late: transcribe the start from the archive
         dest = os.path.join(cap, 'fill.aac')
-        vod_audio(a.vid, 0, missing + 20, dest)
-        with open(os.path.join(cap, 'fill.txt'), 'w', encoding='utf-8') as f:
-            tr.run(dest, 0, f)
+        try:
+            vod_audio(a.vid, 0, missing + 20, dest)
+            with open(os.path.join(cap, 'fill.txt'), 'w', encoding='utf-8') as f:
+                tr.run(dest, 0, f)
+        except Exception as ex:             # Dec 19 2026: no replay (Twitch archives off) - keep what was recorded live
+            print('MISSED START: the first %s of the stream could not be filled (%s)' % (mmss(missing), str(ex)[:120]))
     # gaps between runs
     runs = st.get('runs') or []
     for i in range(1, len(runs)):
@@ -241,9 +286,12 @@ def fill(a):
         gap = runs[i][0] - prev_end
         if gap > 90:
             dest = os.path.join(cap, 'gap%d.aac' % i)
-            vod_audio(a.vid, int(prev_end), int(gap + 20), dest)
-            with open(os.path.join(cap, 'fill.txt'), 'a', encoding='utf-8') as f:
-                tr.run(dest, int(prev_end), f)
+            try:
+                vod_audio(a.vid, int(prev_end), int(gap + 20), dest)
+                with open(os.path.join(cap, 'fill.txt'), 'a', encoding='utf-8') as f:
+                    tr.run(dest, int(prev_end), f)
+            except Exception as ex:
+                print('MISSED GAP: %s at %s could not be filled (%s)' % (mmss(gap), mmss(prev_end), str(ex)[:120]))
     merge(a.out, a.vid)
 
 
@@ -267,6 +315,8 @@ def main():
     w.add_argument('--max-hours', type=float, default=5)
     w.add_argument('--source', default=None, help='test only: record this URL instead of the live channel')
     w.add_argument('--keep', action='store_true')
+    w.add_argument('--run', default='', help='weekday|weekend: push data/live.json the moment the stream starts (Dec 19 2026)')
+    w.add_argument('--extend', action='store_true', help='keep watching past --until if his posted live time is due soon (Dec 19 2026)')
     f = sub.add_parser('fill')
     f.add_argument('vid')
     f.add_argument('--out', default='/tmp/kc')

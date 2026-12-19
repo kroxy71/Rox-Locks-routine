@@ -211,8 +211,13 @@ def merge(out, vid):
     print('transcript:', os.path.join(out, vid + '.txt'), len(lines), 'lines')
 
 
+def src_url(vid):
+    """v<id> = a Twitch archive; x<id> = an X (Twitter) live broadcast replay (Dec 19 2026: he turned off Twitch archives)."""
+    return 'https://x.com/i/broadcasts/' + vid[1:] if vid.startswith('x') else 'https://www.twitch.tv/videos/' + vid.lstrip('v')
+
+
 def vod_audio(vid, start, length, dest):
-    u = ytdlp('-g', '-f', 'audio_only/worst', 'https://www.twitch.tv/videos/' + vid.lstrip('v'))
+    u = ytdlp('-g', '-f', 'audio_only/worst', src_url(vid))
     url = [x for x in u.splitlines() if x.startswith('http')][0]
     cmd = [ffmpeg(), '-nostdin', '-loglevel', 'error', '-ss', str(start)] + (['-t', str(length)] if length else []) + \
           ['-i', url, '-vn', '-c:a', 'copy', '-f', 'adts', '-y', dest]

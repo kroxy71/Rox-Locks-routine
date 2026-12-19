@@ -31,7 +31,7 @@ def ffmpeg():
 
 def video_url(vid):
     r = subprocess.run([sys.executable, '-m', 'yt_dlp', '-g', '-f', 'best[height<=720]/best',
-                        'https://www.twitch.tv/videos/' + vid.lstrip('v')], capture_output=True, text=True, timeout=120)
+                        ('https://x.com/i/broadcasts/' + vid[1:] if vid.startswith('x') else 'https://www.twitch.tv/videos/' + vid.lstrip('v'))], capture_output=True, text=True, timeout=120)
     u = [x for x in r.stdout.splitlines() if x.startswith('http')]
     if not u:
         raise SystemExit('no video url: ' + (r.stderr or '')[-200:])

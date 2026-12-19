@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1047.58,
- "at_risk": 325,
- "updated": "2026-12-18T23:07:54Z",
+ "bankroll": 1126.86,
+ "at_risk": 0,
+ "updated": "2026-12-19T15:01:37Z",
  "record": {
-  "w": 92,
-  "l": 157,
+  "w": 93,
+  "l": 159,
   "p": 1
  },
  "public_record": {
-  "w": 114,
-  "l": 56,
+  "w": 118,
+  "l": 58,
   "p": 0
  },
- "public_bankroll": 815.52,
+ "public_bankroll": 825.16,
  "kingcap_record": {
-  "w": 22,
-  "l": 14,
+  "w": 25,
+  "l": 16,
   "p": 1
  },
- "kingcap_profit": 86.74,
- "note": "Deadline (6:00 PM ET) passed without KingCap's picks; built from the market, prediction markets, ESPN, OddsShark and 37 capper bets. No new games to grade. Placed 3 bets, $100: Timberwolves ML, Heat+Suns parlay, longshot Thunder/Islanders/Flyers (+542). Short card: NBA only one side with 3+ sources and edge >= 0.015 (Wolves); NHL: no ML side cleared (Flyers +1.4 pts, Islanders had every source against); NCAAF Indiana @ BYU: no edge on either side. No props: no NFL games today and the NHL stats API rejected the season request, so no goal model. Orlando @ Brooklyn had no FanDuel/DraftKings price.",
+ "kingcap_profit": 105.12,
+ "note": "Waiting for KingCap's picks (bets by 11:00 AM ET). Graded 3 own (1-2, -$56.03): Heat+Suns parlay won, Wolves ML and Thunder/Islanders/Flyers longshot lost; KingCap 3-2 +$18.38; Smart 3-1 +$116.93; public 4-2 +$9.64. closing lines: 14 legs, 8 bets updated; all time beat 46, even 36, missed 35",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -13260,8 +13260,14 @@
      "book": "FanDuel",
      "model_p": 0.5756,
      "implied_p": 0.5575,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Lakers 131-116",
+     "close": {
+      "odds": -114,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -126,
@@ -13272,9 +13278,10 @@
    "edge": 0.0181,
    "sources": "Market 54%, Kalshi/Polymarket 55%, ESPN 69.5%, OddsShark 114.7-112.7 (56%); model 57.6% vs FanDuel -126 (55.7%); no source favors the Lakers; Anthony Edwards out (line has moved from Wolves -1.5 to -2.5), Luka Doncic questionable",
    "why": "Model 57.6% vs FanDuel -126 (55.7%): every source has Minnesota ahead, led by ESPN's 69.5%, for a small 1.8-point edge.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Lakers 131-116",
+   "clv": "missed"
   },
   {
    "id": "2026-12-18-2",
@@ -13295,8 +13302,14 @@
      "book": "FanDuel",
      "model_p": 0.7845,
      "implied_p": 0.7959,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Heat 117-106",
+     "close": {
+      "odds": -382,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -13310,8 +13323,14 @@
      "book": "FanDuel",
      "model_p": 0.7012,
      "implied_p": 0.7143,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Suns 119-113",
+     "close": {
+      "odds": -270,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -132,
@@ -13322,9 +13341,10 @@
    "edge": -0.0184,
    "sources": "Heat model 78.4% (Market 77%, Polymarket 78.5%, ESPN 78.8%, OddsShark 120.4-109.9) at -390; Suns model 70.1% (Market 68%, Kalshi 68%, ESPN 72.4%, OddsShark 119.4-110.9) at -250; both legs within 1.5 points of the market",
    "why": "The only two sides at 65%+ with the model close to the price: Miami at home against a 5-20 Clippers team and Phoenix at 5-23 Milwaukee.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 18.97,
+   "result": "Heat 117-106; Suns 119-113",
+   "clv": "even"
   },
   {
    "id": "2026-12-18-3",
@@ -13346,8 +13366,14 @@
      "book": "FanDuel",
      "model_p": 0.6301,
      "implied_p": 0.6324,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Hornets 121-109",
+     "close": {
+      "odds": -166,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -13361,8 +13387,14 @@
      "book": "FanDuel",
      "model_p": 0.427,
      "implied_p": 0.4065,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Islanders 3-2",
+     "close": {
+      "odds": 145,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -13376,8 +13408,14 @@
      "book": "FanDuel",
      "model_p": 0.6106,
      "implied_p": 0.6063,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Flyers 5-2",
+     "close": {
+      "odds": -155,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 542,
@@ -13388,9 +13426,10 @@
    "edge": 0.0084,
    "sources": "Expected return 1.05: Thunder 63.0% (-172; Market 60%, Kalshi 60.5%, ESPN 70.9%, OddsShark 109.6-105.0), Islanders 42.7% (+146; Sorokin .917 vs Carter Hart .883 in goal), Flyers 61.1% (-154; Woll .894 vs John Gibson .861); all at FanDuel",
    "why": "The three sides where the model beats the price most: Oklahoma City (all four sources above 60%, ESPN 71%) and the Islanders and Flyers on a clear goalie edge, together 16.4% to hit at +542.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "Hornets 121-109; Islanders 3-2; Flyers 5-2",
+   "clv": "beat"
   },
   {
    "id": "2026-12-18-k4",
@@ -13403,8 +13442,8 @@
      "sp": "NBA",
      "game": "Chicago Bulls @ San Antonio Spurs",
      "start": "2026-12-19T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "10 assists",
      "kind": "prop",
      "sel": "Stephon Castle assists over 7.5",
      "player": "Stephon Castle",
@@ -13426,9 +13465,9 @@
    "edge": -0.0325,
    "sources": "Prop no-vig 49% | KingCap High, 0 sites agree, 0 disagree",
    "why": "Model 49% vs DraftKings -108 (52%); KingCap confidence High.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 23.15,
+   "result": "10 assists"
   },
   {
    "id": "2026-12-18-k5",
@@ -13441,8 +13480,8 @@
      "sp": "NHL",
      "game": "Carolina Hurricanes @ Colorado Avalanche",
      "start": "2026-12-19T02:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Hurricanes 4-3",
      "kind": "ml",
      "sel": "Carolina Hurricanes ML",
      "team": "Carolina Hurricanes",
@@ -13450,7 +13489,13 @@
      "odds": -118,
      "book": "FanDuel",
      "model_p": 0.5216,
-     "implied_p": 0.5413
+     "implied_p": 0.5413,
+     "close": {
+      "odds": -125,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -118,
@@ -13461,9 +13506,10 @@
    "edge": -0.0196,
    "sources": "Market 52%, Kalshi/Polymarket 52% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 52% vs FanDuel -118 (54%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 21.19,
+   "result": "Hurricanes 4-3",
+   "clv": "beat"
   },
   {
    "id": "2026-12-18-k6",
@@ -13476,8 +13522,8 @@
      "sp": "NBA",
      "game": "Utah Jazz @ Boston Celtics",
      "start": "2026-12-19T00:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "5 assists",
      "kind": "prop",
      "sel": "Keyonte George assists over 6.5",
      "player": "Keyonte George",
@@ -13499,9 +13545,9 @@
    "edge": -0.0276,
    "sources": "Prop no-vig 44% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 44% vs FanDuel +116 (46%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "5 assists"
   },
   {
    "id": "2026-12-18-k7",
@@ -13514,8 +13560,8 @@
      "sp": "NBA",
      "game": "Los Angeles Lakers @ Minnesota Timberwolves",
      "start": "2026-12-19T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "20 points",
      "kind": "prop",
      "sel": "Jonathan Kuminga points over 15.5",
      "player": "Jonathan Kuminga",
@@ -13537,9 +13583,9 @@
    "edge": -0.0286,
    "sources": "Prop no-vig 48% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 48% vs FanDuel -104 (51%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 24.04,
+   "result": "20 points"
   },
   {
    "id": "2026-12-18-k8",
@@ -13552,8 +13598,8 @@
      "sp": "NBA",
      "game": "Phoenix Suns @ Milwaukee Bucks",
      "start": "2026-12-19T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "1 block",
      "kind": "prop",
      "sel": "Kel'el Ware blocks over 1.5",
      "player": "Kel'el Ware",
@@ -13575,9 +13621,9 @@
    "edge": -0.0288,
    "sources": "Prop no-vig 42% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 42% vs DraftKings +124 (45%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "1 block"
   },
   {
    "title": "Smart: New York Islanders ML",
@@ -13594,8 +13640,14 @@
      "book": "FanDuel",
      "model_p": 0.4209,
      "implied_p": 0.4065,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Islanders 3-2",
+     "close": {
+      "odds": 145,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 146,
@@ -13610,9 +13662,10 @@
    "placed": "2026-12-18T23:07:54Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 36.5,
+   "result": "Islanders 3-2",
+   "clv": "beat"
   },
   {
    "title": "Smart: Philadelphia Flyers ML",
@@ -13629,8 +13682,14 @@
      "book": "DraftKings",
      "model_p": 0.6088,
      "implied_p": 0.5968,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Flyers 5-2",
+     "close": {
+      "odds": -155,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -148,
@@ -13645,9 +13704,10 @@
    "placed": "2026-12-18T23:07:54Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 16.89,
+   "result": "Flyers 5-2",
+   "clv": "beat"
   },
   {
    "title": "2-leg Smart parlay: Philadelphia Flyers + Oklahoma City Thunder",
@@ -13664,8 +13724,14 @@
      "book": "DraftKings",
      "model_p": 0.6088,
      "implied_p": 0.5968,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Flyers 5-2",
+     "close": {
+      "odds": -155,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -13679,8 +13745,14 @@
      "book": "DraftKings",
      "model_p": 0.6284,
      "implied_p": 0.6241,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Hornets 121-109",
+     "close": {
+      "odds": -166,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 169,
@@ -13695,9 +13767,10 @@
    "placed": "2026-12-18T23:07:54Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Flyers 5-2; Hornets 121-109",
+   "clv": "beat"
   },
   {
    "title": "3-leg Smart parlay: Philadelphia Flyers + Minnesota Wild + Nashville Predators",
@@ -13714,8 +13787,14 @@
      "book": "DraftKings",
      "model_p": 0.6088,
      "implied_p": 0.5968,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Flyers 5-2",
+     "close": {
+      "odds": -155,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -13729,8 +13808,14 @@
      "book": "FanDuel",
      "model_p": 0.646,
      "implied_p": 0.6528,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Wild 3-2",
+     "close": {
+      "odds": -180,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -13744,8 +13829,14 @@
      "book": "DraftKings",
      "model_p": 0.5541,
      "implied_p": 0.5652,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Predators 5-1",
+     "close": {
+      "odds": -130,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 354,
@@ -13760,9 +13851,10 @@
    "placed": "2026-12-18T23:07:54Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 88.54,
+   "result": "Flyers 5-2; Wild 3-2; Predators 5-1",
+   "clv": "even"
   }
  ],
  "public": [
@@ -16669,9 +16761,9 @@
    "pct_bets": 57,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 27.0,
+   "result": "Lakers 131-116"
   },
   {
    "id": "2026-12-18-p2",
@@ -16686,9 +16778,9 @@
    "pct_bets": 89,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Hornets 121-109"
   },
   {
    "id": "2026-12-18-p3",
@@ -16703,9 +16795,9 @@
    "pct_bets": 97,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 6.41,
+   "result": "Heat 117-106"
   },
   {
    "id": "2026-12-18-p4",
@@ -16720,9 +16812,9 @@
    "pct_bets": 94,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 10.0,
+   "result": "Suns 119-113"
   },
   {
    "id": "2026-12-18-p5",
@@ -16737,9 +16829,9 @@
    "pct_bets": 93,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Islanders 3-2"
   },
   {
    "id": "2026-12-18-p6",
@@ -16754,9 +16846,9 @@
    "pct_bets": 84,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 16.23,
+   "result": "Flyers 5-2"
   }
  ],
  "days": [
@@ -17919,14 +18011,48 @@
    },
    "bankroll": 1047.58,
    "public_bankroll": 815.52
+  },
+  {
+   "date": "2026-12-18",
+   "bot": {
+    "w": 1,
+    "l": 2,
+    "p": 0,
+    "profit": -56.03
+   },
+   "public": {
+    "w": 4,
+    "l": 2,
+    "p": 0,
+    "profit": 9.64
+   },
+   "kingcap": {
+    "w": 3,
+    "l": 2,
+    "p": 0,
+    "profit": 18.38
+   },
+   "smart": {
+    "w": 3,
+    "l": 1,
+    "p": 0,
+    "profit": 116.93
+   },
+   "bankroll": 1126.86,
+   "public_bankroll": 825.16
   }
  ],
- "graded_at": "2026-12-18T16:01:16Z",
+ "graded_at": "2026-12-19T15:01:37Z",
  "smart_record": {
-  "w": 2,
-  "l": 11,
+  "w": 5,
+  "l": 12,
   "p": 0
  },
- "smart_profit": -124.32,
- "waiting": null
+ "smart_profit": -7.39,
+ "waiting": {
+  "until": "2026-12-19T16:00:00Z",
+  "kingcap": 0,
+  "cappers": 5,
+  "at": "2026-12-19T15:01:37Z"
+ }
 }

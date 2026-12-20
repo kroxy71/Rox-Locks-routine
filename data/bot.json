@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1126.86,
- "at_risk": 250,
- "updated": "2026-12-19T21:43:53Z",
+ "bankroll": 939.36,
+ "at_risk": 0,
+ "updated": "2026-12-20T16:01:30Z",
  "record": {
-  "w": 93,
-  "l": 159,
-  "p": 0
+  "w": 94,
+  "l": 160,
+  "p": 1
  },
  "public_record": {
-  "w": 118,
+  "w": 119,
   "l": 58,
   "p": 0
  },
- "public_bankroll": 825.16,
+ "public_bankroll": 828.63,
  "kingcap_record": {
   "w": 25,
-  "l": 16,
-  "p": 0
+  "l": 20,
+  "p": 1
  },
- "kingcap_profit": 105.12,
- "note": "Deadline passed (Sat 11:00 AM ET) without KingCap's picks; 20 capper bets used as the Experts source. No new grading (nothing went final since 10:01 AM). Placed 2 bets, $75 at risk: Kyle Connor anytime goal (+150, edge 4.2%) and the daily longshot Eagles ML (+544). Short card: no ML single passed (best was Bulls +210, over the +200 cap; Lakers, Bruins, Texas Tech had 2+ sources below the price), no parlay legs at 65% with edge >= -1.5%. NFL: no anytime TD 4 points over the market (best DeVonta Smith +1.5%). NBA: no side with edge >= 0.015 inside the odds range. NCAAF: Iowa/Tennessee, Boise/Texas, Texas Tech/Miami all priced at or above the model. Public: Seahawks ML -720 (96% of bets).",
+ "kingcap_profit": 5.12,
+ "note": "Waiting for KingCap's picks (bets by 12:30 PM ET). Graded 10 (own 1-1, -$12.50: Kyle Connor goal won +$37.50, Eagles longshot lost; KingCap 0-4 -$100; Smart 0-3 -$75; public Seahawks won +$3.47). closing lines: 8 legs, 5 bets updated; all time beat 47, even 37, missed 38",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -13876,8 +13876,8 @@
      "book": "FanDuel",
      "model_p": 0.4415,
      "implied_p": 0.4,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "1 goal"
     }
    ],
    "odds": 150,
@@ -13888,9 +13888,9 @@
    "edge": 0.0415,
    "sources": "4.03 shots/G, 25 G in 36 GP, player model 48% blended 50/50 with FanDuel +150 (40%) = 44%; DraftKings +135; Dallas goalie Oettinger unconfirmed",
    "why": "Connor is the NHL's volume shooter on today's slate and even after trusting the market half-way he rates about 4 points above the +150 price.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 37.5,
+   "result": "1 goal"
   },
   {
    "id": "2026-12-19-2",
@@ -13912,8 +13912,14 @@
      "book": "DraftKings",
      "model_p": 0.2097,
      "implied_p": 0.1553,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Seahawks 25-17",
+     "close": {
+      "odds": 494,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 544,
@@ -13924,9 +13930,10 @@
    "edge": 0.0544,
    "sources": "Market 15%, Kalshi/Polymarket 15.5%, ESPN 12%, OddsShark 25.75-17.30 (25%), BettingPros 16%; Parlay Prodigy on Seattle; sharp money on Eagles (14% of money vs 4% of bets)",
    "why": "The daily shot: at +544 the Eagles have the best expected return of any long shot today (model 21% vs 15.5% implied), helped by OddsShark's 8-point projection and a sliver of sharp money.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "Seahawks 25-17",
+   "clv": "beat"
   },
   {
    "id": "2026-12-19-k3",
@@ -13939,8 +13946,8 @@
      "sp": "NHL",
      "game": "San Jose Sharks @ Vancouver Canucks",
      "start": "2026-12-20T03:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Sharks 2-1 (3 goals)",
      "kind": "total",
      "sel": "San Jose Sharks/Vancouver Canucks over 6.5",
      "ou": "over",
@@ -13950,7 +13957,13 @@
      "odds": -134,
      "book": "FanDuel",
      "model_p": 0.5665,
-     "implied_p": 0.5726
+     "implied_p": 0.5726,
+     "close": {
+      "odds": -130,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -134,
@@ -13961,9 +13974,10 @@
    "edge": -0.0062,
    "sources": "Total no-vig 55%; goalies Merilainen/Askarov +2.1 pts | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 57% vs FanDuel -134 (57%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Sharks 2-1 (3 goals)",
+   "clv": "missed"
   },
   {
    "id": "2026-12-19-k4",
@@ -13976,8 +13990,8 @@
      "sp": "NBA",
      "game": "Orlando Magic @ Atlanta Hawks",
      "start": "2026-12-20T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "24 PRA (8/9/7)",
      "kind": "prop",
      "sel": "Dyson Daniels pra over 26.5",
      "player": "Dyson Daniels",
@@ -13999,9 +14013,9 @@
    "edge": -0.0351,
    "sources": "Prop no-vig 50% | KingCap High, 0 sites agree, 0 disagree",
    "why": "Model 50% vs DraftKings -117 (54%); KingCap confidence High.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "24 PRA (8/9/7)"
   },
   {
    "id": "2026-12-19-k5",
@@ -14014,8 +14028,8 @@
      "sp": "NBA",
      "game": "Portland Trail Blazers @ Charlotte Hornets",
      "start": "2026-12-19T23:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "0 threes (0-7)",
      "kind": "prop",
      "sel": "Grayson Allen threes over 2.5",
      "player": "Grayson Allen",
@@ -14037,9 +14051,9 @@
    "edge": -0.0174,
    "sources": "Prop no-vig 48% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 48% vs FanDuel +102 (50%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 threes (0-7)"
   },
   {
    "id": "2026-12-19-k6",
@@ -14052,8 +14066,8 @@
      "sp": "NBA",
      "game": "Orlando Magic @ Atlanta Hawks",
      "start": "2026-12-20T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "3 assists",
      "kind": "prop",
      "sel": "Jalen Suggs assists over 5.5",
      "player": "Jalen Suggs",
@@ -14075,9 +14089,9 @@
    "edge": -0.0288,
    "sources": "Prop no-vig 48% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 48% vs FanDuel -102 (50%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "3 assists"
   },
   {
    "title": "Smart: Toronto Maple Leafs ML",
@@ -14094,8 +14108,14 @@
      "book": "DraftKings",
      "model_p": 0.4781,
      "implied_p": 0.4673,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Lightning 5-1",
+     "close": {
+      "odds": 114,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 114,
@@ -14110,9 +14130,10 @@
    "placed": "2026-12-19T21:43:53Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Lightning 5-1",
+   "clv": "even"
   },
   {
    "title": "2-leg Smart parlay: San Jose Sharks/Vancouver Canucks over 6.5 + Atlanta Hawks",
@@ -14121,8 +14142,8 @@
      "sp": "NHL",
      "game": "San Jose Sharks @ Vancouver Canucks",
      "start": "2026-12-20T03:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Sharks 2-1 (3 goals)",
      "kind": "total",
      "sel": "San Jose Sharks/Vancouver Canucks over 6.5",
      "ou": "over",
@@ -14132,7 +14153,13 @@
      "odds": -134,
      "book": "FanDuel",
      "model_p": 0.5665,
-     "implied_p": 0.5726
+     "implied_p": 0.5726,
+     "close": {
+      "odds": -130,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -14146,8 +14173,14 @@
      "book": "DraftKings",
      "model_p": 0.6232,
      "implied_p": 0.6324,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Hawks 99-91",
+     "close": {
+      "odds": -155,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 176,
@@ -14162,9 +14195,10 @@
    "placed": "2026-12-19T21:43:53Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Sharks 2-1 (3 goals); Hawks 99-91",
+   "clv": "missed"
   },
   {
    "title": "3-leg Smart parlay: San Jose Sharks/Vancouver Canucks over 6.5 + Portland Trail Blazers + Buffalo Bills",
@@ -14173,8 +14207,8 @@
      "sp": "NHL",
      "game": "San Jose Sharks @ Vancouver Canucks",
      "start": "2026-12-20T03:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Sharks 2-1 (3 goals)",
      "kind": "total",
      "sel": "San Jose Sharks/Vancouver Canucks over 6.5",
      "ou": "over",
@@ -14184,7 +14218,13 @@
      "odds": -134,
      "book": "FanDuel",
      "model_p": 0.5665,
-     "implied_p": 0.5726
+     "implied_p": 0.5726,
+     "close": {
+      "odds": -130,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -14198,8 +14238,14 @@
      "book": "FanDuel",
      "model_p": 0.6152,
      "implied_p": 0.6324,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Trail Blazers 119-108",
+     "close": {
+      "odds": -168,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NFL",
@@ -14213,8 +14259,14 @@
      "book": "DraftKings",
      "model_p": 0.6139,
      "implied_p": 0.6337,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Bills 34-28",
+     "close": {
+      "odds": -182,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 336,
@@ -14229,9 +14281,10 @@
    "placed": "2026-12-19T21:43:53Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Sharks 2-1 (3 goals); Trail Blazers 119-108; Bills 34-28",
+   "clv": "missed"
   }
  ],
  "public": [
@@ -17240,9 +17293,9 @@
    "pct_bets": 96,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 3.47,
+   "result": "Seahawks 25-17"
   }
  ],
  "days": [
@@ -18191,7 +18244,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 0,
+    "p": 1,
     "profit": 59.75
    },
    "smart": {
@@ -18295,7 +18348,7 @@
    "bot": {
     "w": 0,
     "l": 4,
-    "p": 0,
+    "p": 1,
     "profit": -150
    },
    "public": {
@@ -18434,14 +18487,48 @@
    },
    "bankroll": 1126.86,
    "public_bankroll": 825.16
+  },
+  {
+   "date": "2026-12-19",
+   "bot": {
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "profit": -12.5
+   },
+   "public": {
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "profit": 3.47
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 4,
+    "p": 0,
+    "profit": -100
+   },
+   "smart": {
+    "w": 0,
+    "l": 3,
+    "p": 0,
+    "profit": -75
+   },
+   "bankroll": 939.36,
+   "public_bankroll": 828.63
   }
  ],
- "graded_at": "2026-12-19T15:01:37Z",
+ "graded_at": "2026-12-20T16:01:30Z",
  "smart_record": {
   "w": 5,
-  "l": 12,
+  "l": 15,
   "p": 0
  },
- "smart_profit": -7.39,
- "waiting": null
+ "smart_profit": -82.39,
+ "waiting": {
+  "until": "2026-12-20T17:30:00Z",
+  "kingcap": 0,
+  "cappers": 15,
+  "at": "2026-12-20T16:01:30Z"
+ }
 }

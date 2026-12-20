@@ -1,31 +1,30 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nfl,401873125,2026-12-19T22:00Z,Philadelphia Eagles,Seattle Seahawks,SEA -11.5,39.5,+516,-720
-nfl,401873126,2026-12-20T01:20Z,Buffalo Bills,Chicago Bears,BUF -3,55.5,-173,+145
-nfl,401873133,2026-12-20T18:00Z,Green Bay Packers,Miami Dolphins,GB -14,42.5,-990,+660
-nfl,401873131,2026-12-20T18:00Z,Tennessee Titans,Indianapolis Colts,IND -1.5,48.5,+100,-119
-nfl,401873130,2026-12-20T18:00Z,New York Giants,Cleveland Browns,NYG -3,41.5,-150,+127
+nfl,401873133,2026-12-20T18:00Z,Green Bay Packers,Miami Dolphins,GB -13.5,43.5,-930,+630
+nfl,401873131,2026-12-20T18:00Z,Tennessee Titans,Indianapolis Colts,IND -1.5,46.5,-111,-107
+nfl,401873130,2026-12-20T18:00Z,New York Giants,Cleveland Browns,NYG -2.5,41.5,-147,+124
 nfl,401873128,2026-12-20T18:00Z,Pittsburgh Steelers,Baltimore Ravens,PIT -2.5,39.5,-140,+118
-nfl,401873134,2026-12-20T18:00Z,Tampa Bay Buccaneers,New Orleans Saints,TB -6.5,42.5,-301,+245
-nfl,401873127,2026-12-20T18:00Z,Washington Commanders,Atlanta Falcons,WSH -5.5,41.5,-254,+210
-nfl,401873129,2026-12-20T18:00Z,Carolina Panthers,Cincinnati Bengals,CIN -3.5,55.5,+156,-186
-nfl,401873132,2026-12-20T18:00Z,Houston Texans,Jacksonville Jaguars,HOU -3.5,40.5,-205,+171
-nfl,401873135,2026-12-20T21:05Z,Arizona Cardinals,New York Jets,NYJ -5.5,43.5,+203,-246
-nfl,401873137,2026-12-20T21:25Z,Las Vegas Raiders,Denver Broncos,DEN -7,45.5,+249,-306
-nfl,401873136,2026-12-20T21:25Z,Los Angeles Rams,Dallas Cowboys,LAR -3.5,51.5,-206,+172
-nfl,401873138,2026-12-21T01:20Z,Minnesota Vikings,Detroit Lions,MIN -4.5,44.5,-206,+172
-nfl,401873139,2026-12-22T01:15Z,Kansas City Chiefs,New England Patriots,KC -10.5,37.5,-594,+443
-nfl,401873140,2026-12-25T01:15Z,Philadelphia Eagles,Houston Texans,HOU -6.5,41.5,+252,-310
-nfl,401873141,2026-12-25T18:00Z,Chicago Bears,Green Bay Packers,CHI -4.5,49.5,-230,+191
-nfl,401873142,2026-12-25T21:30Z,Denver Broncos,Buffalo Bills,BUF -2.5,48.5,+131,-155
-nfl,401873143,2026-12-26T01:15Z,Seattle Seahawks,Los Angeles Rams,SEA -4.5,40.5,-231,+192
+nfl,401873134,2026-12-20T18:00Z,Tampa Bay Buccaneers,New Orleans Saints,TB -6.5,42.5,-326,+264
+nfl,401873127,2026-12-20T18:00Z,Washington Commanders,Atlanta Falcons,WSH -5.5,43.5,-249,+206
+nfl,401873129,2026-12-20T18:00Z,Carolina Panthers,Cincinnati Bengals,CIN -3,55.5,+145,-172
+nfl,401873132,2026-12-20T18:00Z,Houston Texans,Jacksonville Jaguars,HOU -4.5,40.5,-213,+177
+nfl,401873135,2026-12-20T21:05Z,Arizona Cardinals,New York Jets,NYJ -4.5,43.5,+198,-239
+nfl,401873137,2026-12-20T21:25Z,Las Vegas Raiders,Denver Broncos,DEN -7,45.5,+243,-298
+nfl,401873136,2026-12-20T21:25Z,Los Angeles Rams,Dallas Cowboys,LAR -3.5,51.5,-216,+180
+nfl,401873138,2026-12-21T01:20Z,Minnesota Vikings,Detroit Lions,MIN -4.5,44.5,-208,+174
+nfl,401873139,2026-12-22T01:15Z,Kansas City Chiefs,New England Patriots,KC -10.5,37.5,-596,+444
+nfl,401873140,2026-12-25T01:15Z,Philadelphia Eagles,Houston Texans,HOU -8.5,39.5,+326,-415
+nfl,401873141,2026-12-25T18:00Z,Chicago Bears,Green Bay Packers,CHI -4.5,49.5,-229,+190
+nfl,401873142,2026-12-25T21:30Z,Denver Broncos,Buffalo Bills,BUF -3,48.5,+132,-157
+nfl,401873143,2026-12-26T01:15Z,Seattle Seahawks,Los Angeles Rams,SEA -4.5,41.5,-229,+190
 nfl,401873145,2026-12-26T21:30Z,Indianapolis Colts,Cincinnati Bengals,CIN -7.5,51.5,+369,-478
 nfl,401873147,2026-12-27T01:00Z,Minnesota Vikings,Washington Commanders,MIN -6.5,43.5,-292,+238
 nfl,401873146,2026-12-27T18:00Z,Atlanta Falcons,Tampa Bay Buccaneers,TB -3.5,43.5,+161,-192
-nfl,401873150,2026-12-27T18:00Z,Miami Dolphins,Los Angeles Chargers,LAC -3.5,41.5,+161,-192
-nfl,401873148,2026-12-27T18:00Z,New Orleans Saints,Arizona Cardinals,NO -3.5,43.5,-177,+149
-nfl,401873151,2026-12-27T18:00Z,New York Jets,New England Patriots,NYJ -2.5,41.5,-138,+117
+nfl,401873150,2026-12-27T18:00Z,Miami Dolphins,Los Angeles Chargers,LAC -3.5,42.5,+159,-190
+nfl,401873148,2026-12-27T18:00Z,New Orleans Saints,Arizona Cardinals,NO -3.5,43.5,-181,+152
+nfl,401873151,2026-12-27T18:00Z,New York Jets,New England Patriots,NYJ -2.5,41.5,-137,+116
 nfl,401873144,2026-12-27T18:00Z,Pittsburgh Steelers,Carolina Panthers,PIT -1.5,43.5,-131,+111
 nfl,401873149,2026-12-27T18:00Z,Baltimore Ravens,Cleveland Browns,BAL -2.5,42.5,-129,+109
 nfl,401873152,2026-12-27T21:05Z,Las Vegas Raiders,Tennessee Titans,LV -2.5,49.5,-147,+124
-nfl,401873153,2026-12-27T21:25Z,Kansas City Chiefs,San Francisco 49ers,SF -2.5,48.5,+117,-138
-nfl,401873154,2026-12-28T01:20Z,Dallas Cowboys,Jacksonville Jaguars,JAX -3.5,54.5,+157,-187
+nfl,401873153,2026-12-27T21:25Z,Kansas City Chiefs,San Francisco 49ers,SF -2.5,48.5,+124,-146
+nfl,401873154,2026-12-28T01:20Z,Dallas Cowboys,Jacksonville Jaguars,JAX -3.5,54.5,+152,-181
+nfl,401873155,2026-12-29T01:15Z,Detroit Lions,New York Giants,DET -6.5,49.5,-278,+228

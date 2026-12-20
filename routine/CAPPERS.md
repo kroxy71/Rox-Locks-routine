@@ -67,6 +67,8 @@ the Computer (routine/experts.py) before its deadlines.
 | ontapp | OnTappBets | x.com/OnTappBets (site "x"; trial from Dec 14, off trial Dec 19 by Keith; skip "VIP ... CASHED" posts, they come after the game) |
 | floor | TheBettingFloor | x.com/TheBettingFloor (DROPPED Dec 19 by Keith; skip) |
 | stim | StimmSimm | x.com/stimsimm (DROPPED Dec 10 by Keith: posted mostly winners, no pre-game bets; skip) |
+| captain | Cursed Captain | x.com/TheCursedCaptn (DROPPED Dec 20 by Keith; skip) |
+| kings | Kings_Picks (RTM Picks) | x.com/Kings__Picks (DROPPED Dec 20 by Keith; skip) |
 
 Many of these four post singles as plain text with units and no slip: one bet per pick, title = the pick, `stake: null`, units in `note`.
 Log each pick once, even if it is posted again later in a "full card".

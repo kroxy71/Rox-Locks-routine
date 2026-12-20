@@ -102,6 +102,11 @@
     if (team === g.away && g.away_goalie) return { name: g.away_goalie, status: g.away_goalie_status || '' };
     return null;
   }
+  // Dec 20 (Keith): one number for props on both tabs. Tested on 34 days of saved DraftKings prices (54,653 NHL/NBA props):
+  // the "N+" price less DraftKings' cut beat this model (NHL shots: when the price said 12+ points more than the model,
+  // the price said 63%, the model 46%, and 64% hit). Same math as the Live props "Most likely" list (logit shift 0.18).
+  const DKCUT = 0.18;
+  function pxChance(am) { const p = K.amToProb(am); return p == null || !(p > 0 && p < 1) ? null : 1 / (1 + Math.exp(-(Math.log(p / (1 - p)) - DKCUT))); }
   function dkOdds(sp, gid, pid, key, ms) { const D = S.dk && S.dk[sp]; if (!D) return null; const v = D.ms[String(gid) + '|' + String(pid) + '|' + key + '|' + (ms == null ? 'any' : ms)]; return v == null || isNaN(v) ? null : v; }
   function dkLine(sp, gid, pid, key) { const D = S.dk && S.dk[sp]; if (!D) return null; const v = D.ou[String(gid) + '|' + String(pid) + '|' + key]; return v == null ? null : v; }
   function dkLadder(sp, gid, pid, key) { const D = S.dk && S.dk[sp]; return (D && D.ladder[String(gid) + '|' + String(pid) + '|' + key]) || []; }
@@ -472,8 +477,8 @@
           for (const ms of msList) {
             const line = ms == null ? 0.5 : ms - 0.5; const r = K.propProb(M, p, key, 'over', line, gm);
             if (r.p == null || isNaN(r.p)) continue;
-            const st = key === 'saves' ? starterFor(g, p.team) : null; const mkt = dkOdds(sp, g.game_id, p.id, key, ms);
-            out.push({ kind: 'prop', g, type: key, typeLabel: label, team: p.team, who: p.name, pos: p.pos, pl: p, inj, starter: st ? st.status || 'Projected' : null, bet: ms == null ? label : ms + '+ ' + label.toLowerCase().replace(/ yds$/, ' yards'), prob: r.p, mkt, bookLine, n: rows.length, avg, ms,
+            const st = key === 'saves' ? starterFor(g, p.team) : null; const mkt = dkOdds(sp, g.game_id, p.id, key, ms), pxP = mkt != null ? pxChance(mkt) : null;
+            out.push({ kind: 'prop', g, type: key, typeLabel: label, team: p.team, who: p.name, pos: p.pos, pl: p, inj, starter: st ? st.status || 'Projected' : null, bet: ms == null ? label : ms + '+ ' + label.toLowerCase().replace(/ yds$/, ' yards'), prob: pxP != null ? pxP : r.p, modelProb: r.p, src: pxP != null ? 'DK' : 'model', mkt, bookLine, n: rows.length, avg, ms,
               hits: vals.filter((v) => v >= (ms == null ? 1 : ms)).length,
               add: 'data-add="prop" data-sp="' + sp + '" data-game="' + esc(g.game_id) + '" data-pid="' + esc(p.id) + '" data-key="' + key + '" data-line="' + line + '"' + (ms != null ? ' data-ms="' + ms + '"' : '') });
           }
@@ -507,15 +512,16 @@
     }
     const miss = -1e9;
     const cols = [
-      { k: 'prob', h: 'Chance', n: 1, v: (r) => r.prob, html: 1, f: (r) => '<span class="pcell"><b>' + pc(r.prob) + '</b><i><s style="width:' + (r.prob * 100).toFixed(0) + '%"></s></i></span>' },
+      { k: 'prob', h: 'Chance', n: 1, v: (r) => r.prob, html: 1, f: (r) => '<span class="pcell"' + (r.src ? ' title="' + (r.src === 'DK' ? 'From the DraftKings price, less their cut (same number as Live props)' : 'Model estimate (no DraftKings price for this one)') + '"' : '') + '><b>' + pc(r.prob) + '</b><i><s style="width:' + (r.prob * 100).toFixed(0) + '%"></s></i></span>' },
+      { k: 'model', h: 'Model', n: 1, v: (r) => (r.modelProb == null ? r.prob : r.modelProb), f: (r) => pc(r.modelProb == null ? r.prob : r.modelProb) },
       { k: 'who', h: 'Pick', v: (r) => r.who, html: 1, f: (r) => '<span class="tcell">' + (r.team ? badge(M, r.team, true) : '<span class="mono sm">TOT</span>') + esc(r.who) + (r.pos ? ' <em class="ppos">' + esc(r.pos) + '</em>' : '') + (r.pl ? injTag(sp, r.pl) : '') + (r.starter ? ' <em class="inj st" title="Starting goalie: ' + esc(r.starter) + '">' + esc(/confirm/i.test(r.starter) ? 'STARTER' : 'LIKELY') + '</em>' : '') + '</span>' },
       { k: 'bet', h: 'Bet', v: (r) => r.bet, f: (r) => r.bet },
       { k: 'type', h: 'Type', v: (r) => (r.kind === 'game' ? '0' : '1') + r.typeLabel, html: 1, f: (r) => '<span class="ttag tg-' + r.kind + '">' + esc(r.typeLabel) + '</span>' },
       { k: 'game', h: 'Game', v: (r) => r.g.date + r.g.game_id, f: (r) => abbr(M, r.g.away) + ' @ ' + abbr(M, r.g.home) + ' ' + fmtShort.format(new Date(r.g.date)) },
       { k: 'fair', h: 'Fair odds', n: 1, v: (r) => r.prob, f: (r) => fairOdds(r.prob) },
-      { k: 'book', h: 'DK line', n: 1, v: (r) => (r.bookLine == null ? miss : r.bookLine), f: (r) => (r.bookLine == null ? '-' : 'O/U ' + r.bookLine) },
+      { k: 'book', h: 'DK line', n: 1, v: (r) => (r.bookLine == null ? miss : r.bookLine), f: (r) => (r.bookLine == null ? '-' : r.ms != null && r.ms !== r.bookLine + 0.5 ? '<span class="muted">O/U ' + r.bookLine + '</span>' : 'O/U ' + r.bookLine), html: 1 },
       { k: 'mkt', h: 'DK odds', n: 1, v: (r) => (r.mkt == null ? miss : -K.amToProb(r.mkt)), f: (r) => (r.mkt == null ? '-' : (r.mkt > 0 ? '+' : '') + r.mkt) },
-      { k: 'edge', h: 'Edge', n: 1, v: (r) => (r.mkt == null ? miss : r.prob - K.amToProb(r.mkt)), html: 1, f: (r) => { if (r.mkt == null) return '<span class="muted">-</span>'; const e = (r.prob - K.amToProb(r.mkt)) * 100; return '<span class="' + (e >= 0 ? 'up' : 'dn') + '">' + (e >= 0 ? '+' : '') + e.toFixed(1) + '</span>'; } },
+      { k: 'edge', h: 'Edge', n: 1, v: (r) => (r.mkt == null ? miss : (r.modelProb != null ? r.modelProb : r.prob) - K.amToProb(r.mkt)), html: 1, f: (r) => { if (r.mkt == null) return '<span class="muted">-</span>'; const e = ((r.modelProb != null ? r.modelProb : r.prob) - K.amToProb(r.mkt)) * 100; return '<span class="' + (e >= 0 ? 'up' : 'dn') + '">' + (e >= 0 ? '+' : '') + e.toFixed(1) + '</span>'; } },
       { k: 'hits', h: 'Hit rate', n: 1, v: (r) => (r.n ? r.hits / r.n : miss), f: (r) => (r.n ? r.hits + ' of ' + r.n : '-') },
       { k: 'avg', h: 'Avg', n: 1, v: (r) => (r.avg == null ? miss : r.avg), f: (r) => (r.avg == null ? '-' : (r.ms == null ? r.avg.toFixed(2) : r.avg.toFixed(1))) },
       { k: 'add', h: 'Parlay', v: () => 0, html: 1, f: (r) => addBtn(r.add, '+ Add') }
@@ -526,7 +532,7 @@
     const shown = sorted.slice(0, 300);
     h += table(tid, cols, shown, { [tid]: st, presorted: true }, 'props');
     if (sorted.length > shown.length) h += '<p class="note">Showing the top ' + shown.length + ' of ' + sorted.length.toLocaleString() + '. Pick a game or bet type to narrow it down.</p>';
-    h += '<p class="note">Click any column header to sort, and click again to reverse. "DK odds" are DraftKings prices (moneylines for game bets; "X or more" odds for NHL and NBA props) and "Edge" is the chance minus the price\'s implied chance, so a positive edge means the estimate is above what the price implies. "DK line" is the player\'s main DraftKings over/under line for that stat. NFL prop odds are not in the free feed yet. Player props are "X or more" bets. Players ruled out on the ESPN injury report are left off, questionable ones are tagged, and NHL saves props only list the announced starter. Late scratches, snap counts and weather are not in the model.</p>';
+    h += '<p class="note">Click any column header to sort, and click again to reverse. "DK odds" are DraftKings prices (moneylines for game bets; "X or more" odds for NHL and NBA props) For player props with a DraftKings price, "Chance" is that price less DraftKings\' cut, the same number Live props shows: tested on 34 days of saved prices, it beat our own model. "Model" is our own estimate from the player\'s games, and "Edge" is the model minus the price\'s implied chance, so a positive edge means the model likes it more than the price does. "DK line" is the player\'s main DraftKings over/under line for that stat (grey on rows for a different number). NFL prop odds are not in the free feed yet. Player props are "X or more" bets. Players ruled out on the ESPN injury report are left off, questionable ones are tagged, and NHL saves props only list the announced starter. Late scratches, snap counts and weather are not in the model.</p>';
     return h;
   }
 

@@ -1,19 +1,22 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
 ncaaf,401874407,2026-12-21T16:00Z,Middle Tennessee Blue Raiders,App State Mountaineers,APP -7,51.5,+220,-270
-ncaaf,401874408,2026-12-21T19:30Z,Texas State Bobcats,Western Michigan Broncos,TXST -13.5,56.5,-500,+380
-ncaaf,401874409,2026-12-22T18:30Z,Miami (OH) RedHawks,Delaware Blue Hens,DEL -3,55.5,+124,-148
+ncaaf,401874408,2026-12-21T19:30Z,Texas State Bobcats,Western Michigan Broncos,TXST -13.5,57.5,-535,+400
+ncaaf,401874409,2026-12-22T18:30Z,Miami (OH) RedHawks,Delaware Blue Hens,DEL -2.5,55.5,+120,-142
 ncaaf,401874410,2026-12-22T22:00Z,Georgia Southern Eagles,Toledo Rockets,GASO -10.5,53.5,-425,+330
 ncaaf,401874411,2026-12-23T01:30Z,Washington Huskies,Arizona State Sun Devils,WASH -9.5,49.5,-325,+260
 ncaaf,401874412,2026-12-23T19:00Z,Jacksonville State Gamecocks,Louisiana Ragin' Cajuns,UL -3,48.5,+130,-155
-ncaaf,401874413,2026-12-23T22:30Z,Air Force Falcons,UTSA Roadrunners,AF -9.5,54.5,-355,+280
+ncaaf,401874413,2026-12-23T22:30Z,Air Force Falcons,UTSA Roadrunners,AF -10,54.5,-355,+280
 ncaaf,401915245,2026-12-24T00:30Z,Oregon State Beavers,Stanford Cardinal,ORST -1.5,64.5,-125,+105
-ncaaf,401874414,2026-12-24T02:00Z,New Mexico Lobos,Liberty Flames,LIB -3,43.5,+136,-162
+ncaaf,401874414,2026-12-24T02:00Z,New Mexico Lobos,Liberty Flames,LIB -3,44.5,+136,-162
 ncaaf,401874415,2026-12-24T19:30Z,Tulane Green Wave,Wyoming Cowboys,WYO -1.5,45.5,+105,-125
 ncaaf,401874416,2026-12-25T00:00Z,UNLV Rebels,San Diego State Aztecs,UNLV -2.5,51.5,-130,+110
-ncaaf,401874417,2026-12-26T17:00Z,Northwestern Wildcats,Virginia Cavaliers,NU -2.5,43.5,-142,+120
+ncaaf,401874417,2026-12-26T17:00Z,Northwestern Wildcats,Virginia Cavaliers,NU -2.5,42.5,-142,+120
 ncaaf,401874418,2026-12-26T19:00Z,Pittsburgh Panthers,James Madison Dukes,JMU -5.5,51.5,+170,-205
 ncaaf,401874419,2026-12-26T20:30Z,North Carolina Tar Heels,Illinois Fighting Illini,UNC -6.5,47.5,-250,+205
-ncaaf,401874420,2026-12-26T22:30Z,Central Michigan Chippewas,Marshall Thundering Herd,MRSH -3.5,47.5,+140,-166
+ncaaf,401874420,2026-12-26T22:30Z,Central Michigan Chippewas,Marshall Thundering Herd,MRSH -3.5,47.5,+145,-175
 ncaaf,401874422,2026-12-27T00:30Z,UCF Knights,Minnesota Golden Gophers,UCF -3,41.5,-162,+136
 ncaaf,401874423,2026-12-28T19:00Z,Virginia Tech Hokies,Army Black Knights,VT -2.5,49.5,-130,+110
 ncaaf,401915453,2026-12-28T22:00Z,Arizona Wildcats,Duke Blue Devils,ARIZ -5.5,51.5,-218,+180
+ncaaf,401874424,2026-12-29T19:00Z,South Carolina Gamecocks,East Carolina Pirates,SC -14.5,46.5,-650,+470
+ncaaf,401874425,2026-12-29T22:30Z,Clemson Tigers,Oklahoma State Cowboys,CLEM -2.5,51.5,-130,+110
+ncaaf,401874426,2026-12-30T02:00Z,Oregon Ducks,Houston Cougars,ORE -3.5,56.5,-166,+140

@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 939.36,
- "at_risk": 225,
- "updated": "2026-12-20T17:21:22Z",
+ "bankroll": 983.71,
+ "at_risk": 0,
+ "updated": "2026-12-21T16:01:50Z",
  "record": {
-  "w": 94,
-  "l": 160,
+  "w": 96,
+  "l": 162,
   "p": 1
  },
  "public_record": {
-  "w": 119,
-  "l": 58,
+  "w": 123,
+  "l": 60,
   "p": 0
  },
- "public_bankroll": 828.63,
+ "public_bankroll": 820.08,
  "kingcap_record": {
-  "w": 25,
-  "l": 20,
+  "w": 27,
+  "l": 21,
   "p": 1
  },
- "kingcap_profit": 5.12,
- "note": "Placed 4 bets ($150 of own bets; $225 total at risk with KingCap/Smart): Lions ML $50 (+168), Parker Washington anytime TD $25 (+280), Spurs + Broncos parlay $25 (-155), longshot Cardinals/Colts/Browns $50 (+1255); KingCap's picks arrived 12:20 PM ET. NFL: Cardinals ML (+194, edge 2.7%) left out by the 2-per-sport limit (Lions and Washington had bigger edges). NBA: no single with 3 sources and edge >= 1.5% (best Hawks +0.5%); Spurs used in the parlay. NHL: no side with edge >= 1.5% and no goal prop with edge >= 4% (best Kyle Connor +3.5%). Kalshi NCAAF rate-limited; no grading needed (graded 11:01 AM ET).",
+ "kingcap_profit": 24.38,
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 7 from Dec 20: own bets 2-2 +$25.09 (Lions ML +$84, Spurs/Broncos parlay +$16.09; Parker Washington TD and Cardinals/Colts/Browns longshot lost), KingCap 2-1 +$19.26; public 4-2 -$8.55. closing lines: 8 legs, 5 bets updated; all time beat 50, even 38, missed 39",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -14297,8 +14297,8 @@
      "sp": "NFL",
      "game": "Cincinnati Bengals @ Carolina Panthers",
      "start": "2026-12-20T18:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Bengals 20, Panthers 45 (65)",
      "kind": "total",
      "sel": "Cincinnati Bengals/Carolina Panthers over 56.5",
      "ou": "over",
@@ -14308,7 +14308,13 @@
      "odds": -111,
      "book": "DraftKings",
      "model_p": 0.5033,
-     "implied_p": 0.5261
+     "implied_p": 0.5261,
+     "close": {
+      "odds": -108,
+      "line": 56.5,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -111,
@@ -14319,9 +14325,10 @@
    "edge": -0.0228,
    "sources": "Total no-vig 50% | KingCap Medium, 1 sites agree, 1 disagree",
    "why": "Model 50% vs DraftKings -111 (53%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 22.52,
+   "result": "Bengals 20, Panthers 45 (65)",
+   "clv": "missed"
   },
   {
    "id": "2026-12-20-k2",
@@ -14334,8 +14341,8 @@
      "sp": "NBA",
      "game": "Phoenix Suns @ Memphis Grizzlies",
      "start": "2026-12-20T21:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "31 pts",
      "kind": "prop",
      "sel": "Cedric Coward points over 20.5",
      "player": "Cedric Coward",
@@ -14357,9 +14364,9 @@
    "edge": -0.0307,
    "sources": "Prop no-vig 50% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 50% vs DraftKings -115 (53%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 21.74,
+   "result": "31 pts"
   },
   {
    "id": "2026-12-20-k3",
@@ -14372,8 +14379,8 @@
      "sp": "NFL",
      "game": "Cleveland Browns @ New York Giants",
      "start": "2026-12-20T18:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Browns 13, Giants 21 (34)",
      "kind": "total",
      "sel": "Cleveland Browns/New York Giants over 40.5",
      "ou": "over",
@@ -14383,7 +14390,13 @@
      "odds": -116,
      "book": "DraftKings",
      "model_p": 0.5142,
-     "implied_p": 0.537
+     "implied_p": 0.537,
+     "close": {
+      "odds": -103,
+      "line": 41.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -116,
@@ -14394,9 +14407,10 @@
    "edge": -0.0228,
    "sources": "Total no-vig 51% | KingCap Low, 0 sites agree, 0 disagree",
    "why": "Model 51% vs DraftKings -116 (54%); KingCap confidence Low.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Browns 13, Giants 21 (34)",
+   "clv": "beat"
   },
   {
    "id": "2026-12-20-1",
@@ -14417,8 +14431,14 @@
      "book": "FanDuel",
      "model_p": 0.426,
      "implied_p": 0.3731,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Lions 27-24",
+     "close": {
+      "odds": 146,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 168,
@@ -14429,9 +14449,10 @@
    "edge": 0.0529,
    "sources": "Market 36.9%, Kalshi/Polymarket/ProphetX 35.7%, ESPN 49.5%, OddsShark DET 24.7-26.0 (46%), Experts 45% (Parlay Prodigy on Vikings); sharp money on Detroit (56% of money vs 38% of bets); model 42.6% vs FanDuel +168 (37.3%)",
    "why": "ESPN and OddsShark see a near coin flip while the market prices Detroit at 37%, and the sharp money is on the Lions.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 84.0,
+   "result": "Lions 27-24",
+   "clv": "beat"
   },
   {
    "id": "2026-12-20-2",
@@ -14452,8 +14473,8 @@
      "book": "DraftKings",
      "model_p": 0.306,
      "implied_p": 0.2632,
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "0 TD",
      "player": "Parker Washington"
     }
    ],
@@ -14465,9 +14486,9 @@
    "edge": 0.0428,
    "sources": "Covers projects 0.39 TDs (32.3%); nflverse 6 TDs in 10 G, 2 in last 4 (season model 40.6%); player model 34.8%, blended with the market 30.6% vs DraftKings +280 (26.3%); Trevor Lawrence out for JAX",
    "why": "Washington has scored in 6 of 10 games and both the Covers projection and his season rate beat the +280 price, even after blending half toward the market.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 TD"
   },
   {
    "id": "2026-12-20-3",
@@ -14488,8 +14509,14 @@
      "book": "FanDuel",
      "model_p": 0.805,
      "implied_p": 0.8113,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Spurs 109-96",
+     "close": {
+      "odds": -436,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NFL",
@@ -14503,8 +14530,14 @@
      "book": "FanDuel",
      "model_p": 0.747,
      "implied_p": 0.75,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Broncos 31-30",
+     "close": {
+      "odds": -292,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -155,
@@ -14515,9 +14548,10 @@
    "edge": -0.0072,
    "sources": "Spurs: market 77.9%, Kalshi/Polymarket 78.6%, ESPN 85.9%, OddsShark 119.9-108.6 (De'Aaron Fox out); Broncos: market 72.1%, prediction markets 73.4%, ESPN 82.8%, OddsShark 27.7-20.1; FanDuel -155",
    "why": "The two strongest favorites on the board, both rated above 74% by every source, at FanDuel -155.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 16.09,
+   "result": "Spurs 109-96; Broncos 31-30",
+   "clv": "even"
   },
   {
    "id": "2026-12-20-4",
@@ -14538,8 +14572,14 @@
      "book": "FanDuel",
      "model_p": 0.367,
      "implied_p": 0.3401,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Jets 35-14",
+     "close": {
+      "odds": 182,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NFL",
@@ -14553,8 +14593,14 @@
      "book": "FanDuel",
      "model_p": 0.495,
      "implied_p": 0.4902,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Titans 20-14",
+     "close": {
+      "odds": 116,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NFL",
@@ -14568,8 +14614,14 @@
      "book": "FanDuel",
      "model_p": 0.448,
      "implied_p": 0.4425,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Giants 21-13",
+     "close": {
+      "odds": 117,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 1255,
@@ -14580,10 +14632,11 @@
    "edge": 0.0076,
    "sources": "Cardinals 36.7% (ESPN 39%, OddsShark ARI 19.6-22.9) vs +194; Colts 49.5% (ESPN 57.5%, OddsShark IND 21.1-20.3) vs +104; Browns 44.8% (OddsShark CLE 21.8-16.9) vs +126; all three model above their price; expected return 1.10",
    "why": "Three NFL underdogs that the model rates above their FanDuel prices, combined for the daily shot at +1255.",
-   "status": "pending",
-   "profit": null,
-   "result": "",
-   "call": "Going for it: Cardinals, Colts and Browns all win (+1255) - $50 pays $627.73"
+   "status": "lost",
+   "profit": -50,
+   "result": "Jets 35-14; Titans 20-14; Giants 21-13",
+   "call": "Going for it: Cardinals, Colts and Browns all win (+1255) - $50 pays $627.73",
+   "clv": "beat"
   }
  ],
  "public": [
@@ -17609,9 +17662,9 @@
    "pct_bets": 62,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Lions 27-24"
   },
   {
    "id": "2026-12-20-p2",
@@ -17626,9 +17679,9 @@
    "pct_bets": 95,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 5.81,
+   "result": "Spurs 109-96"
   },
   {
    "id": "2026-12-20-p3",
@@ -17643,9 +17696,9 @@
    "pct_bets": 97,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 8.33,
+   "result": "Broncos 31-30"
   },
   {
    "id": "2026-12-20-p4",
@@ -17660,9 +17713,9 @@
    "pct_bets": 82,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 10.42,
+   "result": "Jets 35-14"
   },
   {
    "id": "2026-12-20-p5",
@@ -17677,9 +17730,9 @@
    "pct_bets": 56,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Titans 20-14"
   },
   {
    "id": "2026-12-20-p6",
@@ -17694,9 +17747,9 @@
    "pct_bets": 54,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 16.89,
+   "result": "Giants 21-13"
   }
  ],
  "days": [
@@ -18917,14 +18970,48 @@
    },
    "bankroll": 939.36,
    "public_bankroll": 828.63
+  },
+  {
+   "date": "2026-12-20",
+   "bot": {
+    "w": 2,
+    "l": 2,
+    "p": 0,
+    "profit": 25.09
+   },
+   "public": {
+    "w": 4,
+    "l": 2,
+    "p": 0,
+    "profit": -8.55
+   },
+   "kingcap": {
+    "w": 2,
+    "l": 1,
+    "p": 0,
+    "profit": 19.26
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 983.71,
+   "public_bankroll": 820.08
   }
  ],
- "graded_at": "2026-12-20T16:01:30Z",
+ "graded_at": "2026-12-21T16:01:50Z",
  "smart_record": {
   "w": 5,
   "l": 15,
   "p": 0
  },
  "smart_profit": -82.39,
- "waiting": null
+ "waiting": {
+  "until": "2026-12-21T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-21T16:01:50Z"
+ }
 }

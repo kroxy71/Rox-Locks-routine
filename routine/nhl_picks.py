@@ -273,9 +273,9 @@ def prices(S):
                 v = am(px[b['aid']])
                 if v != b.get('last'):
                     n += 1
-                b['last'], b['lastAt'] = v, t.isoformat(timespec='minutes')
+                    b['last'], b['lastAt'] = v, t.isoformat(timespec='minutes')   # lastAt = when it last moved
     print('prices: %d open, %d moved' % (len(open_), n))
-    return len(open_)
+    return n   # Dec 21: price-only runs every 30 min from 12:30 PM save (and publish) only when a price moved
 
 
 # ---------- expected-goals tables for the Stats page ----------

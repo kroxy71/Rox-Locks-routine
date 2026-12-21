@@ -822,7 +822,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-21a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-21b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1819,6 +1819,12 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const vs = el("div", "bot-vs");
     vs.append(el("span", "n", "Since " + (from ? fmtDay(new Date(from + "T12:00:00")) : "the start")), el("span", tone(s.profit), done ? signed(s.profit) : "—"), el("span", "r", done ? s.w + "-" + s.l + (s.staked ? " · " + Math.round(100 * s.profit / s.staked) + "% return" : "") : "no settled picks yet"));
     vs.append(el("span", "n", "Earlier version"), el("span", "up", "+$4.00"), el("span", "r", "2-6 · Dec 13–18"));
+    // Dec 21 (Keith): the price we took vs the last DraftKings price before puck drop (checked every 30 min). Beating it often is the
+    // quickest honest sign of skill; wins and losses need hundreds of picks
+    const dec = o => { o = parseInt(o, 10); return o > 0 ? 1 + o / 100 : o < 0 ? 1 + 100 / -o : 0; };
+    const cl = st.cap.bets.filter(b => b.capper === GT && b.date >= from && b.last && b.odds && b.start && new Date(b.start) < new Date()).map(b => dec(b.odds) / dec(b.last) - 1).filter(isFinite);
+    if (cl.length) { const bt = cl.filter(x => x > 0.001).length, ms = cl.filter(x => x < -0.001).length, av = cl.reduce((a, x) => a + x, 0) / cl.length;
+      vs.append(el("span", "n", "vs closing price"), el("span", av > 0 ? "up" : av < 0 ? "down" : "", (av >= 0 ? "+" : "") + (100 * av).toFixed(1) + "%"), el("span", "r", "beat it " + bt + " · worse " + ms + " · same " + (cl.length - bt - ms))); }
     box.append(vs);
     const B = st.cap.bets.filter(b => b.capper === GT), days = Array.from(new Set(B.map(b => b.date))).sort().reverse(), day1 = days.find(x => x <= today) || days[0];
     const list = k => { const w = el("div", "cap-bets"); B.filter(b => b.date === k).sort(liveSort).forEach(b => w.append(capBetEl(b))); return w; };

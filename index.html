@@ -155,6 +155,9 @@ details.pk-sec>summary .pk-n{font:700 14.5px var(--f-body);color:var(--muted);le
 .res-src{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:20px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
 .res-src h3{margin:0;font:800 21.5px var(--f-display);letter-spacing:.04em;text-transform:uppercase}
 .res-src span{font:700 16px var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums}
+/* Dec 21 (Keith): the header ticket pill was grey on gold (the rule above won); now dark on gold, just "🎟️ 2" */
+.res-src .tk-c{color:#1a1400;font:800 15px var(--f-body);text-transform:none;letter-spacing:0;padding:2px 9px;vertical-align:2px}
+.who-more[hidden]{display:none!important}.who-more{display:contents}
 
 .bot-list{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 12px}
 .bot-list .bb:first-child{border-top:0}
@@ -819,7 +822,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-20a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-21a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1451,10 +1454,15 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   const srcTag = (name, key) => srcStyle(el("span", "src-tag", name), key);
   const capName2 = k => ((st.cap && st.cap.cappers || {})[k] || {}).name || k;
   // list = [{ key, name }]; sel = chosen key or ""; extra = more buttons to add at the end
-  function whoBar(list, sel, pick, extra){
+  function whoBar(list, sel, pick, extra, limit){
     const bar = el("div", "sport-bar who-bar"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Filter by who made the pick");
     const all = el("button", "day sp-btn", "Everyone"); all.type = "button"; all.setAttribute("aria-pressed", String(!sel)); all.addEventListener("click", () => pick("")); bar.append(all);
-    list.forEach(x => { const b = srcStyle(el("button", "day sp-btn who-btn", x.name), x.key); b.type = "button"; b.setAttribute("aria-pressed", String(x.key === sel)); b.addEventListener("click", () => pick(x.key)); bar.append(b); });
+    // Dec 21 (Keith): fewer buttons; past `limit` the rest wait behind "More" (the chosen one always shows)
+    const cut = limit && list.length > limit + 1 ? limit : 0, more = el("span", "who-more"); more.hidden = !st.whoMore;
+    list.forEach((x, i) => { const b = srcStyle(el("button", "day sp-btn who-btn", x.name), x.key); b.type = "button"; b.setAttribute("aria-pressed", String(x.key === sel)); b.addEventListener("click", () => pick(x.key)); (cut && i >= cut && x.key !== sel ? more : bar).append(b); });
+    if (cut) { const n = list.length - cut - (list.slice(cut).some(x => x.key === sel) ? 1 : 0), mb = el("button", "day sp-btn", ""); mb.type = "button";
+      const lab = () => { mb.textContent = more.hidden ? "+" + n + " more ▾" : "Fewer ▴"; mb.setAttribute("aria-expanded", String(!more.hidden)); }; lab();
+      mb.addEventListener("click", () => { more.hidden = !more.hidden; st.whoMore = !more.hidden; lab(); }); if (n > 0) bar.append(more, mb); }
     (extra || []).forEach(b => bar.append(b));
     return bar;
   }
@@ -1483,7 +1491,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const d = el("details", "res-sec"); d.open = st.resOpen[key] === true; d.dataset.src = key;   // Dec 20: closed until tapped
     d.addEventListener("toggle", () => { st.resOpen[key] = d.open; const fb = $("view").querySelector(".ctl-btn"); if (fb && fb._sync) fb._sync(); });
     const sm = el("summary", "res-src"); srcStyle(sm, key); const h3 = el("h3", null, name);
-    if (tix) { const c = el("span", "tk-c", "🎟️ " + tix); c.append(el("span", "tk-w", " full ticket" + (tix > 1 ? "s" : "") + " hit"), el("span", "tk-s", " hit")); h3.append(c); }
+    if (tix) { const c = el("span", "tk-c", "🎟️ " + tix); c.title = tix + " full ticket" + (tix > 1 ? "s" : "") + " hit"; c.setAttribute("aria-label", c.title); h3.append(c); }
     sm.append(h3); if (sum) sm.append(el("span", null, sum));
     d.append(sm); view.append(d);
     return d;
@@ -1498,25 +1506,31 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     head.append(el("h2", null, "Results · " + fmtDay(new Date(day + "T12:00:00"))), el("span","when", "KingCap, the Computer and the cappers"), myAddBtn(day));
     view.append(head);
     const g = (st.lists.picks || []).find(x => dayOf(x) === day);
-    const bb = st.bot && Array.isArray(st.bot.bets) ? st.bot.bets.filter(b => b.date === day && OWNBOT[b.cat]) : [];
-    const C = st.cap && Array.isArray(st.cap.bets) ? st.cap : null, cb = C ? C.bets.filter(b => b.date === day && !capGone(b.capper)) : [];
-    const capKeys = C ? Object.keys(C.cappers || {}).filter(k => cb.some(b => b.capper === k)) : [];
+    const bb0 = st.bot && Array.isArray(st.bot.bets) ? st.bot.bets.filter(b => b.date === day && OWNBOT[b.cat]) : [];
+    const C = st.cap && Array.isArray(st.cap.bets) ? st.cap : null, cb0 = C ? C.bets.filter(b => b.date === day && !capGone(b.capper)) : [];
     // filters: sport (every source) and who
     const sports = new Set(g ? daySports(g) : []);
-    bb.forEach(b => (b.legs || []).forEach(l => l.sp && sports.add(spOf(l.sp))));
-    cb.forEach(b => b.legs.forEach(l => l.spec && l.spec.sp && sports.add(spOf(l.spec.sp))));
+    bb0.forEach(b => (b.legs || []).forEach(l => l.sp && sports.add(spOf(l.sp))));
+    cb0.forEach(b => betSports(b).forEach(s => s !== "OTHER" && sports.add(s)));
     const bar = sportBar(Array.from(sports).filter(Boolean).sort()); if (bar) view.append(bar);
+    // Dec 21 (Keith): a sport button keeps only that sport's bets, sections, records and tickets (a cross-sport parlay shows under each)
+    const LGsel = st.spEff ? leagueOf(st.spEff) : "", spOk = b => !LGsel || betSports(b).includes(LGsel);
+    const bb = bb0.filter(b => !LGsel || (b.legs || []).some(l => leagueOf(l.sp) === LGsel)), cb = cb0.filter(spOk);
+    const kcOn = !!g && (!LGsel || daySports(g).some(s => leagueOf(s) === LGsel));
+    const nOf = k => cb.filter(b => b.capper === k).length;
+    const capKeys = C ? Object.keys(C.cappers || {}).filter(k => nOf(k)).sort((a, b) => nOf(b) - nOf(a)) : [];
     const who = [];
-    if (g) who.push({ key: "kc", name: "KingCap" });
+    if (kcOn) who.push({ key: "kc", name: "KingCap" });
     if (bb.length) who.push({ key: "bot", name: "Computer" });
     capKeys.forEach(k => who.push({ key: k, name: capName2(k) }));
     if (st.resSrc === undefined) st.resSrc = lsGet("rl-ressrc") || "";
     const sel = who.some(x => x.key === st.resSrc) ? st.resSrc : "";
-    const show = k => !sel || sel === k, allHits = dayHits(day), hits = allHits.filter(x => show(x.src) && (!st.spEff || x.sps.includes(leagueOf(st.spEff))));
+    const show = k => !sel || sel === k, allHits = dayHits(day).filter(x => !LGsel || x.sps.includes(LGsel)), hits = allHits.filter(x => show(x.src));
     const tixOf = k => allHits.filter(x => x.src === k).length;
     const hb = el("button", "day sp-btn hits-btn", "🎟️ Full ticket hits (" + hits.length + ")"); hb.type = "button"; hb.setAttribute("aria-pressed", String(!!st.resHits));
     hb.addEventListener("click", () => { st.resHits = !st.resHits; render(); const n = document.querySelector("#view .hits-btn"); if (n) n.focus({ preventScroll: true }); });
-    view.append(whoBar(who, sel, k => { st.resSrc = k; lsSet("rl-ressrc", k); render(); }, st.resHits ? [hb] : [hb, foldBtn(() => $("view"), "details.res-sec", (d, o) => { (st.resOpen = st.resOpen || {})[d.dataset.src] = o; })]));
+    view.append(whoBar(who, sel, k => { st.resSrc = k; lsSet("rl-ressrc", k); render(); }, st.resHits ? [hb] : [hb, foldBtn(() => $("view"), "details.res-sec", (d, o) => { (st.resOpen = st.resOpen || {})[d.dataset.src] = o; })], 7));
+    if (!kcOn && !bb.length && !cb.length) { view.append(stateBox({ h: "Nothing here", p: LGsel ? "No " + LG[LGsel][1] + " picks or bets this day." : "No picks or bets this day." })); return; }
     if (st.resHits) {
       liveCur = null; const sec = el("section", "hits-sec"); sec.setAttribute("aria-label", "Full ticket hits");
       sec.append(el("h3", "l3-h", hits.length ? hits.length + " full ticket" + (hits.length > 1 ? "s" : "") + " hit" : "No full ticket hits" + (sel || st.spEff ? " with this filter" : " this day")));
@@ -1524,10 +1538,8 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       view.append(sec); return;
     }
     // KingCap first (he is the main one), graded the way this tab always has
-    if (show("kc")) {
-      if (g) kcResults(resSec(view, "kc", "KingCap", "", tixOf("kc")), g);
-      else { liveCur = null; if (!sel) { const h = el("div", "res-src"); srcStyle(h, "kc"); h.append(el("h3", null, "KingCap"), el("span", null, "no picks this day")); view.append(h); } }
-    } else liveCur = null;
+    if (show("kc") && kcOn) kcResults(resSec(view, "kc", "KingCap", "", tixOf("kc")), g);   // Dec 21: no empty "no picks" row
+    else liveCur = null;
     // the Rox Locks Computer's own bets
     if (show("bot")) {
       if (bb.length) {
@@ -1535,18 +1547,19 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
         bb.forEach(b => { const x = betState(b); if (x.st === "won") w++; else if (x.st === "lost") l++; if (x.st === "pending") open++; else pf += betProfit(b, x); });
         const sec = resSec(view, "bot", "Rox Locks Computer", w + "-" + l + " · " + signed(pf) + (open ? " · " + open + " open" : ""), tixOf("bot"));
         const list = el("div", "bot-list"); bb.forEach(b => list.append(betRow(b))); sec.append(list);
-      } else if (!sel) { const h = el("div", "res-src"); srcStyle(h, "bot"); h.append(el("h3", null, "Rox Locks Computer"), el("span", null, "no bets this day")); view.append(h); }
+      }
     }
     // the Instagram/X cappers, one block each
-    if (!cb.length) { if (!sel) view.append(el("p", "fine", "No capper bets collected this day.")); return; }
+    if (!cb.length) return;
     // Dec 20 (Keith): cappers with the most full tickets hit that day first, then the most legs hit, then the best win-loss
-    const capRank = k => { const s = capperStats(k, d => d === day); return [tixOf(k), s.lh, s.w - s.l]; };
+    const keepDay = (d, b) => d === day && spOk(b);
+    const capRank = k => { const s = capperStats(k, keepDay); return [tixOf(k), s.lh, s.w - s.l]; };
     const ranked = capKeys.filter(show).map(k => [k, capRank(k)]).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1] || b[1][2] - a[1][2]).map(x => x[0]);
     ranked.forEach(k => {
       const mine = cb.filter(b => b.capper === k);
-      const s = capperStats(k, d => d === day);
+      const s = capperStats(k, keepDay);
       const nLive = mine.filter(b => (b.legs || []).some(l => l.res === "live")).length;   // a game under way right now
-      const sec = resSec(view, k, s.info.name, (nLive ? "🔴 " + nLive + " live · " : "") + s.w + "-" + s.l + (s.staked ? " · " + capMoney(s.profit) + " on $" + Math.round(s.staked) : "") + (s.lh + s.lm ? " · legs " + s.lh + "/" + (s.lh + s.lm) : "") + (s.open ? " · " + s.open + " open" : ""), tixOf(k));
+      const sec = resSec(view, k, s.info.name, !st.capChecked && s.open && day < todayET() ? "checking scores…" : (nLive ? "🔴 " + nLive + " live · " : "") + s.w + "-" + s.l + (s.staked ? " · " + capMoney(s.profit) + " on $" + Math.round(s.staked) : "") + (s.lh + s.lm ? " · legs " + s.lh + "/" + (s.lh + s.lm) : "") + (s.open ? " · " + s.open + " open" : ""), tixOf(k));
       const wrap = el("div", "cap-bets"); mine.slice().sort(liveSort).forEach(b => wrap.append(capBetEl(b))); sec.append(wrap);
     });
   }
@@ -1730,7 +1743,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   const pctOf = (w, l) => (w + l) ? Math.round(100 * w / (w + l)) : 0;
   // hit-rate bars by conviction / bet type / sport, for the Accuracy Tracker tab
   // Dec 7b: the same panel for the Computer or any capper, built from their graded legs
-  const CSTAT = { rushyds: "Rushing yards", recyds: "Receiving yards", rec: "Receptions", passyds: "Passing yards", rushrecyds: "Rush + rec yards", longrec: "Longest reception",
+  const CSTAT = { ppp: "Power-play points", rushyds: "Rushing yards", recyds: "Receiving yards", rec: "Receptions", passyds: "Passing yards", rushrecyds: "Rush + rec yards", longrec: "Longest reception",
     passtd: "Passing TDs", pts: "Points", reb: "Rebounds", ast: "Assists", pra: "Pts + reb + ast", pr: "Pts + reb", pa: "Pts + ast", ra: "Reb + ast", threes: "Threes",
     blk: "Blocks", stl: "Steals", sog: "Shots on goal", td: "TDs", goals: "Goals", saves: "Saves", hpts: "Points", atg: "Anytime goal", atd: "Anytime TD" };
   const CTYPE = { ml: "Moneyline", spread: "Spread", total: "Over/under", td: "Anytime TD", p: "Player props", pu: "Player props (under)" };
@@ -1750,7 +1763,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     }));
     else (st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []).filter(b => b.capper === src).forEach(b => b.legs.forEach(l => {
       const sp2 = l.spec || {};
-      add1(l.res, b.date, CTYPE[sp2.k] || "Other (not typed)", (sp2.k === "p" || sp2.k === "pu") && sp2.stat ? CSTAT[sp2.stat] || sp2.stat : "", sp2.sp ? spOf(sp2.sp) : "", b.legs.length > 1 ? "Parlay legs" : "Single bets");
+      add1(l.res, b.date, sp2.per ? "One quarter / period" : sp2.k === "spread" && sp2.stat ? "Team shots" : sp2.stat === "ppp" ? "Power-play points" : CTYPE[sp2.k] || "Other (not typed)", (sp2.k === "p" || sp2.k === "pu") && sp2.stat && !sp2.per ? CSTAT[sp2.stat] || sp2.stat : "", sp2.sp ? spOf(sp2.sp) : "", b.legs.length > 1 ? "Parlay legs" : "Single bets");
     }));
     return a;
   }
@@ -2034,7 +2047,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   // ---------- Cappers: other Instagram cappers' posted bets, graded leg by leg (data/cappers.json) ----------
   // Open capper bets (live: true in cappers.json) are graded here from ESPN while the page is open, like KingCap's picks
   // Dec 15: the stats a leg can be graded on. Anything else shows "?", never a miss or a void
-  const STAT_OK = new Set("pts reb ast pra pr pa ra stl blk threes sog atg hpts rec recyds rushyds passyds rushrecyds passrushyds passtd longrec td sv bs patt pcmp dd td3".split(" "));
+  const STAT_OK = new Set("pts reb ast pra pr pa ra stl blk threes sog atg hpts rec recyds rushyds passyds rushrecyds passrushyds passtd longrec td sv bs patt pcmp dd td3 ppp".split(" "));   // Dec 21: ppp = NHL power-play points
   const catt = p => String(p.s["passing:C/ATT"] || "").split("/");
   const DDK = ["PTS", "REB", "AST", "STL", "BLK"], tens = p => DDK.filter(k => num(p, "", k) >= 10).length;
   const ddText = p => DDK.slice(0, 3).map(k => num(p, "", k) + " " + k.toLowerCase()).concat(DDK.slice(3).filter(k => num(p, "", k) >= 5).map(k => num(p, "", k) + " " + k.toLowerCase())).join(", ");
@@ -2071,6 +2084,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const games = await (cyc.g[gk] || (cyc.g[gk] = Promise.all(capDays(s.sp, day).map(d => getGames(s.sp, d).catch(() => []))).then(a => a.flat())));
     const boxOf = g => cyc.b[g.id] || (cyc.b[g.id] = getBox(g).catch(() => ({ players: [] })));
     if (!/^(pick|ttotal|margin|first|ml|spread|total|td|p|pu)$/.test(s.k) || (/^pu?$/.test(s.k) && !STAT_OK.has(s.stat))) return { res: L.res === "pending" ? "nograde" : L.res || "nograde", val: L.val || "" };   // a type this page doesn't know
+    // Dec 21 (Keith): one quarter/period only, team shots on goal, power-play points
+    if ((s.k === "total" && s.per) || (s.k === "spread" && s.stat)) return capTeamLeg(s, games, boxOf);
+    if (/^pu?$/.test(s.k) && (s.per || s.stat === "ppp")) return capPlayLeg(s, games, boxOf);
     if (/^(pick|ttotal|margin|first)$/.test(s.k)) {
       const p = capPick(s, L.text); if (!p) return { res: "nograde", val: "" };
       const r = await gradePick(p, games);
@@ -2113,13 +2129,92 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     if (s.k === "pu") return { res: v > s.line ? "miss" : fin ? (v === s.line ? "push" : "hit") : "live", val: v + tag };
     return { res: v >= s.min ? "hit" : fin ? "miss" : "live", val: v + tag };
   }
+  // ---- Dec 21 (Keith): bets on one quarter/period, team shots and power-play points ----
+  const perName = (sp, n) => (["1st", "2nd", "3rd", "4th"][n - 1] || n + "th") + (sp === "NHL" ? " period" : sp === "NCAAB" ? " half" : " quarter");
+  const perShort = (sp, n) => (sp === "NHL" ? "P" : "Q") + n;
+  const TEAM_STAT = { sog: ["shotsTotal", "shots"] };
+  const teamOf = (bx, c) => (bx.teams || []).find(x => x.id && x.id === String((c.team || {}).id || ""));
+  async function capTeamLeg(s, games, boxOf){
+    const g = s.k === "total" ? games.find(x => x.comps.some(c => teamHit(s.a, c.team)) && x.comps.some(c => teamHit(s.b, c.team)))
+      : games.find(x => x.comps.some(c => teamHit(s.team, c.team)));
+    if (!g) return { res: "pending", val: "game not found yet" };
+    if (g.state === "pre") return { res: "pending", val: "starts " + fmtTime(g.start) + " ET" };
+    const fin = g.state === "post", tag = fin ? "" : " (" + g.detail + ")";
+    if (s.k === "total") {   // goals/points in one period or quarter only
+      const per = +s.per, over = s.ou !== "under", tot = g.comps.reduce((a, c) => a + (+(c.qs || [])[per - 1] || 0), 0);
+      const done = fin || g.period > per, val = tot + " in the " + perName(g.sp, per) + (done ? "" : tag);
+      if (tot > s.line) return { res: over ? "hit" : "miss", val };
+      return { res: done ? (tot === +s.line ? "push" : over ? "miss" : "hit") : "live", val };
+    }
+    // a team-stat spread (shots on goal): my team's count plus the line against theirs
+    const ts = TEAM_STAT[s.stat]; if (!ts) return { res: "nograde", val: "" };
+    const bx = await boxOf(g), me = g.comps.find(c => teamHit(s.team, c.team)), op = g.comps.find(c => c !== me);
+    const A = teamOf(bx, me), B = teamOf(bx, op), a = A && A.s[ts[0]], b = B && B.s[ts[0]];
+    if (a == null || b == null) return { res: fin ? "nograde" : "live", val: "team " + ts[1] + " not on ESPN yet" + tag };
+    const diff = a - b + +s.line, val = abbr(me) + " " + a + "-" + b + " " + ts[1] + tag;
+    return { res: fin ? (diff > 0 ? "hit" : diff < 0 ? "miss" : "push") : "live", val };
+  }
+  // "Kirk Cousins" -> "K.Cousins", the way ESPN's play-by-play writes names ("C.J. Stroud" -> "C.Stroud")
+  function pbpAbbr(name){
+    const w = String(name || "").trim().split(/\s+/).filter(x => x && !/^(jr|sr|ii|iii|iv|v)\.?$/i.test(x));
+    return w.length > 1 ? w[0][0] + "." + w.slice(1).join(" ") : w.join(" ");
+  }
+  const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // one player's passing/rushing/receiving in one quarter, added up from ESPN's play-by-play
+  function perStat(bx, p, stat, per){
+    const ab = reEsc(pbpAbbr(p.name)), end = "(?![A-Za-z'-])", tid = String((p.team || {}).id || "");
+    const passer = new RegExp("(?:^|[\\s(])" + ab + end + "\\s+pass\\b"), rcv = new RegExp("\\bpass\\b.*?\\bto " + ab + end), rush = new RegExp("^(?:\\([^)]*\\)\\s*)*" + ab + end);
+    const o = { passyds: 0, recyds: 0, rec: 0, rushyds: 0, n: 0 };
+    // yards from the play's own words ("for 6 yards", "for no gain"): ESPN's yardage number adds on any penalty
+    const yd = x => { const m = /\bfor (?:(-?\d+) yards?|(no gain))/i.exec(x.text); return m ? (m[2] ? 0 : +m[1]) : x.yds; };
+    (bx.plays || []).forEach(x => {
+      if (x.per !== per || (tid && x.tid && x.tid !== tid) || /no play/i.test(x.text)) return;
+      if (/^(Pass Reception|Passing Touchdown)$/i.test(x.type)) {
+        if (passer.test(x.text)) { o.passyds += yd(x); o.n++; }
+        if (rcv.test(x.text)) { o.recyds += yd(x); o.rec++; o.n++; }
+      } else if (/^(Rush|Rushing Touchdown)$/i.test(x.type) && rush.test(x.text)) { o.rushyds += yd(x); o.n++; }
+    });
+    if (stat === "rushrecyds") return o.rushyds + o.recyds;
+    return stat in o ? o[stat] : null;
+  }
+  const PER_UNIT = { passyds: "pass yds", recyds: "rec yds", rushyds: "rush yds", rushrecyds: "rush+rec yds", rec: "rec" };
+  async function capPlayLeg(s, games, boxOf){
+    const open = games.some(g => g.state !== "post");
+    for (const g of games) {
+      if (g.state === "pre" || (s.team && !g.comps.some(c => teamHit(s.team, c.team)))) continue;
+      const bx = await boxOf(g), p = (bx.players || []).find(q => capName(s.player, q.name)); if (!p) continue;
+      const fin = g.state === "post", tag = fin ? "" : " (" + g.detail + ")";
+      let v, val, done = fin;
+      if (s.stat === "ppp") {   // power-play points: goals and assists on power-play goals
+        v = (bx.goals || []).filter(x => x.pp && (x.id === p.id || (x.ast || []).includes(p.id))).length;
+        const t = (bx.teams || []).find(x => x.id && x.id === String((p.team || {}).id || ""));
+        val = v + " PPP" + (t && t.s.powerPlayOpportunities != null ? " · " + t.abbr + " " + (t.s.powerPlayGoals || 0) + " for " + t.s.powerPlayOpportunities + " on the power play" : "") + tag;
+      } else if (s.stat === "pts" && /^(NBA|NCAAB|WNBA)$/.test(g.sp)) {   // basketball points in one quarter, or in each quarter ("each")
+        const q = n => (bx.bk || []).filter(x => x.pid === p.id && x.per === n).reduce((a, x) => a + x.pts, 0), qDone = n => fin || g.period > n;
+        if (s.per === "each") {
+          const qs = [1, 2, 3, 4].map(q), bad = qs.findIndex((v, i) => qDone(i + 1) && v < s.min), ok = qs.every(v => v >= s.min);
+          return { res: bad >= 0 ? "miss" : ok ? "hit" : "live", val: qs.map((v, i) => "Q" + (i + 1) + " " + (i + 1 > g.period && !fin ? "–" : v)).join(" · ") + tag };
+        }
+        const per = +s.per; v = q(per); done = qDone(per); val = v + " pts in " + perShort(g.sp, per) + (done ? "" : tag);
+      } else {
+        const per = +s.per; if (!PER_UNIT[s.stat] || !/^(NFL|NCAAF)$/.test(g.sp)) return { res: "nograde", val: "" };
+        v = perStat(bx, p, s.stat, per); if (v == null) return { res: "nograde", val: "" };
+        done = fin || g.period > per;
+        val = v + " " + PER_UNIT[s.stat] + " in " + perShort(g.sp, per) + (done ? "" : tag);
+      }
+      if (s.k === "pu") return { res: v > s.line ? "miss" : done ? (v === +s.line ? "push" : "hit") : "live", val };
+      return { res: v >= s.min ? "hit" : done ? "miss" : "live", val };
+    }
+    return open ? { res: "pending", val: "no stats yet" } : { res: "void", val: "did not play (leg voided)" };
+  }
   async function capRefresh(){
     if (!st.cap || !Array.isArray(st.cap.bets) || st.capBusy) return;
     const open = st.cap.bets.filter(b => b.live && (b.res === "pending" || b.res === "live")); if (!open.length) return;
     st.capBusy = true;
-    const cyc = { g: {}, b: {} };
-    try {
-      for (const b of open) {
+    const cyc = { g: {}, b: {} }, d0 = st.tab === "results" ? st.resDay : todayET();
+    open.sort((a, b) => (b.date === d0) - (a.date === d0));   // Dec 21: the day on screen first, 6 bets at a time
+    let qi = 0;
+    const one = async b => {
         const legs = [];
         for (const L of b.legs) { let r; try { r = await capLeg(L, b.date, cyc); } catch (e) { r = { res: L.res, val: L.val || "" }; } legs.push(Object.assign({}, L, r)); }
         const rs = legs.map(l => l.res);
@@ -2136,7 +2231,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
         else if (b.stake && res === "win" && o && !rs.includes("void")) profit = Math.round(b.stake * (o > 0 ? o / 100 : 100 / -o) * 100) / 100;
         else if (b.stake && res === "push") profit = 0;
         b.legs = legs; b.res = res; b.profit = profit;
-      }
+    };
+    try {
+      await Promise.all(Array.from({ length: 6 }, async () => { while (qi < open.length) { const b = open[qi++]; await one(b); } }));
       st.capChecked = new Date();
       if (open.some(b => b.capper === MY)) myStore();
     } finally { st.capBusy = false; }
@@ -2167,7 +2264,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   // one capper's totals over bets whose date passes keep(date)
   function capperStats(k, keep){
     const B = st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : [];
-    const bs = B.filter(b => b.capper === k && (!keep || keep(b.date))), n = r => bs.filter(b => b.res === r).length;
+    const bs = B.filter(b => b.capper === k && (!keep || keep(b.date, b))), n = r => bs.filter(b => b.res === r).length;
     const legs = bs.flatMap(b => b.legs.map(l => l.res)), lh = legs.filter(r => r === "hit").length, lm = legs.filter(r => r === "miss").length;
     const priced = bs.filter(b => b.profit != null && b.stake), staked = priced.reduce((a, b) => a + b.stake, 0), profit = priced.reduce((a, b) => a + b.profit, 0);
     return { k, info: (st.cap.cappers || {})[k] || { name: k }, bets: bs.length, w: n("win"), l: n("loss"), p: n("push"), u: n("unknown"),
@@ -2380,7 +2477,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const set = new Set(b.legs.map(l => l.spec && l.spec.sp ? leagueOf(l.spec.sp) : /soccer|premier league|shots on target/i.test(l.text) ? "SOCCER" : "").filter(Boolean));
     if (set.size) return Array.from(set);
     const t = (b.title + " " + b.legs.map(l => l.text).join(" ") + " " + (b.note || "")).toLowerCase();
-    return [/soccer|premier league|\bepl\b|\bucl\b/.test(t) ? "SOCCER" : /goal scorer|goalscorer|\bsaves\b|shots on goal|\bnhl\b|anytime goal/.test(t) ? "NHL"
+    return [/soccer|premier league|\bepl\b|\bucl\b/.test(t) ? "SOCCER" : /goal scorer|goalscorer|\bsaves\b|shots on goal|\bnhl\b|anytime goal|power ?play|\bperiod\b/.test(t) ? "NHL"
       : /college football|\bcfb\b|\bncaaf\b/.test(t) ? "NCAAF" : /college basketball|\bcbb\b|\bncaab\b/.test(t) ? "NCAAB"
       : /\byds\b|yards|touchdown|\btds?\b|\bnfl\b|receptions/.test(t) ? "NFL" : /rebounds|\bnba\b|threes|\bpoints\b|assists/.test(t) ? "NBA" : "OTHER"];
   }
@@ -3715,7 +3812,8 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   // Dec 7: a 15 s limit, so one stalled ESPN request can't hold up a whole board that waits on many of them
   // Dec 18: a finished game's box score never changes, so it's kept on this device (Cache API, newest 400, the parts the
   // page doesn't use dropped) instead of being downloaded again on every visit: most of the ~200 ESPN calls per load were these
-  const ESPN_FIN = "rl-espn-final-1", ESPN_DROP = ["news", "article", "videos", "standings", "seasonseries", "lastFiveGames", "againstTheSpread", "winprobability", "drives", "ticketsInfo", "broadcasts", "wallclockAvailable", "format"];
+  let espnOld = 0;
+  const ESPN_FIN = "rl-espn-final-2", ESPN_DROP = ["news", "article", "videos", "standings", "seasonseries", "lastFiveGames", "againstTheSpread", "winprobability", "ticketsInfo", "broadcasts", "wallclockAvailable", "format"];
   let espnPuts = 0;
   async function espnJSON(u){
     const fin = /\/summary\?event=\d+$/.test(u) && typeof caches !== "undefined";
@@ -3728,6 +3826,9 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     // kept once the game started 6+ hours ago (a few hours after the final), so late stat fixes come through first
     if (done && cp.date && Date.now() - new Date(cp.date) > 6 * 3600e3) (async () => { try {
       const c = await caches.open(ESPN_FIN), k = Object.assign({}, j); ESPN_DROP.forEach(x => delete k[x]);
+      // Dec 21: football keeps a slim play-by-play (quarter props); the -1 cache had none, so it is dropped
+      if (k.drives) k.drives = { previous: (k.drives.previous || []).map(d => ({ team: { id: (d.team || {}).id }, plays: (d.plays || []).map(x => ({ id: x.id, period: { number: (x.period || {}).number }, type: { text: (x.type || {}).text }, text: x.text, statYardage: x.statYardage })) })) };
+      if (!espnOld) { espnOld = 1; caches.delete("rl-espn-final-1").catch(() => {}); }
       await c.put(u, new Response(JSON.stringify(k), { headers: { "Content-Type": "application/json" } }));
       if (++espnPuts % 25 === 0) { const ks = await c.keys(); if (ks.length > 400) await Promise.all(ks.slice(0, ks.length - 400).map(r => c.delete(r))); }
     } catch (e) {} })();
@@ -3885,8 +3986,19 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
       map.forEach(p => players.push(p));
     });
     const goals = g.sp !== "NHL" ? [] : (j.plays || []).filter(x => x.scoringPlay && !/shootout/i.test(((x.type || {}).text || "") + " " + (x.text || "") + " " + ((x.period || {}).displayValue || "")) && (x.period || {}).displayValue !== "SO")
-      .sort((a, b) => a.sequenceNumber - b.sequenceNumber).map(x => { const s = (x.participants || []).find(q => q.type === "scorer") || {}, a = s.athlete || {}; return { id: String(a.id || ""), name: a.displayName || "", per: ((x.period || {}).displayValue || "") + " period", at: +new Date(x.wallclock || x.modified || 0) || 0 }; });
-    return (boxCache[g.id] = { final: g.state === "post", players, goals, at: Date.now() });
+      .sort((a, b) => a.sequenceNumber - b.sequenceNumber).map(x => { const s = (x.participants || []).find(q => q.type === "scorer") || {}, a = s.athlete || {}, sg = x.strength || {};
+        return { id: String(a.id || ""), name: a.displayName || "", per: ((x.period || {}).displayValue || "") + " period", at: +new Date(x.wallclock || x.modified || 0) || 0,
+          pp: /power/i.test((sg.abbreviation || "") + " " + (sg.text || "")), ast: (x.participants || []).filter(q => q.type === "assister").map(q => String((q.athlete || {}).id || "")) }; });
+    // Dec 21: team totals (shots, power plays) and, for football, every play with its quarter (1st-quarter props)
+    const teams = ((j.boxscore && j.boxscore.teams) || []).map(t => { const s = {}; (t.statistics || []).forEach(x => { const v = parseFloat(x.displayValue); if (x.name && isFinite(v)) s[x.name] = v; });
+      return { id: String((t.team || {}).id || ""), abbr: (t.team || {}).abbreviation || "", s }; });
+    const seen = new Set(), dr = j.drives || {};
+    const plays = !/^(NFL|NCAAF)$/.test(g.sp) ? [] : (dr.previous || []).concat(dr.current ? [dr.current] : []).flatMap(d => (d.plays || []).map(x => ({ id: String(x.id || ""), per: +((x.period || {}).number || 0), type: (x.type || {}).text || "", text: String(x.text || ""), yds: +x.statYardage || 0, tid: String(((d.team || {}).id) || "") })))
+      .filter(x => !x.id || (!seen.has(x.id) && seen.add(x.id)));
+    // basketball: every made basket with its quarter and scorer (1st-quarter points, points in each quarter)
+    const bk = !/^(NBA|NCAAB|WNBA)$/.test(g.sp) ? [] : (j.plays || []).filter(x => x.scoringPlay && +x.scoreValue > 0)
+      .map(x => ({ per: +((x.period || {}).number || 0), pts: +x.scoreValue, pid: String((((x.participants || [])[0] || {}).athlete || {}).id || "") }));
+    return (boxCache[g.id] = { final: g.state === "post", players, goals, teams, plays, bk, at: Date.now() });
   }
   function num(p, grp, lab){
     let t = 0;
@@ -4315,6 +4427,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   // a capper leg spec (data/cappers.json) -> the pick shape gradePick() grades
   function capPick(s, text){
     const sp = String(s.sp || "").toUpperCase(), base = { sp, label: text, strict: true };
+    if (s.per || (s.k === "spread" && s.stat) || s.stat === "ppp") return null;   // Dec 21: one quarter/period, team shots, power-play points
     if (s.k === "pick" && s.p && s.p.k) return Object.assign({}, s.p, base);   // Dec 10: a tracked pick the spec list can't express (1st half, no line...)
     if (s.k === "ml" && s.team) return Object.assign(base, { k: "ml", team: s.team });
     if (s.k === "spread" && s.team && s.line != null) return Object.assign(base, { k: "spread", team: s.team, line: +s.line });
@@ -5772,7 +5885,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     const C = st.cap;
     if (C && Array.isArray(C.bets)) C.bets.filter(b => b.date === day && !capGone(b.capper)).forEach(b => {
       const who = (C.cappers && C.cappers[b.capper] && C.cappers[b.capper].name) || b.capper;
-      (b.legs || []).forEach(lg => { const s = lg.spec || {}; if (!same(s.sp) || !s.player) return;
+      (b.legs || []).forEach(lg => { const s = lg.spec || {}; if (!same(s.sp) || !s.player || s.per) return;
         if (s.k === "atg" && sp === "NHL") { out.push({ who, src: b.capper, player: s.player, key: "atg", ou: "over", line: 0.5 }); return; }
         if (s.k !== "p" && s.k !== "pu") return;
         const k = PSTAT(s.stat, sp); if (!k) return;

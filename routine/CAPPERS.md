@@ -124,7 +124,13 @@ skips duplicates. Bet fields: `capper, post, date, title, odds ("+499" or null),
   - `{"k":"margin","sp":"NCAAB","team":"Drake Bulldogs","min":1,"max":10}` win by 1-10 (leave `max` out for "win by 11+")
   - `{"k":"first","sp":"NHL","player":"..."}` first goal of the game (NHL only)
   - sp: NFL NCAAF NBA NCAAB NHL MLB. College teams: check the ESPN scoreboard for which sport and game it is.
-  - Quarter, half, first TD, first basket, power play points, soccer and anything else the list cannot express: leave the spec out (shows "?").
+  - Dec 21: one quarter or period only = add `"per"`:
+    - `{"k":"p","sp":"NFL","player":"Kirk Cousins","stat":"passyds","min":40,"per":1}` 1st-quarter props (NFL/NCAAF: passyds recyds rushyds rushrecyds rec)
+    - `{"k":"p","sp":"NBA","player":"Joel Embiid","stat":"pts","min":2,"per":1}` 1st-quarter points; `"per":"each"` = that many in each of the 4 quarters
+    - `{"k":"total","sp":"NHL","a":"Philadelphia Flyers","b":"Boston Bruins","ou":"over","line":1.5,"per":1}` 1st-period goals (quarter points for NFL/NBA)
+  - `{"k":"spread","sp":"NHL","team":"Boston Bruins","line":0.5,"stat":"sog"}` team shots on goal spread
+  - `{"k":"p","sp":"NHL","player":"Steven Stamkos","stat":"ppp","min":1}` power-play points (over 0.5 -> min 1)
+  - Halves, first TD, first basket, "both teams to score in a period", team points over several quarters, soccer and anything else the list cannot express: leave the spec out (shows "?").
 
 ## Scouting (Monday 11 AM run)
 

@@ -106,6 +106,8 @@ def main():
         legs = []
         for n, l in enumerate(b['legs']):
             s = l.get('spec') or {}
+            if s.get('per'):
+                continue  # Dec 21: one-quarter props are not full-game stats
             if s.get('k') == 'td' and len(s.get('players') or []) == 1:
                 s = {'k': 'p', 'sp': s['sp'], 'player': s['players'][0], 'stat': 'td', 'min': s.get('need') or 1}
             if s.get('k') == 'p' and s.get('stat') in KEYS.get(s.get('sp'), {}):

@@ -69,6 +69,8 @@ def picks_for(date, hist, cappers):
         who = names.get(b.get('capper'), b.get('capper'))
         for lg in b.get('legs') or []:
             s = lg.get('spec') or {}
+            if s.get('per') or s.get('stat') == 'ppp' or (s.get('k') == 'spread' and s.get('stat')):
+                continue  # Dec 21: one quarter/period, power-play points, team shots: not a full-game side, total or prop
             k = s.get('k')
             sp = (s.get('sp') or '').lower()
             base = {'who': who, 'w': 1.0, 'sp': sp}

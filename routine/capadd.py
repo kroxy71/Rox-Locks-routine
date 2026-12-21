@@ -17,7 +17,10 @@ CAP = os.path.join(REPO, 'data', 'cappers.json')
 KINDS = {'p', 'pu', 'ml', 'spread', 'total', 'td', 'ttotal', 'margin', 'first'}
 STATS = {'pts', 'reb', 'ast', 'pra', 'pr', 'pa', 'ra', 'stl', 'blk', 'threes', 'sog', 'atg', 'hpts', 'rec', 'recyds', 'rushyds',
          'passyds', 'rushrecyds', 'passrushyds', 'passtd', 'longrec', 'td',
-         'sv', 'bs', 'patt', 'pcmp', 'dd', 'td3'}
+         'sv', 'bs', 'patt', 'pcmp', 'dd', 'td3', 'ppp'}
+PER_STATS = {'NFL': {'passyds', 'recyds', 'rushyds', 'rushrecyds', 'rec'}, 'NCAAF': {'passyds', 'recyds', 'rushyds', 'rushrecyds', 'rec'},
+             'NBA': {'pts'}, 'NCAAB': {'pts'}, 'WNBA': {'pts'}}   # props the page can grade for one quarter (spec "per")
+TEAM_STATS = {'sog'}   # team-stat spreads (NHL shots on goal)
 SPORTS = {'NFL', 'NCAAF', 'NBA', 'NCAAB', 'NHL', 'MLB', 'WNBA'}
 
 
@@ -58,6 +61,20 @@ def check(b, caps):
             errs.append('leg %d: margin needs a numeric min (and max, unless it is open-ended)' % (i + 1))
         if s.get('k') == 'first' and not (s.get('sp') == 'NHL' and s.get('player')):
             errs.append('leg %d: first (first goal of the game) is NHL only and needs player' % (i + 1))
+        if s.get('per') is not None:
+            per = s.get('per')
+            if s.get('k') in ('p', 'pu'):
+                if s.get('stat') not in PER_STATS.get(s.get('sp'), set()) or not (per in (1, 2, 3, 4) or (per == 'each' and s.get('sp') in ('NBA', 'NCAAB', 'WNBA'))):
+                    errs.append('leg %d: per (one quarter) works for NFL pass/rec/rush yds + rec and basketball pts; per 1-4 or "each" (basketball)' % (i + 1))
+            elif s.get('k') == 'total':
+                if per not in (1, 2, 3, 4):
+                    errs.append('leg %d: total per must be 1-4' % (i + 1))
+            else:
+                errs.append('leg %d: per only goes on p, pu or total' % (i + 1))
+        if s.get('k') == 'spread' and s.get('stat') is not None and (s.get('stat') not in TEAM_STATS or s.get('sp') != 'NHL'):
+            errs.append('leg %d: a team-stat spread is NHL shots only (stat "sog")' % (i + 1))
+        if s.get('stat') == 'ppp' and s.get('sp') != 'NHL':
+            errs.append('leg %d: ppp (power-play points) is NHL only' % (i + 1))
         if s.get('stat') in ('dd', 'td3') and (s.get('k') != 'p' or s.get('min') != 1):
             errs.append('leg %d: dd / td3 is always k "p" with min 1' % (i + 1))
     return errs

@@ -1,12 +1,12 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 983.71,
- "at_risk": 200,
- "updated": "2026-12-21T23:38:23Z",
+ "bankroll": 829.2,
+ "at_risk": 0,
+ "updated": "2026-12-22T16:11:07Z",
  "record": {
   "w": 96,
-  "l": 162,
+  "l": 163,
   "p": 1
  },
  "public_record": {
@@ -16,12 +16,12 @@
  },
  "public_bankroll": 820.08,
  "kingcap_record": {
-  "w": 27,
-  "l": 21,
+  "w": 28,
+  "l": 25,
   "p": 1
  },
- "kingcap_profit": 24.38,
- "note": "Only the longshot today ($50): the 6:00 PM ET deadline passed without KingCap's picks. No single or parlay qualified. NFL: Chiefs price too high (model 80% vs -620), Patriots too long. NHL: best side Panthers, edge 0.3%, under 1.5%. NBA: ML singles cut back (closing price beat 3, missed 11) and no side in the odds range had an edge. Parlays: only the Panthers met the leg rules (Heat just missed). NHL goal props: 92 forwards priced, best edge 1.4%, need 4%. NFL TD props paused. No public comparison bet (the longshot is a goal scorer). The longshot choice skipped parlays of heavy underdogs (Pacers, Nets, Kings), whose edges came mostly from the Experts formula, which lifts a big underdog when one capper backs the favorite. Dec 20 was graded this morning.",
+ "kingcap_profit": -55.13,
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded Dec 21: own bets 0-1 (-$50.00: Ty Mueller, no goal), KingCap 1-4 (-$79.51: Suggs assists over won), Smart 0-1 (-$25.00). No bets pending. closing lines: 1 legs, 1 bets updated; all time beat 50, even 39, missed 39.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -14658,8 +14658,8 @@
      "book": "DraftKings",
      "model_p": 0.119,
      "implied_p": 0.1053,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals"
     }
    ],
    "odds": 850,
@@ -14670,9 +14670,9 @@
    "edge": 0.0137,
    "sources": "Goal Test model 11.9% vs DraftKings +850 (10.5%), FanDuel +700; NHL.com projects him as second-line center with Drew O'Connor and Jonathan Lekkerimaki; expected return 1.13",
    "why": "Best expected return of tonight's long goal scorers: the Goal Test model has him at 11.9%, DraftKings pays as if it were 10.5%, and he is projected to center Vancouver's second line.",
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -50,
+   "result": "0 goals",
    "call": "Going for it: Ty Mueller scores a goal for Vancouver (+850) - $50 pays $425.00"
   },
   {
@@ -14686,8 +14686,8 @@
      "sp": "NBA",
      "game": "Sacramento Kings @ Orlando Magic",
      "start": "2026-12-22T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "11 ast",
      "kind": "prop",
      "sel": "Jalen Suggs assists over 5.5",
      "player": "Jalen Suggs",
@@ -14709,9 +14709,9 @@
    "edge": -0.0202,
    "sources": "Prop no-vig 53% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 53% vs FanDuel -122 (55%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 20.49,
+   "result": "11 ast"
   },
   {
    "id": "2026-12-21-k3",
@@ -14724,8 +14724,8 @@
      "sp": "NBA",
      "game": "Phoenix Suns @ Minnesota Timberwolves",
      "start": "2026-12-22T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "7 pts",
      "kind": "prop",
      "sel": "Jonathan Kuminga points over 15.5",
      "player": "Jonathan Kuminga",
@@ -14747,9 +14747,9 @@
    "edge": -0.0293,
    "sources": "Prop no-vig 47% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 47% vs DraftKings -101 (50%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "7 pts"
   },
   {
    "id": "2026-12-21-k4",
@@ -14762,8 +14762,8 @@
      "sp": "NBA",
      "game": "Sacramento Kings @ Orlando Magic",
      "start": "2026-12-22T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "4 ast",
      "kind": "prop",
      "sel": "Anthony Black assists over 4.5",
      "player": "Anthony Black",
@@ -14785,9 +14785,9 @@
    "edge": -0.0308,
    "sources": "Prop no-vig 45% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 45% vs DraftKings +107 (48%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "4 ast"
   },
   {
    "id": "2026-12-21-k5",
@@ -14800,8 +14800,8 @@
      "sp": "NBA",
      "game": "Philadelphia 76ers @ Charlotte Hornets",
      "start": "2026-12-22T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "7 reb",
      "kind": "prop",
      "sel": "Moussa Diabate rebounds over 10.5",
      "player": "Moussa Diabate",
@@ -14823,9 +14823,9 @@
    "edge": -0.0309,
    "sources": "Prop no-vig 46% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 46% vs DraftKings +105 (49%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "7 reb"
   },
   {
    "id": "2026-12-21-k6",
@@ -14838,8 +14838,8 @@
      "sp": "NBA",
      "game": "Portland Trail Blazers @ Brooklyn Nets",
      "start": "2026-12-22T00:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "15 pra",
      "kind": "prop",
      "sel": "Noah Clowney pra over 17.5",
      "player": "Noah Clowney",
@@ -14861,9 +14861,9 @@
    "edge": -0.034,
    "sources": "Prop no-vig 50% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 50% vs DraftKings -116 (54%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "15 pra"
   },
   {
    "title": "2-leg Smart parlay: Philadelphia 76ers + Jalen Suggs assists over 5.5",
@@ -14880,15 +14880,21 @@
      "book": "DraftKings",
      "model_p": 0.5516,
      "implied_p": 0.5536,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "76ers 96-107",
+     "close": {
+      "odds": -124,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     },
     {
      "sp": "NBA",
      "game": "Sacramento Kings @ Orlando Magic",
      "start": "2026-12-22T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "11 ast",
      "kind": "prop",
      "sel": "Jalen Suggs assists over 5.5",
      "player": "Jalen Suggs",
@@ -14914,9 +14920,10 @@
    "placed": "2026-12-21T23:38:23Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "76ers 96-107, 11 ast",
+   "clv": "even"
   }
  ],
  "public": [
@@ -19279,14 +19286,48 @@
    },
    "bankroll": 983.71,
    "public_bankroll": 820.08
+  },
+  {
+   "date": "2026-12-21",
+   "bot": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -50
+   },
+   "public": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "kingcap": {
+    "w": 1,
+    "l": 4,
+    "p": 0,
+    "profit": -79.51
+   },
+   "smart": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -25
+   },
+   "bankroll": 829.2,
+   "public_bankroll": 820.08
   }
  ],
- "graded_at": "2026-12-21T16:01:50Z",
+ "graded_at": "2026-12-22T16:11:07Z",
  "smart_record": {
   "w": 5,
-  "l": 15,
+  "l": 16,
   "p": 0
  },
- "smart_profit": -82.39,
- "waiting": null
+ "smart_profit": -107.39,
+ "waiting": {
+  "until": "2026-12-22T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-22T16:11:07Z"
+ }
 }

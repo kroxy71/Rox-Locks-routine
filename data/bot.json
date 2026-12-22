@@ -3,11 +3,11 @@
  "start": 1000,
  "bankroll": 829.2,
  "at_risk": 75,
- "updated": "2026-12-22T23:06:14Z",
+ "updated": "2026-12-22T23:06:21Z",
  "record": {
   "w": 96,
   "l": 163,
-  "p": 0
+  "p": 1
  },
  "public_record": {
   "w": 123,
@@ -18,7 +18,7 @@
  "kingcap_record": {
   "w": 28,
   "l": 25,
-  "p": 0
+  "p": 1
  },
  "kingcap_profit": -55.13,
  "note": "Placed 2 bets, $75 at risk: a Stars + Wild parlay and the daily long shot. The 6:00 PM ET deadline passed without KingCap's picks (38 capper bets were used). No singles: no side in any sport met the rules. NHL: best edge was Blues 1.2 points (1.5 needed). NBA: best was Wizards 1.1 points, and NBA ML singles are cut back to a 4-point edge (closing price beat 3, missed 11). College football: Arizona State had 2.3 points but at +285 is over the +200 cap and every source favors Washington. No goal prop: best edge was Nikita Kucherov 3.2 points (4 needed). No NFL games today. Day's earlier grading (Dec 21) unchanged.",
@@ -19106,7 +19106,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 0,
+    "p": 1,
     "profit": 59.75
    },
    "smart": {
@@ -19210,7 +19210,7 @@
    "bot": {
     "w": 0,
     "l": 4,
-    "p": 0,
+    "p": 1,
     "profit": -150
    },
    "public": {

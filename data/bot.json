@@ -2,12 +2,12 @@
  "version": 1,
  "start": 1000,
  "bankroll": 829.2,
- "at_risk": 0,
- "updated": "2026-12-22T16:11:07Z",
+ "at_risk": 75,
+ "updated": "2026-12-22T23:06:14Z",
  "record": {
   "w": 96,
   "l": 163,
-  "p": 1
+  "p": 0
  },
  "public_record": {
   "w": 123,
@@ -18,10 +18,10 @@
  "kingcap_record": {
   "w": 28,
   "l": 25,
-  "p": 1
+  "p": 0
  },
  "kingcap_profit": -55.13,
- "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded Dec 21: own bets 0-1 (-$50.00: Ty Mueller, no goal), KingCap 1-4 (-$79.51: Suggs assists over won), Smart 0-1 (-$25.00). No bets pending. closing lines: 1 legs, 1 bets updated; all time beat 50, even 39, missed 39.",
+ "note": "Placed 2 bets, $75 at risk: a Stars + Wild parlay and the daily long shot. The 6:00 PM ET deadline passed without KingCap's picks (38 capper bets were used). No singles: no side in any sport met the rules. NHL: best edge was Blues 1.2 points (1.5 needed). NBA: best was Wizards 1.1 points, and NBA ML singles are cut back to a 4-point edge (closing price beat 3, missed 11). College football: Arizona State had 2.3 points but at +285 is over the +200 cap and every source favors Washington. No goal prop: best edge was Nikita Kucherov 3.2 points (4 needed). No NFL games today. Day's earlier grading (Dec 21) unchanged.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -14924,6 +14924,93 @@
    "profit": -25,
    "result": "76ers 96-107, 11 ast",
    "clv": "even"
+  },
+  {
+   "id": "2026-12-22-1",
+   "date": "2026-12-22",
+   "placed": "2026-12-22T23:06:14Z",
+   "cat": "parlay",
+   "title": "2-leg ML parlay: Stars + Wild",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "ml",
+     "game": "Calgary Flames @ Dallas Stars",
+     "start": "2026-12-23T01:00Z",
+     "sel": "Dallas Stars ML",
+     "team": "Dallas Stars",
+     "opp": "Calgary Flames",
+     "odds": -230,
+     "book": "DraftKings",
+     "model_p": 0.6955,
+     "implied_p": 0.697,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NHL",
+     "kind": "ml",
+     "game": "Los Angeles Kings @ Minnesota Wild",
+     "start": "2026-12-23T01:00Z",
+     "sel": "Minnesota Wild ML",
+     "team": "Minnesota Wild",
+     "opp": "Los Angeles Kings",
+     "odds": -205,
+     "book": "DraftKings",
+     "model_p": 0.6578,
+     "implied_p": 0.6721,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 113,
+   "book": "DraftKings",
+   "stake": 25,
+   "to_win": 28.37,
+   "model_p": 0.4575,
+   "edge": -0.011,
+   "sources": "Stars: market 67%, Kalshi/Polymarket 68%, OddsShark 3.44-2.43, goalies Oettinger (.907) vs Wolf (.882). Wild: market 65%, Kalshi/Polymarket 66%, OddsShark 3.46-2.61, goalies Wallstedt (.907) vs Forsberg (.900), opened -180 and now -205",
+   "why": "The two strongest sides that meet the parlay rules; the model gives both to win 46% against 47% in the price, so it is close to a fair price, not a bargain.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-22-2",
+   "date": "2026-12-22",
+   "placed": "2026-12-22T23:06:14Z",
+   "cat": "longshot",
+   "title": "Jack Williams anytime goal",
+   "call": "Going for it: Jack Williams (Blue Jackets) scores a goal (+1200) - $50 pays $650.00",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Montreal Canadiens @ Columbus Blue Jackets",
+     "start": "2026-12-23T00:00Z",
+     "sel": "Jack Williams anytime goal",
+     "team": "Columbus Blue Jackets",
+     "opp": "Montreal Canadiens",
+     "player": "Jack Williams",
+     "odds": 1200,
+     "book": "DraftKings",
+     "model_p": 0.091,
+     "implied_p": 0.0769,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 1200,
+   "book": "DraftKings",
+   "stake": 50,
+   "to_win": 600.0,
+   "model_p": 0.091,
+   "edge": 0.0141,
+   "sources": "Goal Test model 9.1% vs DraftKings +1200 and FanDuel +1200 (7.7%); 21 shots and 0 goals in 21 games this season, about 12 minutes a night; no expert backs him",
+   "why": "Highest expected return of any long shot today (1.18 per dollar), but a true long shot: the model expects it to miss about 10 times in 11.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -18037,6 +18124,40 @@
    "status": "won",
    "profit": 16.89,
    "result": "Giants 21-13"
+  },
+  {
+   "id": "2026-12-22-p1",
+   "date": "2026-12-22",
+   "sp": "NHL",
+   "game": "Calgary Flames @ Dallas Stars",
+   "start": "2026-12-23T01:00Z",
+   "sel": "Dallas Stars ML",
+   "team": "Dallas Stars",
+   "opp": "Calgary Flames",
+   "odds": -230,
+   "pct_bets": 96,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-22-p2",
+   "date": "2026-12-22",
+   "sp": "NHL",
+   "game": "Los Angeles Kings @ Minnesota Wild",
+   "start": "2026-12-23T01:00Z",
+   "sel": "Minnesota Wild ML",
+   "team": "Minnesota Wild",
+   "opp": "Los Angeles Kings",
+   "odds": -215,
+   "pct_bets": 95,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "days": [
@@ -18985,7 +19106,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 1,
+    "p": 0,
     "profit": 59.75
    },
    "smart": {
@@ -19089,7 +19210,7 @@
    "bot": {
     "w": 0,
     "l": 4,
-    "p": 1,
+    "p": 0,
     "profit": -150
    },
    "public": {
@@ -19324,10 +19445,5 @@
   "p": 0
  },
  "smart_profit": -107.39,
- "waiting": {
-  "until": "2026-12-22T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 0,
-  "at": "2026-12-22T16:11:07Z"
- }
+ "waiting": null
 }

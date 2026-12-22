@@ -1,17 +1,7 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nba,401910159,2026-12-22T00:00Z,Charlotte Hornets,Philadelphia 76ers,PHI -2.5,212.5,+118,-140
-nba,401910160,2026-12-22T00:00Z,Cleveland Cavaliers,New York Knicks,CLE -2.5,219.5,-134,+113
-nba,401910161,2026-12-22T00:00Z,Orlando Magic,Sacramento Kings,ORL -11.5,217.5,-524,+397
-nba,401910162,2026-12-22T00:30Z,Brooklyn Nets,Portland Trail Blazers,POR -6.5,221.5,+214,-261
-nba,401910163,2026-12-22T00:30Z,Miami Heat,Chicago Bulls,MIA -7.5,235.5,-303,+246
-nba,401910164,2026-12-22T01:00Z,Minnesota Timberwolves,Phoenix Suns,MIN -9.5,221.5,-337,+271
-nba,401910165,2026-12-22T01:00Z,New Orleans Pelicans,Memphis Grizzlies,MEM -4.5,229.5,+158,-189
-nba,401910166,2026-12-22T01:00Z,San Antonio Spurs,Milwaukee Bucks,SA -14.5,223.5,-920,+610
-nba,401910167,2026-12-22T03:00Z,Los Angeles Lakers,Indiana Pacers,LAL -10.5,228.5,-394,+311
-nba,401910168,2026-12-22T03:30Z,LA Clippers,Denver Nuggets,DEN -8.5,230.5,+261,-323
-nba,401910169,2026-12-23T00:00Z,Washington Wizards,Toronto Raptors,,,,
-nba,401910170,2026-12-23T01:00Z,Oklahoma City Thunder,Detroit Pistons,,,,
-nba,401910171,2026-12-23T03:30Z,Golden State Warriors,Dallas Mavericks,,,,
+nba,401910169,2026-12-23T00:00Z,Washington Wizards,Toronto Raptors,WSH -1.5,221.5,-112,-105
+nba,401910170,2026-12-23T01:00Z,Oklahoma City Thunder,Detroit Pistons,OKC -2.5,218.5,-131,+111
+nba,401910171,2026-12-23T03:30Z,Golden State Warriors,Dallas Mavericks,GS -3.5,227.5,-155,+130
 nba,401910172,2026-12-24T00:00Z,Atlanta Hawks,Detroit Pistons,,,,
 nba,401910173,2026-12-24T00:00Z,Orlando Magic,Charlotte Hornets,,,,
 nba,401910174,2026-12-24T00:00Z,Washington Wizards,Cleveland Cavaliers,,,,
@@ -27,11 +17,11 @@ nba,401910183,2026-12-24T02:00Z,Phoenix Suns,Indiana Pacers,,,,
 nba,401910184,2026-12-24T03:00Z,Los Angeles Lakers,Denver Nuggets,,,,
 nba,401910185,2026-12-24T03:00Z,Sacramento Kings,Dallas Mavericks,,,,
 nba,401910186,2026-12-24T03:30Z,LA Clippers,Golden State Warriors,,,,
-nba,401909097,2026-12-25T17:00Z,New York Knicks,San Antonio Spurs,,,,
-nba,401909098,2026-12-25T19:30Z,Boston Celtics,Miami Heat,,,,
-nba,401909099,2026-12-25T22:00Z,Los Angeles Lakers,Philadelphia 76ers,,,,
-nba,401909100,2026-12-26T01:00Z,Minnesota Timberwolves,Oklahoma City Thunder,,,,
-nba,401909101,2026-12-26T03:30Z,Golden State Warriors,Denver Nuggets,DEN -2.5,,OFF,OFF
+nba,401909097,2026-12-25T17:00Z,New York Knicks,San Antonio Spurs,SA -1.5,216.5,+112,-133
+nba,401909098,2026-12-25T19:30Z,Boston Celtics,Miami Heat,BOS -6.5,226.5,-228,+189
+nba,401909099,2026-12-25T22:00Z,Los Angeles Lakers,Philadelphia 76ers,LAL -7.5,226.5,-288,+235
+nba,401909100,2026-12-26T01:00Z,Minnesota Timberwolves,Oklahoma City Thunder,MIN -3.5,225.5,-163,+137
+nba,401909101,2026-12-26T03:30Z,Golden State Warriors,Denver Nuggets,GS -1.5,236.5,-115,-103
 nba,401910187,2026-12-26T18:00Z,Washington Wizards,Portland Trail Blazers,,,,
 nba,401910188,2026-12-26T20:30Z,Atlanta Hawks,Charlotte Hornets,,,,
 nba,401910189,2026-12-26T22:00Z,Utah Jazz,Indiana Pacers,,,,
@@ -65,3 +55,9 @@ nba,401910216,2026-12-30T01:00Z,Oklahoma City Thunder,Milwaukee Bucks,,,,
 nba,401910217,2026-12-30T03:00Z,Portland Trail Blazers,Brooklyn Nets,,,,
 nba,401910218,2026-12-30T03:00Z,Sacramento Kings,Philadelphia 76ers,,,,
 nba,401910219,2026-12-30T03:30Z,Los Angeles Lakers,Houston Rockets,,,,
+nba,401910220,2026-12-31T00:00Z,Detroit Pistons,New Orleans Pelicans,,,,
+nba,401910221,2026-12-31T00:30Z,Toronto Raptors,Washington Wizards,,,,
+nba,401910222,2026-12-31T01:00Z,Chicago Bulls,Boston Celtics,,,,
+nba,401910223,2026-12-31T02:00Z,Phoenix Suns,Philadelphia 76ers,,,,
+nba,401910224,2026-12-31T02:00Z,Utah Jazz,New York Knicks,,,,
+nba,401910225,2026-12-31T03:00Z,Golden State Warriors,Houston Rockets,,,,

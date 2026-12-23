@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 754.2,
- "at_risk": 0,
- "updated": "2026-12-23T16:01:18Z",
+ "at_risk": 50,
+ "updated": "2026-12-23T23:04:06Z",
  "record": {
   "w": 96,
   "l": 165,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": -55.13,
- "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 2 (0-2, -$75.00): the Stars + Wild parlay lost (Wild 3-9) and Jack Williams did not score; no KingCap bets to grade; public 1-1, -$14.13. closing lines: 2 legs, 1 bets updated; all time beat 51, even 39, missed 39. No new bets yet.",
+ "note": "The 6:00 PM ET deadline passed without KingCap's picks (19 capper bets were in). Only the longshot today ($50 at risk): earlier bets were already graded this morning. NBA ML singles cut back (closing price: beat 3, missed 11), and no NBA side priced +200 or shorter had the 4% edge needed. College football: New Mexico +130 had a 3% edge, but the market, prediction markets and OddsShark all favor Liberty (limit is 1 source on the other side); Stanford-Oregon State had no edge. No parlay: no leg at 65% or better was close enough to its price. No NHL or NFL games today, so no goal props. Heads-up: the Experts step rates a side with one pick against it at 45%, which lifts big underdogs above the market; that is the whole edge on tonight's Bucks shot.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -15024,6 +15024,42 @@
    "status": "lost",
    "profit": -50,
    "result": "0 goals"
+  },
+  {
+   "id": "2026-12-23-1",
+   "date": "2026-12-23",
+   "placed": "2026-12-23T23:04:06Z",
+   "cat": "longshot",
+   "title": "Bucks ML",
+   "call": "Going for it: the Bucks beat the Timberwolves (+400) - $50 pays $250.00",
+   "legs": [
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Minnesota Timberwolves @ Milwaukee Bucks",
+     "start": "2026-12-24T01:00Z",
+     "sel": "Milwaukee Bucks ML",
+     "team": "Milwaukee Bucks",
+     "opp": "Minnesota Timberwolves",
+     "odds": 400,
+     "book": "FanDuel",
+     "model_p": 0.2192,
+     "implied_p": 0.2,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 400,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 200.0,
+   "model_p": 0.2192,
+   "edge": 0.0192,
+   "sources": "Market 19.4%, Kalshi/Polymarket/ProphetX 18.5%, ESPN 13.4%, OddsShark MIN by 12.1 (15% floor), Experts 45% (Dan's Free Picks on Minnesota); FanDuel +400, DraftKings +394; Anthony Edwards and Donte DiVincenzo out for Minnesota, Tyler Herro and Myles Turner out for Milwaukee",
+   "why": "The daily shot: best expected return on the formula (1.10 per dollar), but only because the Experts step counts a pick against the Bucks as 45%; every other source is under the 20% in the price, and without that step the model gives them 18%.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -18171,6 +18207,23 @@
    "status": "lost",
    "profit": -25,
    "result": "Wild 3-9"
+  },
+  {
+   "id": "2026-12-23-p1",
+   "date": "2026-12-23",
+   "sp": "NBA",
+   "game": "Minnesota Timberwolves @ Milwaukee Bucks",
+   "start": "2026-12-24T01:00Z",
+   "sel": "Minnesota Timberwolves ML",
+   "team": "Minnesota Timberwolves",
+   "opp": "Milwaukee Bucks",
+   "odds": -520,
+   "pct_bets": 97,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "days": [
@@ -19487,10 +19540,5 @@
   "p": 0
  },
  "smart_profit": -107.39,
- "waiting": {
-  "until": "2026-12-23T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 0,
-  "at": "2026-12-23T16:01:18Z"
- }
+ "waiting": null
 }

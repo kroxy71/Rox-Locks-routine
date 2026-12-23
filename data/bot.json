@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 829.2,
- "at_risk": 75,
- "updated": "2026-12-22T23:06:21Z",
+ "bankroll": 754.2,
+ "at_risk": 0,
+ "updated": "2026-12-23T16:01:18Z",
  "record": {
   "w": 96,
-  "l": 163,
+  "l": 165,
   "p": 1
  },
  "public_record": {
-  "w": 123,
-  "l": 60,
+  "w": 124,
+  "l": 61,
   "p": 0
  },
- "public_bankroll": 820.08,
+ "public_bankroll": 805.95,
  "kingcap_record": {
   "w": 28,
   "l": 25,
   "p": 1
  },
  "kingcap_profit": -55.13,
- "note": "Placed 2 bets, $75 at risk: a Stars + Wild parlay and the daily long shot. The 6:00 PM ET deadline passed without KingCap's picks (38 capper bets were used). No singles: no side in any sport met the rules. NHL: best edge was Blues 1.2 points (1.5 needed). NBA: best was Wizards 1.1 points, and NBA ML singles are cut back to a 4-point edge (closing price beat 3, missed 11). College football: Arizona State had 2.3 points but at +285 is over the +200 cap and every source favors Washington. No goal prop: best edge was Nikita Kucherov 3.2 points (4 needed). No NFL games today. Day's earlier grading (Dec 21) unchanged.",
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 2 (0-2, -$75.00): the Stars + Wild parlay lost (Wild 3-9) and Jack Williams did not score; no KingCap bets to grade; public 1-1, -$14.13. closing lines: 2 legs, 1 bets updated; all time beat 51, even 39, missed 39. No new bets yet.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -14944,8 +14944,14 @@
      "book": "DraftKings",
      "model_p": 0.6955,
      "implied_p": 0.697,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Stars 5-2",
+     "close": {
+      "odds": -238,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -14959,8 +14965,14 @@
      "book": "DraftKings",
      "model_p": 0.6578,
      "implied_p": 0.6721,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Wild 3-9",
+     "close": {
+      "odds": -205,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 113,
@@ -14971,9 +14983,10 @@
    "edge": -0.011,
    "sources": "Stars: market 67%, Kalshi/Polymarket 68%, OddsShark 3.44-2.43, goalies Oettinger (.907) vs Wolf (.882). Wild: market 65%, Kalshi/Polymarket 66%, OddsShark 3.46-2.61, goalies Wallstedt (.907) vs Forsberg (.900), opened -180 and now -205",
    "why": "The two strongest sides that meet the parlay rules; the model gives both to win 46% against 47% in the price, so it is close to a fair price, not a bargain.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Stars 5-2, Wild 3-9",
+   "clv": "beat"
   },
   {
    "id": "2026-12-22-2",
@@ -14996,8 +15009,8 @@
      "book": "DraftKings",
      "model_p": 0.091,
      "implied_p": 0.0769,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals"
     }
    ],
    "odds": 1200,
@@ -15008,9 +15021,9 @@
    "edge": 0.0141,
    "sources": "Goal Test model 9.1% vs DraftKings +1200 and FanDuel +1200 (7.7%); 21 shots and 0 goals in 21 games this season, about 12 minutes a night; no expert backs him",
    "why": "Highest expected return of any long shot today (1.18 per dollar), but a true long shot: the model expects it to miss about 10 times in 11.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "0 goals"
   }
  ],
  "public": [
@@ -18138,9 +18151,9 @@
    "pct_bets": 96,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 10.87,
+   "result": "Stars 5-2"
   },
   {
    "id": "2026-12-22-p2",
@@ -18155,9 +18168,9 @@
    "pct_bets": 95,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Wild 3-9"
   }
  ],
  "days": [
@@ -19436,14 +19449,48 @@
    },
    "bankroll": 829.2,
    "public_bankroll": 820.08
+  },
+  {
+   "date": "2026-12-22",
+   "bot": {
+    "w": 0,
+    "l": 2,
+    "p": 0,
+    "profit": -75
+   },
+   "public": {
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "profit": -14.13
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 754.2,
+   "public_bankroll": 805.95
   }
  ],
- "graded_at": "2026-12-22T16:11:07Z",
+ "graded_at": "2026-12-23T16:01:18Z",
  "smart_record": {
   "w": 5,
   "l": 16,
   "p": 0
  },
  "smart_profit": -107.39,
- "waiting": null
+ "waiting": {
+  "until": "2026-12-23T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-23T16:01:18Z"
+ }
 }

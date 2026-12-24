@@ -13,8 +13,8 @@
   const perSp = (f) => { const o = {}; SPS.forEach((sp) => { o[sp] = f(); }); return o; };
   const $ = (s, el) => (el || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const S = { sp: 'nfl', tab: 'slate', M: {}, U: {}, meta: {}, lab: {}, parlay: [], xgv: { v: 'tonight', w: '10' }, players: { cat: {}, q: '', sort: {}, sel: null }, games: { team: '' } };
-  const TABS = [['slate', 'Slate'], ['props', 'Bets'], ['lab', 'Bet Lab'], ['parlay', 'Parlay'], ['teams', 'Teams'], ['players', 'Players'], ['xg', 'Expected goals'], ['games', 'Games'], ['track', 'Model Bets'], ['acc', 'Accuracy']];
+  const S = { sp: 'nfl', tab: 'slate', M: {}, U: {}, meta: {}, lab: {}, parlay: [], xgv: { v: 'top', w: '10' }, players: { cat: {}, q: '', sort: {}, sel: null }, games: { team: '' } };
+  const TABS = [['slate', 'Slate'], ['props', 'Bets'], ['lab', 'Bet Lab'], ['parlay', 'Parlay'], ['teams', 'Teams'], ['players', 'Players'], ['xg', 'Top 10 & xG'], ['games', 'Games'], ['track', 'Model Bets'], ['acc', 'Accuracy']];
   const fmtET = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   const fmtDay = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric' });
   const fmtShort = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
@@ -38,6 +38,7 @@
     jobs.push(optCsv('nfl_eff.csv').then((rows) => ['eff', 'eff', rows]));
     jobs.push(fetch('data/suggest_log.json').then((r) => (r.ok ? r.json() : [])).catch(() => []).then((x) => ['slog', 'slog', x]));   // Dec 19: suggestions saved each morning   // Dec 19: nflverse play-by-play team efficiency
     jobs.push(fetch('data/nhl_xg.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['xg', 'xg', x]));
+    jobs.push(fetch('data/nhl_top10.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['top', 'top', x]));   // Dec 24: nightly Top 10 (shots, goals)
     jobs.push(optCsv('dimers.csv').then((rows) => ['dimers', 'dimers', rows]));
     jobs.push(optCsv('bpi.csv').then((rows) => ['bpi', 'bpi', rows]));
     jobs.push(fetch('data/teams.csv').then((r) => (r.ok ? r.text() : '')).then((x) => ['teams', 'teams', x ? K.parseCSV(x) : []]).catch(() => ['teams', 'teams', []]));
@@ -51,6 +52,7 @@
       else if (sp === 'advnhl') S.adv.nhl = rows;
       else if (sp === 'eff') { S.eff = {}; rows.forEach((r) => { S.eff[r.team] = r; }); }
       else if (sp === 'xg') S.xg = rows;
+      else if (sp === 'top') S.top = rows;
       else if (sp === 'slog') S.slog = Array.isArray(rows) ? rows : [];
       else if (sp === 'bpi') { S.bpi = {}; rows.forEach((r) => { S.bpi[String(r.game_id)] = { h: +r.home_pct, a: +r.away_pct }; }); }
       else if (sp === 'dimers') {
@@ -865,9 +867,36 @@
     return h;
   }
   /* ---------- Expected goals (Dec 13): our own numbers from the NHL's public shot data, data/nhl_xg.json from routine/nhl_picks.py ---------- */
+  /* ---------- Top 10 (Dec 24, Keith): most expected shots on goal and likeliest goal scorers tonight, from the Rox Locks shots model + Goal Test ---------- */
+  function renderTop(segHtml) {
+    const T = S.top, pc = (v) => Math.round(100 * v) + '%', chip = '<span class="count-pill" title="Our chance is worth more than the DraftKings price">\ud83d\udcb2 value</span>';
+    const units = (v) => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(2) + 'u';
+    let h = '<div class="toolbar">' + segHtml + '</div>';
+    if (!T || !T.day) return h + '<p class="empty">The Top 10 hasn\'t been made yet. It is saved on NHL game days from about 9 AM ET.</p>';
+    const today = T.day === dayKey(new Date().toISOString()), done = !!T.graded;
+    h += '<p class="lede">' + (today ? 'Tonight' : esc(fmtShort.format(new Date(T.day + 'T12:00:00Z')))) + ': the 10 players with the most <b>expected shots on goal</b>, and the 10 likeliest <b>goal scorers</b>. Made at ' + esc(fmtTime.format(new Date(T.made))) + ' ET' + (today ? ', remade every hour until the first puck drop.' : '.') + ' ' + chip + ' means our chance beats the DraftKings price.</p>';
+    const got = (v, need) => (v == null ? '' : '<b class="' + (need != null ? (v >= need ? 'pos' : 'neg') : '') + '">' + v + '</b>');
+    h += '<h3>Shots on goal</h3><div class="tscroll"><table class="data"><thead><tr><th>#</th><th>Player</th><th>Game</th><th class="n">Expected shots</th><th class="n">3+ chance</th><th class="n">DraftKings</th><th class="n">Our chance vs price</th>' + (done ? '<th class="n">Shots</th>' : '') + '</tr></thead><tbody>' +
+      (T.shots || []).map((s, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(s.name) + (s.value ? ' ' + chip : '') + '</td><td>' + esc(s.team + ' v ' + s.opp) + '</td><td class="n"><b>' + s.xs.toFixed(1) + '</b></td><td class="n">' + pc(s.p3) + '</td><td class="n">' + (s.line ? s.line.need + '+ ' + esc(s.line.odds) : '\u2013') + '</td><td class="n">' + (s.line ? pc(s.line.p) + ' vs ' + pc(s.line.price) : '\u2013') + '</td>' + (done ? '<td class="n">' + got(s.sog, 3) + '</td>' : '') + '</tr>').join('') + '</tbody></table></div>';
+    const sv = T.shots_value || [];
+    h += '<h3>Shots value picks ' + chip + '</h3>' + (sv.length ? '<ul class="plain">' + sv.map((s) => '<li><b>' + esc(s.name) + '</b> ' + s.value.need + '+ shots ' + esc(s.value.odds) + ' &middot; our ' + pc(s.value.p) + ' vs price ' + pc(s.value.price) + ' (' + esc(s.team + ' v ' + s.opp) + ', ' + s.xs.toFixed(1) + ' expected)' + (s.sog != null ? ' &middot; ' + got(s.sog, s.value.need) + ' shots ' + (s.value.hit ? '\u2705' : '\u274c') : '') + '</li>').join('') + '</ul>' : '<p class="note">None tonight: no shots line where our chance beats the DraftKings price by 6% or more.</p>');
+    h += '<h3>Anytime goal</h3>' + ((T.goals || []).length ? '<div class="tscroll"><table class="data"><thead><tr><th>#</th><th>Player</th><th>Team</th><th class="n">Goal odds</th><th class="n">Our chance</th><th class="n">Price needs</th>' + (done ? '<th class="n">Goals</th>' : '') + '</tr></thead><tbody>' +
+      T.goals.map((g, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(g.name) + (g.value ? ' ' + chip : '') + '</td><td>' + esc(g.team) + '</td><td class="n">' + esc(g.odds) + '</td><td class="n"><b>' + pc(g.p) + '</b></td><td class="n">' + pc(g.price) + '</td>' + (done ? '<td class="n">' + got(g.g, 1) + '</td>' : '') + '</tr>').join('') + '</tbody></table></div>' : '<p class="note">No goal list yet: it comes from the Goal Test\'s morning prices.</p>');
+    const R = T.record || {}, o = R.tot || {};
+    if (R.nights) {
+      h += '<h3>Record since ' + esc(fmtShort.format(new Date(R.since + 'T12:00:00Z'))) + ' (' + R.nights + ' night' + (R.nights > 1 ? 's' : '') + ')</h3><ul class="plain">' +
+        '<li>Top 10 shooters: <b>' + (o.top_n ? (o.top_shots / o.top_n).toFixed(2) : '0') + '</b> shots each (we expected ' + (o.top_n ? (o.top_expected / o.top_n).toFixed(2) : '0') + '), ' + (o.top_n ? pc(o.top_3plus / o.top_n) : '0%') + ' got 3+</li>' +
+        '<li>Shots value picks: ' + (o.value_hits || 0) + '-' + ((o.value_bets || 0) - (o.value_hits || 0)) + ', <b>' + units(o.value_profit || 0) + '</b> (1 unit a pick)</li>' +
+        '<li>Goal list: ' + (o.goal_hits || 0) + ' scored of ' + (o.goal_n || 0) + ' (we expected ' + (o.goal_expected || 0).toFixed(1) + ')' + (o.goal_value_bets ? ', value picks <b>' + units(o.goal_value_profit || 0) + '</b> on ' + o.goal_value_bets : '') + '</li></ul>';
+    }
+    return h + '<p class="note">How it works: expected shots come from each player\'s shot rate and recent ice time, his power-play role, shot attempts, the opponent, both teams\' pace, the arena\'s shot counters, the betting line and his linemates. Shots swing a lot from night to night: a 3.5-shot player still gets 3+ only about two nights in three. The value picks are a paper trial: in our test they beat DraftKings\' prices this season (+18% on 268 picks) but lost against last season\'s ESPN BET prices, so nothing is proven yet. The goal list is the Goal Test\'s chance, which already includes the price.</p>';
+  }
   function renderXg() {
-    const X = S.xg, V = S.xgv; if (!X || !X.skaters) return '<p class="empty">The expected-goals numbers have not loaded yet. Check back later today.</p>';
-    const tonight = X.day === dayKey(new Date().toISOString()) && X.tonight.length, views = [['tonight', 'Today'], ['sk', 'Players'], ['te', 'Teams'], ['go', 'Goalies']];
+    const X = S.xg, V = S.xgv;
+    const segTop = '<div class="seg-ctl">' + [['top', 'Top 10'], ['tonight', 'Today'], ['sk', 'Players'], ['te', 'Teams'], ['go', 'Goalies']].map(([k, l]) => '<button type="button" data-xg="v:' + k + '" class="' + (V.v === k ? 'on' : '') + '" aria-pressed="' + (V.v === k) + '">' + l + '</button>').join('') + '</div>';
+    if (V.v === 'top') return renderTop(segTop);
+    if (!X || !X.skaters) return '<p class="empty">The expected-goals numbers have not loaded yet. Check back later today.</p>';
+    const tonight = X.day === dayKey(new Date().toISOString()) && X.tonight.length, views = [['top', 'Top 10'], ['tonight', 'Today'], ['sk', 'Players'], ['te', 'Teams'], ['go', 'Goalies']];
     const seg = (key, opts) => '<div class="seg-ctl">' + opts.map(([k, l]) => '<button type="button" data-xg="' + key + ':' + k + '" class="' + (V[key] === k ? 'on' : '') + '" aria-pressed="' + (V[key] === k) + '">' + l + '</button>').join('') + '</div>';
     const sgn = (v, d) => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(d), q = S.players.q.trim().toLowerCase(), find = (r) => !q || r.n.toLowerCase().includes(q) || r.t.toLowerCase().includes(q);
     const search = '<label class="f grow">Search<input id="p-q" type="search" placeholder="Player or team" value="' + esc(S.players.q) + '"></label>';

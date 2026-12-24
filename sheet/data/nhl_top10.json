@@ -1,4 +1,982 @@
 {
+ "day": "2026-12-26",
+ "status": "preview",
+ "made": "2026-12-24T14:49-05:00",
+ "r": 19.3,
+ "games": [
+  {
+   "id": "401892994",
+   "away": "TBL",
+   "home": "FLA",
+   "start": "2026-12-26T23:00Z"
+  },
+  {
+   "id": "401892995",
+   "away": "NYI",
+   "home": "BOS",
+   "start": "2026-12-27T00:00Z"
+  },
+  {
+   "id": "401892996",
+   "away": "NJD",
+   "home": "BUF",
+   "start": "2026-12-27T00:00Z"
+  },
+  {
+   "id": "401892997",
+   "away": "TOR",
+   "home": "MTL",
+   "start": "2026-12-27T00:00Z"
+  },
+  {
+   "id": "401892999",
+   "away": "PIT",
+   "home": "CAR",
+   "start": "2026-12-27T00:00Z"
+  },
+  {
+   "id": "401893000",
+   "away": "DET",
+   "home": "NSH",
+   "start": "2026-12-27T00:00Z"
+  },
+  {
+   "id": "401893001",
+   "away": "WPG",
+   "home": "MIN",
+   "start": "2026-12-27T00:00Z"
+  },
+  {
+   "id": "401892998",
+   "away": "CBJ",
+   "home": "WSH",
+   "start": "2026-12-27T01:00Z"
+  },
+  {
+   "id": "401893002",
+   "away": "VAN",
+   "home": "CGY",
+   "start": "2026-12-27T03:00Z"
+  },
+  {
+   "id": "401893003",
+   "away": "UTA",
+   "home": "LAK",
+   "start": "2026-12-27T03:00Z"
+  },
+  {
+   "id": "401893004",
+   "away": "VGK",
+   "home": "SJS",
+   "start": "2026-12-27T03:00Z"
+  }
+ ],
+ "shots": [
+  {
+   "pid": 8481559,
+   "name": "Jack Hughes",
+   "team": "NJD",
+   "opp": "BUF",
+   "eid": "401892996",
+   "start": "2026-12-27T00:00Z",
+   "xs": 3.83,
+   "p2": 0.872,
+   "p3": 0.709,
+   "p4": 0.517,
+   "line": null,
+   "value": null
+  },
+  {
+   "pid": 8485366,
+   "name": "Matthew Schaefer",
+   "team": "NYI",
+   "opp": "BOS",
+   "eid": "401892995",
+   "start": "2026-12-27T00:00Z",
+   "xs": 3.64,
+   "p2": 0.856,
+   "p3": 0.68,
+   "p4": 0.482,
+   "line": null,
+   "value": null
+  },
+  {
+   "pid": 8477956,
+   "name": "David Pastrnak",
+   "team": "BOS",
+   "opp": "NYI",
+   "eid": "401892995",
+   "start": "2026-12-27T00:00Z",
+   "xs": 3.56,
+   "p2": 0.848,
+   "p3": 0.667,
+   "p4": 0.466,
+   "line": null,
+   "value": null
+  },
+  {
+   "pid": 8481557,
+   "name": "Matt Boldy",
+   "team": "MIN",
+   "opp": "WPG",
+   "eid": "401893001",
+   "start": "2026-12-27T00:00Z",
+   "xs": 3.55,
+   "p2": 0.846,
+   "p3": 0.664,
+   "p4": 0.464,
+   "line": null,
+   "value": null
+  },
+  {
+   "pid": 8476887,
+   "name": "Filip Forsberg",
+   "team": "NSH",
+   "opp": "DET",
+   "eid": "401893000",
+   "start": "2026-12-27T00:00Z",
+   "xs": 3.33,
+   "p2": 0.822,
+   "p3": 0.625,
+   "p4": 0.419,
+   "line": null,
+   "value": null
+  },
+  {
+   "pid": 8476453,
+   "name": "Nikita Kucherov",
+   "team": "TBL",
+   "opp": "FLA",
+   "eid": "401892994",
+   "start": "2026-12-26T23:00Z",
+   "xs": 3.31,
+   "p2": 0.82,
+   "p3": 0.622,
+   "p4": 0.416,
+   "line": null,
+   "value": null
+  },
+  {
+   "pid": 8484801,
+   "name": "Macklin Celebrini",
+   "team": "SJS",
+   "opp": "VGK",
+   "eid": "401893004",
+   "start": "2026-12-27T03:00Z",
+   "xs": 3.31,
+   "p2": 0.82,
+   "p3": 0.622,
+   "p4": 0.416,
+   "line": null,
+   "value": null
+  },
+  {
+   "pid": 8479318,
+   "name": "Auston Matthews",
+   "team": "TOR",
+   "opp": "MTL",
+   "eid": "401892997",
+   "start": "2026-12-27T00:00Z",
+   "xs": 3.3,
+   "p2": 0.819,
+   "p3": 0.62,
+   "p4": 0.414,
+   "line": null,
+   "value": null
+  },
+  {
+   "pid": 8478414,
+   "name": "Timo Meier",
+   "team": "NJD",
+   "opp": "BUF",
+   "eid": "401892996",
+   "start": "2026-12-27T00:00Z",
+   "xs": 3.28,
+   "p2": 0.816,
+   "p3": 0.616,
+   "p4": 0.41,
+   "line": null,
+   "value": null
+  },
+  {
+   "pid": 8478403,
+   "name": "Jack Eichel",
+   "team": "VGK",
+   "opp": "SJS",
+   "eid": "401893004",
+   "start": "2026-12-27T03:00Z",
+   "xs": 3.15,
+   "p2": 0.8,
+   "p3": 0.592,
+   "p4": 0.384,
+   "line": null,
+   "value": null
+  }
+ ],
+ "shots_value": [],
+ "goals": [
+  {
+   "pid": 8478864,
+   "name": "Kirill Kaprizov",
+   "team": "MIN",
+   "opp": "WPG",
+   "p": 0.418,
+   "odds": null,
+   "fair": "+139",
+   "price": null,
+   "value": false
+  },
+  {
+   "pid": 8476453,
+   "name": "Nikita Kucherov",
+   "team": "TBL",
+   "opp": "FLA",
+   "p": 0.41,
+   "odds": null,
+   "fair": "+144",
+   "price": null,
+   "value": false
+  },
+  {
+   "pid": 8479318,
+   "name": "Auston Matthews",
+   "team": "TOR",
+   "opp": "MTL",
+   "p": 0.409,
+   "odds": null,
+   "fair": "+144",
+   "price": null,
+   "value": false
+  },
+  {
+   "pid": 8481557,
+   "name": "Matt Boldy",
+   "team": "MIN",
+   "opp": "WPG",
+   "p": 0.405,
+   "odds": null,
+   "fair": "+147",
+   "price": null,
+   "value": false
+  },
+  {
+   "pid": 8481559,
+   "name": "Jack Hughes",
+   "team": "NJD",
+   "opp": "BUF",
+   "p": 0.396,
+   "odds": null,
+   "fair": "+152",
+   "price": null,
+   "value": false
+  },
+  {
+   "pid": 8477404,
+   "name": "Jake Guentzel",
+   "team": "TBL",
+   "opp": "FLA",
+   "p": 0.394,
+   "odds": null,
+   "fair": "+154",
+   "price": null,
+   "value": false
+  },
+  {
+   "pid": 8479420,
+   "name": "Tage Thompson",
+   "team": "BUF",
+   "opp": "NJD",
+   "p": 0.384,
+   "odds": null,
+   "fair": "+161",
+   "price": null,
+   "value": false
+  },
+  {
+   "pid": 8476887,
+   "name": "Filip Forsberg",
+   "team": "NSH",
+   "opp": "DET",
+   "p": 0.378,
+   "odds": null,
+   "fair": "+165",
+   "price": null,
+   "value": false
+  },
+  {
+   "pid": 8478493,
+   "name": "Joel Eriksson Ek",
+   "team": "MIN",
+   "opp": "WPG",
+   "p": 0.375,
+   "odds": null,
+   "fair": "+166",
+   "price": null,
+   "value": false
+  },
+  {
+   "pid": 8481540,
+   "name": "Cole Caufield",
+   "team": "MTL",
+   "opp": "TOR",
+   "p": 0.374,
+   "odds": null,
+   "fair": "+167",
+   "price": null,
+   "value": false
+  }
+ ],
+ "priced": {
+  "shots": 0,
+  "goals": 0,
+  "players": 392
+ },
+ "nights": [
+  {
+   "day": "2026-12-26",
+   "status": "preview",
+   "made": "2026-12-24T14:49-05:00",
+   "r": 19.3,
+   "games": [
+    {
+     "id": "401892994",
+     "away": "TBL",
+     "home": "FLA",
+     "start": "2026-12-26T23:00Z"
+    },
+    {
+     "id": "401892995",
+     "away": "NYI",
+     "home": "BOS",
+     "start": "2026-12-27T00:00Z"
+    },
+    {
+     "id": "401892996",
+     "away": "NJD",
+     "home": "BUF",
+     "start": "2026-12-27T00:00Z"
+    },
+    {
+     "id": "401892997",
+     "away": "TOR",
+     "home": "MTL",
+     "start": "2026-12-27T00:00Z"
+    },
+    {
+     "id": "401892999",
+     "away": "PIT",
+     "home": "CAR",
+     "start": "2026-12-27T00:00Z"
+    },
+    {
+     "id": "401893000",
+     "away": "DET",
+     "home": "NSH",
+     "start": "2026-12-27T00:00Z"
+    },
+    {
+     "id": "401893001",
+     "away": "WPG",
+     "home": "MIN",
+     "start": "2026-12-27T00:00Z"
+    },
+    {
+     "id": "401892998",
+     "away": "CBJ",
+     "home": "WSH",
+     "start": "2026-12-27T01:00Z"
+    },
+    {
+     "id": "401893002",
+     "away": "VAN",
+     "home": "CGY",
+     "start": "2026-12-27T03:00Z"
+    },
+    {
+     "id": "401893003",
+     "away": "UTA",
+     "home": "LAK",
+     "start": "2026-12-27T03:00Z"
+    },
+    {
+     "id": "401893004",
+     "away": "VGK",
+     "home": "SJS",
+     "start": "2026-12-27T03:00Z"
+    }
+   ],
+   "shots": [
+    {
+     "pid": 8481559,
+     "name": "Jack Hughes",
+     "team": "NJD",
+     "opp": "BUF",
+     "eid": "401892996",
+     "start": "2026-12-27T00:00Z",
+     "xs": 3.83,
+     "p2": 0.872,
+     "p3": 0.709,
+     "p4": 0.517,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8485366,
+     "name": "Matthew Schaefer",
+     "team": "NYI",
+     "opp": "BOS",
+     "eid": "401892995",
+     "start": "2026-12-27T00:00Z",
+     "xs": 3.64,
+     "p2": 0.856,
+     "p3": 0.68,
+     "p4": 0.482,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8477956,
+     "name": "David Pastrnak",
+     "team": "BOS",
+     "opp": "NYI",
+     "eid": "401892995",
+     "start": "2026-12-27T00:00Z",
+     "xs": 3.56,
+     "p2": 0.848,
+     "p3": 0.667,
+     "p4": 0.466,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8481557,
+     "name": "Matt Boldy",
+     "team": "MIN",
+     "opp": "WPG",
+     "eid": "401893001",
+     "start": "2026-12-27T00:00Z",
+     "xs": 3.55,
+     "p2": 0.846,
+     "p3": 0.664,
+     "p4": 0.464,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8476887,
+     "name": "Filip Forsberg",
+     "team": "NSH",
+     "opp": "DET",
+     "eid": "401893000",
+     "start": "2026-12-27T00:00Z",
+     "xs": 3.33,
+     "p2": 0.822,
+     "p3": 0.625,
+     "p4": 0.419,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8476453,
+     "name": "Nikita Kucherov",
+     "team": "TBL",
+     "opp": "FLA",
+     "eid": "401892994",
+     "start": "2026-12-26T23:00Z",
+     "xs": 3.31,
+     "p2": 0.82,
+     "p3": 0.622,
+     "p4": 0.416,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8484801,
+     "name": "Macklin Celebrini",
+     "team": "SJS",
+     "opp": "VGK",
+     "eid": "401893004",
+     "start": "2026-12-27T03:00Z",
+     "xs": 3.31,
+     "p2": 0.82,
+     "p3": 0.622,
+     "p4": 0.416,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8479318,
+     "name": "Auston Matthews",
+     "team": "TOR",
+     "opp": "MTL",
+     "eid": "401892997",
+     "start": "2026-12-27T00:00Z",
+     "xs": 3.3,
+     "p2": 0.819,
+     "p3": 0.62,
+     "p4": 0.414,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8478414,
+     "name": "Timo Meier",
+     "team": "NJD",
+     "opp": "BUF",
+     "eid": "401892996",
+     "start": "2026-12-27T00:00Z",
+     "xs": 3.28,
+     "p2": 0.816,
+     "p3": 0.616,
+     "p4": 0.41,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8478403,
+     "name": "Jack Eichel",
+     "team": "VGK",
+     "opp": "SJS",
+     "eid": "401893004",
+     "start": "2026-12-27T03:00Z",
+     "xs": 3.15,
+     "p2": 0.8,
+     "p3": 0.592,
+     "p4": 0.384,
+     "line": null,
+     "value": null
+    }
+   ],
+   "shots_value": [],
+   "goals": [
+    {
+     "pid": 8478864,
+     "name": "Kirill Kaprizov",
+     "team": "MIN",
+     "opp": "WPG",
+     "p": 0.418,
+     "odds": null,
+     "fair": "+139",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8476453,
+     "name": "Nikita Kucherov",
+     "team": "TBL",
+     "opp": "FLA",
+     "p": 0.41,
+     "odds": null,
+     "fair": "+144",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8479318,
+     "name": "Auston Matthews",
+     "team": "TOR",
+     "opp": "MTL",
+     "p": 0.409,
+     "odds": null,
+     "fair": "+144",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8481557,
+     "name": "Matt Boldy",
+     "team": "MIN",
+     "opp": "WPG",
+     "p": 0.405,
+     "odds": null,
+     "fair": "+147",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8481559,
+     "name": "Jack Hughes",
+     "team": "NJD",
+     "opp": "BUF",
+     "p": 0.396,
+     "odds": null,
+     "fair": "+152",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8477404,
+     "name": "Jake Guentzel",
+     "team": "TBL",
+     "opp": "FLA",
+     "p": 0.394,
+     "odds": null,
+     "fair": "+154",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8479420,
+     "name": "Tage Thompson",
+     "team": "BUF",
+     "opp": "NJD",
+     "p": 0.384,
+     "odds": null,
+     "fair": "+161",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8476887,
+     "name": "Filip Forsberg",
+     "team": "NSH",
+     "opp": "DET",
+     "p": 0.378,
+     "odds": null,
+     "fair": "+165",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8478493,
+     "name": "Joel Eriksson Ek",
+     "team": "MIN",
+     "opp": "WPG",
+     "p": 0.375,
+     "odds": null,
+     "fair": "+166",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8481540,
+     "name": "Cole Caufield",
+     "team": "MTL",
+     "opp": "TOR",
+     "p": 0.374,
+     "odds": null,
+     "fair": "+167",
+     "price": null,
+     "value": false
+    }
+   ],
+   "priced": {
+    "shots": 0,
+    "goals": 0,
+    "players": 392
+   }
+  },
+  {
+   "day": "2026-12-27",
+   "status": "preview",
+   "made": "2026-12-24T14:50-05:00",
+   "r": 19.3,
+   "games": [
+    {
+     "id": "401893005",
+     "away": "PHI",
+     "home": "CHI",
+     "start": "2026-12-27T20:00Z"
+    },
+    {
+     "id": "401893007",
+     "away": "NYR",
+     "home": "STL",
+     "start": "2026-12-27T22:00Z"
+    },
+    {
+     "id": "401893006",
+     "away": "EDM",
+     "home": "CBJ",
+     "start": "2026-12-27T23:00Z"
+    },
+    {
+     "id": "401893008",
+     "away": "DAL",
+     "home": "MTL",
+     "start": "2026-12-28T00:00Z"
+    },
+    {
+     "id": "401893009",
+     "away": "BOS",
+     "home": "NJD",
+     "start": "2026-12-28T00:00Z"
+    },
+    {
+     "id": "401893010",
+     "away": "OTT",
+     "home": "NYI",
+     "start": "2026-12-28T00:00Z"
+    },
+    {
+     "id": "401893011",
+     "away": "COL",
+     "home": "ANA",
+     "start": "2026-12-28T01:00Z"
+    }
+   ],
+   "shots": [
+    {
+     "pid": 8483445,
+     "name": "Cutter Gauthier",
+     "team": "ANA",
+     "opp": "COL",
+     "eid": "401893011",
+     "start": "2026-12-28T01:00Z",
+     "xs": 4.4,
+     "p2": 0.913,
+     "p3": 0.785,
+     "p4": 0.616,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8481559,
+     "name": "Jack Hughes",
+     "team": "NJD",
+     "opp": "BOS",
+     "eid": "401893009",
+     "start": "2026-12-28T00:00Z",
+     "xs": 3.92,
+     "p2": 0.88,
+     "p3": 0.723,
+     "p4": 0.534,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8485366,
+     "name": "Matthew Schaefer",
+     "team": "NYI",
+     "opp": "OTT",
+     "eid": "401893010",
+     "start": "2026-12-28T00:00Z",
+     "xs": 3.51,
+     "p2": 0.842,
+     "p3": 0.657,
+     "p4": 0.456,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8477934,
+     "name": "Leon Draisaitl",
+     "team": "EDM",
+     "opp": "CBJ",
+     "eid": "401893006",
+     "start": "2026-12-27T23:00Z",
+     "xs": 3.45,
+     "p2": 0.836,
+     "p3": 0.647,
+     "p4": 0.444,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8478414,
+     "name": "Timo Meier",
+     "team": "NJD",
+     "opp": "BOS",
+     "eid": "401893009",
+     "start": "2026-12-28T00:00Z",
+     "xs": 3.36,
+     "p2": 0.825,
+     "p3": 0.631,
+     "p4": 0.426,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8477492,
+     "name": "Nathan MacKinnon",
+     "team": "COL",
+     "opp": "ANA",
+     "eid": "401893011",
+     "start": "2026-12-28T01:00Z",
+     "xs": 3.34,
+     "p2": 0.823,
+     "p3": 0.627,
+     "p4": 0.421,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8477956,
+     "name": "David Pastrnak",
+     "team": "BOS",
+     "opp": "NJD",
+     "eid": "401893009",
+     "start": "2026-12-28T00:00Z",
+     "xs": 3.3,
+     "p2": 0.819,
+     "p3": 0.621,
+     "p4": 0.415,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8478460,
+     "name": "Zach Werenski",
+     "team": "CBJ",
+     "opp": "EDM",
+     "eid": "401893006",
+     "start": "2026-12-27T23:00Z",
+     "xs": 3.17,
+     "p2": 0.802,
+     "p3": 0.595,
+     "p4": 0.387,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8484762,
+     "name": "Beckett Sennecke",
+     "team": "ANA",
+     "opp": "COL",
+     "eid": "401893011",
+     "start": "2026-12-28T01:00Z",
+     "xs": 3.06,
+     "p2": 0.787,
+     "p3": 0.573,
+     "p4": 0.365,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8478402,
+     "name": "Connor McDavid",
+     "team": "EDM",
+     "opp": "CBJ",
+     "eid": "401893006",
+     "start": "2026-12-27T23:00Z",
+     "xs": 3.04,
+     "p2": 0.785,
+     "p3": 0.569,
+     "p4": 0.361,
+     "line": null,
+     "value": null
+    }
+   ],
+   "shots_value": [],
+   "goals": [
+    {
+     "pid": 8477934,
+     "name": "Leon Draisaitl",
+     "team": "EDM",
+     "opp": "CBJ",
+     "p": 0.456,
+     "odds": null,
+     "fair": "+119",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8483445,
+     "name": "Cutter Gauthier",
+     "team": "ANA",
+     "opp": "COL",
+     "p": 0.456,
+     "odds": null,
+     "fair": "+119",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8478402,
+     "name": "Connor McDavid",
+     "team": "EDM",
+     "opp": "CBJ",
+     "p": 0.432,
+     "odds": null,
+     "fair": "+131",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8481559,
+     "name": "Jack Hughes",
+     "team": "NJD",
+     "opp": "BOS",
+     "p": 0.43,
+     "odds": null,
+     "fair": "+132",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8482740,
+     "name": "Wyatt Johnston",
+     "team": "DAL",
+     "opp": "MTL",
+     "p": 0.425,
+     "odds": null,
+     "fair": "+136",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8477492,
+     "name": "Nathan MacKinnon",
+     "team": "COL",
+     "opp": "ANA",
+     "p": 0.395,
+     "odds": null,
+     "fair": "+153",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8484762,
+     "name": "Beckett Sennecke",
+     "team": "ANA",
+     "opp": "COL",
+     "p": 0.38,
+     "odds": null,
+     "fair": "+163",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8478414,
+     "name": "Timo Meier",
+     "team": "NJD",
+     "opp": "BOS",
+     "p": 0.376,
+     "odds": null,
+     "fair": "+166",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8480002,
+     "name": "Nico Hischier",
+     "team": "NJD",
+     "opp": "BOS",
+     "p": 0.368,
+     "odds": null,
+     "fair": "+172",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8480027,
+     "name": "Jason Robertson",
+     "team": "DAL",
+     "opp": "MTL",
+     "p": 0.354,
+     "odds": null,
+     "fair": "+183",
+     "price": null,
+     "value": false
+    }
+   ],
+   "priced": {
+    "shots": 0,
+    "goals": 0,
+    "players": 249
+   }
+  }
+ ],
  "record": {
   "nights": 0,
   "since": null,

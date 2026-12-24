@@ -822,7 +822,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-21b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-24a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -2526,13 +2526,29 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   }
   // ---------- Full ticket alerts (Dec 13b, Keith): a parlay that hit exactly as posted, or has one leg left with everything else hit ----------
   // hit: every leg is in (2+ legs). one: 3+ legs, one still open, nothing missed and nothing we can't grade
-  function tkState(res, rs){
+  // Dec 24 (Keith): a leg that is done the moment one thing happens (anytime goal/TD, over 0.5, 1+) is "one away" from the
+  // first second, so a ticket whose open leg is one of those never shows ONE TO GO; it only flashes when it hits
+  function needsOne(l){
+    if (!l) return false;
+    const s = l.spec || {};
+    if (s.k === "p" && s.min != null) return +s.min <= 1;
+    if (s.k === "td") return (s.need || 1) <= 1;
+    if (s.k === "first") return true;
+    if (s.k) return false;
+    if (/^(atg|atd|first)$/.test(l.kind || "")) return true;
+    if (l.ou !== "under" && l.line != null && (l.player || l.stat) && +l.line < 1) return true;
+    const x = String(l.text || l.pick || "");
+    return !/\bunder\b/i.test(x) && /(^|[^\d.])0\.5\b|(^|[^\d.])1\+|\banytime\b|\bfirst (goal|td|touchdown)|\bto score\b/i.test(x);
+  }
+  function tkState(res, rs, legs){
     if (rs.length < 2) return "";
     if (res === "win" || res === "hit") return "hit";
     const open = rs.filter(x => x === "live" || x === "pending").length, hit = rs.filter(x => x === "hit").length;
-    return (res === "live" || res === "pending") && rs.length >= 3 && open === 1 && hit >= 2 && rs.every(x => ["hit", "void", "push", "live", "pending"].includes(x)) ? "one" : "";
+    if (!((res === "live" || res === "pending") && rs.length >= 3 && open === 1 && hit >= 2 && rs.every(x => ["hit", "void", "push", "live", "pending"].includes(x)))) return "";
+    const i = rs.findIndex(x => x === "live" || x === "pending");
+    return legs && needsOne(legs[i]) ? "" : "one";
   }
-  const tkCap = b => tkState(b.res, b.legs.map(l => l.res)), tkNew = d => d >= addDay(todayET(), -1);   // today's, and yesterday's (Sunday parlays can end on Monday night)
+  const tkCap = b => tkState(b.res, b.legs.map(l => l.res), b.legs), tkNew = d => d >= addDay(todayET(), -1);   // today's, and yesterday's (Sunday parlays can end on Monday night)
   const TKW = { hit: "FULL TICKET HIT", one: "ONE TO GO for a full ticket hit" };
   const tkLeft = b => { const l = b.legs.find(x => x.res === "live" || x.res === "pending"); return l ? "Needs " + l.text + (l.val ? " · " + l.val : "") : ""; };
   // Dec 14 (Keith): yesterday's hits leave once today's picks are in: a capper load made today with bets for today, or KingCap's
@@ -2556,7 +2572,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
     (st.cap && Array.isArray(st.cap.bets) ? st.cap.bets : []).forEach(b => { if (!tkNew(b.date) || capGone(b.capper)) return; const k = tkCap(b);
       const key = [b.date, b.capper, b.post || "", b.title].join("|"); if (k && gone(k, b.date, key, () => b.legs)) return;
       if (k) out.push({ k, d: b.date, key, src: b.capper, who: b.capper === MY ? "You" : capName2(b.capper), title: b.title, odds: b.odds, n: b.legs.length, hits: b.legs.filter(l => l.res === "hit").length, left: tkLeft(b), b }); });
-    (st.parl || []).forEach(x => { if (!tkNew(x.h.d)) return; const k = tkState(x.res, x.legs), i = x.legs.findIndex(v => v === "live" || v === "pending"), L = x.h.legs[i] || {};
+    (st.parl || []).forEach(x => { if (!tkNew(x.h.d)) return; const k = tkState(x.res, x.legs, x.h.legs), i = x.legs.findIndex(v => v === "live" || v === "pending"), L = x.h.legs[i] || {};
       const key = [x.h.d, "kc", x.h.at || "", x.h.title || ""].join("|");
       if (k && gone(k, x.h.d, key, () => x.h.legs.map(l => ({ spec: { sp: l.sp || x.h.sp, player: l.player, team: l.team || (l.teams || [])[0] }, text: l.text || "" })).filter(l => l.spec.sp))) return;
       if (k) out.push({ k, d: x.h.d, key, src: "kc", who: "KingCap", title: x.h.title || x.h.legs.length + "-leg parlay", odds: x.h.odds, n: x.legs.length, hits: x.legs.filter(v => v === "hit").length, left: k === "one" ? "Needs " + (L.text || L.player || L.team || (L.teams || []).join("/")) : "", x }); });
@@ -4628,7 +4644,7 @@ html.xmas .xm-str{display:block;position:absolute;left:0;right:0;top:100%;height
   function tkWhole(it){
     const b = it.bet;
     if (it.src === "cap") { const k = tkCap(b); return { k: k || (b.res === "loss" ? "lost" : ""), left: k === "one" ? tkLeft(b) : "" }; }
-    if (it.src === "kc") { const x = (st.parl || []).find(z => z.h === b); if (!x) return { k: "" }; const k = tkState(x.res, x.legs); return { k: k || (x.res === "miss" ? "lost" : "") }; }
+    if (it.src === "kc") { const x = (st.parl || []).find(z => z.h === b); if (!x) return { k: "" }; const k = tkState(x.res, x.legs, x.h.legs); return { k: k || (x.res === "miss" ? "lost" : "") }; }
     const s = betState(b).st; return { k: s === "won" ? "hit" : s === "lost" ? "lost" : "" };
   }
   function centerTicketRow(r){

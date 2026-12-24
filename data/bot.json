@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 754.2,
- "at_risk": 200,
- "updated": "2026-12-23T23:29:24Z",
+ "bankroll": 601.13,
+ "at_risk": 0,
+ "updated": "2026-12-24T16:01:31Z",
  "record": {
   "w": 96,
-  "l": 165,
+  "l": 166,
   "p": 1
  },
  "public_record": {
-  "w": 124,
+  "w": 125,
   "l": 61,
   "p": 0
  },
- "public_bankroll": 805.95,
+ "public_bankroll": 810.76,
  "kingcap_record": {
-  "w": 28,
-  "l": 25,
+  "w": 29,
+  "l": 29,
   "p": 1
  },
- "kingcap_profit": -55.13,
- "note": "The 6:00 PM ET deadline passed without KingCap's picks (19 capper bets were in). Only the longshot today ($50 at risk): earlier bets were already graded this morning. NBA ML singles cut back (closing price: beat 3, missed 11), and no NBA side priced +200 or shorter had the 4% edge needed. College football: New Mexico +130 had a 3% edge, but the market, prediction markets and OddsShark all favor Liberty (limit is 1 source on the other side); Stanford-Oregon State had no edge. No parlay: no leg at 65% or better was close enough to its price. No NHL or NFL games today, so no goal props. Heads-up: the Experts step rates a side with one pick against it at 45%, which lifts big underdogs above the market; that is the whole edge on tonight's Bucks shot.",
+ "kingcap_profit": -133.2,
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded last night: own bets 0-1, -$50.00 (Bucks lost 96-104); KingCap 1-4, -$78.07 (Suggs over 29.5 PRA hit); Smart 0-1, -$25.00 (Wizards lost); public 1-0, +$4.81. Closing lines: 2 legs, 2 bets updated; all time beat 53, even 39, missed 39.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -15045,8 +15045,14 @@
      "book": "FanDuel",
      "model_p": 0.2192,
      "implied_p": 0.2,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Bucks 96-104",
+     "close": {
+      "odds": 392,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 400,
@@ -15057,9 +15063,10 @@
    "edge": 0.0192,
    "sources": "Market 19.4%, Kalshi/Polymarket/ProphetX 18.5%, ESPN 13.4%, OddsShark MIN by 12.1 (15% floor), Experts 45% (Dan's Free Picks on Minnesota); FanDuel +400, DraftKings +394; Anthony Edwards and Donte DiVincenzo out for Minnesota, Tyler Herro and Myles Turner out for Milwaukee",
    "why": "The daily shot: best expected return on the formula (1.10 per dollar), but only because the Experts step counts a pick against the Bucks as 45%; every other source is under the 20% in the price, and without that step the model gives them 18%.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "Bucks 96-104",
+   "clv": "beat"
   },
   {
    "id": "2026-12-23-k2",
@@ -15072,8 +15079,8 @@
      "sp": "NBA",
      "game": "Portland Trail Blazers @ Boston Celtics",
      "start": "2026-12-24T00:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "2 threes",
      "kind": "prop",
      "sel": "Jayson Tatum threes over 2.5",
      "player": "Jayson Tatum",
@@ -15095,9 +15102,9 @@
    "edge": -0.0344,
    "sources": "Prop no-vig 57% | KingCap High, 0 sites agree, 0 disagree",
    "why": "Model 57% vs FanDuel -156 (61%); KingCap confidence High.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "2 threes"
   },
   {
    "id": "2026-12-23-k3",
@@ -15110,8 +15117,8 @@
      "sp": "NBA",
      "game": "Houston Rockets @ Philadelphia 76ers",
      "start": "2026-12-24T00:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "31 pra",
      "kind": "prop",
      "sel": "Jaylen Brown pra over 32.5",
      "player": "Jaylen Brown",
@@ -15133,9 +15140,9 @@
    "edge": -0.0353,
    "sources": "Prop no-vig 52% | KingCap High, 0 sites agree, 0 disagree",
    "why": "Model 52% vs DraftKings -125 (56%); KingCap confidence High.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "31 pra"
   },
   {
    "id": "2026-12-23-k4",
@@ -15148,8 +15155,8 @@
      "sp": "NBA",
      "game": "Detroit Pistons @ Atlanta Hawks",
      "start": "2026-12-24T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "2 threes",
      "kind": "prop",
      "sel": "Daniss Jenkins threes over 2.5",
      "player": "Daniss Jenkins",
@@ -15171,9 +15178,9 @@
    "edge": -0.0261,
    "sources": "Prop no-vig 40% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 40% vs DraftKings +137 (42%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "2 threes"
   },
   {
    "id": "2026-12-23-k5",
@@ -15186,8 +15193,8 @@
      "sp": "NBA",
      "game": "Charlotte Hornets @ Orlando Magic",
      "start": "2026-12-24T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "31 pra",
      "kind": "prop",
      "sel": "Jalen Suggs pra over 29.5",
      "player": "Jalen Suggs",
@@ -15209,9 +15216,9 @@
    "edge": -0.0317,
    "sources": "Prop no-vig 50% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 50% vs DraftKings -114 (53%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 21.93,
+   "result": "31 pra"
   },
   {
    "id": "2026-12-23-k6",
@@ -15224,8 +15231,8 @@
      "sp": "NBA",
      "game": "Chicago Bulls @ Miami Heat",
      "start": "2026-12-24T00:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "16 pra",
      "kind": "prop",
      "sel": "Norman Powell pra over 28.5",
      "player": "Norman Powell",
@@ -15247,9 +15254,9 @@
    "edge": -0.0302,
    "sources": "Prop no-vig 50% | KingCap High, 0 sites agree, 0 disagree",
    "why": "Model 50% vs FanDuel -111 (53%); KingCap confidence High.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "16 pra"
   },
   {
    "title": "Smart: Washington Wizards ML",
@@ -15266,8 +15273,14 @@
      "book": "DraftKings",
      "model_p": 0.2439,
      "implied_p": 0.2257,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Wizards 112-125",
+     "close": {
+      "odds": 320,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 343,
@@ -15282,9 +15295,10 @@
    "placed": "2026-12-23T23:29:24Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Wizards 112-125",
+   "clv": "beat"
   }
  ],
  "public": [
@@ -18446,9 +18460,9 @@
    "pct_bets": 97,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 4.81,
+   "result": "Timberwolves 104-96"
   }
  ],
  "days": [
@@ -19756,14 +19770,48 @@
    },
    "bankroll": 754.2,
    "public_bankroll": 805.95
+  },
+  {
+   "date": "2026-12-23",
+   "bot": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -50
+   },
+   "public": {
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "profit": 4.81
+   },
+   "kingcap": {
+    "w": 1,
+    "l": 4,
+    "p": 0,
+    "profit": -78.07
+   },
+   "smart": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -25
+   },
+   "bankroll": 601.13,
+   "public_bankroll": 810.76
   }
  ],
- "graded_at": "2026-12-23T16:01:18Z",
+ "graded_at": "2026-12-24T16:01:20Z",
  "smart_record": {
   "w": 5,
-  "l": 16,
+  "l": 17,
   "p": 0
  },
- "smart_profit": -107.39,
- "waiting": null
+ "smart_profit": -132.39,
+ "waiting": {
+  "until": "2026-12-24T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 2,
+  "at": "2026-12-24T16:01:31Z"
+ }
 }

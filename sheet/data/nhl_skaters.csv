@@ -52,6 +52,7 @@ player_id,name,team,pos,gp,goals,assists,shots,pp_goals,toi_pg
 8485366,Matthew Schaefer,NYI,D,37,13,22,133,2,27.29
 8477476,Artturi Lehkonen,COL,L,36,21,13,89,5,19.18
 8482097,Jack Quinn,BUF,R,37,18,16,109,3,19.06
+8478460,Zach Werenski,CBJ,D,36,9,25,119,2,27.44
 8483516,Jimmy Snuggerud,STL,R,36,21,12,88,5,17.94
 8484227,Will Smith,SJS,C,40,16,17,94,4,18.54
 8484873,Cole Hutson,WSH,D,34,14,19,85,4,19.87
@@ -59,7 +60,6 @@ player_id,name,team,pos,gp,goals,assists,shots,pp_goals,toi_pg
 8479987,Morgan Geekie,BOS,C,37,12,21,77,5,16.77
 8480039,Martin Necas,COL,C,32,12,21,76,4,19.8
 8476468,J.T. Miller,NYR,C,38,9,24,78,3,19.84
-8478460,Zach Werenski,CBJ,D,36,9,24,119,2,27.44
 8480839,Rasmus Dahlin,BUF,D,34,9,24,86,4,24.96
 8474578,Erik Karlsson,PIT,D,37,6,27,80,2,23.02
 8486103,Ivar Stenberg,SJS,L,39,15,17,68,6,17.15

@@ -1,15 +1,15 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nhl,401892994,2026-12-26T23:00Z,Florida Panthers,Tampa Bay Lightning,,,,
-nhl,401892995,2026-12-27T00:00Z,Boston Bruins,New York Islanders,,,,
-nhl,401892996,2026-12-27T00:00Z,Buffalo Sabres,New Jersey Devils,,,,
-nhl,401892997,2026-12-27T00:00Z,Montreal Canadiens,Toronto Maple Leafs,,,,
-nhl,401892999,2026-12-27T00:00Z,Carolina Hurricanes,Pittsburgh Penguins,,,,
-nhl,401893000,2026-12-27T00:00Z,Nashville Predators,Detroit Red Wings,,,,
-nhl,401893001,2026-12-27T00:00Z,Minnesota Wild,Winnipeg Jets,,,,
-nhl,401892998,2026-12-27T01:00Z,Washington Capitals,Columbus Blue Jackets,,,,
-nhl,401893002,2026-12-27T03:00Z,Calgary Flames,Vancouver Canucks,,,,
-nhl,401893003,2026-12-27T03:00Z,Los Angeles Kings,Utah Mammoth,,,,
-nhl,401893004,2026-12-27T03:00Z,San Jose Sharks,Vegas Golden Knights,,,,
+nhl,401892994,2026-12-26T23:00Z,Florida Panthers,Tampa Bay Lightning,FLA -125,5.5,-125,+105
+nhl,401892995,2026-12-27T00:00Z,Boston Bruins,New York Islanders,BOS -125,6.5,-125,+105
+nhl,401892996,2026-12-27T00:00Z,Buffalo Sabres,New Jersey Devils,NJ -142,6.5,+120,-142
+nhl,401892997,2026-12-27T00:00Z,Montreal Canadiens,Toronto Maple Leafs,MTL -192,6.5,-192,+160
+nhl,401892999,2026-12-27T00:00Z,Carolina Hurricanes,Pittsburgh Penguins,CAR -325,6.5,-325,+260
+nhl,401893000,2026-12-27T00:00Z,Nashville Predators,Detroit Red Wings,NSH -162,5.5,-162,+136
+nhl,401893001,2026-12-27T00:00Z,Minnesota Wild,Winnipeg Jets,MIN -198,6.5,-198,+164
+nhl,401892998,2026-12-27T01:00Z,Washington Capitals,Columbus Blue Jackets,WSH -185,6.5,-185,+154
+nhl,401893002,2026-12-27T03:00Z,Calgary Flames,Vancouver Canucks,CGY -180,6.5,-180,+150
+nhl,401893003,2026-12-27T03:00Z,Los Angeles Kings,Utah Mammoth,UTAH -115,6.5,-105,-115
+nhl,401893004,2026-12-27T03:00Z,San Jose Sharks,Vegas Golden Knights,VGK -166,6.5,+140,-166
 nhl,401893005,2026-12-27T20:00Z,Chicago Blackhawks,Philadelphia Flyers,,,,
 nhl,401893007,2026-12-27T22:00Z,St. Louis Blues,New York Rangers,,,,
 nhl,401893006,2026-12-27T23:00Z,Columbus Blue Jackets,Edmonton Oilers,,,,
@@ -48,3 +48,8 @@ nhl,401893039,2026-12-31T20:00Z,Vegas Golden Knights,St. Louis Blues,,,,
 nhl,401891812,2026-12-31T23:00Z,Utah Mammoth,Colorado Avalanche,,,,
 nhl,401893040,2027-01-01T01:00Z,Calgary Flames,Winnipeg Jets,,,,
 nhl,401893041,2027-01-01T02:00Z,Dallas Stars,New York Rangers,,,,
+nhl,401893042,2027-01-01T19:00Z,Nashville Predators,Florida Panthers,,,,
+nhl,401893043,2027-01-01T20:00Z,Chicago Blackhawks,Boston Bruins,,,,
+nhl,401893044,2027-01-01T21:00Z,Anaheim Ducks,New Jersey Devils,,,,
+nhl,401893045,2027-01-01T21:00Z,San Jose Sharks,Philadelphia Flyers,,,,
+nhl,401893046,2027-01-01T23:00Z,Pittsburgh Penguins,Minnesota Wild,,,,

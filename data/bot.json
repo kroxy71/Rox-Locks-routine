@@ -3,11 +3,11 @@
  "start": 1000,
  "bankroll": 601.13,
  "at_risk": 100,
- "updated": "2026-12-25T22:04:22Z",
+ "updated": "2026-12-25T23:02:47Z",
  "record": {
   "w": 96,
   "l": 166,
-  "p": 1
+  "p": 0
  },
  "public_record": {
   "w": 125,
@@ -18,10 +18,10 @@
  "kingcap_record": {
   "w": 29,
   "l": 29,
-  "p": 1
+  "p": 0
  },
  "kingcap_profit": -133.2,
- "note": "No bets of my own today: only three games were left 20+ minutes from start (Rams-Seahawks, Thunder-Timberwolves, Nuggets-Warriors) and nothing met the rules. NFL: Rams +178 had a small edge (38.3% vs 36.0%) but no reason behind it, and the line moved toward Seattle. NBA ML singles cut back (beat 3, missed 11): Warriors +160 was only +2.0 points, needs 4. No parlay (no side at 65%). No goal prop (no NHL tonight). No longshot: with no NHL or college games, no underdog at +400 or longer, and NFL teams not allowed, there was no permitted candidate (a parlay needs 3 games). No public bets, since there were no games to compare. Graded: Celtics leg won (131-85), no bet fully settled. Closing lines: 3 legs, 2 bets updated; all time beat 53, even 41, missed 39.",
+ "note": "No bets of my own today: rechecked at 6 PM ET with fresh prices and the experts' picks (11 KingCap, 48 cappers), and nothing met the rules in the three games left. NFL: Rams +168 was the best side (38.5% vs 37.3%, +1.2 points), short of the 1.5 needed, and the line moved toward Seattle. NBA ML singles cut back (beat 3, missed 11), so they need +4 points; Thunder, Timberwolves, Nuggets and Warriors were all below zero. No parlay (no side at 65%). No goal prop (no NHL tonight). No longshot: no underdog at +400 or longer, NFL teams are not allowed, and a parlay needs 3 games. No public bets, since there were no games to compare. No new grading: no pending bet's game has gone final since the 5 PM run.",
  "bets": [
   {
    "id": "2026-11-08-1",

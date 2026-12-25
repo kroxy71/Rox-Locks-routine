@@ -3,11 +3,11 @@
  "start": 1000,
  "bankroll": 601.13,
  "at_risk": 100,
- "updated": "2026-12-25T17:21:10Z",
+ "updated": "2026-12-25T22:04:12Z",
  "record": {
   "w": 96,
   "l": 166,
-  "p": 1
+  "p": 0
  },
  "public_record": {
   "w": 125,
@@ -18,10 +18,10 @@
  "kingcap_record": {
   "w": 29,
   "l": 29,
-  "p": 1
+  "p": 0
  },
  "kingcap_profit": -133.2,
- "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Nothing to grade: no bets were pending. Closing lines: 0 legs, 0 bets updated; all time beat 53, even 39, missed 39.",
+ "note": "No bets of my own today: only three games were left 20+ minutes from start (Rams-Seahawks, Thunder-Timberwolves, Nuggets-Warriors) and nothing met the rules. NFL: Rams +178 had a small edge (38.3% vs 36.0%) but no reason behind it, and the line moved toward Seattle. NBA ML singles cut back (beat 3, missed 11): Warriors +160 was only +2.0 points, needs 4. No parlay (no side at 65%). No goal prop (no NHL tonight). No longshot: with no NHL or college games, no underdog at +400 or longer, and NFL teams not allowed, there was no permitted candidate (a parlay needs 3 games). No public bets, since there were no games to compare. Graded: Celtics leg won (131-85), no bet fully settled. Closing lines: 3 legs, 2 bets updated; all time beat 53, even 41, missed 39.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -15322,7 +15322,13 @@
      "odds": -105,
      "book": "DraftKings",
      "model_p": 0.5005,
-     "implied_p": 0.5122
+     "implied_p": 0.5122,
+     "close": {
+      "odds": -105,
+      "line": 53.5,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": -105,
@@ -15335,7 +15341,8 @@
    "why": "Model 50% vs DraftKings -105 (51%); KingCap confidence Medium.",
    "status": "pending",
    "profit": null,
-   "result": ""
+   "result": "",
+   "clv": "even"
   },
   {
    "id": "2026-12-25-k2",
@@ -15428,8 +15435,14 @@
      "book": "FanDuel",
      "model_p": 0.6872,
      "implied_p": 0.697,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Celtics 131-85",
+     "close": {
+      "odds": -230,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     },
     {
      "sp": "NFL",
@@ -15446,7 +15459,13 @@
      "odds": -105,
      "book": "DraftKings",
      "model_p": 0.5005,
-     "implied_p": 0.5122
+     "implied_p": 0.5122,
+     "close": {
+      "odds": -105,
+      "line": 53.5,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 180,
@@ -15463,7 +15482,8 @@
    "stake": 25,
    "status": "pending",
    "profit": null,
-   "result": ""
+   "result": "",
+   "clv": "even"
   }
  ],
  "public": [
@@ -19576,7 +19596,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 1,
+    "p": 0,
     "profit": 59.75
    },
    "smart": {
@@ -19680,7 +19700,7 @@
    "bot": {
     "w": 0,
     "l": 4,
-    "p": 1,
+    "p": 0,
     "profit": -150
    },
    "public": {
@@ -19966,17 +19986,12 @@
    "public_bankroll": 810.76
   }
  ],
- "graded_at": "2026-12-25T16:01:11Z",
+ "graded_at": "2026-12-25T22:04:05Z",
  "smart_record": {
   "w": 5,
   "l": 17,
   "p": 0
  },
  "smart_profit": -132.39,
- "waiting": {
-  "until": "2026-12-25T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 13,
-  "at": "2026-12-25T16:01:11Z"
- }
+ "waiting": null
 }

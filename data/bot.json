@@ -3,7 +3,7 @@
  "start": 1000,
  "bankroll": 601.13,
  "at_risk": 0,
- "updated": "2026-12-25T00:23:48Z",
+ "updated": "2026-12-25T16:01:11Z",
  "record": {
   "w": 96,
   "l": 166,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": -133.2,
- "note": "No bets today, only 2 games left and nothing qualified. The 6:00 PM ET deadline passed without KingCap's picks (10 capper bets, all NFL player props). NFL: Texans 71% vs -298 (75%), Eagles 29% vs +250 (29%), no edge. College: UNLV 67% vs -238 (70%), San Diego State 33% vs +198 (34%), no edge; both favorites were too expensive for a parlay. No longshot: no NHL or NBA games tonight, NFL teams and TD scorers are not allowed, and no college underdog pays +400. TD props are paused. NBA ML singles cut back: beat 3, missed 11. Nothing new to grade since this morning.",
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Nothing to grade: no bets were pending. Closing lines: 0 legs, 0 bets updated; all time beat 53, even 39, missed 39.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -19801,12 +19801,17 @@
    "public_bankroll": 810.76
   }
  ],
- "graded_at": "2026-12-24T16:01:20Z",
+ "graded_at": "2026-12-25T16:01:11Z",
  "smart_record": {
   "w": 5,
   "l": 17,
   "p": 0
  },
  "smart_profit": -132.39,
- "waiting": null
+ "waiting": {
+  "until": "2026-12-25T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 13,
+  "at": "2026-12-25T16:01:11Z"
+ }
 }

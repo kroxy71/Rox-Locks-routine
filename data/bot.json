@@ -3,11 +3,11 @@
  "start": 1000,
  "bankroll": 601.13,
  "at_risk": 100,
- "updated": "2026-12-25T22:04:12Z",
+ "updated": "2026-12-25T22:04:22Z",
  "record": {
   "w": 96,
   "l": 166,
-  "p": 0
+  "p": 1
  },
  "public_record": {
   "w": 125,
@@ -18,7 +18,7 @@
  "kingcap_record": {
   "w": 29,
   "l": 29,
-  "p": 0
+  "p": 1
  },
  "kingcap_profit": -133.2,
  "note": "No bets of my own today: only three games were left 20+ minutes from start (Rams-Seahawks, Thunder-Timberwolves, Nuggets-Warriors) and nothing met the rules. NFL: Rams +178 had a small edge (38.3% vs 36.0%) but no reason behind it, and the line moved toward Seattle. NBA ML singles cut back (beat 3, missed 11): Warriors +160 was only +2.0 points, needs 4. No parlay (no side at 65%). No goal prop (no NHL tonight). No longshot: with no NHL or college games, no underdog at +400 or longer, and NFL teams not allowed, there was no permitted candidate (a parlay needs 3 games). No public bets, since there were no games to compare. Graded: Celtics leg won (131-85), no bet fully settled. Closing lines: 3 legs, 2 bets updated; all time beat 53, even 41, missed 39.",
@@ -19596,7 +19596,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 0,
+    "p": 1,
     "profit": 59.75
    },
    "smart": {
@@ -19700,7 +19700,7 @@
    "bot": {
     "w": 0,
     "l": 4,
-    "p": 0,
+    "p": 1,
     "profit": -150
    },
    "public": {

@@ -1,19 +1,28 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nfl,401873141,2026-12-25T18:00Z,Chicago Bears,Green Bay Packers,CHI -3.5,47.5,-177,+149
-nfl,401873142,2026-12-25T21:30Z,Denver Broncos,Buffalo Bills,BUF -3,52.5,+149,-178
-nfl,401873143,2026-12-26T01:15Z,Seattle Seahawks,Los Angeles Rams,SEA -3.5,38.5,-208,+173
-nfl,401873145,2026-12-26T21:30Z,Indianapolis Colts,Cincinnati Bengals,CIN -7.5,53.5,+306,-385
-nfl,401873147,2026-12-27T01:00Z,Minnesota Vikings,Washington Commanders,MIN -7,42.5,-328,+265
-nfl,401873146,2026-12-27T18:00Z,Atlanta Falcons,Tampa Bay Buccaneers,TB -3,42.5,+129,-152
-nfl,401873150,2026-12-27T18:00Z,Miami Dolphins,Los Angeles Chargers,LAC -4.5,42.5,+174,-209
-nfl,401873148,2026-12-27T18:00Z,New Orleans Saints,Arizona Cardinals,NO -6.5,44.5,-285,+233
-nfl,401873151,2026-12-27T18:00Z,New York Jets,New England Patriots,NYJ -3,41.5,-149,+126
-nfl,401873144,2026-12-27T18:00Z,Pittsburgh Steelers,Carolina Panthers,CAR -3,42.5,+126,-150
-nfl,401873149,2026-12-27T18:00Z,Baltimore Ravens,Cleveland Browns,BAL -3,41.5,-160,+135
-nfl,401873152,2026-12-27T21:05Z,Las Vegas Raiders,Tennessee Titans,LV -3,51.5,-154,+130
-nfl,401873153,2026-12-27T21:25Z,Kansas City Chiefs,San Francisco 49ers,SF -3,47.5,+149,-178
-nfl,401873154,2026-12-28T01:20Z,Dallas Cowboys,Jacksonville Jaguars,JAX -3.5,54.5,+171,-204
-nfl,401873155,2026-12-29T01:15Z,Detroit Lions,New York Giants,DET -6,50.5,-273,+224
-nfl,401873156,2027-01-01T01:15Z,Cincinnati Bengals,Baltimore Ravens,CIN -7,50.5,-325,+263
-nfl,401873160,2027-01-02T21:30Z,Jacksonville Jaguars,Washington Commanders,JAX -7.5,46.5,-437,+341
+nfl,401873145,2026-12-26T21:30Z,Indianapolis Colts,Cincinnati Bengals,CIN -8.5,53.5,+340,-434
+nfl,401873147,2026-12-27T01:00Z,Minnesota Vikings,Washington Commanders,MIN -7,42.5,-349,+280
+nfl,401873146,2026-12-27T18:00Z,Atlanta Falcons,Tampa Bay Buccaneers,TB -3,41.5,+144,-172
+nfl,401873150,2026-12-27T18:00Z,Miami Dolphins,Los Angeles Chargers,LAC -4.5,42.5,+178,-214
+nfl,401873148,2026-12-27T18:00Z,New Orleans Saints,Arizona Cardinals,NO -6.5,45.5,-274,+225
+nfl,401873151,2026-12-27T18:00Z,New York Jets,New England Patriots,NYJ -3,41.5,-152,+128
+nfl,401873144,2026-12-27T18:00Z,Pittsburgh Steelers,Carolina Panthers,CAR -2.5,42.5,+126,-150
+nfl,401873149,2026-12-27T18:00Z,Baltimore Ravens,Cleveland Browns,BAL -3,41.5,-157,+133
+nfl,401873152,2026-12-27T21:05Z,Las Vegas Raiders,Tennessee Titans,LV -3,51.5,-157,+132
+nfl,401873153,2026-12-27T21:25Z,Kansas City Chiefs,San Francisco 49ers,SF -2.5,46.5,+132,-157
+nfl,401873154,2026-12-28T01:20Z,Dallas Cowboys,Jacksonville Jaguars,JAX -3.5,55.5,+177,-212
+nfl,401873155,2026-12-29T01:15Z,Detroit Lions,New York Giants,DET -6,50.5,-272,+223
+nfl,401873156,2027-01-01T01:15Z,Cincinnati Bengals,Baltimore Ravens,CIN -7,50.5,-329,+266
+nfl,401873160,2027-01-02T21:30Z,Jacksonville Jaguars,Washington Commanders,JAX -7.5,46.5,-435,+340
 nfl,401873158,2027-01-03T01:00Z,Los Angeles Chargers,Kansas City Chiefs,KC -7.5,45.5,+344,-440
+nfl,401873164,2027-01-03T18:00Z,Atlanta Falcons,New Orleans Saints,ATL -1.5,45.5,-117,-101
+nfl,401873162,2027-01-03T18:00Z,Cleveland Browns,Indianapolis Colts,CLE -6,40.5,-253,+209
+nfl,401873165,2027-01-03T18:00Z,Dallas Cowboys,New York Giants,DAL -2.5,52.5,-144,+122
+nfl,401873166,2027-01-03T18:00Z,Tennessee Titans,Pittsburgh Steelers,PIT -2.5,41.5,+117,-138
+nfl,401873161,2027-01-03T18:00Z,Miami Dolphins,Buffalo Bills,BUF -15.5,46.5,+900,-1580
+nfl,401873163,2027-01-03T18:00Z,New York Jets,Minnesota Vikings,MIN -3.5,42.5,+171,-204
+nfl,401873159,2027-01-03T18:00Z,Tampa Bay Buccaneers,Los Angeles Rams,LAR -3.5,41.5,+158,-189
+nfl,401873167,2027-01-03T18:00Z,Carolina Panthers,Seattle Seahawks,SEA -3.5,46.5,+162,-193
+nfl,401873168,2027-01-03T21:05Z,Arizona Cardinals,Las Vegas Raiders,LV -3,45.5,+139,-165
+nfl,401873169,2027-01-03T21:25Z,Chicago Bears,Detroit Lions,CHI -3.5,52.5,-180,+151
+nfl,401873170,2027-01-03T21:25Z,San Francisco 49ers,Philadelphia Eagles,SF -16.5,46.5,-1580,+900
+nfl,401873157,2027-01-04T01:20Z,New England Patriots,Denver Broncos,DEN -3,39.5,+137,-163

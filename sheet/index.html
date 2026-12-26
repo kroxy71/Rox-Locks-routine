@@ -271,6 +271,13 @@ table.mini tr.dk td{font-weight:700}
 .bar .bt{height:14px;border-radius:3px;background:rgba(127,127,127,.15);overflow:hidden}
 .bar .bt i{display:block;height:100%;background:currentColor;opacity:.55}
 .bar.got .bt i{opacity:1}.bar.got .bk,.bar.got .bv{text-decoration:underline}
+
+/* Dec 26: Tonight's picks card + Accuracy pick list */
+.pcard{margin:12px 0 18px;padding:14px 16px}.pcard .pc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.pcard .pc-h h2{margin:0;font-size:1.25rem}.pcard .pc-h span{opacity:.75;font-size:.85rem}
+.pcard h4{margin:14px 0 6px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+ul.pks{list-style:none;margin:0;padding:0;display:grid;gap:8px}li.pk{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);border-left:3px solid var(--accent,#f5b301)}
+.pk-h b{font-size:1.02rem}.pk-g{opacity:.7;font-size:.85rem}.pk-b{margin-top:2px}.pk-bet{font-weight:600}.pk-o{font-weight:700;margin-left:4px}.pk-w{font-size:.82rem;opacity:.75;margin-top:3px}
+details.pday{margin:6px 0}details.pday summary{cursor:pointer;padding:4px 0}
 </style>
 
 <header class="bar">
@@ -293,4 +300,4 @@ table.mini tr.dk td{font-weight:700}
 <div id="slip" class="slip" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="model.js?v=sg4"></script>
-<script src="app.js?v=sg8"></script>
+<script src="app.js?v=sg9"></script>

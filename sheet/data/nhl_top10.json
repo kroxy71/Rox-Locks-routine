@@ -1,7 +1,7 @@
 {
  "day": "2026-12-26",
- "status": "preview",
- "made": "2026-12-25T09:01-05:00",
+ "status": "today",
+ "made": "2026-12-26T08:30-05:00",
  "r": 19.3,
  "games": [
   {
@@ -73,6 +73,7 @@
  ],
  "shots": [
   {
+   "books": [],
    "pid": 8481559,
    "name": "Jack Hughes",
    "team": "NJD",
@@ -83,10 +84,16 @@
    "p2": 0.872,
    "p3": 0.709,
    "p4": 0.517,
-   "line": null,
+   "line": {
+    "need": 4,
+    "odds": "-110",
+    "p": 0.517,
+    "price": 0.524
+   },
    "value": null
   },
   {
+   "books": [],
    "pid": 8485366,
    "name": "Matthew Schaefer",
    "team": "NYI",
@@ -94,27 +101,39 @@
    "eid": "401892995",
    "start": "2026-12-27T00:00Z",
    "xs": 3.64,
-   "p2": 0.856,
-   "p3": 0.68,
-   "p4": 0.482,
-   "line": null,
+   "p2": 0.855,
+   "p3": 0.679,
+   "p4": 0.481,
+   "line": {
+    "need": 4,
+    "odds": "+100",
+    "p": 0.481,
+    "price": 0.5
+   },
    "value": null
   },
   {
+   "books": [],
    "pid": 8477956,
    "name": "David Pastrnak",
    "team": "BOS",
    "opp": "NYI",
    "eid": "401892995",
    "start": "2026-12-27T00:00Z",
-   "xs": 3.56,
+   "xs": 3.57,
    "p2": 0.848,
-   "p3": 0.667,
-   "p4": 0.466,
-   "line": null,
+   "p3": 0.668,
+   "p4": 0.468,
+   "line": {
+    "need": 4,
+    "odds": "+115",
+    "p": 0.468,
+    "price": 0.465
+   },
    "value": null
   },
   {
+   "books": [],
    "pid": 8481557,
    "name": "Matt Boldy",
    "team": "MIN",
@@ -122,69 +141,85 @@
    "eid": "401893001",
    "start": "2026-12-27T00:00Z",
    "xs": 3.55,
-   "p2": 0.846,
-   "p3": 0.664,
-   "p4": 0.464,
-   "line": null,
+   "p2": 0.847,
+   "p3": 0.665,
+   "p4": 0.465,
+   "line": {
+    "need": 4,
+    "odds": "-120",
+    "p": 0.465,
+    "price": 0.545
+   },
    "value": null
   },
   {
-   "pid": 8476887,
-   "name": "Filip Forsberg",
-   "team": "NSH",
-   "opp": "DET",
-   "eid": "401893000",
-   "start": "2026-12-27T00:00Z",
-   "xs": 3.32,
-   "p2": 0.821,
-   "p3": 0.623,
-   "p4": 0.418,
-   "line": null,
-   "value": null
-  },
-  {
-   "pid": 8476453,
-   "name": "Nikita Kucherov",
-   "team": "TBL",
-   "opp": "FLA",
-   "eid": "401892994",
-   "start": "2026-12-26T23:00Z",
-   "xs": 3.31,
-   "p2": 0.82,
-   "p3": 0.622,
-   "p4": 0.416,
-   "line": null,
-   "value": null
-  },
-  {
-   "pid": 8484801,
-   "name": "Macklin Celebrini",
-   "team": "SJS",
-   "opp": "VGK",
-   "eid": "401893004",
-   "start": "2026-12-27T03:00Z",
-   "xs": 3.31,
-   "p2": 0.82,
-   "p3": 0.622,
-   "p4": 0.416,
-   "line": null,
-   "value": null
-  },
-  {
+   "books": [],
    "pid": 8479318,
    "name": "Auston Matthews",
    "team": "TOR",
    "opp": "MTL",
    "eid": "401892997",
    "start": "2026-12-27T00:00Z",
-   "xs": 3.3,
+   "xs": 3.31,
    "p2": 0.819,
-   "p3": 0.62,
-   "p4": 0.414,
-   "line": null,
+   "p3": 0.621,
+   "p4": 0.415,
+   "line": {
+    "need": 4,
+    "odds": "+115",
+    "p": 0.415,
+    "price": 0.465
+   },
    "value": null
   },
   {
+   "books": [],
+   "pid": 8476887,
+   "name": "Filip Forsberg",
+   "team": "NSH",
+   "opp": "DET",
+   "eid": "401893000",
+   "start": "2026-12-27T00:00Z",
+   "xs": 3.31,
+   "p2": 0.82,
+   "p3": 0.622,
+   "p4": 0.417,
+   "line": {
+    "need": 3,
+    "odds": "-140",
+    "p": 0.622,
+    "price": 0.583
+   },
+   "value": {
+    "need": 5,
+    "odds": "+350",
+    "p": 0.249,
+    "price": 0.222,
+    "edge": 0.12
+   }
+  },
+  {
+   "books": [],
+   "pid": 8484801,
+   "name": "Macklin Celebrini",
+   "team": "SJS",
+   "opp": "VGK",
+   "eid": "401893004",
+   "start": "2026-12-27T03:00Z",
+   "xs": 3.29,
+   "p2": 0.818,
+   "p3": 0.619,
+   "p4": 0.413,
+   "line": {
+    "need": 4,
+    "odds": "+135",
+    "p": 0.413,
+    "price": 0.426
+   },
+   "value": null
+  },
+  {
+   "books": [],
    "pid": 8478414,
    "name": "Timo Meier",
    "team": "NJD",
@@ -195,10 +230,36 @@
    "p2": 0.816,
    "p3": 0.616,
    "p4": 0.41,
-   "line": null,
+   "line": {
+    "need": 4,
+    "odds": "+135",
+    "p": 0.41,
+    "price": 0.426
+   },
    "value": null
   },
   {
+   "books": [],
+   "pid": 8476453,
+   "name": "Nikita Kucherov",
+   "team": "TBL",
+   "opp": "FLA",
+   "eid": "401892994",
+   "start": "2026-12-26T23:00Z",
+   "xs": 3.26,
+   "p2": 0.813,
+   "p3": 0.612,
+   "p4": 0.406,
+   "line": {
+    "need": 4,
+    "odds": "+130",
+    "p": 0.406,
+    "price": 0.435
+   },
+   "value": null
+  },
+  {
+   "books": [],
    "pid": 8478403,
    "name": "Jack Eichel",
    "team": "VGK",
@@ -209,133 +270,132 @@
    "p2": 0.8,
    "p3": 0.592,
    "p4": 0.384,
-   "line": null,
+   "line": {
+    "need": 4,
+    "odds": "+110",
+    "p": 0.384,
+    "price": 0.476
+   },
    "value": null
   }
  ],
- "shots_value": [],
- "goals": [
+ "shots_value": [
   {
-   "pid": 8478864,
-   "name": "Kirill Kaprizov",
-   "team": "MIN",
-   "opp": "WPG",
-   "p": 0.418,
-   "odds": null,
-   "fair": "+139",
-   "price": null,
-   "value": false
-  },
-  {
-   "pid": 8476453,
-   "name": "Nikita Kucherov",
-   "team": "TBL",
-   "opp": "FLA",
-   "p": 0.41,
-   "odds": null,
-   "fair": "+144",
-   "price": null,
-   "value": false
-  },
-  {
-   "pid": 8479318,
-   "name": "Auston Matthews",
-   "team": "TOR",
-   "opp": "MTL",
-   "p": 0.409,
-   "odds": null,
-   "fair": "+144",
-   "price": null,
-   "value": false
-  },
-  {
-   "pid": 8481557,
-   "name": "Matt Boldy",
-   "team": "MIN",
-   "opp": "WPG",
-   "p": 0.405,
-   "odds": null,
-   "fair": "+147",
-   "price": null,
-   "value": false
-  },
-  {
-   "pid": 8481559,
-   "name": "Jack Hughes",
-   "team": "NJD",
-   "opp": "BUF",
-   "p": 0.396,
-   "odds": null,
-   "fair": "+152",
-   "price": null,
-   "value": false
-  },
-  {
-   "pid": 8477404,
-   "name": "Jake Guentzel",
-   "team": "TBL",
-   "opp": "FLA",
-   "p": 0.394,
-   "odds": null,
-   "fair": "+154",
-   "price": null,
-   "value": false
-  },
-  {
-   "pid": 8479420,
-   "name": "Tage Thompson",
-   "team": "BUF",
-   "opp": "NJD",
-   "p": 0.384,
-   "odds": null,
-   "fair": "+161",
-   "price": null,
-   "value": false
-  },
-  {
+   "books": [],
    "pid": 8476887,
    "name": "Filip Forsberg",
    "team": "NSH",
    "opp": "DET",
-   "p": 0.378,
-   "odds": null,
-   "fair": "+165",
-   "price": null,
-   "value": false
+   "eid": "401893000",
+   "start": "2026-12-27T00:00Z",
+   "xs": 3.31,
+   "p2": 0.82,
+   "p3": 0.622,
+   "p4": 0.417,
+   "line": {
+    "need": 3,
+    "odds": "-140",
+    "p": 0.622,
+    "price": 0.583
+   },
+   "value": {
+    "need": 5,
+    "odds": "+350",
+    "p": 0.249,
+    "price": 0.222,
+    "edge": 0.12
+   }
   },
   {
-   "pid": 8478493,
-   "name": "Joel Eriksson Ek",
-   "team": "MIN",
-   "opp": "WPG",
-   "p": 0.375,
-   "odds": null,
-   "fair": "+166",
-   "price": null,
-   "value": false
+   "books": [],
+   "pid": 8480336,
+   "name": "Sean Walker",
+   "team": "CAR",
+   "opp": "PIT",
+   "eid": "401892999",
+   "start": "2026-12-27T00:00Z",
+   "xs": 2.04,
+   "p2": 0.59,
+   "p3": 0.333,
+   "p4": 0.158,
+   "line": {
+    "need": 2,
+    "odds": "-125",
+    "p": 0.59,
+    "price": 0.556
+   },
+   "value": {
+    "need": 3,
+    "odds": "+235",
+    "p": 0.333,
+    "price": 0.299,
+    "edge": 0.114
+   }
   },
   {
-   "pid": 8481540,
-   "name": "Cole Caufield",
-   "team": "MTL",
-   "opp": "TOR",
-   "p": 0.374,
-   "odds": null,
-   "fair": "+167",
-   "price": null,
-   "value": false
+   "books": [],
+   "pid": 8482684,
+   "name": "Luke Hughes",
+   "team": "NJD",
+   "opp": "BUF",
+   "eid": "401892996",
+   "start": "2026-12-27T00:00Z",
+   "xs": 2.46,
+   "p2": 0.686,
+   "p3": 0.439,
+   "p4": 0.241,
+   "line": {
+    "need": 3,
+    "odds": "+135",
+    "p": 0.439,
+    "price": 0.426
+   },
+   "value": {
+    "need": 5,
+    "odds": "+850",
+    "p": 0.115,
+    "price": 0.105,
+    "edge": 0.097
+   }
+  },
+  {
+   "books": [],
+   "pid": 8482175,
+   "name": "JJ Peterka",
+   "team": "BOS",
+   "opp": "NYI",
+   "eid": "401892995",
+   "start": "2026-12-27T00:00Z",
+   "xs": 2.42,
+   "p2": 0.677,
+   "p3": 0.429,
+   "p4": 0.232,
+   "line": {
+    "need": 3,
+    "odds": "+145",
+    "p": 0.429,
+    "price": 0.408
+   },
+   "value": {
+    "need": 4,
+    "odds": "+370",
+    "p": 0.232,
+    "price": 0.213,
+    "edge": 0.09
+   }
   }
  ],
+ "goals": [],
  "priced": {
-  "shots": 0,
+  "shots": 152,
   "goals": 0,
-  "players": 392
+  "players": 388
  },
  "nights": [
   {
    "day": "2026-12-26",
-   "status": "preview",
-   "made": "2026-12-25T09:01-05:00",
+   "status": "today",
+   "made": "2026-12-26T08:30-05:00",
    "r": 19.3,
    "games": [
     {
@@ -407,6 +467,7 @@
    ],
    "shots": [
     {
+     "books": [],
      "pid": 8481559,
      "name": "Jack Hughes",
      "team": "NJD",
@@ -417,10 +478,16 @@
      "p2": 0.872,
      "p3": 0.709,
      "p4": 0.517,
-     "line": null,
+     "line": {
+      "need": 4,
+      "odds": "-110",
+      "p": 0.517,
+      "price": 0.524
+     },
      "value": null
     },
     {
+     "books": [],
      "pid": 8485366,
      "name": "Matthew Schaefer",
      "team": "NYI",
@@ -428,27 +495,39 @@
      "eid": "401892995",
      "start": "2026-12-27T00:00Z",
      "xs": 3.64,
-     "p2": 0.856,
-     "p3": 0.68,
-     "p4": 0.482,
-     "line": null,
+     "p2": 0.855,
+     "p3": 0.679,
+     "p4": 0.481,
+     "line": {
+      "need": 4,
+      "odds": "+100",
+      "p": 0.481,
+      "price": 0.5
+     },
      "value": null
     },
     {
+     "books": [],
      "pid": 8477956,
      "name": "David Pastrnak",
      "team": "BOS",
      "opp": "NYI",
      "eid": "401892995",
      "start": "2026-12-27T00:00Z",
-     "xs": 3.56,
+     "xs": 3.57,
      "p2": 0.848,
-     "p3": 0.667,
-     "p4": 0.466,
-     "line": null,
+     "p3": 0.668,
+     "p4": 0.468,
+     "line": {
+      "need": 4,
+      "odds": "+115",
+      "p": 0.468,
+      "price": 0.465
+     },
      "value": null
     },
     {
+     "books": [],
      "pid": 8481557,
      "name": "Matt Boldy",
      "team": "MIN",
@@ -456,69 +535,85 @@
      "eid": "401893001",
      "start": "2026-12-27T00:00Z",
      "xs": 3.55,
-     "p2": 0.846,
-     "p3": 0.664,
-     "p4": 0.464,
-     "line": null,
+     "p2": 0.847,
+     "p3": 0.665,
+     "p4": 0.465,
+     "line": {
+      "need": 4,
+      "odds": "-120",
+      "p": 0.465,
+      "price": 0.545
+     },
      "value": null
     },
     {
-     "pid": 8476887,
-     "name": "Filip Forsberg",
-     "team": "NSH",
-     "opp": "DET",
-     "eid": "401893000",
-     "start": "2026-12-27T00:00Z",
-     "xs": 3.32,
-     "p2": 0.821,
-     "p3": 0.623,
-     "p4": 0.418,
-     "line": null,
-     "value": null
-    },
-    {
-     "pid": 8476453,
-     "name": "Nikita Kucherov",
-     "team": "TBL",
-     "opp": "FLA",
-     "eid": "401892994",
-     "start": "2026-12-26T23:00Z",
-     "xs": 3.31,
-     "p2": 0.82,
-     "p3": 0.622,
-     "p4": 0.416,
-     "line": null,
-     "value": null
-    },
-    {
-     "pid": 8484801,
-     "name": "Macklin Celebrini",
-     "team": "SJS",
-     "opp": "VGK",
-     "eid": "401893004",
-     "start": "2026-12-27T03:00Z",
-     "xs": 3.31,
-     "p2": 0.82,
-     "p3": 0.622,
-     "p4": 0.416,
-     "line": null,
-     "value": null
-    },
-    {
+     "books": [],
      "pid": 8479318,
      "name": "Auston Matthews",
      "team": "TOR",
      "opp": "MTL",
      "eid": "401892997",
      "start": "2026-12-27T00:00Z",
-     "xs": 3.3,
+     "xs": 3.31,
      "p2": 0.819,
-     "p3": 0.62,
-     "p4": 0.414,
-     "line": null,
+     "p3": 0.621,
+     "p4": 0.415,
+     "line": {
+      "need": 4,
+      "odds": "+115",
+      "p": 0.415,
+      "price": 0.465
+     },
      "value": null
     },
     {
+     "books": [],
+     "pid": 8476887,
+     "name": "Filip Forsberg",
+     "team": "NSH",
+     "opp": "DET",
+     "eid": "401893000",
+     "start": "2026-12-27T00:00Z",
+     "xs": 3.31,
+     "p2": 0.82,
+     "p3": 0.622,
+     "p4": 0.417,
+     "line": {
+      "need": 3,
+      "odds": "-140",
+      "p": 0.622,
+      "price": 0.583
+     },
+     "value": {
+      "need": 5,
+      "odds": "+350",
+      "p": 0.249,
+      "price": 0.222,
+      "edge": 0.12
+     }
+    },
+    {
+     "books": [],
+     "pid": 8484801,
+     "name": "Macklin Celebrini",
+     "team": "SJS",
+     "opp": "VGK",
+     "eid": "401893004",
+     "start": "2026-12-27T03:00Z",
+     "xs": 3.29,
+     "p2": 0.818,
+     "p3": 0.619,
+     "p4": 0.413,
+     "line": {
+      "need": 4,
+      "odds": "+135",
+      "p": 0.413,
+      "price": 0.426
+     },
+     "value": null
+    },
+    {
+     "books": [],
      "pid": 8478414,
      "name": "Timo Meier",
      "team": "NJD",
@@ -529,10 +624,36 @@
      "p2": 0.816,
      "p3": 0.616,
      "p4": 0.41,
-     "line": null,
+     "line": {
+      "need": 4,
+      "odds": "+135",
+      "p": 0.41,
+      "price": 0.426
+     },
      "value": null
     },
     {
+     "books": [],
+     "pid": 8476453,
+     "name": "Nikita Kucherov",
+     "team": "TBL",
+     "opp": "FLA",
+     "eid": "401892994",
+     "start": "2026-12-26T23:00Z",
+     "xs": 3.26,
+     "p2": 0.813,
+     "p3": 0.612,
+     "p4": 0.406,
+     "line": {
+      "need": 4,
+      "odds": "+130",
+      "p": 0.406,
+      "price": 0.435
+     },
+     "value": null
+    },
+    {
+     "books": [],
      "pid": 8478403,
      "name": "Jack Eichel",
      "team": "VGK",
@@ -543,133 +664,132 @@
      "p2": 0.8,
      "p3": 0.592,
      "p4": 0.384,
-     "line": null,
+     "line": {
+      "need": 4,
+      "odds": "+110",
+      "p": 0.384,
+      "price": 0.476
+     },
      "value": null
     }
    ],
-   "shots_value": [],
-   "goals": [
+   "shots_value": [
     {
-     "pid": 8478864,
-     "name": "Kirill Kaprizov",
-     "team": "MIN",
-     "opp": "WPG",
-     "p": 0.418,
-     "odds": null,
-     "fair": "+139",
-     "price": null,
-     "value": false
-    },
-    {
-     "pid": 8476453,
-     "name": "Nikita Kucherov",
-     "team": "TBL",
-     "opp": "FLA",
-     "p": 0.41,
-     "odds": null,
-     "fair": "+144",
-     "price": null,
-     "value": false
-    },
-    {
-     "pid": 8479318,
-     "name": "Auston Matthews",
-     "team": "TOR",
-     "opp": "MTL",
-     "p": 0.409,
-     "odds": null,
-     "fair": "+144",
-     "price": null,
-     "value": false
-    },
-    {
-     "pid": 8481557,
-     "name": "Matt Boldy",
-     "team": "MIN",
-     "opp": "WPG",
-     "p": 0.405,
-     "odds": null,
-     "fair": "+147",
-     "price": null,
-     "value": false
-    },
-    {
-     "pid": 8481559,
-     "name": "Jack Hughes",
-     "team": "NJD",
-     "opp": "BUF",
-     "p": 0.396,
-     "odds": null,
-     "fair": "+152",
-     "price": null,
-     "value": false
-    },
-    {
-     "pid": 8477404,
-     "name": "Jake Guentzel",
-     "team": "TBL",
-     "opp": "FLA",
-     "p": 0.394,
-     "odds": null,
-     "fair": "+154",
-     "price": null,
-     "value": false
-    },
-    {
-     "pid": 8479420,
-     "name": "Tage Thompson",
-     "team": "BUF",
-     "opp": "NJD",
-     "p": 0.384,
-     "odds": null,
-     "fair": "+161",
-     "price": null,
-     "value": false
-    },
-    {
+     "books": [],
      "pid": 8476887,
      "name": "Filip Forsberg",
      "team": "NSH",
      "opp": "DET",
-     "p": 0.378,
-     "odds": null,
-     "fair": "+165",
-     "price": null,
-     "value": false
+     "eid": "401893000",
+     "start": "2026-12-27T00:00Z",
+     "xs": 3.31,
+     "p2": 0.82,
+     "p3": 0.622,
+     "p4": 0.417,
+     "line": {
+      "need": 3,
+      "odds": "-140",
+      "p": 0.622,
+      "price": 0.583
+     },
+     "value": {
+      "need": 5,
+      "odds": "+350",
+      "p": 0.249,
+      "price": 0.222,
+      "edge": 0.12
+     }
     },
     {
-     "pid": 8478493,
-     "name": "Joel Eriksson Ek",
-     "team": "MIN",
-     "opp": "WPG",
-     "p": 0.375,
-     "odds": null,
-     "fair": "+166",
-     "price": null,
-     "value": false
+     "books": [],
+     "pid": 8480336,
+     "name": "Sean Walker",
+     "team": "CAR",
+     "opp": "PIT",
+     "eid": "401892999",
+     "start": "2026-12-27T00:00Z",
+     "xs": 2.04,
+     "p2": 0.59,
+     "p3": 0.333,
+     "p4": 0.158,
+     "line": {
+      "need": 2,
+      "odds": "-125",
+      "p": 0.59,
+      "price": 0.556
+     },
+     "value": {
+      "need": 3,
+      "odds": "+235",
+      "p": 0.333,
+      "price": 0.299,
+      "edge": 0.114
+     }
     },
     {
-     "pid": 8481540,
-     "name": "Cole Caufield",
-     "team": "MTL",
-     "opp": "TOR",
-     "p": 0.374,
-     "odds": null,
-     "fair": "+167",
-     "price": null,
-     "value": false
+     "books": [],
+     "pid": 8482684,
+     "name": "Luke Hughes",
+     "team": "NJD",
+     "opp": "BUF",
+     "eid": "401892996",
+     "start": "2026-12-27T00:00Z",
+     "xs": 2.46,
+     "p2": 0.686,
+     "p3": 0.439,
+     "p4": 0.241,
+     "line": {
+      "need": 3,
+      "odds": "+135",
+      "p": 0.439,
+      "price": 0.426
+     },
+     "value": {
+      "need": 5,
+      "odds": "+850",
+      "p": 0.115,
+      "price": 0.105,
+      "edge": 0.097
+     }
+    },
+    {
+     "books": [],
+     "pid": 8482175,
+     "name": "JJ Peterka",
+     "team": "BOS",
+     "opp": "NYI",
+     "eid": "401892995",
+     "start": "2026-12-27T00:00Z",
+     "xs": 2.42,
+     "p2": 0.677,
+     "p3": 0.429,
+     "p4": 0.232,
+     "line": {
+      "need": 3,
+      "odds": "+145",
+      "p": 0.429,
+      "price": 0.408
+     },
+     "value": {
+      "need": 4,
+      "odds": "+370",
+      "p": 0.232,
+      "price": 0.213,
+      "edge": 0.09
+     }
     }
    ],
+   "goals": [],
    "priced": {
-    "shots": 0,
+    "shots": 152,
     "goals": 0,
-    "players": 392
+    "players": 388
    }
   },
   {
    "day": "2026-12-27",
    "status": "preview",
-   "made": "2026-12-25T09:02-05:00",
+   "made": "2026-12-26T09:01-05:00",
    "r": 19.3,
    "games": [
     {
@@ -974,6 +1094,316 @@
     "shots": 0,
     "goals": 0,
     "players": 249
+   }
+  },
+  {
+   "day": "2026-12-28",
+   "status": "preview",
+   "made": "2026-12-26T09:02-05:00",
+   "r": 19.3,
+   "games": [
+    {
+     "id": "401893012",
+     "away": "VGK",
+     "home": "MIN",
+     "start": "2026-12-28T19:00Z"
+    },
+    {
+     "id": "401893013",
+     "away": "DET",
+     "home": "BUF",
+     "start": "2026-12-29T00:00Z"
+    },
+    {
+     "id": "401893014",
+     "away": "NSH",
+     "home": "FLA",
+     "start": "2026-12-29T00:00Z"
+    },
+    {
+     "id": "401893015",
+     "away": "EDM",
+     "home": "WSH",
+     "start": "2026-12-29T00:00Z"
+    },
+    {
+     "id": "401893016",
+     "away": "TBL",
+     "home": "CAR",
+     "start": "2026-12-29T00:00Z"
+    },
+    {
+     "id": "401893017",
+     "away": "SJS",
+     "home": "WPG",
+     "start": "2026-12-29T01:00Z"
+    },
+    {
+     "id": "401893018",
+     "away": "LAK",
+     "home": "VAN",
+     "start": "2026-12-29T02:30Z"
+    }
+   ],
+   "shots": [
+    {
+     "pid": 8478398,
+     "name": "Kyle Connor",
+     "team": "WPG",
+     "opp": "SJS",
+     "eid": "401893017",
+     "start": "2026-12-29T01:00Z",
+     "xs": 3.67,
+     "p2": 0.858,
+     "p3": 0.685,
+     "p4": 0.487,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8484801,
+     "name": "Macklin Celebrini",
+     "team": "SJS",
+     "opp": "WPG",
+     "eid": "401893017",
+     "start": "2026-12-29T01:00Z",
+     "xs": 3.58,
+     "p2": 0.85,
+     "p3": 0.67,
+     "p4": 0.471,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8476887,
+     "name": "Filip Forsberg",
+     "team": "NSH",
+     "opp": "FLA",
+     "eid": "401893014",
+     "start": "2026-12-29T00:00Z",
+     "xs": 3.43,
+     "p2": 0.834,
+     "p3": 0.644,
+     "p4": 0.441,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8477934,
+     "name": "Leon Draisaitl",
+     "team": "EDM",
+     "opp": "WSH",
+     "eid": "401893015",
+     "start": "2026-12-29T00:00Z",
+     "xs": 3.43,
+     "p2": 0.834,
+     "p3": 0.644,
+     "p4": 0.441,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8480801,
+     "name": "Brady Tkachuk",
+     "team": "FLA",
+     "opp": "NSH",
+     "eid": "401893014",
+     "start": "2026-12-29T00:00Z",
+     "xs": 3.39,
+     "p2": 0.829,
+     "p3": 0.637,
+     "p4": 0.433,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8481557,
+     "name": "Matt Boldy",
+     "team": "MIN",
+     "opp": "VGK",
+     "eid": "401893012",
+     "start": "2026-12-28T19:00Z",
+     "xs": 3.29,
+     "p2": 0.817,
+     "p3": 0.618,
+     "p4": 0.412,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8479420,
+     "name": "Tage Thompson",
+     "team": "BUF",
+     "opp": "DET",
+     "eid": "401893013",
+     "start": "2026-12-29T00:00Z",
+     "xs": 3.25,
+     "p2": 0.812,
+     "p3": 0.61,
+     "p4": 0.403,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8479337,
+     "name": "Alex DeBrincat",
+     "team": "DET",
+     "opp": "BUF",
+     "eid": "401893013",
+     "start": "2026-12-29T00:00Z",
+     "xs": 3.25,
+     "p2": 0.812,
+     "p3": 0.61,
+     "p4": 0.404,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8476453,
+     "name": "Nikita Kucherov",
+     "team": "TBL",
+     "opp": "CAR",
+     "eid": "401893016",
+     "start": "2026-12-29T00:00Z",
+     "xs": 3.23,
+     "p2": 0.81,
+     "p3": 0.606,
+     "p4": 0.399,
+     "line": null,
+     "value": null
+    },
+    {
+     "pid": 8482155,
+     "name": "Alex Laferriere",
+     "team": "LAK",
+     "opp": "VAN",
+     "eid": "401893018",
+     "start": "2026-12-29T02:30Z",
+     "xs": 3.17,
+     "p2": 0.803,
+     "p3": 0.596,
+     "p4": 0.388,
+     "line": null,
+     "value": null
+    }
+   ],
+   "shots_value": [],
+   "goals": [
+    {
+     "pid": 8477934,
+     "name": "Leon Draisaitl",
+     "team": "EDM",
+     "opp": "WSH",
+     "p": 0.442,
+     "odds": null,
+     "fair": "+126",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8478398,
+     "name": "Kyle Connor",
+     "team": "WPG",
+     "opp": "SJS",
+     "p": 0.438,
+     "odds": null,
+     "fair": "+128",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8478402,
+     "name": "Connor McDavid",
+     "team": "EDM",
+     "opp": "WSH",
+     "p": 0.419,
+     "odds": null,
+     "fair": "+139",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8477933,
+     "name": "Sam Reinhart",
+     "team": "FLA",
+     "opp": "NSH",
+     "p": 0.407,
+     "odds": null,
+     "fair": "+146",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8479420,
+     "name": "Tage Thompson",
+     "team": "BUF",
+     "opp": "DET",
+     "p": 0.387,
+     "odds": null,
+     "fair": "+159",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8482155,
+     "name": "Alex Laferriere",
+     "team": "LAK",
+     "opp": "VAN",
+     "p": 0.386,
+     "odds": null,
+     "fair": "+159",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8476887,
+     "name": "Filip Forsberg",
+     "team": "NSH",
+     "opp": "FLA",
+     "p": 0.382,
+     "odds": null,
+     "fair": "+162",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8484801,
+     "name": "Macklin Celebrini",
+     "team": "SJS",
+     "opp": "WPG",
+     "p": 0.379,
+     "odds": null,
+     "fair": "+164",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8477960,
+     "name": "Adrian Kempe",
+     "team": "LAK",
+     "opp": "VAN",
+     "p": 0.378,
+     "odds": null,
+     "fair": "+165",
+     "price": null,
+     "value": false
+    },
+    {
+     "pid": 8478864,
+     "name": "Kirill Kaprizov",
+     "team": "MIN",
+     "opp": "VGK",
+     "p": 0.377,
+     "odds": null,
+     "fair": "+165",
+     "price": null,
+     "value": false
+    }
+   ],
+   "priced": {
+    "shots": 0,
+    "goals": 0,
+    "players": 251
    }
   }
  ],

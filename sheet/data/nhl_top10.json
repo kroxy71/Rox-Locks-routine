@@ -1,7 +1,7 @@
 {
  "day": "2026-12-26",
  "status": "today",
- "made": "2026-12-26T12:10-05:00",
+ "made": "2026-12-26T12:21-05:00",
  "r": 19.3,
  "games": [
   {
@@ -152,7 +152,7 @@
     [
      1,
      "draftkings",
-     "-3500"
+     "-4000"
     ],
     [
      2,
@@ -162,22 +162,22 @@
     [
      3,
      "draftkings",
-     "-210"
+     "-215"
     ],
     [
      4,
      "draftkings",
-     "+110"
+     "+105"
     ],
     [
      5,
      "draftkings",
-     "+235"
+     "+225"
     ],
     [
      6,
      "draftkings",
-     "+475"
+     "+450"
     ]
    ],
    "pid": 8485366,
@@ -192,9 +192,9 @@
    "p4": 0.481,
    "line": {
     "need": 4,
-    "odds": "+110",
+    "odds": "+105",
     "p": 0.481,
-    "price": 0.476
+    "price": 0.488
    },
    "value": null,
    "hist": {
@@ -237,17 +237,17 @@
     [
      3,
      "draftkings",
-     "-195"
+     "-190"
     ],
     [
      4,
      "draftkings",
-     "+115"
+     "+120"
     ],
     [
      5,
      "draftkings",
-     "+245"
+     "+250"
     ],
     [
      6,
@@ -267,9 +267,9 @@
    "p4": 0.468,
    "line": {
     "need": 4,
-    "odds": "+115",
+    "odds": "+120",
     "p": 0.468,
-    "price": 0.465
+    "price": 0.455
    },
    "value": null,
    "hist": {
@@ -307,12 +307,12 @@
     [
      2,
      "draftkings",
-     "-900"
+     "-1000"
     ],
     [
      3,
      "draftkings",
-     "-295"
+     "-300"
     ],
     [
      4,
@@ -322,12 +322,12 @@
     [
      5,
      "draftkings",
-     "+165"
+     "+160"
     ],
     [
      6,
      "draftkings",
-     "+320"
+     "+330"
     ]
    ],
    "pid": 8481557,
@@ -478,7 +478,7 @@
     [
      5,
      "draftkings",
-     "+225"
+     "+230"
     ],
     [
      6,
@@ -1074,103 +1074,307 @@
    "pid": 8478864,
    "name": "Kirill Kaprizov",
    "team": "MIN",
+   "opp": "WPG",
    "p": 0.436,
    "odds": "+105",
    "price": 0.488,
-   "value": false
+   "value": false,
+   "pick": false,
+   "g10": [
+    4,
+    10
+   ]
   },
   {
    "pid": 8479318,
    "name": "Auston Matthews",
    "team": "TOR",
+   "opp": "MTL",
    "p": 0.408,
    "odds": "+140",
    "price": 0.417,
-   "value": false
+   "value": false,
+   "pick": false,
+   "g10": [
+    3,
+    10
+   ]
   },
   {
    "pid": 8481557,
    "name": "Matt Boldy",
    "team": "MIN",
+   "opp": "WPG",
    "p": 0.405,
    "odds": "+140",
    "price": 0.417,
-   "value": false
+   "value": false,
+   "pick": false,
+   "g10": [
+    3,
+    10
+   ]
   },
   {
    "pid": 8479420,
    "name": "Tage Thompson",
    "team": "BUF",
+   "opp": "NJD",
    "p": 0.399,
    "odds": "+125",
    "price": 0.444,
-   "value": false
+   "value": false,
+   "pick": false,
+   "g10": [
+    4,
+    10
+   ]
   },
   {
    "pid": 8476453,
    "name": "Nikita Kucherov",
    "team": "TBL",
+   "opp": "FLA",
    "p": 0.395,
    "odds": "+165",
    "price": 0.377,
-   "value": true
+   "value": true,
+   "pick": true,
+   "g10": [
+    5,
+    10
+   ]
   },
   {
    "pid": 8481559,
    "name": "Jack Hughes",
    "team": "NJD",
+   "opp": "BUF",
    "p": 0.394,
    "odds": "+145",
    "price": 0.408,
-   "value": false
+   "value": false,
+   "pick": false,
+   "g10": [
+    6,
+    10
+   ]
   },
   {
    "pid": 8478398,
    "name": "Kyle Connor",
    "team": "WPG",
+   "opp": "MIN",
    "p": 0.383,
    "odds": "+125",
    "price": 0.444,
-   "value": false
+   "value": false,
+   "pick": false,
+   "g10": [
+    5,
+    10
+   ]
   },
   {
    "pid": 8477404,
    "name": "Jake Guentzel",
    "team": "TBL",
+   "opp": "FLA",
    "p": 0.379,
    "odds": "+170",
    "price": 0.37,
-   "value": false
+   "value": false,
+   "pick": false,
+   "g10": [
+    4,
+    10
+   ]
   },
   {
    "pid": 8476887,
    "name": "Filip Forsberg",
    "team": "NSH",
+   "opp": "DET",
    "p": 0.377,
    "odds": "+160",
    "price": 0.385,
-   "value": false
+   "value": false,
+   "pick": false,
+   "g10": [
+    2,
+    10
+   ]
   },
   {
    "pid": 8481540,
    "name": "Cole Caufield",
    "team": "MTL",
+   "opp": "TOR",
    "p": 0.376,
    "odds": "+130",
    "price": 0.435,
-   "value": false
+   "value": false,
+   "pick": false,
+   "g10": [
+    3,
+    10
+   ]
   }
  ],
  "priced": {
-  "shots": 152,
+  "shots": 153,
   "goals": 385,
-  "players": 383
+  "players": 386
  },
+ "picks": [
+  {
+   "kind": "shots",
+   "pid": 8477956,
+   "name": "David Pastrnak",
+   "team": "BOS",
+   "opp": "NYI",
+   "eid": "401892995",
+   "need": 3,
+   "odds": "-190",
+   "book": "draftkings",
+   "p": 0.668,
+   "price": 0.655,
+   "edge": 0.02,
+   "xs": 3.57,
+   "r5": [
+    3,
+    5
+   ],
+   "r10": [
+    5,
+    10
+   ],
+   "rs": [
+    23,
+    31
+   ],
+   "tier": "likely"
+  },
+  {
+   "kind": "shots",
+   "pid": 8476887,
+   "name": "Filip Forsberg",
+   "team": "NSH",
+   "opp": "DET",
+   "eid": "401893000",
+   "need": 3,
+   "odds": "-140",
+   "book": "draftkings",
+   "p": 0.627,
+   "price": 0.583,
+   "edge": 0.076,
+   "xs": 3.34,
+   "r5": [
+    4,
+    5
+   ],
+   "r10": [
+    7,
+    10
+   ],
+   "rs": [
+    21,
+    37
+   ],
+   "tier": "likely"
+  },
+  {
+   "kind": "shots",
+   "pid": 8480336,
+   "name": "Sean Walker",
+   "team": "CAR",
+   "opp": "PIT",
+   "eid": "401892999",
+   "need": 2,
+   "odds": "-135",
+   "book": "draftkings",
+   "p": 0.591,
+   "price": 0.574,
+   "edge": 0.029,
+   "xs": 2.04,
+   "r5": [
+    4,
+    5
+   ],
+   "r10": [
+    7,
+    10
+   ],
+   "rs": [
+    23,
+    36
+   ],
+   "tier": "likely"
+  },
+  {
+   "kind": "goal",
+   "tier": "goal",
+   "pid": 8476453,
+   "name": "Nikita Kucherov",
+   "team": "TBL",
+   "opp": "FLA",
+   "need": 1,
+   "odds": "+165",
+   "book": "draftkings",
+   "p": 0.395,
+   "price": 0.377,
+   "edge": 0.048,
+   "gt": true,
+   "g10": [
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "goal",
+   "tier": "goal",
+   "pid": 8477404,
+   "name": "Jake Guentzel",
+   "team": "TBL",
+   "opp": "FLA",
+   "need": 1,
+   "odds": "+170",
+   "book": "draftkings",
+   "p": 0.379,
+   "price": 0.37,
+   "edge": 0.024,
+   "gt": false,
+   "g10": [
+    4,
+    10
+   ]
+  },
+  {
+   "kind": "goal",
+   "tier": "goal",
+   "pid": 8478493,
+   "name": "Joel Eriksson Ek",
+   "team": "MIN",
+   "opp": "WPG",
+   "need": 1,
+   "odds": "+200",
+   "book": "draftkings",
+   "p": 0.356,
+   "price": 0.333,
+   "edge": 0.069,
+   "gt": true,
+   "g10": [
+    2,
+    10
+   ]
+  }
+ ],
+ "pick_rules": "Most likely shots: priced -250 or longer, our chance beats the price by 2%+, and his season and last-10 hit rates back it up (season within 5 points of the price, last 10 within 20). Shots value: our chance beats the price by 6%+ at +100-ish or longer and his season rate is at least the price. Goals: our chance 25%+ and beating the price by 2%+. Up to 3 / 2 / 3, one bet a player, best price across the books we have.",
  "nights": [
   {
    "day": "2026-12-26",
    "status": "today",
-   "made": "2026-12-26T12:10-05:00",
+   "made": "2026-12-26T12:21-05:00",
    "r": 19.3,
    "games": [
     {
@@ -1321,7 +1525,7 @@
       [
        1,
        "draftkings",
-       "-3500"
+       "-4000"
       ],
       [
        2,
@@ -1331,22 +1535,22 @@
       [
        3,
        "draftkings",
-       "-210"
+       "-215"
       ],
       [
        4,
        "draftkings",
-       "+110"
+       "+105"
       ],
       [
        5,
        "draftkings",
-       "+235"
+       "+225"
       ],
       [
        6,
        "draftkings",
-       "+475"
+       "+450"
       ]
      ],
      "pid": 8485366,
@@ -1361,9 +1565,9 @@
      "p4": 0.481,
      "line": {
       "need": 4,
-      "odds": "+110",
+      "odds": "+105",
       "p": 0.481,
-      "price": 0.476
+      "price": 0.488
      },
      "value": null,
      "hist": {
@@ -1406,17 +1610,17 @@
       [
        3,
        "draftkings",
-       "-195"
+       "-190"
       ],
       [
        4,
        "draftkings",
-       "+115"
+       "+120"
       ],
       [
        5,
        "draftkings",
-       "+245"
+       "+250"
       ],
       [
        6,
@@ -1436,9 +1640,9 @@
      "p4": 0.468,
      "line": {
       "need": 4,
-      "odds": "+115",
+      "odds": "+120",
       "p": 0.468,
-      "price": 0.465
+      "price": 0.455
      },
      "value": null,
      "hist": {
@@ -1476,12 +1680,12 @@
       [
        2,
        "draftkings",
-       "-900"
+       "-1000"
       ],
       [
        3,
        "draftkings",
-       "-295"
+       "-300"
       ],
       [
        4,
@@ -1491,12 +1695,12 @@
       [
        5,
        "draftkings",
-       "+165"
+       "+160"
       ],
       [
        6,
        "draftkings",
-       "+320"
+       "+330"
       ]
      ],
      "pid": 8481557,
@@ -1647,7 +1851,7 @@
       [
        5,
        "draftkings",
-       "+225"
+       "+230"
       ],
       [
        6,
@@ -2243,98 +2447,302 @@
      "pid": 8478864,
      "name": "Kirill Kaprizov",
      "team": "MIN",
+     "opp": "WPG",
      "p": 0.436,
      "odds": "+105",
      "price": 0.488,
-     "value": false
+     "value": false,
+     "pick": false,
+     "g10": [
+      4,
+      10
+     ]
     },
     {
      "pid": 8479318,
      "name": "Auston Matthews",
      "team": "TOR",
+     "opp": "MTL",
      "p": 0.408,
      "odds": "+140",
      "price": 0.417,
-     "value": false
+     "value": false,
+     "pick": false,
+     "g10": [
+      3,
+      10
+     ]
     },
     {
      "pid": 8481557,
      "name": "Matt Boldy",
      "team": "MIN",
+     "opp": "WPG",
      "p": 0.405,
      "odds": "+140",
      "price": 0.417,
-     "value": false
+     "value": false,
+     "pick": false,
+     "g10": [
+      3,
+      10
+     ]
     },
     {
      "pid": 8479420,
      "name": "Tage Thompson",
      "team": "BUF",
+     "opp": "NJD",
      "p": 0.399,
      "odds": "+125",
      "price": 0.444,
-     "value": false
+     "value": false,
+     "pick": false,
+     "g10": [
+      4,
+      10
+     ]
     },
     {
      "pid": 8476453,
      "name": "Nikita Kucherov",
      "team": "TBL",
+     "opp": "FLA",
      "p": 0.395,
      "odds": "+165",
      "price": 0.377,
-     "value": true
+     "value": true,
+     "pick": true,
+     "g10": [
+      5,
+      10
+     ]
     },
     {
      "pid": 8481559,
      "name": "Jack Hughes",
      "team": "NJD",
+     "opp": "BUF",
      "p": 0.394,
      "odds": "+145",
      "price": 0.408,
-     "value": false
+     "value": false,
+     "pick": false,
+     "g10": [
+      6,
+      10
+     ]
     },
     {
      "pid": 8478398,
      "name": "Kyle Connor",
      "team": "WPG",
+     "opp": "MIN",
      "p": 0.383,
      "odds": "+125",
      "price": 0.444,
-     "value": false
+     "value": false,
+     "pick": false,
+     "g10": [
+      5,
+      10
+     ]
     },
     {
      "pid": 8477404,
      "name": "Jake Guentzel",
      "team": "TBL",
+     "opp": "FLA",
      "p": 0.379,
      "odds": "+170",
      "price": 0.37,
-     "value": false
+     "value": false,
+     "pick": false,
+     "g10": [
+      4,
+      10
+     ]
     },
     {
      "pid": 8476887,
      "name": "Filip Forsberg",
      "team": "NSH",
+     "opp": "DET",
      "p": 0.377,
      "odds": "+160",
      "price": 0.385,
-     "value": false
+     "value": false,
+     "pick": false,
+     "g10": [
+      2,
+      10
+     ]
     },
     {
      "pid": 8481540,
      "name": "Cole Caufield",
      "team": "MTL",
+     "opp": "TOR",
      "p": 0.376,
      "odds": "+130",
      "price": 0.435,
-     "value": false
+     "value": false,
+     "pick": false,
+     "g10": [
+      3,
+      10
+     ]
     }
    ],
    "priced": {
-    "shots": 152,
+    "shots": 153,
     "goals": 385,
-    "players": 383
-   }
+    "players": 386
+   },
+   "picks": [
+    {
+     "kind": "shots",
+     "pid": 8477956,
+     "name": "David Pastrnak",
+     "team": "BOS",
+     "opp": "NYI",
+     "eid": "401892995",
+     "need": 3,
+     "odds": "-190",
+     "book": "draftkings",
+     "p": 0.668,
+     "price": 0.655,
+     "edge": 0.02,
+     "xs": 3.57,
+     "r5": [
+      3,
+      5
+     ],
+     "r10": [
+      5,
+      10
+     ],
+     "rs": [
+      23,
+      31
+     ],
+     "tier": "likely"
+    },
+    {
+     "kind": "shots",
+     "pid": 8476887,
+     "name": "Filip Forsberg",
+     "team": "NSH",
+     "opp": "DET",
+     "eid": "401893000",
+     "need": 3,
+     "odds": "-140",
+     "book": "draftkings",
+     "p": 0.627,
+     "price": 0.583,
+     "edge": 0.076,
+     "xs": 3.34,
+     "r5": [
+      4,
+      5
+     ],
+     "r10": [
+      7,
+      10
+     ],
+     "rs": [
+      21,
+      37
+     ],
+     "tier": "likely"
+    },
+    {
+     "kind": "shots",
+     "pid": 8480336,
+     "name": "Sean Walker",
+     "team": "CAR",
+     "opp": "PIT",
+     "eid": "401892999",
+     "need": 2,
+     "odds": "-135",
+     "book": "draftkings",
+     "p": 0.591,
+     "price": 0.574,
+     "edge": 0.029,
+     "xs": 2.04,
+     "r5": [
+      4,
+      5
+     ],
+     "r10": [
+      7,
+      10
+     ],
+     "rs": [
+      23,
+      36
+     ],
+     "tier": "likely"
+    },
+    {
+     "kind": "goal",
+     "tier": "goal",
+     "pid": 8476453,
+     "name": "Nikita Kucherov",
+     "team": "TBL",
+     "opp": "FLA",
+     "need": 1,
+     "odds": "+165",
+     "book": "draftkings",
+     "p": 0.395,
+     "price": 0.377,
+     "edge": 0.048,
+     "gt": true,
+     "g10": [
+      5,
+      10
+     ]
+    },
+    {
+     "kind": "goal",
+     "tier": "goal",
+     "pid": 8477404,
+     "name": "Jake Guentzel",
+     "team": "TBL",
+     "opp": "FLA",
+     "need": 1,
+     "odds": "+170",
+     "book": "draftkings",
+     "p": 0.379,
+     "price": 0.37,
+     "edge": 0.024,
+     "gt": false,
+     "g10": [
+      4,
+      10
+     ]
+    },
+    {
+     "kind": "goal",
+     "tier": "goal",
+     "pid": 8478493,
+     "name": "Joel Eriksson Ek",
+     "team": "MIN",
+     "opp": "WPG",
+     "need": 1,
+     "odds": "+200",
+     "book": "draftkings",
+     "p": 0.356,
+     "price": 0.333,
+     "edge": 0.069,
+     "gt": true,
+     "g10": [
+      2,
+      10
+     ]
+    }
+   ],
+   "pick_rules": "Most likely shots: priced -250 or longer, our chance beats the price by 2%+, and his season and last-10 hit rates back it up (season within 5 points of the price, last 10 within 20). Shots value: our chance beats the price by 6%+ at +100-ish or longer and his season rate is at least the price. Goals: our chance 25%+ and beating the price by 2%+. Up to 3 / 2 / 3, one bet a player, best price across the books we have."
   },
   {
    "day": "2026-12-27",
@@ -3441,6 +3849,7 @@
   "nights": 0,
   "since": null,
   "tot": {},
-  "last": []
+  "last": [],
+  "picks": []
  }
 }

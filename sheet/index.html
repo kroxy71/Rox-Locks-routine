@@ -254,6 +254,22 @@ footer.foot { margin-top: 44px; border-top: 1px solid var(--line-2); background:
 @media (max-width: 520px) { .wm { font-size: 1.55rem; } .tagline { display: none; } .res .big { font-size: 2.8rem; } .gitem summary { grid-template-columns: 50px 1fr 1fr 26px; gap: 8px; padding: 11px 12px; } .gt { font-size: .9rem; } .verdict { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .game { transition: none; } }
 @media (prefers-reduced-motion: no-preference) { .meter span { transition: width .4s ease; } }
+/* Dec 26: Top 10 shots: tap a player for his 1+ to 6+ chances */
+.xbtn{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
+.xbtn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+tr.xopen td{border-bottom:0}
+tr.xrow>td{padding:6px 10px 14px;background:rgba(127,127,127,.07)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;align-items:start}
+tr.xrow .ladder,tr.xrow .note{position:sticky;left:10px;max-width:min(720px,calc(100vw - 60px));white-space:normal}
+.ladder h4{margin:4px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+table.mini td,table.mini th{padding:4px 8px}
+table.mini tr.dk td{font-weight:700}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:28px 1fr 44px;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.bar .bk{text-align:right;font-weight:700}.bar .bv{text-align:right}
+.bar .bt{height:14px;border-radius:3px;background:rgba(127,127,127,.15);overflow:hidden}
+.bar .bt i{display:block;height:100%;background:currentColor;opacity:.55}
+.bar.got .bt i{opacity:1}.bar.got .bk,.bar.got .bv{text-decoration:underline}
 </style>
 
 <header class="bar">
@@ -276,4 +292,4 @@ footer.foot { margin-top: 44px; border-top: 1px solid var(--line-2); background:
 <div id="slip" class="slip" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="model.js?v=sg4"></script>
-<script src="app.js?v=sg6"></script>
+<script src="app.js?v=sg7"></script>

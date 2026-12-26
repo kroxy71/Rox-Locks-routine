@@ -259,7 +259,8 @@ footer.foot { margin-top: 44px; border-top: 1px solid var(--line-2); background:
 .xbtn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 tr.xopen td{border-bottom:0}
 tr.xrow>td{padding:6px 10px 14px;background:rgba(127,127,127,.07)}
-.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;align-items:start}
+.ladder{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-start}
+.ladder>div:first-child{flex:0 1 auto;min-width:0;overflow-x:auto}.ladder>div:last-child{flex:1 1 240px;min-width:240px}
 tr.xrow .ladder,tr.xrow .note{position:sticky;left:10px;max-width:min(720px,calc(100vw - 60px));white-space:normal}
 .ladder h4{margin:4px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
 table.mini td,table.mini th{padding:4px 8px}
@@ -292,4 +293,4 @@ table.mini tr.dk td{font-weight:700}
 <div id="slip" class="slip" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="model.js?v=sg4"></script>
-<script src="app.js?v=sg7"></script>
+<script src="app.js?v=sg8"></script>

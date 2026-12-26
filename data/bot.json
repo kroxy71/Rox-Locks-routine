@@ -1,9 +1,9 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 601.13,
- "at_risk": 100,
- "updated": "2026-12-25T23:02:47Z",
+ "bankroll": 546.62,
+ "at_risk": 0,
+ "updated": "2026-12-26T15:01:25Z",
  "record": {
   "w": 96,
   "l": 166,
@@ -16,12 +16,12 @@
  },
  "public_bankroll": 810.76,
  "kingcap_record": {
-  "w": 29,
-  "l": 29,
+  "w": 30,
+  "l": 31,
   "p": 1
  },
- "kingcap_profit": -133.2,
- "note": "No bets of my own today: rechecked at 6 PM ET with fresh prices and the experts' picks (11 KingCap, 48 cappers), and nothing met the rules in the three games left. NFL: Rams +168 was the best side (38.5% vs 37.3%, +1.2 points), short of the 1.5 needed, and the line moved toward Seattle. NBA ML singles cut back (beat 3, missed 11), so they need +4 points; Thunder, Timberwolves, Nuggets and Warriors were all below zero. No parlay (no side at 65%). No goal prop (no NHL tonight). No longshot: no underdog at +400 or longer, NFL teams are not allowed, and a parlay needs 3 games. No public bets, since there were no games to compare. No new grading: no pending bet's game has gone final since the 5 PM run.",
+ "kingcap_profit": -162.71,
+ "note": "Waiting for KingCap's picks (bets by 11:00 AM ET). Graded 4 bets from Dec 25, none of them my own: KingCap 1-2, -$29.51; Smart 0-1, -$25.00. Closing lines: nothing new to add; all time beat 53, even 41, missed 39.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -15311,8 +15311,8 @@
      "sp": "NFL",
      "game": "Buffalo Bills @ Denver Broncos",
      "start": "2026-12-25T21:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Bills 24-20 (44 total)",
      "kind": "total",
      "sel": "Buffalo Bills/Denver Broncos over 53.5",
      "ou": "over",
@@ -15339,9 +15339,9 @@
    "edge": -0.0117,
    "sources": "Total no-vig 50% | KingCap Medium, 1 sites agree, 1 disagree",
    "why": "Model 50% vs DraftKings -105 (51%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -25,
+   "result": "Bills 24-20 (44 total)",
    "clv": "even"
   },
   {
@@ -15355,8 +15355,8 @@
      "sp": "NBA",
      "game": "Philadelphia 76ers @ Los Angeles Lakers",
      "start": "2026-12-25T22:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "15 rebounds",
      "kind": "prop",
      "sel": "Walker Kessler rebounds over 11.5",
      "player": "Walker Kessler",
@@ -15378,9 +15378,9 @@
    "edge": -0.0308,
    "sources": "Prop no-vig 52% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 52% vs FanDuel -122 (55%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 20.49,
+   "result": "15 rebounds"
   },
   {
    "id": "2026-12-25-k3",
@@ -15393,8 +15393,8 @@
      "sp": "NBA",
      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
      "start": "2026-12-26T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "3 threes",
      "kind": "prop",
      "sel": "LaMelo Ball threes over 3.5",
      "player": "LaMelo Ball",
@@ -15416,9 +15416,9 @@
    "edge": -0.0348,
    "sources": "Prop no-vig 55% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 55% vs FanDuel -142 (59%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "3 threes"
   },
   {
    "title": "2-leg Smart parlay: Boston Celtics + Buffalo Bills/Denver Broncos over 53.5",
@@ -15448,8 +15448,8 @@
      "sp": "NFL",
      "game": "Buffalo Bills @ Denver Broncos",
      "start": "2026-12-25T21:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Bills 24-20 (44 total)",
      "kind": "total",
      "sel": "Buffalo Bills/Denver Broncos over 53.5",
      "ou": "over",
@@ -15480,9 +15480,9 @@
    "placed": "2026-12-25T17:21:10Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": "",
+   "status": "lost",
+   "profit": -25,
+   "result": "Celtics 131-85; Bills 24-20 (44 total)",
    "clv": "even"
   }
  ],
@@ -19984,14 +19984,48 @@
    },
    "bankroll": 601.13,
    "public_bankroll": 810.76
+  },
+  {
+   "date": "2026-12-25",
+   "bot": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "public": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "kingcap": {
+    "w": 1,
+    "l": 2,
+    "p": 0,
+    "profit": -29.51
+   },
+   "smart": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -25
+   },
+   "bankroll": 546.62,
+   "public_bankroll": 810.76
   }
  ],
- "graded_at": "2026-12-25T22:04:05Z",
+ "graded_at": "2026-12-26T15:01:25Z",
  "smart_record": {
   "w": 5,
-  "l": 17,
+  "l": 18,
   "p": 0
  },
- "smart_profit": -132.39,
- "waiting": null
+ "smart_profit": -157.39,
+ "waiting": {
+  "until": "2026-12-26T16:00:00Z",
+  "kingcap": 0,
+  "cappers": 1,
+  "at": "2026-12-26T15:01:25Z"
+ }
 }

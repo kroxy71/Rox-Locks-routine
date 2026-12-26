@@ -51,20 +51,21 @@ the Computer (routine/experts.py) before its deadlines.
 |---|---|---|
 | bae | Parlay Bae | instagram.com/parlaybaex |
 | cody | Cody Brown | instagram.com/codybrownpicks |
-| dan | Dan's Free Picks | instagram.com/dangambleai |
+| dan | Dan's Free Picks | instagram.com/dangambleai (DROPPED Dec 26 by Keith: -57% ROI; skip) |
 | ps | ParlayScience | x.com/ParlayScience (DROPPED Dec 18 by Keith: bets 12-32, crowding the page; skip) |
-| jd | JDGoldboys | x.com/JDGoldboys (site "x"; added Dec 5, fill in name/style from the profile) |
+| jd | JDGoldboys | x.com/JDGoldboys (DROPPED Dec 26 by Keith: -100% ROI; skip) |
 | matty | mattycoverss | x.com/mattycoverss (DROPPED Dec 18 by Keith: 0-16, no full ticket; skip) |
 | debt | InDebtBet | x.com/InDebtBet (DROPPED Dec 14 by Keith: legs 17-50, no full ticket in 16; skip) |
-| chedz | Top Cheddar | x.com/Chedzz (site "x"; added Dec 7; several NHL/NBA parlays a day) |
+| chedz | Top Cheddar | x.com/Chedzz (DROPPED Dec 26 by Keith: -100% ROI; skip) |
 | rio | Rio | x.com/RioStaysTrue (DROPPED Dec 18 by Keith: 0-11, 36% of legs hit; skip) |
-| brookie | BrookieJ | x.com/BrookieJ07 (site "x"; added Dec 7) |
+| brookie | BrookieJ | x.com/BrookieJ07 (DROPPED Dec 26 by Keith: 0 of 28 tickets; skip) |
 | joke | Joke | x.com/Jokeeee_ (DROPPED Dec 18 by Keith: 2-5, mostly promos; skip) |
 | cafe | The Parlay Cafe | x.com/theparlaycafe (site "x"; trial from Dec 8, kept by Keith Dec 18; pre-game SGP slips and his $10-to-$10K ladder) |
 | mc | MCbets | x.com/MCbets__ (site "x"; trial from Dec 8, kept by Keith Dec 18; long-shot slips with stakes shown) |
 | propking | NHL Prop King | x.com/NHLPropKing (site "x"; trial from Dec 14, off trial Dec 19 by Keith; only named picks with odds; skip projection lists and the ladder) |
 | bardown | Bardown | x.com/BardownVision (DROPPED Dec 19 by Keith; skip) |
-| ontapp | OnTappBets | x.com/OnTappBets (site "x"; trial from Dec 14, off trial Dec 19 by Keith; skip "VIP ... CASHED" posts, they come after the game) |
+| ontapp | OnTappBets | x.com/OnTappBets (DROPPED Dec 26 by Keith; skip) |
+| prodigy | Parlay Prodigy | x.com/ParlaysProdigy (DROPPED Dec 26 by Keith: -70% ROI; skip) |
 | floor | TheBettingFloor | x.com/TheBettingFloor (DROPPED Dec 19 by Keith; skip) |
 | stim | StimmSimm | x.com/stimsimm (DROPPED Dec 10 by Keith: posted mostly winners, no pre-game bets; skip) |
 | captain | Cursed Captain | x.com/TheCursedCaptn (DROPPED Dec 20 by Keith; skip) |

@@ -7,7 +7,7 @@
  "record": {
   "w": 96,
   "l": 166,
-  "p": 0
+  "p": 1
  },
  "public_record": {
   "w": 125,
@@ -18,7 +18,7 @@
  "kingcap_record": {
   "w": 30,
   "l": 31,
-  "p": 0
+  "p": 1
  },
  "kingcap_profit": -162.71,
  "note": "Only the longshot today ($50 at risk). The 11:00 AM deadline passed without KingCap's picks; the cappers' 11 bets were all player props or scorers, no game sides. No moneyline singles: NFL, NBA and NHL had no side with edge of 0.015 or more in the odds range; in college football Central Michigan +172 had the edge (0.027) but the market, Kalshi/Polymarket and OddsShark favor Marshall and the line moved that way, and Illinois +250 is over the +200 limit. NBA ML singles cut back: beat 3, missed 9. No parlay: no leg had both 65% and edge of -0.015 or better. No goal prop: best was Timo Meier +215, edge 0.031 (needs 0.04). NFL TD props paused. No public bets: no moneyline bets to compare. Grading was done this morning.",
@@ -19633,7 +19633,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 0,
+    "p": 1,
     "profit": 59.75
    },
    "smart": {
@@ -19737,7 +19737,7 @@
    "bot": {
     "w": 0,
     "l": 4,
-    "p": 0,
+    "p": 1,
     "profit": -150
    },
    "public": {

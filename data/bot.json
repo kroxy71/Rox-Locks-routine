@@ -2,12 +2,12 @@
  "version": 1,
  "start": 1000,
  "bankroll": 546.62,
- "at_risk": 0,
- "updated": "2026-12-26T15:01:25Z",
+ "at_risk": 50,
+ "updated": "2026-12-26T16:11:30Z",
  "record": {
   "w": 96,
   "l": 166,
-  "p": 1
+  "p": 0
  },
  "public_record": {
   "w": 125,
@@ -18,10 +18,10 @@
  "kingcap_record": {
   "w": 30,
   "l": 31,
-  "p": 1
+  "p": 0
  },
  "kingcap_profit": -162.71,
- "note": "Waiting for KingCap's picks (bets by 11:00 AM ET). Graded 4 bets from Dec 25, none of them my own: KingCap 1-2, -$29.51; Smart 0-1, -$25.00. Closing lines: nothing new to add; all time beat 53, even 41, missed 39.",
+ "note": "Only the longshot today ($50 at risk). The 11:00 AM deadline passed without KingCap's picks; the cappers' 11 bets were all player props or scorers, no game sides. No moneyline singles: NFL, NBA and NHL had no side with edge of 0.015 or more in the odds range; in college football Central Michigan +172 had the edge (0.027) but the market, Kalshi/Polymarket and OddsShark favor Marshall and the line moved that way, and Illinois +250 is over the +200 limit. NBA ML singles cut back: beat 3, missed 9. No parlay: no leg had both 65% and edge of -0.015 or better. No goal prop: best was Timo Meier +215, edge 0.031 (needs 0.04). NFL TD props paused. No public bets: no moneyline bets to compare. Grading was done this morning.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -15484,6 +15484,43 @@
    "profit": -25,
    "result": "Celtics 131-85; Bills 24-20 (44 total)",
    "clv": "even"
+  },
+  {
+   "id": "2026-12-26-1",
+   "date": "2026-12-26",
+   "placed": "2026-12-26T16:11:30Z",
+   "cat": "longshot",
+   "title": "Brandon Duhaime anytime goal",
+   "call": "Going for it: Brandon Duhaime (Maple Leafs) scores a goal (+1500) - $50 pays $800.00",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Toronto Maple Leafs @ Montreal Canadiens",
+     "start": "2026-12-27T00:00Z",
+     "sel": "Brandon Duhaime anytime goal",
+     "team": "Toronto Maple Leafs",
+     "opp": "Montreal Canadiens",
+     "player": "Brandon Duhaime",
+     "odds": 1500,
+     "book": "FanDuel",
+     "model_p": 0.077,
+     "implied_p": 0.0625,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 1500,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 750.0,
+   "model_p": 0.077,
+   "edge": 0.0145,
+   "sources": "Goal Test model 7.7% vs FanDuel +1500 (6.3%), DraftKings +1200 (7.7%); 2 goals on 37 shots in 39 games, about 11.5 minutes a night; no expert backs him. Next best: Sam O'Reilly (Lightning) 18.2% at FanDuel +575, expected return 1.23 too",
+   "why": "Highest expected return of today's long shots (1.23 per dollar) because FanDuel pays more than DraftKings, but it is a true long shot: the model expects it to miss about 12 times in 13.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -19596,7 +19633,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 1,
+    "p": 0,
     "profit": 59.75
    },
    "smart": {
@@ -19700,7 +19737,7 @@
    "bot": {
     "w": 0,
     "l": 4,
-    "p": 1,
+    "p": 0,
     "profit": -150
    },
    "public": {
@@ -20022,10 +20059,5 @@
   "p": 0
  },
  "smart_profit": -157.39,
- "waiting": {
-  "until": "2026-12-26T16:00:00Z",
-  "kingcap": 0,
-  "cappers": 1,
-  "at": "2026-12-26T15:01:25Z"
- }
+ "waiting": null
 }

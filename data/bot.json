@@ -1,11 +1,11 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 546.62,
- "at_risk": 225,
- "updated": "2026-12-26T21:18:43Z",
+ "bankroll": 1245.8,
+ "at_risk": 0,
+ "updated": "2026-12-27T16:01:21Z",
  "record": {
-  "w": 96,
+  "w": 97,
   "l": 166,
   "p": 1
  },
@@ -16,12 +16,12 @@
  },
  "public_bankroll": 810.76,
  "kingcap_record": {
-  "w": 30,
+  "w": 33,
   "l": 31,
   "p": 1
  },
- "kingcap_profit": -162.71,
- "note": "Only the longshot today ($50 at risk). The 11:00 AM deadline passed without KingCap's picks; the cappers' 11 bets were all player props or scorers, no game sides. No moneyline singles: NFL, NBA and NHL had no side with edge of 0.015 or more in the odds range; in college football Central Michigan +172 had the edge (0.027) but the market, Kalshi/Polymarket and OddsShark favor Marshall and the line moved that way, and Illinois +250 is over the +200 limit. NBA ML singles cut back: beat 3, missed 9. No parlay: no leg had both 65% and edge of -0.015 or better. No goal prop: best was Timo Meier +215, edge 0.031 (needs 0.04). NFL TD props paused. No public bets: no moneyline bets to compare. Grading was done this morning.",
+ "kingcap_profit": -113.53,
+ "note": "Waiting for KingCap's picks (bets by 12:30 PM ET). Graded yesterday's 8 bets: the longshot hit, Brandon Duhaime scored at +1500 (+$750.00); KingCap 3-0, +$49.18; Smart bets 0-4, -$100.00. Closing lines: 9 legs, 6 bets updated; all time beat 57, even 42, missed 40.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -15506,8 +15506,8 @@
      "book": "FanDuel",
      "model_p": 0.077,
      "implied_p": 0.0625,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "1 goal"
     }
    ],
    "odds": 1500,
@@ -15518,9 +15518,9 @@
    "edge": 0.0145,
    "sources": "Goal Test model 7.7% vs FanDuel +1500 (6.3%), DraftKings +1200 (7.7%); 2 goals on 37 shots in 39 games, about 11.5 minutes a night; no expert backs him. Next best: Sam O'Reilly (Lightning) 18.2% at FanDuel +575, expected return 1.23 too",
    "why": "Highest expected return of today's long shots (1.23 per dollar) because FanDuel pays more than DraftKings, but it is a true long shot: the model expects it to miss about 12 times in 13.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 750.0,
+   "result": "1 goal"
   },
   {
    "id": "2026-12-26-k2",
@@ -15533,8 +15533,8 @@
      "sp": "NHL",
      "game": "Pittsburgh Penguins @ Carolina Hurricanes",
      "start": "2026-12-27T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Hurricanes 8-2",
      "kind": "ml",
      "sel": "Carolina Hurricanes ML",
      "team": "Carolina Hurricanes",
@@ -15542,7 +15542,13 @@
      "odds": -365,
      "book": "FanDuel",
      "model_p": 0.7903,
-     "implied_p": 0.7849
+     "implied_p": 0.7849,
+     "close": {
+      "odds": -375,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -365,
@@ -15553,9 +15559,10 @@
    "edge": 0.0054,
    "sources": "Market 75%, Kalshi/Polymarket 77%, goalies Kochetkov 0.913 (Likely) vs Silovs 0.880 (Confirmed) +3.0 pts | KingCap Medium, 5 sites agree, 0 disagree",
    "why": "Model 79% vs FanDuel -365 (78%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 6.85,
+   "result": "Hurricanes 8-2",
+   "clv": "beat"
   },
   {
    "id": "2026-12-26-k3",
@@ -15568,8 +15575,8 @@
      "sp": "NHL",
      "game": "Vegas Golden Knights @ San Jose Sharks",
      "start": "2026-12-27T03:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Golden Knights 3-4 (7 total)",
      "kind": "total",
      "sel": "Vegas Golden Knights/San Jose Sharks over 6.5",
      "ou": "over",
@@ -15579,7 +15586,13 @@
      "odds": -105,
      "book": "FanDuel",
      "model_p": 0.4941,
-     "implied_p": 0.5122
+     "implied_p": 0.5122,
+     "close": {
+      "odds": 102,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": -105,
@@ -15590,9 +15603,10 @@
    "edge": -0.0181,
    "sources": "Total no-vig 49%; goalies Nedeljkovic/Hill +0.5 pts | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 49% vs FanDuel -105 (51%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 23.81,
+   "result": "Golden Knights 3-4 (7 total)",
+   "clv": "missed"
   },
   {
    "id": "2026-12-26-k4",
@@ -15605,8 +15619,8 @@
      "sp": "NBA",
      "game": "New Orleans Pelicans @ Brooklyn Nets",
      "start": "2026-12-26T23:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "4 threes",
      "kind": "prop",
      "sel": "Trey Murphy III threes over 2.5",
      "player": "Trey Murphy III",
@@ -15628,9 +15642,9 @@
    "edge": -0.0361,
    "sources": "Prop no-vig 54% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 54% vs DraftKings -135 (57%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 18.52,
+   "result": "4 threes"
   },
   {
    "title": "Smart: Indianapolis Colts ML",
@@ -15647,8 +15661,14 @@
      "book": "FanDuel",
      "model_p": 0.2269,
      "implied_p": 0.1961,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Colts 23-41",
+     "close": {
+      "odds": 333,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 410,
@@ -15663,9 +15683,10 @@
    "placed": "2026-12-26T21:18:43Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Colts 23-41",
+   "clv": "beat"
   },
   {
    "title": "Smart: Toronto Maple Leafs ML",
@@ -15682,8 +15703,14 @@
      "book": "FanDuel",
      "model_p": 0.4518,
      "implied_p": 0.4386,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Maple Leafs 2-3",
+     "close": {
+      "odds": 120,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 128,
@@ -15698,9 +15725,10 @@
    "placed": "2026-12-26T21:18:43Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Maple Leafs 2-3",
+   "clv": "beat"
   },
   {
    "title": "2-leg Smart parlay: Carolina Hurricanes + New Jersey Devils",
@@ -15709,8 +15737,8 @@
      "sp": "NHL",
      "game": "Pittsburgh Penguins @ Carolina Hurricanes",
      "start": "2026-12-27T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Hurricanes 8-2",
      "kind": "ml",
      "sel": "Carolina Hurricanes ML",
      "team": "Carolina Hurricanes",
@@ -15718,7 +15746,13 @@
      "odds": -365,
      "book": "FanDuel",
      "model_p": 0.7903,
-     "implied_p": 0.7849
+     "implied_p": 0.7849,
+     "close": {
+      "odds": -375,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -15732,8 +15766,14 @@
      "book": "FanDuel",
      "model_p": 0.6066,
      "implied_p": 0.6032,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Devils 1-5",
+     "close": {
+      "odds": -155,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 111,
@@ -15748,9 +15788,10 @@
    "placed": "2026-12-26T21:18:43Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Hurricanes 8-2; Devils 1-5",
+   "clv": "beat"
   },
   {
    "title": "3-leg Smart parlay: Carolina Hurricanes + Boston Bruins + Vegas Golden Knights",
@@ -15759,8 +15800,8 @@
      "sp": "NHL",
      "game": "Pittsburgh Penguins @ Carolina Hurricanes",
      "start": "2026-12-27T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Hurricanes 8-2",
      "kind": "ml",
      "sel": "Carolina Hurricanes ML",
      "team": "Carolina Hurricanes",
@@ -15768,7 +15809,13 @@
      "odds": -365,
      "book": "FanDuel",
      "model_p": 0.7903,
-     "implied_p": 0.7849
+     "implied_p": 0.7849,
+     "close": {
+      "odds": -375,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -15782,8 +15829,14 @@
      "book": "DraftKings",
      "model_p": 0.5672,
      "implied_p": 0.5652,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Bruins 5-2",
+     "close": {
+      "odds": -130,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     },
     {
      "sp": "NHL",
@@ -15797,8 +15850,14 @@
      "book": "FanDuel",
      "model_p": 0.6185,
      "implied_p": 0.6296,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Golden Knights 3-4",
+     "close": {
+      "odds": -166,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 258,
@@ -15813,9 +15872,10 @@
    "placed": "2026-12-26T21:18:43Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Hurricanes 8-2; Bruins 5-2; Golden Knights 3-4",
+   "clv": "even"
   }
  ],
  "public": [
@@ -18989,7 +19049,7 @@
     "w": 0,
     "l": 1,
     "p": 0,
-    "profit": -10.0
+    "profit": -10
    },
    "public": {
     "w": 0,
@@ -19163,7 +19223,7 @@
     "w": 5,
     "l": 4,
     "p": 0,
-    "profit": 105.0
+    "profit": 105
    },
    "public": {
     "w": 6,
@@ -19366,7 +19426,7 @@
     "w": 2,
     "l": 4,
     "p": 0,
-    "profit": 750.0
+    "profit": 750
    },
    "public": {
     "w": 3,
@@ -19842,7 +19902,7 @@
     "w": 1,
     "l": 0,
     "p": 0,
-    "profit": 25.0
+    "profit": 25
    },
    "smart": {
     "w": 0,
@@ -19946,7 +20006,7 @@
     "w": 1,
     "l": 4,
     "p": 0,
-    "profit": -97.0
+    "profit": -97
    },
    "public": {
     "w": 3,
@@ -19975,7 +20035,7 @@
     "w": 0,
     "l": 4,
     "p": 0,
-    "profit": -200.0
+    "profit": -200
    },
    "public": {
     "w": 0,
@@ -19993,7 +20053,7 @@
     "w": 0,
     "l": 2,
     "p": 0,
-    "profit": -50.0
+    "profit": -50
    },
    "bankroll": 1388.15,
    "public_bankroll": 805.04
@@ -20004,7 +20064,7 @@
     "w": 0,
     "l": 1,
     "p": 0,
-    "profit": -50.0
+    "profit": -50
    },
    "public": {
     "w": 1,
@@ -20062,7 +20122,7 @@
     "w": 0,
     "l": 4,
     "p": 0,
-    "profit": -200.0
+    "profit": -200
    },
    "public": {
     "w": 0,
@@ -20080,7 +20140,7 @@
     "w": 0,
     "l": 2,
     "p": 0,
-    "profit": -50.0
+    "profit": -50
    },
    "bankroll": 888.15,
    "public_bankroll": 815.52
@@ -20091,7 +20151,7 @@
     "w": 0,
     "l": 4,
     "p": 0,
-    "profit": -175.0
+    "profit": -175
    },
    "public": {
     "w": 0,
@@ -20120,7 +20180,7 @@
     "w": 1,
     "l": 2,
     "p": 0,
-    "profit": 300.0
+    "profit": 300
    },
    "public": {
     "w": 0,
@@ -20345,14 +20405,48 @@
    },
    "bankroll": 546.62,
    "public_bankroll": 810.76
+  },
+  {
+   "date": "2026-12-26",
+   "bot": {
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "profit": 750
+   },
+   "public": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "kingcap": {
+    "w": 3,
+    "l": 0,
+    "p": 0,
+    "profit": 49.18
+   },
+   "smart": {
+    "w": 0,
+    "l": 4,
+    "p": 0,
+    "profit": -100
+   },
+   "bankroll": 1245.8,
+   "public_bankroll": 810.76
   }
  ],
- "graded_at": "2026-12-26T15:01:25Z",
+ "graded_at": "2026-12-27T16:01:21Z",
  "smart_record": {
   "w": 5,
-  "l": 18,
+  "l": 22,
   "p": 0
  },
- "smart_profit": -157.39,
- "waiting": null
+ "smart_profit": -257.39,
+ "waiting": {
+  "until": "2026-12-27T17:30:00Z",
+  "kingcap": 0,
+  "cappers": 8,
+  "at": "2026-12-27T16:01:21Z"
+ }
 }

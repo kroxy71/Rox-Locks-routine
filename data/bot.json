@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1245.8,
- "at_risk": 100,
- "updated": "2026-12-27T17:10:36Z",
+ "at_risk": 150,
+ "updated": "2026-12-27T17:11:47Z",
  "record": {
   "w": 97,
   "l": 166,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": -113.53,
- "note": "Waiting for KingCap's picks (bets by 12:30 PM ET). Graded yesterday's 8 bets: the longshot hit, Brandon Duhaime scored at +1500 (+$750.00); KingCap 3-0, +$49.18; Smart bets 0-4, -$100.00. Closing lines: 9 legs, 6 bets updated; all time beat 57, even 42, missed 40.",
+ "note": "KingCap's 7 picks arrived at 12:10 PM ET; yesterday was already graded this morning. Only the longshot today ($50): Hornets, Wizards and Bucks all win. No other bets: NFL, NBA and NHL had no side with edge of 1.5% or more (best: Browns +1.0%, Chiefs +0.8%, Wizards +0.8%), and no favorite was close enough to its price for a parlay. No NHL goal bet: the Goal Test file is still from Dec 26, so today's goal chances are missing. NBA ML singles cut back: beat 3, missed 9. No FanDuel or DraftKings price from SharpAPI for 76ers at Clippers. No college football today.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -16037,6 +16037,72 @@
    "status": "pending",
    "profit": null,
    "result": ""
+  },
+  {
+   "id": "2026-12-27-5",
+   "date": "2026-12-27",
+   "placed": "2026-12-27T17:11:47Z",
+   "cat": "longshot",
+   "title": "3-leg ML parlay: Hornets + Wizards + Bucks",
+   "call": "Going for it: Hornets, Wizards and Bucks all win (+6963) - $50 pays $3,531.65",
+   "legs": [
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Charlotte Hornets @ Miami Heat",
+     "start": "2026-12-27T23:00Z",
+     "sel": "Charlotte Hornets ML",
+     "team": "Charlotte Hornets",
+     "opp": "Miami Heat",
+     "odds": 315,
+     "book": "FanDuel",
+     "model_p": 0.2467,
+     "implied_p": 0.241,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Washington Wizards @ Cleveland Cavaliers",
+     "start": "2026-12-27T23:00Z",
+     "sel": "Washington Wizards ML",
+     "team": "Washington Wizards",
+     "opp": "Cleveland Cavaliers",
+     "odds": 360,
+     "book": "FanDuel",
+     "model_p": 0.2175,
+     "implied_p": 0.2174,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Milwaukee Bucks @ Orlando Magic",
+     "start": "2026-12-27T23:00Z",
+     "sel": "Milwaukee Bucks ML",
+     "team": "Milwaukee Bucks",
+     "opp": "Orlando Magic",
+     "odds": 270,
+     "book": "FanDuel",
+     "model_p": 0.2764,
+     "implied_p": 0.2703,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 6963,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 3481.65,
+   "model_p": 0.0148,
+   "edge": 0.0007,
+   "sources": "Hornets 24.7% vs FanDuel +315 (24.1%): market 23.3%, Kalshi/Polymarket 22.9%, ESPN 27.3%; Wizards 21.8% vs FanDuel +360 (21.7%): market 20.5%, Kalshi/Polymarket 20.7%, ESPN 20.3%; Bucks 27.6% vs FanDuel +270 (27.0%): market 26.4%, Kalshi/Polymarket 24.5%, ESPN 29.3%; sharp money on all three (share of money 13 to 19 points above share of bets); expected return 1.05",
+   "why": "The only three non-NFL sides the model rates at or above their price today, all because of sharp money, combined for the daily shot; it is a very long shot that the model expects to win about once in 67 tries.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -19201,6 +19267,57 @@
    "status": "won",
    "profit": 4.81,
    "result": "Timberwolves 104-96"
+  },
+  {
+   "id": "2026-12-27-p1",
+   "date": "2026-12-27",
+   "sp": "NBA",
+   "game": "Charlotte Hornets @ Miami Heat",
+   "start": "2026-12-27T23:00Z",
+   "sel": "Miami Heat ML",
+   "team": "Miami Heat",
+   "opp": "Charlotte Hornets",
+   "odds": -400,
+   "pct_bets": 90,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-27-p2",
+   "date": "2026-12-27",
+   "sp": "NBA",
+   "game": "Washington Wizards @ Cleveland Cavaliers",
+   "start": "2026-12-27T23:00Z",
+   "sel": "Cleveland Cavaliers ML",
+   "team": "Cleveland Cavaliers",
+   "opp": "Washington Wizards",
+   "odds": -460,
+   "pct_bets": 89,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-27-p3",
+   "date": "2026-12-27",
+   "sp": "NBA",
+   "game": "Milwaukee Bucks @ Orlando Magic",
+   "start": "2026-12-27T23:00Z",
+   "sel": "Orlando Magic ML",
+   "team": "Orlando Magic",
+   "opp": "Milwaukee Bucks",
+   "odds": -335,
+   "pct_bets": 94,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "days": [
@@ -19210,7 +19327,7 @@
     "w": 0,
     "l": 1,
     "p": 0,
-    "profit": -10
+    "profit": -10.0
    },
    "public": {
     "w": 0,
@@ -19384,7 +19501,7 @@
     "w": 5,
     "l": 4,
     "p": 0,
-    "profit": 105
+    "profit": 105.0
    },
    "public": {
     "w": 6,
@@ -19587,7 +19704,7 @@
     "w": 2,
     "l": 4,
     "p": 0,
-    "profit": 750
+    "profit": 750.0
    },
    "public": {
     "w": 3,
@@ -20063,7 +20180,7 @@
     "w": 1,
     "l": 0,
     "p": 0,
-    "profit": 25
+    "profit": 25.0
    },
    "smart": {
     "w": 0,
@@ -20167,7 +20284,7 @@
     "w": 1,
     "l": 4,
     "p": 0,
-    "profit": -97
+    "profit": -97.0
    },
    "public": {
     "w": 3,
@@ -20196,7 +20313,7 @@
     "w": 0,
     "l": 4,
     "p": 0,
-    "profit": -200
+    "profit": -200.0
    },
    "public": {
     "w": 0,
@@ -20214,7 +20331,7 @@
     "w": 0,
     "l": 2,
     "p": 0,
-    "profit": -50
+    "profit": -50.0
    },
    "bankroll": 1388.15,
    "public_bankroll": 805.04
@@ -20225,7 +20342,7 @@
     "w": 0,
     "l": 1,
     "p": 0,
-    "profit": -50
+    "profit": -50.0
    },
    "public": {
     "w": 1,
@@ -20283,7 +20400,7 @@
     "w": 0,
     "l": 4,
     "p": 0,
-    "profit": -200
+    "profit": -200.0
    },
    "public": {
     "w": 0,
@@ -20301,7 +20418,7 @@
     "w": 0,
     "l": 2,
     "p": 0,
-    "profit": -50
+    "profit": -50.0
    },
    "bankroll": 888.15,
    "public_bankroll": 815.52
@@ -20312,7 +20429,7 @@
     "w": 0,
     "l": 4,
     "p": 0,
-    "profit": -175
+    "profit": -175.0
    },
    "public": {
     "w": 0,
@@ -20341,7 +20458,7 @@
     "w": 1,
     "l": 2,
     "p": 0,
-    "profit": 300
+    "profit": 300.0
    },
    "public": {
     "w": 0,
@@ -20573,7 +20690,7 @@
     "w": 1,
     "l": 0,
     "p": 0,
-    "profit": 750
+    "profit": 750.0
    },
    "public": {
     "w": 0,
@@ -20604,10 +20721,5 @@
   "p": 0
  },
  "smart_profit": -257.39,
- "waiting": {
-  "until": "2026-12-27T17:30:00Z",
-  "kingcap": 0,
-  "cappers": 8,
-  "at": "2026-12-27T16:01:21Z"
- }
+ "waiting": null
 }

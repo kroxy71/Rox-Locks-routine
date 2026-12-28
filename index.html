@@ -850,12 +850,12 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     <div class="alert-tip" id="alertTip" role="status" hidden></div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-picks" data-tab="picks" aria-selected="true">Picks</button>
-      <button class="tab" role="tab" id="tab-center" data-tab="center" aria-selected="false">Game Center</button>
+      <button class="tab" role="tab" id="tab-center" data-tab="center" aria-selected="false">Live</button>
       <button class="tab" role="tab" id="tab-results" data-tab="results" aria-selected="false">Results</button>
       <button class="tab" role="tab" id="tab-bot" data-tab="bot" aria-selected="false">Leaderboard</button>
-      <button class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false">Stats &amp; Matchups</button>
+      <button class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false">Our Picks &amp; Stats</button>
     </div>
-    <div class="ssw" id="ssw" role="group" aria-label="Stats and Matchups view"><button type="button" data-sub="props" aria-pressed="false">🔴 Live props</button><button type="button" data-sub="stats" aria-pressed="false">Matchups &amp; stats</button></div>
+    <div class="ssw" id="ssw" role="group" aria-label="Our Picks and Stats view"><button type="button" data-sub="props" aria-pressed="false">🔴 Live props</button><button type="button" data-sub="stats" aria-pressed="false">Our picks &amp; stats</button></div>
   </div>
 </header>
 <main>
@@ -876,13 +876,13 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     picks:  { name: "Picks", empty: "No picks yet." },
     results:{ name: "Results", empty: "No results updates yet." },
     props:  { name: "Live props", empty: "" },
-    center: { name: "Game Center", empty: "" },
+    center: { name: "Live", empty: "" },   // Dec 28 (Keith): Game Center renamed Live
     bot:    { name: "Leaderboard", empty: "" },
-    stats:  { name: "Stats & Matchups", empty: "" }
+    stats:  { name: "Our Picks & Stats", empty: "" }   // Dec 28: was Stats & Matchups (our model picks live here)
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-28b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-28c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1167,7 +1167,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
         const f = $("stats").querySelector("iframe"), w = f && f.contentWindow;
         if (f) { if (sp && w && typeof w.ssOpen === "function") w.ssOpen(sp.toLowerCase()); return; }
         const nf = document.createElement("iframe");
-        nf.src = "sheet/index.html?embed=1&v=" + encodeURIComponent(BUILD) + (sp ? "#" + sp.toLowerCase() + "-slate" : ""); nf.title = "Stats & Matchups";
+        nf.src = "sheet/index.html?embed=1&v=" + encodeURIComponent(BUILD) + (sp ? "#" + sp.toLowerCase() + "-slate" : ""); nf.title = "Our Picks & Stats";
         $("stats").replaceChildren(nf); sizeStats();
       });
       if (!$("stats").firstElementChild) $("stats").append(el("p", "stats-wait", "Finding what's on right now…"));
@@ -4747,7 +4747,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     box.replaceChildren();
     const c = gc.data[day], today = todayET();
     const head = el("div", "gm-head");
-    head.append(el("h2", "pp-h", "Game Center"), el("span", "fine", day === today ? "Today" : fmtDay(new Date(day + "T12:00:00"))), myAddBtn(day));
+    head.append(el("h2", "pp-h", "Live"), el("span", "fine", day === today ? "Today" : fmtDay(new Date(day + "T12:00:00"))), myAddBtn(day));
     box.append(head);
     if (!c) { box.append(el("p", "fine", "Loading games from ESPN and matching everyone's picks…")); return; }
     const sports = GC_SP.filter(s => c.games.some(g => g.sp === s && (!/^NCAA/.test(s) || c.items.some(it => it.g === g))));   // college only when someone picked it
@@ -4859,7 +4859,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
       const d = el("details", "gc-lost"); d.append(el("summary", null, lost.length + " pick" + (lost.length > 1 ? "s" : "") + " not matched to a game this day"));
       const ul = el("ul"); lost.forEach(it => ul.append(el("li", null, it.who + ": " + (it.p.label || "") + (it.par ? " (parlay leg)" : "")))); d.append(ul); box.append(d);
     }
-    box.append(el("p", "fine", "Picks from KingCap (data/history.json), the Rox Locks Computer and the Instagram/X cappers, graded live from ESPN. Over chance = how often games this season in the same spot (score after the last finished quarter or period against the DraftKings total) went over; NFL player props use the Live props study (Stats &amp; Matchups). History, not a guarantee." + (c.at ? " Checked " + fmtTime(new Date(c.at)) + " ET." : "")));
+    box.append(el("p", "fine", "Picks from KingCap (data/history.json), the Rox Locks Computer and the Instagram/X cappers, graded live from ESPN. Over chance = how often games this season in the same spot (score after the last finished quarter or period against the DraftKings total) went over; NFL player props use the Live props study (Our Picks &amp; Stats). History, not a guarantee." + (c.at ? " Checked " + fmtTime(new Date(c.at)) + " ET." : "")));
   }
   function gcGoPick(gid, sw){
     const card = () => document.querySelector('.gc-game[data-gid="' + gid + '"]'); let cd = card();
@@ -5022,7 +5022,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     return box;
   }
   function centerBoard(day){
-    const box = el("section", "gm gc"); box.setAttribute("aria-label", "Game Center");
+    const box = el("section", "gm gc"); box.setAttribute("aria-label", "Live");
     gc.box = box; gc.day = day;
     centerFill(box, day);
     setTimeout(() => centerKick(false), 0);   // after the caller has put the box on the page (centerKick skips detached boxes)
@@ -5659,7 +5659,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     box.append(tl);
     const sp = Object.keys(bySp).filter(k => k && bySp[k].agree.w + bySp[k].agree.l > 0);
     if (sp.length) { const g = el("div", "brk"), d = el("div"); d.append(el("h4", null, "Agreeing picks by sport")); sp.sort().forEach(k => { const o = bySp[k].agree; d.append(hitBar(k, o.w, o.l, o.w + o.l < 10 ? "small" : "")); }); g.append(d); box.append(g); }
-    box.append(el("p", "fine", "Same day, same side: the same team (moneyline or spread), the same over/under on a game total, or the same player, stat and over/under (lines can differ). Game Center marks these picks with 🤝 on the day."));
+    box.append(el("p", "fine", "Same day, same side: the same team (moneyline or spread), the same over/under on a game total, or the same player, stat and over/under (lines can differ). The Live tab marks these picks with 🤝 on the day."));
     return box;
   }
 

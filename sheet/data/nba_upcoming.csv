@@ -1,20 +1,8 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nba,401910195,2026-12-27T20:30Z,Houston Rockets,Oklahoma City Thunder,HOU -16.5,218.5,-1040,+670
-nba,401910196,2026-12-27T23:00Z,Cleveland Cavaliers,Washington Wizards,CLE -11.5,228.5,-511,+389
-nba,401910197,2026-12-27T23:00Z,Miami Heat,Charlotte Hornets,MIA -9.5,219.5,-380,+301
-nba,401910198,2026-12-27T23:00Z,New York Knicks,Brooklyn Nets,NY -11.5,213.5,-522,+396
-nba,401910199,2026-12-27T23:00Z,Orlando Magic,Milwaukee Bucks,ORL -7.5,220.5,-298,+242
-nba,401910200,2026-12-27T23:00Z,Sacramento Kings,Utah Jazz,UTAH -2.5,234.5,+114,-134
-nba,401910201,2026-12-28T00:00Z,Detroit Pistons,Portland Trail Blazers,DET -3.5,217.5,-151,+127
-nba,401910202,2026-12-28T00:00Z,San Antonio Spurs,Atlanta Hawks,SA -5.5,220.5,-227,+188
-nba,401910203,2026-12-28T01:00Z,Denver Nuggets,Indiana Pacers,DEN -9.5,232.5,-405,+319
-nba,401910204,2026-12-28T01:30Z,Golden State Warriors,Minnesota Timberwolves,MIN -1.5,225.5,+104,-123
-nba,401910205,2026-12-28T02:00Z,LA Clippers,Philadelphia 76ers,PHI -8.5,220.5,+279,-348
-nba,401910206,2026-12-28T02:00Z,Los Angeles Lakers,Memphis Grizzlies,LAL -2.5,221.5,-131,+111
-nba,401910207,2026-12-29T00:30Z,Toronto Raptors,New Orleans Pelicans,,,,
-nba,401910208,2026-12-29T01:00Z,Boston Celtics,Cleveland Cavaliers,,,,
-nba,401910209,2026-12-29T02:00Z,Phoenix Suns,Golden State Warriors,,,,
-nba,401910210,2026-12-29T03:30Z,Denver Nuggets,Minnesota Timberwolves,,,,
+nba,401910207,2026-12-29T00:30Z,Toronto Raptors,New Orleans Pelicans,TOR -4.5,223.5,-184,+155
+nba,401910208,2026-12-29T01:00Z,Boston Celtics,Cleveland Cavaliers,BOS -10.5,222.5,-394,+311
+nba,401910209,2026-12-29T02:00Z,Phoenix Suns,Golden State Warriors,PHX -9.5,218.5,-398,+314
+nba,401910210,2026-12-29T03:30Z,Denver Nuggets,Minnesota Timberwolves,DEN -5.5,229.5,-215,+179
 nba,401910211,2026-12-30T00:00Z,Atlanta Hawks,Chicago Bulls,,,,
 nba,401910212,2026-12-30T00:00Z,Charlotte Hornets,Orlando Magic,,,,
 nba,401910213,2026-12-30T00:00Z,Indiana Pacers,LA Clippers,,,,
@@ -69,3 +57,12 @@ nba,401910261,2027-01-05T01:00Z,New Orleans Pelicans,Dallas Mavericks,,,,
 nba,401910262,2027-01-05T02:00Z,Phoenix Suns,Boston Celtics,,,,
 nba,401910263,2027-01-05T02:00Z,Utah Jazz,Brooklyn Nets,,,,
 nba,401910264,2027-01-05T03:00Z,Portland Trail Blazers,New York Knicks,,,,
+nba,401910265,2027-01-06T00:00Z,Charlotte Hornets,Atlanta Hawks,,,,
+nba,401910266,2027-01-06T00:00Z,Cleveland Cavaliers,Toronto Raptors,,,,
+nba,401910267,2027-01-06T00:00Z,Orlando Magic,LA Clippers,,,,
+nba,401910268,2027-01-06T00:00Z,Washington Wizards,Los Angeles Lakers,,,,
+nba,401910269,2027-01-06T00:30Z,Miami Heat,Memphis Grizzlies,,,,
+nba,401910270,2027-01-06T01:00Z,Chicago Bulls,Milwaukee Bucks,,,,
+nba,401910271,2027-01-06T01:00Z,Houston Rockets,Minnesota Timberwolves,,,,
+nba,401910272,2027-01-06T03:00Z,Denver Nuggets,Phoenix Suns,,,,
+nba,401910273,2027-01-06T03:00Z,Sacramento Kings,Detroit Pistons,,,,

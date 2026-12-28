@@ -800,7 +800,7 @@
       pass: { label: 'Passing', cols: ['gp', 'cmp', 'att2', 'passy', 'passtd', 'int'] }, td: { label: 'Touchdowns', cols: ['gp', 'tds', 'rushtd', 'rectd', 'tdpg'] },
       use: { label: 'Usage', adv: 1, cols: ['xgp', 'xtsh', 'xwopr', 'xays', 'xtouch', 'xrecepa', 'xrushepa', 'xtds', 'xl4', 'xtdp'] }
     },
-    nhl: { sk: { label: 'Skaters', cols: ['gp', 'g', 'a', 'pts', 'sh', 'shp', 'toi'] }, gk: { label: 'Goalies', cols: ['gp', 'sv', 'sa', 'svp', 'ga'] },
+    nhl: { trend: { label: '\ud83d\udd25 Trending', trend: 1 }, sk: { label: 'Skaters', cols: ['gp', 'g', 'a', 'pts', 'sh', 'shp', 'toi'] }, gk: { label: 'Goalies', cols: ['gp', 'sv', 'sa', 'svp', 'ga'] },
       shoot: { label: 'Shooting', adv: 1, cols: ['xgp', 'xg', 'xsh', 'xshpg', 'xshp', 'xppg', 'xtoi', 'xgoalp'] }, xsk: { label: 'Expected goals', xg: 'sk' }, xgo: { label: 'Goalie xG', xg: 'go' } }
   };
   PCATS.nba = { avg: { label: 'Per game', cols: ['gp', 'nmin', 'npts', 'nreb', 'nast', 'n3', 'nstl', 'nblk', 'ntov'] }, shot: { label: 'Shooting', cols: ['gp', 'npts', 'nfga', 'nfgp', 'n3', 'n3a', 'n3p', 'nfta', 'nftp'] } };
@@ -835,6 +835,7 @@
   function renderPlayers() {
     const sp = S.sp, M = S.M[sp]; const cats = PCATS[sp]; const cat = S.players.cat[sp] || Object.keys(cats)[0]; S.players.cat[sp] = cat;
     const q = S.players.q.trim().toLowerCase();
+    if (cats[cat].trend) return renderTrend(M, cats, cat, q);
     if (cats[cat].xg) return renderXg(cats[cat].xg, '<div class="seg-ctl" role="tablist">' + Object.keys(cats).map((k) => '<button type="button" data-cat="' + k + '" class="' + (k === cat ? 'on' : '') + '">' + cats[k].label + '</button>').join('') + '</div>');
     if (cats[cat].adv) return renderAdvPlayers(sp, cats, cat, q);
     let list = Object.values(M.players).map((p) => ({ p, a: aggPlayer(M, p) }));
@@ -852,6 +853,32 @@
     list = list.slice(0, 400);
     h += table(tid, cols, list, S.players.sort, 'players');
     return h;
+  }
+  // Dec 28 (Keith): who is hot: shots on goal and goals over the last 10 days, against his season average
+  function renderTrend(M, cats, cat, q) {
+    const last = M.playerRows.reduce((m, r) => (r.date > m ? r.date : m), ''), from = new Date(new Date(last).getTime() - 10 * 864e5).toISOString();
+    const tdy = dayKey(new Date().toISOString()), nt = ((S.top && S.top.nights) || []).find((n) => n.day === tdy && (n.games || []).length);
+    const fix = { LAK: 'LA', SJS: 'SJ', TBL: 'TB', NJD: 'NJ' }, tonight = new Set(nt ? nt.games.flatMap((g) => [g.away, g.home]).map((t) => fix[t] || t) : []), only = !!nt && S.xgv.tall !== '1';
+    const L = Object.values(M.players).filter((p) => p.pos !== 'G' && (!q || p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q))).map((p) => {
+      const R10 = p.rows.filter((r) => r.date > from), gp = p.rows.length;
+      if (R10.length < 2 || !gp) return null;
+      const sog = R10.reduce((s, r) => s + (r.shots || 0), 0), g = R10.reduce((s, r) => s + (r.goals || 0), 0), ss = p.rows.reduce((s, r) => s + (r.shots || 0), 0), sg = p.rows.reduce((s, r) => s + (r.goals || 0), 0);
+      return { p, ab: M.abbr[p.team] || p.team, n: R10.length, sog, spg: sog / R10.length, sseas: ss / gp, g, gpg: g / R10.length, gseas: sg / gp, list: R10.slice().reverse() };
+    }).filter((x) => x && (!only || tonight.has(x.ab)));
+    const arrow = (now, seas, d) => { const df = now - seas; return '<span class="' + (df > 0.05 ? 'pos' : df < -0.05 ? 'neg' : '') + '">' + (df > 0.05 ? '\u25b2 +' : df < -0.05 ? '\u25bc ' : '') + df.toFixed(d) + '</span>'; };
+    const games = (x, k) => '<small class="glog">' + x.list.map((r) => r[k] || 0).join(' \u00b7 ') + '</small>';
+    const row = (x, i, a, b) => '<tr data-pid="' + esc(x.p.id) + '" class="click"><td>' + (i + 1) + '</td><td><b>' + esc(x.p.name) + '</b> <small>' + esc(x.ab + (x.p.pos ? ' ' + x.p.pos : '')) + '</small>' + (tonight.has(x.ab) ? ' <span class="count-pill">tonight</span>' : '') + '</td><td class="n">' + x.n + '</td>' + a + b + '</tr>';
+    const S1 = L.slice().sort((a, b) => b.spg - a.spg || b.sog - a.sog).slice(0, 25), G1 = L.filter((x) => x.g > 0).sort((a, b) => b.g - a.g || b.gpg - a.gpg).slice(0, 25);
+    let h = '<div class="toolbar"><div class="seg-ctl" role="tablist">' + Object.keys(cats).map((k) => '<button type="button" data-cat="' + k + '" class="' + (k === cat ? 'on' : '') + '">' + cats[k].label + '</button>').join('') + '</div>' +
+      (nt ? '<div class="seg-ctl"><button type="button" data-xg="tall:0" class="' + (only ? 'on' : '') + '" aria-pressed="' + only + '">Playing tonight</button><button type="button" data-xg="tall:1" class="' + (only ? '' : 'on') + '" aria-pressed="' + !only + '">Everyone</button></div>' : '') +
+      '<label class="f grow">Search<input id="p-q" type="search" placeholder="Player or team" value="' + esc(S.players.q) + '"></label></div>';
+    if (S.players.sel && M.players[S.players.sel]) h += playerPanel(M, M.players[S.players.sel]);
+    h += '<p class="lede">Who is hot over the <b>last 10 days</b> (games since ' + esc(fmtShort.format(new Date(from))) + '), against his own season average. \u25b2 means he is above his season pace. Tap a player for his game log.' + (only ? ' Showing teams that play tonight.' : '') + '</p>';
+    h += '<div class="trend2"><div><h3>\ud83c\udfaf Shots on goal</h3><div class="tscroll"><table class="data"><thead><tr><th>#</th><th>Player</th><th class="n">GP</th><th class="n">SOG/game</th><th class="n">vs season</th><th>Each game (newest first)</th></tr></thead><tbody>' +
+      (S1.map((x, i) => row(x, i, '<td class="n"><b>' + x.spg.toFixed(1) + '</b></td><td class="n">' + arrow(x.spg, x.sseas, 1) + '</td>', '<td>' + games(x, 'shots') + '</td>')).join('') || '<tr><td colspan="6">Nobody yet.</td></tr>') + '</tbody></table></div></div>' +
+      '<div><h3>\ud83d\udea8 Goals</h3><div class="tscroll"><table class="data"><thead><tr><th>#</th><th>Player</th><th class="n">GP</th><th class="n">Goals</th><th class="n">Per game vs season</th><th>Each game (newest first)</th></tr></thead><tbody>' +
+      (G1.map((x, i) => row(x, i, '<td class="n"><b>' + x.g + '</b></td><td class="n">' + x.gpg.toFixed(2) + ' ' + arrow(x.gpg, x.gseas, 2) + '</td>', '<td>' + games(x, 'goals') + '</td>')).join('') || '<tr><td colspan="6">Nobody yet.</td></tr>') + '</tbody></table></div></div></div>';
+    return h + '<p class="note">Hot streaks are real but short: a player\'s season rate still predicts his next game better than his last 10 days alone, which is why the model blends both.</p>';
   }
   // Usage (nflverse) and Shooting (NHL stats API) views: season rows straight from the extra data files
   function renderAdvPlayers(sp, cats, cat, q) {
@@ -1192,8 +1219,12 @@
       return '<details class="pday"' + (i < (af ? 5 : 1) ? ' open' : '') + '><summary><b>' + esc(fmtShort.format(new Date(d + 'T12:00:00Z'))) + '</b> ' + r.w + '-' + (r.n - r.w) + ' <span class="' + cls(r.pr) + '">' + units(r.pr) + '</span></summary>' + body + '</details>'; }).join('');
     // by bet size
     const by = nfl ? [['Anytime TD', P.filter((k) => k.kind === 'td')], ['Receiving yards', P.filter((k) => k.kind === 'rec')], ['Rushing yards', P.filter((k) => k.kind === 'rush')]] : [2, 3, 4, 5].map((n) => [n + '+ shots', P.filter((k) => k.kind === 'shots' && k.need === n)]).concat([['Anytime goal', P.filter((k) => k.kind === 'goal')]]);
-    h += '<h3>By bet</h3><div class="tscroll"><table class="data"><thead><tr><th>Bet</th><th class="n">Bets</th><th class="n">Won</th><th class="n">Hit rate</th><th class="n">We expected</th><th class="n">Profit</th></tr></thead><tbody>' +
-      by.filter(([, L]) => L.length).map(([l, L]) => { const r = rec(L); return '<tr><td>' + l + '</td><td class="n">' + r.n + '</td><td class="n">' + r.w + '-' + (r.n - r.w) + '</td><td class="n"><b>' + pc(r.w / r.n) + '</b></td><td class="n">' + pc(r.exp / r.n) + '</td><td class="n"><b class="' + cls(r.pr) + '">' + units(r.pr) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
+    // Dec 28 (Keith): tap a bet to see who hit their mark
+    const bbOpen = S.xgv.bb || '', gotU = (k) => (k.kind === 'goal' ? ' G' : k.kind === 'shots' ? ' shots' : k.kind === 'td' ? ' TD' : ' yds');
+    h += '<h3>By bet</h3><p class="note">Tap a bet to see who hit their mark.</p><div class="tscroll"><table class="data"><thead><tr><th>Bet</th><th class="n">Bets</th><th class="n">Won</th><th class="n">Hit rate</th><th class="n">We expected</th><th class="n">Profit</th></tr></thead><tbody>' +
+      by.filter(([, L]) => L.length).map(([l, L]) => { const r = rec(L), key = S.sp + '.' + l.replace(/[^a-z0-9]/gi, ''), open = bbOpen === key;
+        const list = open ? '<tr class="xrow"><td colspan="6"><ul class="hitlist">' + L.slice().sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : (b.hit ? 1 : 0) - (a.hit ? 1 : 0))).map((k) => '<li class="' + (k.hit ? 'pos' : 'neg') + '">' + (k.hit ? '\u2705' : '\u274c') + ' <b>' + esc(k.name) + '</b> <small>' + esc(k.team || '') + '</small> ' + esc((BETN[k.kind] || BETN.shots)(k)) + ' ' + esc(k.odds || '') + ' <span class="hl-got">got ' + (k.got == null ? '\u2013' : k.got) + gotU(k) + '</span> <small>' + esc(fmtShort.format(new Date(k.day + 'T12:00:00Z'))) + '</small></li>').join('') + '</ul></td></tr>' : '';
+        return '<tr class="bbrow' + (open ? ' xopen' : '') + '"><td><button type="button" class="xbtn" data-xg="bb:' + (open ? '' : key) + '" aria-expanded="' + open + '">' + l + ' <span aria-hidden="true">' + (open ? '\u25b4' : '\u25be') + '</span></button></td><td class="n">' + r.n + '</td><td class="n">' + r.w + '-' + (r.n - r.w) + '</td><td class="n"><b>' + pc(r.w / r.n) + '</b></td><td class="n">' + pc(r.exp / r.n) + '</td><td class="n"><b class="' + cls(r.pr) + '">' + units(r.pr) + '</b></td></tr>' + list; }).join('') + '</tbody></table></div>';
     if (R.nights && nfl) h += '<h3>Top 10 lists</h3><ul class="plain"><li>TD list: ' + (o.td_hits || 0) + ' scored of ' + (o.td_n || 0) + ' (we expected ' + (o.td_expected || 0).toFixed(1) + ')</li><li>Receiving: ' + (o.rec_n ? (o.rec_yds / o.rec_n).toFixed(1) : '0') + ' yards a player (we projected ' + (o.rec_n ? (o.rec_expected / o.rec_n).toFixed(1) : '0') + '); rushing: ' + (o.rush_n ? (o.rush_yds / o.rush_n).toFixed(1) : '0') + ' (we projected ' + (o.rush_n ? (o.rush_expected / o.rush_n).toFixed(1) : '0') + ')</li></ul>';
     else if (R.nights) h += '<h3>Top 10 lists</h3><ul class="plain"><li>Top 10 shooters: <b>' + (o.top_n ? (o.top_shots / o.top_n).toFixed(2) : '0') + '</b> shots each (we expected ' + (o.top_n ? (o.top_expected / o.top_n).toFixed(2) : '0') + '), ' + (o.top_n ? pc(o.top_3plus / o.top_n) : '0%') + ' got 3+</li>' +
       '<li>Goal list: ' + (o.goal_hits || 0) + ' scored of ' + (o.goal_n || 0) + ' (we expected ' + (o.goal_expected || 0).toFixed(1) + ')</li></ul>';

@@ -1357,10 +1357,18 @@
     const m = S.meta[sp];
     $('#fresh').textContent = m ? m.games + ' games through ' + fmtShort.format(new Date(m.last + 'T12:00:00Z')) + ' (' + sp.toUpperCase() + ')' : '';
   }
-  const PALETTES = { pink: 'Rox Pink', gold: 'Gold', teal: 'Teal', blue: 'Blue', orange: 'Orange', purple: 'Purple' };
+  // Dec 28 (Keith): try colour schemes so the new boards don't look like the site he showed us; gold = Rox Locks default
+  const PALETTES = { gold: 'Gold', ice: 'Ice', red: 'Goal Light', emerald: 'Emerald', violet: 'Violet' };
+  const PAL_SW = { gold: ['#FFC21A', '#172127'], ice: ['#4FC3F7', '#0F1C29'], red: ['#FF4D5E', '#18191C'], emerald: ['#2FD4A3', '#121E1B'], violet: ['#B388FF', '#181726'] };
+  function palPicker() {
+    const box = document.querySelector('.hctl'); if (!box || document.querySelector('.pal')) return;
+    const d = document.createElement('div'); d.className = 'pal'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Colour scheme');
+    d.innerHTML = '<span>Colors</span>' + Object.keys(PALETTES).map((k) => '<button type="button" data-pal="' + k + '" title="' + PALETTES[k] + '" aria-label="' + PALETTES[k] + '" style="--sw:' + PAL_SW[k][0] + ';--sw2:' + PAL_SW[k][1] + '"></button>').join('');
+    box.appendChild(d);
+  }
   function setPalette(name, announce) {
-    if (!PALETTES[name]) name = 'pink';
-    document.documentElement.setAttribute('data-palette', name);
+    if (!PALETTES[name]) name = 'gold';
+    if (name === 'gold') document.documentElement.removeAttribute('data-palette'); else document.documentElement.setAttribute('data-palette', name);
     document.querySelectorAll('[data-pal]').forEach((b) => { const on = b.dataset.pal === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     store.set('ss-pal', name);
     if (announce) flash(PALETTES[name] + ' color scheme');
@@ -1442,7 +1450,7 @@
   }
 
   async function start() {
-    document.documentElement.removeAttribute('data-palette');   // one colour scheme now (Rox Locks gold)
+    palPicker(); setPalette(new URLSearchParams(location.search).get('colors') || store.get('ss-pal') || 'gold');
     try { await loadAll(); } catch (err) { $('#view').innerHTML = '<p class="empty err">The data files did not load (' + esc(err.message) + '). Reload the page to try again.</p>'; return; }
     loadParlay();
     if (!readHash()) { const sv = store.get('kc-sp'); if (SPS.includes(sv)) S.sp = sv; }

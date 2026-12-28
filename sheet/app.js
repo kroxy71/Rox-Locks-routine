@@ -1389,8 +1389,8 @@
     $('#fresh').textContent = m ? m.games + ' games through ' + fmtShort.format(new Date(m.last + 'T12:00:00Z')) + ' (' + sp.toUpperCase() + ')' : '';
   }
   // Dec 28 (Keith): try colour schemes so the new boards don't look like the site he showed us; gold = Rox Locks default
-  const PALETTES = { gold: 'Gold', ice: 'Ice', red: 'Goal Light', emerald: 'Emerald', violet: 'Violet' };
-  const PAL_SW = { gold: ['#FFC21A', '#172127'], ice: ['#4FC3F7', '#0F1C29'], red: ['#FF4D5E', '#18191C'], emerald: ['#2FD4A3', '#121E1B'], violet: ['#B388FF', '#181726'] };
+  const PALETTES = { gold: 'Gold', ice: 'Ice', red: 'Goal Light', emerald: 'Emerald', violet: 'Violet', live: 'Live' };
+  const PAL_SW = { gold: ['#FFC21A', '#172127'], ice: ['#4FC3F7', '#0F1C29'], red: ['#FF4D5E', '#18191C'], emerald: ['#2FD4A3', '#121E1B'], violet: ['#B388FF', '#181726'], live: ['#FF4F64', '#2A1F55'] };
   function palPicker() {
     const box = document.querySelector('.hctl'); if (!box || document.querySelector('.pal')) return;
     const d = document.createElement('div'); d.className = 'pal'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Colour scheme');

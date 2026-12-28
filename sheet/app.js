@@ -37,9 +37,9 @@
     jobs.push(optCsv('nhl_skaters.csv').then((rows) => ['advnhl', 'adv', rows]));
     jobs.push(optCsv('nfl_eff.csv').then((rows) => ['eff', 'eff', rows]));
     jobs.push(fetch('data/suggest_log.json').then((r) => (r.ok ? r.json() : [])).catch(() => []).then((x) => ['slog', 'slog', x]));   // Dec 19: suggestions saved each morning   // Dec 19: nflverse play-by-play team efficiency
-    jobs.push(fetch('data/nhl_xg.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['xg', 'xg', x]));
-    jobs.push(fetch('data/nhl_top10.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['top', 'top', x]));   // Dec 24: nightly Top 10 (shots, goals)
-    jobs.push(fetch('data/nfl_top10.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['topnfl', 'top', x]));   // Dec 27: NFL Tonight (TD, yards)
+    jobs.push(fetch('data/nhl_xg.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['xg', 'xg', x]));
+    jobs.push(fetch('data/nhl_top10.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['top', 'top', x]));   // Dec 24: nightly Top 10 (shots, goals)
+    jobs.push(fetch('data/nfl_top10.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['topnfl', 'top', x]));   // Dec 27: NFL Tonight (TD, yards)
     jobs.push(optCsv('dimers.csv').then((rows) => ['dimers', 'dimers', rows]));
     jobs.push(optCsv('bpi.csv').then((rows) => ['bpi', 'bpi', rows]));
     jobs.push(fetch('data/teams.csv').then((r) => (r.ok ? r.text() : '')).then((x) => ['teams', 'teams', x ? K.parseCSV(x) : []]).catch(() => ['teams', 'teams', []]));

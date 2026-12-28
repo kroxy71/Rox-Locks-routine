@@ -1161,35 +1161,41 @@
     if (v === 'xg') return renderXg('te', seg);
     return '<div class="toolbar">' + seg + '</div>' + (v === 'games' ? renderGames() : renderTeams());
   }
+  // Dec 28 (Keith): Accuracy is only about our picks: a record per card (tap one to see its picks), night-by-night history, every pick.
+  // The game model test / model bets back-tests were dropped for hockey and NFL (other sports keep them)
+  const NFL_CARDS = [['likely', '\ud83c\udfaf Most likely'], ['value', '\ud83d\udcb2 Value'], ['td', '\ud83c\udfc8 Anytime TD']];
   function renderNhlAcc() {
-    const [v, seg] = nhlSeg('av', [['picks', 'Our picks'], ['game', 'Game model test'], ['bets', 'Game model bets']], 'picks');
-    if (v !== 'picks') return '<div class="toolbar">' + seg + '</div>' + (v === 'game' ? renderAcc() : renderTrack());
     const nfl = S.sp === 'nfl', T0 = topOf(S.sp), R = (T0 && T0.record) || {}, o = R.tot || {}, P = R.picks || [], pc = (v) => Math.round(100 * v) + '%';
-    const units = (v) => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(2) + 'u';
+    const units = (v) => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(2) + 'u', cls = (v) => (v >= 0 ? 'pos' : 'neg');
     const dec = (a) => { a = parseInt(a, 10); return a > 0 ? 1 + a / 100 : 1 + 100 / -a; }, rec = (L) => { const w = L.filter((k) => k.hit).length; return { n: L.length, w, pr: L.reduce((s, k) => s + (k.hit ? dec(k.odds) - 1 : -1), 0), exp: L.reduce((s, k) => s + k.p, 0) }; };
-    let h = '<div class="toolbar">' + seg + '</div><div class="hero"><h2>How did our picks do?<span>Tonight\'s picks card and the Top 10 lists, graded from the box scores</span></h2></div>';
-    if (!P.length && !R.nights) return h + '<p class="empty">Nothing graded yet. The first ' + (nfl ? 'NFL picks card is Dec 27' : 'picks card is Dec 26') + '; it is graded the next morning.</p>';
-    const groups = nfl ? [['All picks', P], ['\ud83c\udfaf Most likely', P.filter((k) => k.tier === 'likely')], ['\ud83d\udcb2 Value', P.filter((k) => k.tier === 'value')], ['\ud83c\udfc8 Anytime TD', P.filter((k) => k.tier === 'td')], ['Receiving yards', P.filter((k) => k.kind === 'rec')], ['Rushing yards', P.filter((k) => k.kind === 'rush')]]
-      : [['All picks', P], ['\ud83c\udfaf Most likely shots', P.filter((k) => k.tier === 'likely')], ['\ud83d\udcb2 Shots value', P.filter((k) => k.tier === 'value')], ['\ud83d\udea8 Anytime goal', P.filter((k) => k.tier === 'goal')]]
-      .concat([2, 3, 4, 5].map((n) => [n + '+ shots', P.filter((k) => k.kind === 'shots' && k.need === n)]));
-    if (!nfl) {
-      // Dec 28 (Keith): one card per picks card (most likely SOG, anytime goal, SOG value), then the rest by shots number
-      const card = (t, l) => { const L = P.filter((k) => k.tier === t), r = L.length ? rec(L) : null; return '<div class="pc1 pc-' + t + '"><h4>' + l + '</h4>' + (r ? '<p class="big-rec"><b>' + r.w + '-' + (r.n - r.w) + '</b> <b class="' + (r.pr >= 0 ? 'pos' : 'neg') + '">' + units(r.pr) + '</b></p><p class="note">Hit ' + pc(r.w / r.n) + ' of ' + r.n + ' bets; we expected ' + pc(r.exp / r.n) + '.</p>' : '<p class="note">No bets graded yet.</p>') + '</div>'; };
-      const all = rec(P);
-      h += '<p class="lede">All picks: <b>' + all.w + '-' + (all.n - all.w) + '</b>, <b class="' + (all.pr >= 0 ? 'pos' : 'neg') + '">' + units(all.pr) + '</b> over ' + (R.nights || 0) + ' night' + (R.nights === 1 ? '' : 's') + ' (1 unit a bet).</p><div class="pcards">' + NHL_CARDS.map(([t, l]) => card(t, l)).join('') + '</div>';
-      groups.splice(0, 4);
-      h += '<h3>SOG picks by number of shots</h3>';
-    }
-    h += '<div class="tscroll"><table class="data"><thead><tr><th>Picks</th><th class="n">Bets</th><th class="n">Won</th><th class="n">Hit rate</th><th class="n">We expected</th><th class="n">Profit (1u a bet)</th></tr></thead><tbody>' +
-      groups.filter(([, L]) => L.length).map(([l, L]) => { const r = rec(L); return '<tr><td>' + l + '</td><td class="n">' + r.n + '</td><td class="n">' + r.w + '-' + (r.n - r.w) + '</td><td class="n"><b>' + pc(r.w / r.n) + '</b></td><td class="n">' + pc(r.exp / r.n) + '</td><td class="n"><b class="' + (r.pr >= 0 ? 'pos' : 'neg') + '">' + units(r.pr) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
-    if (P.length) {
-      const days = Array.from(new Set(P.map((k) => k.day)));
-      h += '<h3>Every pick</h3>' + days.map((d) => { const L = P.filter((k) => k.day === d), r = rec(L); const line = (k) => pickLine(Object.assign({ r5: [0, 0], r10: [0, 0], xs: 0 }, k, { why: '' }), S.sp).replace(/<div class="pk-w">[^]*?<\/div>/g, '');
-        const body = nfl ? '<ul class="pks">' + L.map(line).join('') + '</ul>' : '<div class="pcards">' + NHL_CARDS.map(([t, l]) => { const G = L.filter((k) => k.tier === t); if (!G.length) return ''; const g = rec(G); return '<div class="pc1 pc-' + t + '"><h4>' + l + ' <span class="pc-s">' + g.w + '-' + (g.n - g.w) + ' ' + units(g.pr) + '</span></h4><ul class="pks">' + G.map(line).join('') + '</ul></div>'; }).join('') + '</div>' + (L.some((k) => k.tier === 'goal') ? '' : '<p class="note">No anytime goal card this night: the goal prices didn\'t reach the page.</p>');
-        return '<details class="pday"' + (d === days[0] ? ' open' : '') + '><summary><b>' + esc(fmtShort.format(new Date(d + 'T12:00:00Z'))) + '</b> ' + r.w + '-' + (r.n - r.w) + ' <span class="' + (r.pr >= 0 ? 'pos' : 'neg') + '">' + units(r.pr) + '</span></summary>' + body + '</details>'; }).join('');
-    }
-    if (R.nights && nfl) h += '<h3>Top 10 lists (' + R.nights + ' game day' + (R.nights > 1 ? 's' : '') + ')</h3><ul class="plain"><li>TD list: ' + (o.td_hits || 0) + ' scored of ' + (o.td_n || 0) + ' (we expected ' + (o.td_expected || 0).toFixed(1) + ')</li><li>Receiving: ' + (o.rec_n ? (o.rec_yds / o.rec_n).toFixed(1) : '0') + ' yards a player (we projected ' + (o.rec_n ? (o.rec_expected / o.rec_n).toFixed(1) : '0') + '); rushing: ' + (o.rush_n ? (o.rush_yds / o.rush_n).toFixed(1) : '0') + ' (we projected ' + (o.rush_n ? (o.rush_expected / o.rush_n).toFixed(1) : '0') + ')</li></ul>';
-    else if (R.nights) h += '<h3>Top 10 lists (' + R.nights + ' night' + (R.nights > 1 ? 's' : '') + ')</h3><ul class="plain"><li>Top 10 shooters: <b>' + (o.top_n ? (o.top_shots / o.top_n).toFixed(2) : '0') + '</b> shots each (we expected ' + (o.top_n ? (o.top_expected / o.top_n).toFixed(2) : '0') + '), ' + (o.top_n ? pc(o.top_3plus / o.top_n) : '0%') + ' got 3+</li>' +
+    const CARDS = nfl ? NFL_CARDS : NHL_CARDS, afv = String(S.xgv.af || '').split('.'), af = afv[0] === S.sp && CARDS.some(([t]) => t === afv[1]) ? afv[1] : '';
+    let h = '<div class="hero"><h2>How did our picks do?<span>Every pick on the cards, graded from the box scores, 1 unit a bet</span></h2></div>';
+    if (!P.length) return h + '<p class="empty">Nothing graded yet. The first ' + (nfl ? 'NFL picks card is Dec 27' : 'picks card is Dec 26') + '; it is graded the night of the games, after midnight.</p>';
+    const all = rec(P);
+    h += '<p class="lede">All picks: <b>' + all.w + '-' + (all.n - all.w) + '</b> (' + pc(all.w / all.n) + '), <b class="' + cls(all.pr) + '">' + units(all.pr) + '</b> over ' + (R.nights || 0) + (nfl ? ' game day' : ' night') + (R.nights === 1 ? '' : 's') + '. Tap a card to see its picks.</p>';
+    h += '<div class="pcards">' + CARDS.map(([t, l]) => { const L = P.filter((k) => k.tier === t), r = L.length ? rec(L) : null;
+      return '<button type="button" class="pc1 pc-' + t + ' pcbtn' + (af === t ? ' on' : '') + '" data-xg="af:' + (af === t ? '' : S.sp + '.' + t) + '" aria-pressed="' + (af === t) + '"><h4>' + l + '</h4>' + (r ? '<p class="big-rec"><b>' + r.w + '-' + (r.n - r.w) + '</b> <b class="' + cls(r.pr) + '">' + units(r.pr) + '</b></p><p class="note">Hit ' + pc(r.w / r.n) + ' of ' + r.n + ' bets; we expected ' + pc(r.exp / r.n) + '.</p><span class="pc-go">' + (af === t ? 'Showing its picks \u25be' : 'See the picks \u203a') + '</span>' : '<p class="note">No bets graded yet.</p>') + '</button>'; }).join('') + '</div>';
+    // night by night, with the running total
+    const days = Array.from(new Set(P.map((k) => k.day))).sort();
+    let run = 0;
+    const nights = days.map((d) => { const r = rec(P.filter((k) => k.day === d && (!af || k.tier === af))); run += r.pr; return { d, r, run }; }).filter((x) => x.r.n);
+    const top = Math.max(1, ...nights.map((x) => Math.abs(x.run)));
+    h += '<h3>' + (nfl ? 'Game day' : 'Night') + ' by ' + (nfl ? 'game day' : 'night') + (af ? ': ' + CARDS.find(([t]) => t === af)[1] : '') + '</h3><div class="tscroll"><table class="data"><thead><tr><th>Date</th><th class="n">Bets</th><th class="n">Won</th><th class="n">That ' + (nfl ? 'day' : 'night') + '</th><th class="n">Running total</th><th class="trend">Trend</th></tr></thead><tbody>' +
+      nights.slice().reverse().map((x) => '<tr><td>' + esc(fmtShort.format(new Date(x.d + 'T12:00:00Z'))) + '</td><td class="n">' + x.r.n + '</td><td class="n">' + x.r.w + '-' + (x.r.n - x.r.w) + '</td><td class="n"><b class="' + cls(x.r.pr) + '">' + units(x.r.pr) + '</b></td><td class="n"><b class="' + cls(x.run) + '">' + units(x.run) + '</b></td><td class="trend"><span class="tbar ' + cls(x.run) + '" style="width:' + Math.round(100 * Math.abs(x.run) / top) + '%"></span></td></tr>').join('') + '</tbody></table></div>';
+    // every pick, newest night first, split by card
+    const line = (k) => pickLine(Object.assign({ r5: [0, 0], r10: [0, 0], xs: 0 }, k, { why: '' }), S.sp).replace(/<div class="pk-w">[^]*?<\/div>/g, '');
+    const shown = days.slice().reverse().filter((d) => P.some((k) => k.day === d && (!af || k.tier === af)));
+    h += '<h3 id="every">' + (af ? CARDS.find(([t]) => t === af)[1] + ': every pick <button type="button" class="linkbtn" data-xg="af:">Show all cards</button>' : 'Every pick') + '</h3>' + shown.map((d, i) => {
+      const L = P.filter((k) => k.day === d && (!af || k.tier === af)), r = rec(L);
+      const body = '<div class="pcards">' + CARDS.filter(([t]) => !af || t === af).map(([t, l]) => { const G = L.filter((k) => k.tier === t); if (!G.length) return ''; const g = rec(G); return '<div class="pc1 pc-' + t + '"><h4>' + l + ' <span class="pc-s">' + g.w + '-' + (g.n - g.w) + ' ' + units(g.pr) + '</span></h4><ul class="pks">' + G.map(line).join('') + '</ul></div>'; }).join('') + '</div>' +
+        (!nfl && !af && !L.some((k) => k.tier === 'goal') ? '<p class="note">No anytime goal card this night: the goal prices didn\'t reach the page.</p>' : '');
+      return '<details class="pday"' + (i < (af ? 5 : 1) ? ' open' : '') + '><summary><b>' + esc(fmtShort.format(new Date(d + 'T12:00:00Z'))) + '</b> ' + r.w + '-' + (r.n - r.w) + ' <span class="' + cls(r.pr) + '">' + units(r.pr) + '</span></summary>' + body + '</details>'; }).join('');
+    // by bet size
+    const by = nfl ? [['Anytime TD', P.filter((k) => k.kind === 'td')], ['Receiving yards', P.filter((k) => k.kind === 'rec')], ['Rushing yards', P.filter((k) => k.kind === 'rush')]] : [2, 3, 4, 5].map((n) => [n + '+ shots', P.filter((k) => k.kind === 'shots' && k.need === n)]).concat([['Anytime goal', P.filter((k) => k.kind === 'goal')]]);
+    h += '<h3>By bet</h3><div class="tscroll"><table class="data"><thead><tr><th>Bet</th><th class="n">Bets</th><th class="n">Won</th><th class="n">Hit rate</th><th class="n">We expected</th><th class="n">Profit</th></tr></thead><tbody>' +
+      by.filter(([, L]) => L.length).map(([l, L]) => { const r = rec(L); return '<tr><td>' + l + '</td><td class="n">' + r.n + '</td><td class="n">' + r.w + '-' + (r.n - r.w) + '</td><td class="n"><b>' + pc(r.w / r.n) + '</b></td><td class="n">' + pc(r.exp / r.n) + '</td><td class="n"><b class="' + cls(r.pr) + '">' + units(r.pr) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
+    if (R.nights && nfl) h += '<h3>Top 10 lists</h3><ul class="plain"><li>TD list: ' + (o.td_hits || 0) + ' scored of ' + (o.td_n || 0) + ' (we expected ' + (o.td_expected || 0).toFixed(1) + ')</li><li>Receiving: ' + (o.rec_n ? (o.rec_yds / o.rec_n).toFixed(1) : '0') + ' yards a player (we projected ' + (o.rec_n ? (o.rec_expected / o.rec_n).toFixed(1) : '0') + '); rushing: ' + (o.rush_n ? (o.rush_yds / o.rush_n).toFixed(1) : '0') + ' (we projected ' + (o.rush_n ? (o.rush_expected / o.rush_n).toFixed(1) : '0') + ')</li></ul>';
+    else if (R.nights) h += '<h3>Top 10 lists</h3><ul class="plain"><li>Top 10 shooters: <b>' + (o.top_n ? (o.top_shots / o.top_n).toFixed(2) : '0') + '</b> shots each (we expected ' + (o.top_n ? (o.top_expected / o.top_n).toFixed(2) : '0') + '), ' + (o.top_n ? pc(o.top_3plus / o.top_n) : '0%') + ' got 3+</li>' +
       '<li>Goal list: ' + (o.goal_hits || 0) + ' scored of ' + (o.goal_n || 0) + ' (we expected ' + (o.goal_expected || 0).toFixed(1) + ')</li></ul>';
     return h + '<p class="note">Bets are 1 unit at the price on the card (the best price we had). A player who didn\'t play is no bet. "We expected" is the average of our chances: if the hit rate keeps landing near it, our chances are honest.</p>';
   }
@@ -1290,7 +1296,7 @@
       if (t.closest('#pl-clear')) { S.parlay = []; saveParlay(); return render(); }
       const card = t.closest('[data-game]'); if (card) { const L = S.lab[S.sp] || (S.lab[S.sp] = labDefaults()); L.gameId = card.dataset.game; L.btype = 'win'; L.line = ''; L.team = ''; L.pteam = ''; return go(null, 'lab'); }
       const th = t.closest('th[data-k]'); if (th) { const id = th.closest('table').dataset.tid; const cur = S.players.sort[id] || {}; const numeric = th.classList.contains('n'); S.players.sort[id] = { key: th.dataset.k, dir: cur.key === th.dataset.k ? (cur.dir === 'desc' ? 'asc' : 'desc') : (numeric ? 'desc' : 'asc') }; return render(); }
-      const xb = t.closest('[data-xg]'); if (xb) { const [k, v] = xb.dataset.xg.split(':'); S.xgv[k] = v; return render(); }
+      const xb = t.closest('[data-xg]'); if (xb) { const [k, v] = xb.dataset.xg.split(':'); S.xgv[k] = v; render(); if (k === 'af' && v) { const e = document.getElementById('every'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
       const cb = t.closest('[data-cat]'); if (cb) { S.players.cat[S.sp] = cb.dataset.cat; S.players.sel = null; return render(); }
       const pr = t.closest('tr[data-pid]'); if (pr) { S.players.sel = pr.dataset.pid; render(); window.scrollTo(0, 0); return; }
       if (t.closest('#p-close')) { S.players.sel = null; return render(); }

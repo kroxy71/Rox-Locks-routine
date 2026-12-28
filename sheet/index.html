@@ -31,18 +31,27 @@
 } }
 /* Dec 28 (Keith): colour schemes to try (picker in the header); gold is the Rox Locks default */
 /* Dec 28 (Keith): "Live" scheme from his phone-app screenshot: near-black, big rounded cards washed in deep purple and teal, coral LIVE red, bold white. Always dark. */
+:root[data-glow]{color-scheme:dark;--ink:#FFFFFF;--ink-2:#D9D9E0;--muted:#9A9AA6;--bad:#FF6B6B;--bad-soft:#2B1515;--away:#34343D;--r:18px;--r-sm:14px}
 :root[data-palette="live"]{color-scheme:dark;--bg:#0A0A0D;--panel:#141418;--panel-2:#17171C;--pill:#222228;--ink:#FFFFFF;--ink-2:#D9D9E0;--muted:#9A9AA6;--line:#26262E;--line-2:#1E1E25;--th:#111115;--hover:#1D1D23;--navbg:rgba(10,10,13,.88);--footbg:#060608;--slipbg:rgba(20,20,24,.97);
   --accent:#B9A6FF;--accent-2:#D3C7FF;--accent-ink:#140A33;--accent-soft:#221B3A;--accent-line:#5B4A9E;--glow:150,120,255;--hot:#FF4F64;--hot-ink:#1A0006;--hot-soft:#2E1419;--hot-glow:255,79,100;
   --ok:#3DDCB4;--ok-ink:#00140F;--ok-soft:#10261F;--bad:#FF6B6B;--bad-soft:#2B1515;--away:#34343D;--track:#24242B;--r:18px;--r-sm:14px;
-  --g-purple:radial-gradient(120% 140% at 0% 0%,#3A2A78 0%,#241C4A 38%,#15141C 75%);--g-teal:radial-gradient(120% 140% at 0% 100%,#1F6B5C 0%,#163C36 40%,#141518 78%);--g-plum:radial-gradient(120% 140% at 100% 0%,#5A2440 0%,#2C1724 40%,#141418 78%)}
-:root[data-palette="live"] body{background:#0A0A0D}
-:root[data-palette="live"] .mcard,:root[data-palette="live"] .pc1,:root[data-palette="live"] .pcardx,:root[data-palette="live"] .card{border-radius:22px;border-color:rgba(255,255,255,.06);box-shadow:0 10px 30px rgba(0,0,0,.45)}
-:root[data-palette="live"] .mcard:nth-child(3n+1),:root[data-palette="live"] .pc1:nth-child(3n+1),:root[data-palette="live"] .pcardx{background:var(--g-purple)}
-:root[data-palette="live"] .mcard:nth-child(3n+2),:root[data-palette="live"] .pc1:nth-child(3n+2){background:var(--g-teal)}
-:root[data-palette="live"] .mcard:nth-child(3n),:root[data-palette="live"] .pc1:nth-child(3n){background:var(--g-plum)}
-:root[data-palette="live"] .pc1{border-top:1px solid rgba(255,255,255,.06)}
-:root[data-palette="live"] .mcard .tile,:root[data-palette="live"] .mcard [class*="tile"],:root[data-palette="live"] .pc1 .pick,:root[data-palette="live"] .count-pill{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.07)}
-:root[data-palette="live"] .board,:root[data-palette="live"] table.data{border-radius:18px}
+  --g1:radial-gradient(120% 140% at 0% 0%,#3A2A78 0%,#241C4A 38%,#15141C 75%);--g2:radial-gradient(120% 140% at 0% 100%,#1F6B5C 0%,#163C36 40%,#141518 78%);--g3:radial-gradient(120% 140% at 100% 0%,#5A2440 0%,#2C1724 40%,#141418 78%)}
+/* Arctic: icy blue / deep teal / indigo glow */
+:root[data-palette="arctic"]{--bg:#07090D;--panel:#12151B;--panel-2:#12151B;--pill:#1E232C;--line:#232934;--line-2:#232934;--th:#07090D;--hover:#1E232C;--navbg:rgba(0,0,0,.82);--footbg:#050506;--slipbg:rgba(18,18,22,.97);--track:#1E232C;--accent:#7FD3FF;--accent-2:#B5E6FF;--accent-ink:#00131F;--accent-soft:#13222E;--accent-line:#2F6C8C;--glow:127,211,255;--hot:#FF5C8A;--hot-ink:#140006;--hot-soft:#2D1420;--hot-glow:255,92,138;--ok:#46E0B0;--ok-ink:#00140F;--ok-soft:#10261F;--g1:radial-gradient(120% 140% at 0% 0%,#1C4C7A 0%,#142A44 38%,#12151B 75%);--g2:radial-gradient(120% 140% at 0% 100%,#1B5F70 0%,#123540 40%,#12151B 78%);--g3:radial-gradient(120% 140% at 100% 0%,#2E2F7A 0%,#1B1C44 40%,#12151B 78%)}
+/* Ember: burnt orange / amber / crimson glow */
+:root[data-palette="ember"]{--bg:#0B0807;--panel:#17120F;--panel-2:#17120F;--pill:#261E19;--line:#2E241E;--line-2:#2E241E;--th:#0B0807;--hover:#261E19;--navbg:rgba(0,0,0,.82);--footbg:#050506;--slipbg:rgba(18,18,22,.97);--track:#261E19;--accent:#FFB15C;--accent-2:#FFCD94;--accent-ink:#1F0E00;--accent-soft:#2C1F12;--accent-line:#8A5624;--glow:255,177,92;--hot:#FF4545;--hot-ink:#140006;--hot-soft:#2E1414;--hot-glow:255,69,69;--ok:#5BDB8F;--ok-ink:#00140F;--ok-soft:#12261A;--g1:radial-gradient(120% 140% at 0% 0%,#7A2E12 0%,#44190C 38%,#17120F 75%);--g2:radial-gradient(120% 140% at 0% 100%,#6B4A12 0%,#3C2A0C 40%,#17120F 78%);--g3:radial-gradient(120% 140% at 100% 0%,#6E1424 0%,#3E0C15 40%,#17120F 78%)}
+/* Aurora: green / violet / blue northern-lights glow */
+:root[data-palette="aurora"]{--bg:#06090A;--panel:#111618;--panel-2:#111618;--pill:#1B2427;--line:#212C2F;--line-2:#212C2F;--th:#06090A;--hover:#1B2427;--navbg:rgba(0,0,0,.82);--footbg:#050506;--slipbg:rgba(18,18,22,.97);--track:#1B2427;--accent:#6EF2C2;--accent-2:#A8F8DB;--accent-ink:#00170F;--accent-soft:#102A22;--accent-line:#2D7A5E;--glow:110,242,194;--hot:#FF5FA2;--hot-ink:#140006;--hot-soft:#2D1424;--hot-glow:255,95,162;--ok:#6EF2C2;--ok-ink:#00140F;--ok-soft:#10261F;--g1:radial-gradient(120% 140% at 0% 0%,#145C4C 0%,#0E3530 38%,#111618 75%);--g2:radial-gradient(120% 140% at 0% 100%,#3B2A7A 0%,#221A46 40%,#111618 78%);--g3:radial-gradient(120% 140% at 100% 0%,#1D4F6E 0%,#122D40 40%,#111618 78%)}
+/* Gold Rush: the Rox Locks gold with dark bronze / olive glow */
+:root[data-palette="goldrush"]{--bg:#0A0907;--panel:#16140F;--panel-2:#16140F;--pill:#24211A;--line:#2C281F;--line-2:#2C281F;--th:#0A0907;--hover:#24211A;--navbg:rgba(0,0,0,.82);--footbg:#050506;--slipbg:rgba(18,18,22,.97);--track:#24211A;--accent:#FFC93C;--accent-2:#FFDD80;--accent-ink:#1A1200;--accent-soft:#2A2310;--accent-line:#8A6A1A;--glow:255,201,60;--hot:#FF5A4F;--hot-ink:#140006;--hot-soft:#2E1513;--hot-glow:255,90,79;--ok:#5BDB8F;--ok-ink:#00140F;--ok-soft:#12261A;--g1:radial-gradient(120% 140% at 0% 0%,#6B4E0E 0%,#3A2B09 38%,#16140F 75%);--g2:radial-gradient(120% 140% at 0% 100%,#5A3A14 0%,#33210C 40%,#16140F 78%);--g3:radial-gradient(120% 140% at 100% 0%,#2E3A1E 0%,#1A2112 40%,#16140F 78%)}
+:root[data-glow] body{background:#0A0A0D}
+:root[data-glow] .mcard,:root[data-glow] .pc1,:root[data-glow] .pcardx,:root[data-glow] .card{border-radius:22px;border-color:rgba(255,255,255,.06);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+:root[data-glow] .mcard:nth-child(3n+1),:root[data-glow] .pc1:nth-child(3n+1),:root[data-glow] .pcardx{background:var(--g1)}
+:root[data-glow] .mcard:nth-child(3n+2),:root[data-glow] .pc1:nth-child(3n+2){background:var(--g2)}
+:root[data-glow] .mcard:nth-child(3n),:root[data-glow] .pc1:nth-child(3n){background:var(--g3)}
+:root[data-glow] .pc1{border-top:1px solid rgba(255,255,255,.06)}
+:root[data-glow] .mcard .tile,:root[data-glow] .mcard [class*="tile"],:root[data-glow] .pc1 .pick,:root[data-glow] .count-pill{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.07)}
+:root[data-glow] .board,:root[data-glow] table.data{border-radius:18px}
 :root[data-palette="ice"]{--accent:#0277BD;--accent-2:#0391D9;--accent-soft:#E1F3FC;--accent-line:#8CCDEF;--glow:2,119,189;--hot:#D81B60;--hot-soft:#FCE4EC;--hot-glow:216,27,96}
 :root[data-palette="red"]{--accent:#C62835;--accent-2:#E0414E;--accent-soft:#FDE8EA;--accent-line:#EE9AA2;--glow:198,40,53;--hot:#1F2937;--hot-soft:#E5E7EB;--hot-glow:31,41,55}
 :root[data-palette="emerald"]{--accent:#00875F;--accent-2:#00A574;--accent-soft:#DFF5EC;--accent-line:#7FD1B5;--glow:0,135,95;--hot:#B45309;--hot-soft:#FEF3C7;--hot-glow:180,83,9}
@@ -350,4 +359,4 @@ b.lvn.lv-hit{color:var(--ok)}b.lvn.lv-one{color:var(--accent)}b.lvn.lv-miss{colo
 <div id="slip" class="slip" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="model.js?v=sg4"></script>
-<script src="app.js?v=sg18"></script>
+<script src="app.js?v=sg19"></script>

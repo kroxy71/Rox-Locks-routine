@@ -1389,8 +1389,9 @@
     $('#fresh').textContent = m ? m.games + ' games through ' + fmtShort.format(new Date(m.last + 'T12:00:00Z')) + ' (' + sp.toUpperCase() + ')' : '';
   }
   // Dec 28 (Keith): try colour schemes so the new boards don't look like the site he showed us; gold = Rox Locks default
-  const PALETTES = { gold: 'Gold', ice: 'Ice', red: 'Goal Light', emerald: 'Emerald', violet: 'Violet', live: 'Live' };
-  const PAL_SW = { gold: ['#FFC21A', '#172127'], ice: ['#4FC3F7', '#0F1C29'], red: ['#FF4D5E', '#18191C'], emerald: ['#2FD4A3', '#121E1B'], violet: ['#B388FF', '#181726'], live: ['#FF4F64', '#2A1F55'] };
+  const PALETTES = { gold: 'Gold', ice: 'Ice', red: 'Goal Light', emerald: 'Emerald', violet: 'Violet', live: 'Live', arctic: 'Arctic', ember: 'Ember', aurora: 'Aurora', goldrush: 'Gold Rush' };
+  const GLOW = { live: 1, arctic: 1, ember: 1, aurora: 1, goldrush: 1 };   // Dec 28 (Keith): the gradient-card look
+  const PAL_SW = { gold: ['#FFC21A', '#172127'], ice: ['#4FC3F7', '#0F1C29'], red: ['#FF4D5E', '#18191C'], emerald: ['#2FD4A3', '#121E1B'], violet: ['#B388FF', '#181726'], live: ['#FF4F64', '#2A1F55'], arctic: ['#7FD3FF', '#1C4C7A'], ember: ['#FFB15C', '#7A2E12'], aurora: ['#6EF2C2', '#3B2A7A'], goldrush: ['#FFC93C', '#6B4E0E'] };
   function palPicker() {
     const box = document.querySelector('.hctl'); if (!box || document.querySelector('.pal')) return;
     const d = document.createElement('div'); d.className = 'pal'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Colour scheme');
@@ -1400,6 +1401,7 @@
   function setPalette(name, announce) {
     if (!PALETTES[name]) name = 'gold';
     if (name === 'gold') document.documentElement.removeAttribute('data-palette'); else document.documentElement.setAttribute('data-palette', name);
+    if (GLOW[name]) document.documentElement.setAttribute('data-glow', ''); else document.documentElement.removeAttribute('data-glow');
     document.querySelectorAll('[data-pal]').forEach((b) => { const on = b.dataset.pal === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     store.set('ss-pal', name);
     if (announce) flash(PALETTES[name] + ' color scheme');

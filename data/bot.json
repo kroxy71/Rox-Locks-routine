@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1292.37,
- "at_risk": 0,
- "updated": "2026-12-28T16:01:23Z",
+ "at_risk": 50,
+ "updated": "2026-12-28T23:09:37Z",
  "record": {
   "w": 97,
   "l": 167,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": -76.44,
- "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded yesterday: own bets 0-1 (-$50.00), KingCap 2-0 (+$37.09), Smart 2-0 (+$59.48), public 2-1 (-$12.11). Closing lines: 8 legs, 5 bets updated; all time beat 61, even 43, missed 40.",
+ "note": "The 6:00 PM deadline passed without KingCap's picks; no capper backed a game side. Only the longshot today ($50 at risk). NBA ML singles cut back (closing prices: beat 3, missed 8, even 1). No NFL bet: both Giants and Lions rate below their price. No NBA single: best was Timberwolves +1.5% (4% needed). No NHL single: best was Oilers at +1.5%, but every source favors Washington and the line moved the other way. No parlay: only the Kings qualified as a leg. No goal prop: best was Vasily Podkolzin at +1.9% (NHL Prop King backs him; 4% needed). Web searches found previews for the NFL game only. Earlier bets were graded this morning.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -16156,6 +16156,102 @@
    "profit": -50,
    "result": "Hornets 129-123; Wizards 104-123; Bucks 92-113",
    "clv": "even"
+  },
+  {
+   "id": "2026-12-28-1",
+   "date": "2026-12-28",
+   "placed": "2026-12-28T23:09:37Z",
+   "cat": "longshot",
+   "title": "5-leg ML parlay: Cavaliers + Warriors + Timberwolves + Red Wings + Oilers",
+   "call": "Going for it: Cavaliers, Warriors, Timberwolves, Red Wings and Oilers all win (+25233) - $50 pays $12,666.53",
+   "legs": [
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Cleveland Cavaliers @ Boston Celtics",
+     "start": "2026-12-29T01:00Z",
+     "sel": "Cleveland Cavaliers ML",
+     "team": "Cleveland Cavaliers",
+     "opp": "Boston Celtics",
+     "odds": 320,
+     "book": "FanDuel",
+     "model_p": 0.2389,
+     "implied_p": 0.2381,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Golden State Warriors @ Phoenix Suns",
+     "start": "2026-12-29T02:00Z",
+     "sel": "Golden State Warriors ML",
+     "team": "Golden State Warriors",
+     "opp": "Phoenix Suns",
+     "odds": 300,
+     "book": "FanDuel",
+     "model_p": 0.2623,
+     "implied_p": 0.25,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Minnesota Timberwolves @ Denver Nuggets",
+     "start": "2026-12-29T03:30Z",
+     "sel": "Minnesota Timberwolves ML",
+     "team": "Minnesota Timberwolves",
+     "opp": "Denver Nuggets",
+     "odds": 205,
+     "book": "FanDuel",
+     "model_p": 0.3427,
+     "implied_p": 0.3279,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NHL",
+     "kind": "ml",
+     "game": "Detroit Red Wings @ Buffalo Sabres",
+     "start": "2026-12-29T00:00Z",
+     "sel": "Detroit Red Wings ML",
+     "team": "Detroit Red Wings",
+     "opp": "Buffalo Sabres",
+     "odds": 106,
+     "book": "FanDuel",
+     "model_p": 0.4952,
+     "implied_p": 0.4854,
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "sp": "NHL",
+     "kind": "ml",
+     "game": "Edmonton Oilers @ Washington Capitals",
+     "start": "2026-12-29T00:00Z",
+     "sel": "Edmonton Oilers ML",
+     "team": "Edmonton Oilers",
+     "opp": "Washington Capitals",
+     "odds": 140,
+     "book": "FanDuel",
+     "model_p": 0.4283,
+     "implied_p": 0.4167,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 25233,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 12616.53,
+   "model_p": 0.0046,
+   "edge": 0.0006,
+   "sources": "Cavaliers 23.9% vs +320 (23.8%): market 22.9%, Kalshi/Polymarket 22.5%, ESPN 21.3%, sharp money (23% of money vs 10% of bets); Warriors 26.2% vs +300 (25.0%): market 24.2%, Kalshi/Polymarket 24.0%, ESPN 32.2%, sharp money (37% vs 22%); Timberwolves 34.3% vs +205 (32.8%): market 32.4%, Kalshi/Polymarket 32.8%, ESPN 49.7%, Edwards out; Red Wings 49.5% vs +106 (48.5%): market 46.6%, goalies Postava .938 (7 games) vs Ellis .885 +3%; Oilers 42.8% vs +140 (41.7%): market 39.7%, goalies Jarry .907 vs Thompson .892 +1.6%, sharp money (52% vs 42%)",
+   "why": "Highest expected return on the board by the formula (1.15 per dollar, just ahead of a Lars Eller goal at +1100, 1.14), but it is close to a lottery ticket: all five are underdogs and the model expects it to win about once in 220 tries.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -19371,6 +19467,91 @@
    "status": "won",
    "profit": 7.46,
    "result": "Magic 113-92"
+  },
+  {
+   "id": "2026-12-28-p1",
+   "date": "2026-12-28",
+   "sp": "NBA",
+   "game": "Cleveland Cavaliers @ Boston Celtics",
+   "start": "2026-12-29T01:00Z",
+   "sel": "Boston Celtics ML",
+   "team": "Boston Celtics",
+   "opp": "Cleveland Cavaliers",
+   "odds": -405,
+   "pct_bets": 90,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-28-p2",
+   "date": "2026-12-28",
+   "sp": "NBA",
+   "game": "Golden State Warriors @ Phoenix Suns",
+   "start": "2026-12-29T02:00Z",
+   "sel": "Phoenix Suns ML",
+   "team": "Phoenix Suns",
+   "opp": "Golden State Warriors",
+   "odds": -375,
+   "pct_bets": 78,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-28-p3",
+   "date": "2026-12-28",
+   "sp": "NBA",
+   "game": "Minnesota Timberwolves @ Denver Nuggets",
+   "start": "2026-12-29T03:30Z",
+   "sel": "Denver Nuggets ML",
+   "team": "Denver Nuggets",
+   "opp": "Minnesota Timberwolves",
+   "odds": -250,
+   "pct_bets": 84,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-28-p4",
+   "date": "2026-12-28",
+   "sp": "NHL",
+   "game": "Detroit Red Wings @ Buffalo Sabres",
+   "start": "2026-12-29T00:00Z",
+   "sel": "Buffalo Sabres ML",
+   "team": "Buffalo Sabres",
+   "opp": "Detroit Red Wings",
+   "odds": -128,
+   "pct_bets": 85,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-28-p5",
+   "date": "2026-12-28",
+   "sp": "NHL",
+   "game": "Edmonton Oilers @ Washington Capitals",
+   "start": "2026-12-29T00:00Z",
+   "sel": "Washington Capitals ML",
+   "team": "Washington Capitals",
+   "opp": "Edmonton Oilers",
+   "odds": -170,
+   "pct_bets": 58,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "days": [
@@ -20803,10 +20984,5 @@
   "p": 0
  },
  "smart_profit": -197.91,
- "waiting": {
-  "until": "2026-12-28T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 0,
-  "at": "2026-12-28T16:01:23Z"
- }
+ "waiting": null
 }

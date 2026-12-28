@@ -42,6 +42,7 @@
     jobs.push(fetch('data/nfl_top10.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['topnfl', 'top', x]));
     // Dec 28 (Keith): college football and NBA Tonight, the same format
     jobs.push(fetch('data/ncaaf_top10.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['topncaaf', 'top', x]));
+    jobs.push(fetch('data/value.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['value', 'value', x]));   // Dec 28: value scanner (Pinnacle fair price vs other books)
     jobs.push(fetch('data/nba_top10.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['topnba', 'top', x]));   // Dec 27: NFL Tonight (TD, yards)
     jobs.push(optCsv('dimers.csv').then((rows) => ['dimers', 'dimers', rows]));
     jobs.push(optCsv('bpi.csv').then((rows) => ['bpi', 'bpi', rows]));
@@ -60,6 +61,7 @@
       else if (sp === 'topnfl') S.topNfl = rows;
       else if (sp === 'topncaaf') S.topNcaaf = rows;
       else if (sp === 'topnba') S.topNba = rows;
+      else if (sp === 'value') S.value = rows;
       else if (sp === 'slog') S.slog = Array.isArray(rows) ? rows : [];
       else if (sp === 'bpi') { S.bpi = {}; rows.forEach((r) => { S.bpi[String(r.game_id)] = { h: +r.home_pct, a: +r.away_pct }; }); }
       else if (sp === 'dimers') {
@@ -1175,7 +1177,7 @@
     h += '<p class="lede"><span class="count-pill" title="' + esc(st[1]) + '">' + st[0] + '</span> ' + esc(dayLbl(T.day)) + ' (' + (T.games || []).length + ' games): the 10 players with the most <b>expected shots on goal</b>, and the 10 likeliest <b>goal scorers</b>. Made ' + esc(fmtShort.format(new Date(T.made))) + ' at ' + esc(fmtTime.format(new Date(T.made))) + ' ET. ' + esc(st[1]) + (pre ? '' : ' ' + chip + ' means our chance beats the DraftKings price.') + '</p>';
     const got = (v, need) => (v == null ? '' : '<b class="' + (need != null ? (v >= need ? 'pos' : 'neg') : '') + '">' + v + '</b>');
     if (gamesView) return h + matchupCards(T);
-    if (!pre) h += pickCard(T, done, 'nhl');
+    if (!pre) h += pickCard(T, done, 'nhl') + valueBoard('nhl');
     // Dec 27 (Keith): our picks stand out in the lists, and the lists show tonight's live counts
     const PK = T.picks || [], ourS = new Set(PK.filter((k) => k.kind === 'shots').map((k) => String(k.pid))), ourG = new Set(PK.filter((k) => k.kind === 'goal').map((k) => String(k.pid)));
     const our = (on) => (on ? ' <span class="ourpick">OUR PICK</span>' : ''), lvOn = !!(LIVE.nhl.stats && liveNight('nhl') === T && (liveDayParam || !done));
@@ -1249,7 +1251,7 @@
     const done = !!T.graded, pre = T.status === 'preview', st = done ? ['Graded', 'Results from the box scores.'] : pre ? ['Preview', 'Made before game day. Prices and picks come on game day.'] : T.status === 'final' ? ['Final', 'Every game\'s picks are locked.'] : ['Updating', 'Redone every half hour with the latest prices and injury news; each game locks about an hour before it starts.'];
     const G = T.games || [], gl = G.map((g) => esc(g.away + ' @ ' + g.home) + ' ' + esc(fmtTime.format(new Date(g.start))) + (g.locked ? ' \ud83d\udd12' : '')).join(' \u00b7 ');
     h += '<p class="lede"><span class="count-pill" title="' + esc(st[1]) + '">' + st[0] + '</span> ' + esc(dayLbl(T.day)) + ' (' + G.length + ' game' + (G.length === 1 ? '' : 's') + '): ' + (nba ? 'the 10 players with the most projected <b>points</b>, <b>rebounds</b>, <b>assists</b> and <b>threes</b>' : 'the 10 likeliest <b>touchdown scorers</b> and the 10 players with the most projected <b>receiving</b> and <b>rushing yards</b>') + '. Made ' + esc(fmtShort.format(new Date(T.made))) + ' at ' + esc(fmtTime.format(new Date(T.made))) + ' ET. ' + esc(st[1]) + '</p><p class="note">' + gl + '</p>';
-    if (!pre) h += pickCard(T, done, sp);
+    if (!pre) h += pickCard(T, done, sp) + valueBoard(sp);
     const PK = T.picks || [], ours = (kind) => new Set(PK.filter((k) => k.kind === kind).map((k) => k.pid)), oT = ours('td');
     const our = (on) => (on ? ' <span class="ourpick">OUR PICK</span>' : ''), lvOn = !!(LIVE[sp].stats && liveNight(sp) === T && (liveDayParam || !done));
     if (!pre && (!done || liveDayParam)) liveStart(sp);
@@ -1370,6 +1372,21 @@
     if (N.length) h += '<h4 class="sub">Day by day</h4><div class="tscroll"><table class="data"><thead><tr><th>Date</th><th class="n">Chances</th><th class="n">We said</th><th class="n">Happened</th>' + LS.map(([, t]) => '<th class="n">' + esc(t.split(' ')[0]) + ' miss</th>').join('') + '</tr></thead><tbody>' +
       N.map((x) => '<tr><td>' + esc(fmtShort.format(new Date(x.day + 'T12:00:00Z'))) + '</td><td class="n">' + x.n + '</td><td class="n">' + pc(x.cal) + '</td><td class="n"><b>' + pc(x.hit) + '</b></td>' + LS.map(([L]) => '<td class="n">' + (x.grp && x.grp[L] != null ? x.grp[L].toFixed(1) : '–') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
     return h;
+  }
+  // Dec 28 (Keith): value scanner. Pinnacle's price with its margin taken out = fair; any book paying 3%+ more on the same bet is flagged.
+  function valueBoard(sp) {
+    const V = S.value; if (!V) return '';
+    const sc = (V.scans || {})[sp], F = (V.flags || []).filter((f) => f.sport === sp), B = V.books || {}, r = V.record || {};
+    const tm = (t) => esc(t.split(' ').slice(-1)[0]), when = (iso) => esc(new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }));
+    const am = (d) => (d >= 2 ? '+' + Math.round(100 * (d - 1)) : String(Math.round(-100 / (d - 1))));
+    const bet = (f) => f.market === 'h2h' ? esc(f.pick) + ' to win' : f.market === 'spreads' ? esc(f.pick) : esc(f.pick) + ' ' + f.point + ' total';
+    let h = '<section class="card valb"><h3>\ud83d\udd0e Value finder <span class="vtag">beta</span></h3>';
+    if (!sc || !sc.open) return h + '<p class="note">Before each game day we compare every book\'s moneyline, spread and total with Pinnacle (the sharpest book) and flag any price that beats the fair price by 3% or more. ' + (V.today ? 'Not scanned yet today for this sport (it runs a few hours before the first game).' : '') + '</p></section>';
+    h += '<p class="note">Scanned ' + when(sc.open) + ' ET: moneylines, spreads and totals at 9 books against Pinnacle\'s fair price (its margin taken out). A flag means a book pays 3%+ more than fair on the same bet.' + (sc.close && sc.close.length > 12 ? '' : sc.close ? ' Closing prices checked ' + when(sc.close) + '.' : '') + '</p>';
+    h += F.length ? '<div class="tscroll"><table class="data"><thead><tr><th>Bet</th><th>Game</th><th>Book</th><th class="n">Price</th><th class="n">Fair</th><th class="n">Edge</th><th class="n">Close</th><th>Other books</th></tr></thead><tbody>' + F.map((f) => '<tr><td><b>' + bet(f) + '</b></td><td>' + tm(f.away) + ' @ ' + tm(f.home) + ' <span class="pk-g">' + when(f.start) + '</span></td><td>' + esc(B[f.book] || f.book) + '</td><td class="n"><b>' + esc(f.odds) + '</b></td><td class="n">' + esc(f.fair_odds) + '</td><td class="n"><b class="pos">+' + (100 * f.edge).toFixed(1) + '%</b></td><td class="n">' + (f.clv != null ? '<b class="' + (f.clv > 0 ? 'pos' : 'neg') + '">' + (f.clv > 0 ? 'beat' : 'missed') + ' (' + esc(f.close_odds) + ')</b>' : '\u2013') + '</td><td class="pk-g">' + Object.entries(f.others || {}).filter(([b]) => b !== f.book).map(([b, d]) => esc(B[b] || b) + ' ' + am(d)).join(', ') + '</td></tr>').join('') + '</tbody></table></div>'
+      : '<p class="empty">No value found today: every book was within 3% of the fair price. That\'s normal; real gaps are rare and close fast.</p>';
+    if (r.flags) h += '<p class="note">Record so far (all sports, 1 unit a flag): ' + (r.graded ? r.wins + '-' + r.losses + ', <b class="' + (r.units >= 0 ? 'pos' : 'neg') + '">' + (r.units >= 0 ? '+' : '') + r.units + 'u</b> (we expected +' + r.exp_units + 'u)' : 'nothing graded yet') + (r.clv_n ? '; beat the closing price ' + r.clv_pos + ' of ' + r.clv_n + ' times' : '') + '. Beating the closing price again and again is the real test of an edge; we\'ll judge it after 2\u20133 weeks. Paper bets only.</p>';
+    return h + '</section>';
   }
   function renderNhlAcc() {
     const nfl = S.sp !== 'nhl', T0 = topOf(S.sp), R = (T0 && T0.record) || {}, o = R.tot || {}, P = R.picks || [], pc = (v) => Math.round(100 * v) + '%';

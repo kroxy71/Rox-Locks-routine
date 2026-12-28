@@ -1389,21 +1389,31 @@
     $('#fresh').textContent = m ? m.games + ' games through ' + fmtShort.format(new Date(m.last + 'T12:00:00Z')) + ' (' + sp.toUpperCase() + ')' : '';
   }
   // Dec 28 (Keith): try colour schemes so the new boards don't look like the site he showed us; gold = Rox Locks default
-  const PALETTES = { gold: 'Gold', ice: 'Ice', red: 'Goal Light', emerald: 'Emerald', violet: 'Violet', live: 'Live', arctic: 'Arctic', ember: 'Ember', aurora: 'Aurora', goldrush: 'Gold Rush' };
-  const GLOW = { live: 1, arctic: 1, ember: 1, aurora: 1, goldrush: 1 };   // Dec 28 (Keith): the gradient-card look
-  const PAL_SW = { gold: ['#FFC21A', '#172127'], ice: ['#4FC3F7', '#0F1C29'], red: ['#FF4D5E', '#18191C'], emerald: ['#2FD4A3', '#121E1B'], violet: ['#B388FF', '#181726'], live: ['#FF4F64', '#2A1F55'], arctic: ['#7FD3FF', '#1C4C7A'], ember: ['#FFB15C', '#7A2E12'], aurora: ['#6EF2C2', '#3B2A7A'], goldrush: ['#FFC93C', '#6B4E0E'] };
+  // Dec 28 (Keith): Arctic is the default; one Colors button opens the other glow schemes or the original Rox Locks look
+  const PALETTES = { arctic: 'Arctic', live: 'Live', ember: 'Ember', aurora: 'Aurora', goldrush: 'Gold Rush', gold: 'Original' };
+  const GLOW = { live: 1, arctic: 1, ember: 1, aurora: 1, goldrush: 1 };
+  const PAL_SW = { gold: ['#FFC21A', '#172127'], live: ['#FF4F64', '#2A1F55'], arctic: ['#7FD3FF', '#1C4C7A'], ember: ['#FFB15C', '#7A2E12'], aurora: ['#6EF2C2', '#3B2A7A'], goldrush: ['#FFC93C', '#6B4E0E'] };
+  const DEF_PAL = 'arctic';
   function palPicker() {
     const box = document.querySelector('.hctl'); if (!box || document.querySelector('.pal')) return;
-    const d = document.createElement('div'); d.className = 'pal'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Colour scheme');
-    d.innerHTML = '<span>Colors</span>' + Object.keys(PALETTES).map((k) => '<button type="button" data-pal="' + k + '" title="' + PALETTES[k] + '" aria-label="' + PALETTES[k] + '" style="--sw:' + PAL_SW[k][0] + ';--sw2:' + PAL_SW[k][1] + '"></button>').join('');
+    const d = document.createElement('div'); d.className = 'pal';
+    d.innerHTML = '<button type="button" class="paltog" aria-expanded="false" aria-haspopup="true"><i class="sw"></i><span>Colors</span><b></b></button><div class="palmenu" role="menu" hidden>' +
+      Object.keys(PALETTES).map((k) => '<button type="button" role="menuitemradio" data-pal="' + k + '"><i class="sw" style="--sw:' + PAL_SW[k][0] + ';--sw2:' + PAL_SW[k][1] + '"></i>' + PALETTES[k] + (k === DEF_PAL ? ' <small>default</small>' : k === 'gold' ? ' <small>no glow</small>' : '') + '</button>').join('') + '</div>';
     box.appendChild(d);
+    const tog = d.querySelector('.paltog'), menu = d.querySelector('.palmenu');
+    const shut = () => { menu.hidden = true; tog.setAttribute('aria-expanded', 'false'); };
+    tog.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; tog.setAttribute('aria-expanded', String(!menu.hidden)); });
+    menu.addEventListener('click', shut);
+    document.addEventListener('click', (e) => { if (!d.contains(e.target)) shut(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
   }
   function setPalette(name, announce) {
-    if (!PALETTES[name]) name = 'gold';
+    if (!PALETTES[name]) name = DEF_PAL;
     if (name === 'gold') document.documentElement.removeAttribute('data-palette'); else document.documentElement.setAttribute('data-palette', name);
     if (GLOW[name]) document.documentElement.setAttribute('data-glow', ''); else document.documentElement.removeAttribute('data-glow');
     document.querySelectorAll('[data-pal]').forEach((b) => { const on = b.dataset.pal === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    store.set('ss-pal', name);
+    store.set('ss-pal2', name);
+    const tg = document.querySelector('.paltog'); if (tg) { tg.querySelector('b').textContent = PALETTES[name]; tg.querySelector('.sw').style.cssText = '--sw:' + PAL_SW[name][0] + ';--sw2:' + PAL_SW[name][1]; }
     if (announce) flash(PALETTES[name] + ' color scheme');
   }
   // Dec 26 (Keith): hockey is cleaned up to four tabs; the other sports keep theirs until they get the same treatment
@@ -1483,7 +1493,7 @@
   }
 
   async function start() {
-    palPicker(); setPalette(new URLSearchParams(location.search).get('colors') || store.get('ss-pal') || 'gold');
+    palPicker(); setPalette(new URLSearchParams(location.search).get('colors') || store.get('ss-pal2') || DEF_PAL);
     try { await loadAll(); } catch (err) { $('#view').innerHTML = '<p class="empty err">The data files did not load (' + esc(err.message) + '). Reload the page to try again.</p>'; return; }
     loadParlay();
     if (!readHash()) { const sv = store.get('kc-sp'); if (SPS.includes(sv)) S.sp = sv; }

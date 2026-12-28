@@ -1053,7 +1053,86 @@
       return '<div class="pc1 pc-' + t + '"><h4>' + l + '</h4><p class="pc-d">' + esc(d) + '</p>' + (G.length ? '<ul class="pks">' + G.map((k) => pickLine(k, 'nhl')).join('') + '</ul>' : '<p class="note">' + (t === 'goal' && !(T.goals || []).length ? 'No goal prices yet tonight, so no goal bets.' : 'Nothing passes the rules tonight: the prices are close to our numbers.') + '</p>') + cardRec(t) + '</div>';
     }).join('') + '</div>';
   }
-  function renderTop(segHtml) {
+  // Dec 28 (Keith): SOG Projections board, a player panel on tap, and game matchup cards (projected team shots, win chance, total)
+  const NHL_FIX = { LAK: 'LA', SJS: 'SJ', TBL: 'TB', NJD: 'NJ' };
+  function nhlPos(name) {
+    const M = S.M.nhl; if (!M) return '';
+    if (!M._pos) { M._pos = {}; Object.values(M.players).forEach((p) => { M._pos[K.normName(p.name)] = p.pos; }); }
+    return M._pos[K.normName(name)] || '';
+  }
+  const headshot = (x) => '<img class="hs" loading="lazy" alt="" src="https://assets.nhle.com/mugs/nhl/20262027/' + esc(x.team) + '/' + esc(x.pid) + '.png" onerror="this.style.visibility=\'hidden\'">';
+  const am2p = (o) => { o = parseInt(o, 10); return o > 0 ? 100 / (o + 100) : -o / (-o + 100); };
+  function bestLine(x) {
+    // the main line (or the closest to even) at the best price across the books, with our edge
+    const B = x.books || [], need = x.line ? x.line.need : null;
+    const at = (n) => B.filter((b) => b[0] === n).sort((a, b) => am2p(a[2]) - am2p(b[2]))[0];
+    let b = need != null ? at(need) : null;
+    if (!b && B.length) b = B.slice().sort((a, c) => Math.abs(am2p(a[2]) - 0.5) - Math.abs(am2p(c[2]) - 0.5))[0];
+    if (!b) return null;
+    const p = b[0] === 2 ? x.p2 : b[0] === 3 ? x.p3 : b[0] === 4 ? x.p4 : x.line && x.line.need === b[0] ? x.line.p : null;
+    return { need: b[0], book: b[1], odds: b[2], p, edge: p == null ? null : p / am2p(b[2]) - 1 };
+  }
+  function opportunity(x) {
+    if (x.toi == null || x.toi_l == null) return '';
+    const d = x.toi - x.toi_l, l = d >= 1 ? ['Big gain', 'up'] : d >= 0.4 ? ['Minor gain', 'up'] : d <= -1 ? ['Big loss', 'dn'] : d <= -0.4 ? ['Minor loss', 'dn'] : ['Stable', ''];
+    return '<span class="opp ' + l[1] + '" title="Recent ice time ' + x.toi + ' min vs ' + x.toi_l + ' min over the longer run">' + l[0] + '</span>';
+  }
+  const sarChip = (x) => (x.sar ? '<span class="sar ' + (x.sar <= 8 ? 'up' : x.sar >= 25 ? 'dn' : '') + '" title="Rank of ' + esc(x.opp) + ' in shots allowed: #1 allows the most">opp #' + x.sar + ' shots allowed</span>' : '');
+  function matchupTxt(T, x) { const g = (T.games || []).find((e) => e.id === x.eid), home = g ? g.home === x.team : null; return esc(x.team + (home === false ? ' @ ' : ' vs ') + x.opp) + (home == null ? '' : ' \u00b7 ' + (home ? 'Home' : 'Away')); }
+  function playerCard(T, x, rank, gp) {
+    const pos = nhlPos(x.name) || (x.d ? 'D' : 'F'), H = x.hist || {}, seas = H.gp ? H.sog / H.gp : null, l10 = (H.last || []).length ? H.last.reduce((a, v) => a + v, 0) / H.last.length : null;
+    const df = seas != null ? x.xs - seas : null, lab = df == null ? '' : Math.abs(df) < 0.25 ? 'Near average' : df > 0 ? 'Above average' : 'Below average';
+    const bl = bestLine(x), pct = (v) => Math.round(100 * v) + '%', B = (x.books || []).slice().sort((a, b) => a[0] - b[0] || am2p(a[2]) - am2p(b[2]));
+    const cell = (k, v) => '<div><span class="k">' + k + '</span><b>' + v + '</b></div>';
+    return '<div class="pcardx"><div class="pcx-h">' + headshot(x) + '<div><span class="pcx-m">' + matchupTxt(T, x) + '</span><h3>' + esc(x.name) + '</h3><span class="pcx-s">' + esc(pos) + ' \u00b7 SOG rank #' + rank + '</span></div><div class="pcx-big"><span>Shots on goal</span><b>' + x.xs.toFixed(2) + '</b></div></div>' +
+      (seas != null ? '<div class="pcx-avg"><div><span class="k">Vs season average</span><b>' + lab + '</b><small>Season rate ' + seas.toFixed(2) + ' SOG a game, ' + H.gp + ' games' + (l10 != null ? '; last 10: ' + l10.toFixed(1) : '') + '</small></div><b class="' + (df >= 0 ? 'pos' : 'neg') + '">' + (df >= 0 ? '+' : '\u2212') + Math.abs(df).toFixed(2) + ' SOG (' + (df >= 0 ? '+' : '\u2212') + Math.abs(100 * df / seas).toFixed(1) + '%)</b></div>' : '') +
+      '<div class="pcx-grid">' + cell('Matchup', matchupTxt(T, x)) + cell('Position', esc(pos)) + cell('Power play', x.ppu ? 'PP' + x.ppu + (x.ppm != null ? ' <small>' + x.ppm + ' min</small>' : '') : '\u2013') +
+      cell('Expected TOI', x.toi != null ? x.toi + ' min' : '\u2013') + cell('Opponent shots allowed', x.sar ? '#' + x.sar + ' <small>' + (x.oppsa >= 1 ? '+' : '\u2212') + Math.abs(Math.round(100 * (x.oppsa - 1))) + '% vs avg</small>' : '\u2013') + cell('Goal probability', gp != null ? pct(gp) : '\u2013') +
+      cell('2+ / 3+ / 4+ shots', pct(x.p2) + ' / ' + pct(x.p3) + ' / ' + pct(x.p4)) + cell('Season SOG / game', seas != null ? seas.toFixed(2) : '\u2013') + cell('Ice time trend', opportunity(x) || '\u2013') + '</div>' +
+      (bl ? '<div class="pcx-line"><span class="k">Best available line</span><b>' + bl.need + '+ shots ' + esc(bl.odds) + '</b> <small>' + esc(BOOKN[bl.book] || bl.book) + (bl.edge != null ? ' \u00b7 <span class="' + (bl.edge >= 0 ? 'pos' : 'neg') + '">' + (bl.edge >= 0 ? '+' : '\u2212') + Math.abs(100 * bl.edge).toFixed(1) + '% edge</span>' : '') + '</small>' +
+        (B.length ? '<details class="allbooks"><summary>Compare all books</summary><table class="data mini"><thead><tr><th>Bet</th><th>Book</th><th class="n">Price</th><th class="n">Needs</th></tr></thead><tbody>' + B.map((b) => '<tr><td>' + b[0] + '+ shots</td><td>' + esc(BOOKN[b[1]] || b[1]) + '</td><td class="n">' + esc(b[2]) + '</td><td class="n">' + pct(am2p(b[2])) + '</td></tr>').join('') + '</tbody></table></details>' : '') + '</div>' : '') +
+      '</div>';
+  }
+  function sogBoard(T, done, lvOn, ourS) {
+    const all = T.board || [], open = S.xgv.bx || '', n = S.xgv.ball === '1' ? all.length : 10, goalP = {};
+    (T.goals || []).forEach((g) => { goalP[g.pid] = g.p; });
+    if (S.xg && S.xg.day === T.day) (S.xg.tonight || []).forEach((o) => { if (goalP[o.id] == null) goalP[o.id] = o.p; });
+    const pct = (v) => Math.round(100 * v) + '%', cols = 8 + (lvOn || done ? 1 : 0);
+    let h = '<h3>SOG Projections</h3><p class="note">Every player\'s expected shots on goal tonight, best first. <b>Best line</b> is the best price we found for his main line, and the edge is how much our chance beats it. <b>Opp</b> ranks his opponent by shots allowed (#1 allows the most). <b>Ice time</b> compares his recent minutes with his longer run. Tap a player for his full card.</p><div class="tscroll"><table class="data board"><thead><tr><th>#</th><th>Player</th><th>Matchup</th><th class="n">SOG</th><th>Best line</th><th>PP</th><th class="n">TOI</th><th>Ice time</th>' + (lvOn ? '<th class="n">Now</th>' : done ? '<th class="n">Shots</th>' : '') + '</tr></thead><tbody>';
+    all.slice(0, n).forEach((x, i) => {
+      const o = open === String(x.pid), bl = bestLine(x), ours = ourS.has(String(x.pid)), pos = nhlPos(x.name) || (x.d ? 'D' : '');
+      let tail = '';
+      if (lvOn) { const pk = (T.picks || []).find((k) => k.kind === 'shots' && String(k.pid) === String(x.pid)); const lv = liveOf('nhl', { name: x.name, kind: 'shots', need: pk ? pk.need : 3 }); tail = '<td class="n">' + (lv ? '<b class="lvn lv-' + lv.st + '">' + lv.v + '</b>' : '\u2013') + '</td>'; }
+      else if (done) tail = '<td class="n">' + (x.sog == null ? '\u2013' : '<b>' + x.sog + '</b>') + '</td>';
+      h += '<tr class="brow' + (o ? ' xopen' : '') + (ours ? ' ours' : '') + '"><td>#' + (i + 1) + '</td><td><button type="button" class="xbtn bplayer" data-xg="bx:' + (o ? '' : x.pid) + '" aria-expanded="' + o + '">' + headshot(x) + '<span><b>' + esc(x.name) + '</b><small>' + esc(x.team + (pos ? ' \u00b7 ' + pos : '')) + '</small></span></button>' + (ours ? ' <span class="ourpick">OUR PICK</span>' : '') + '</td>' +
+        '<td>' + matchupTxt(T, x) + '<br>' + sarChip(x) + '</td><td class="n"><b class="bsog">' + x.xs.toFixed(2) + '</b></td>' +
+        '<td>' + (bl ? '<b>' + bl.need + '+ ' + esc(bl.odds) + '</b><small class="bk">' + esc(BOOKN[bl.book] || bl.book) + '</small>' + (bl.edge != null ? '<small class="' + (bl.edge >= 0 ? 'pos' : 'neg') + '">' + (bl.edge >= 0 ? '+' : '\u2212') + Math.abs(100 * bl.edge).toFixed(1) + '% edge</small>' : '') : '<small>no line yet</small>') + '</td>' +
+        '<td>' + (x.ppu ? 'PP' + x.ppu : '\u2013') + '</td><td class="n">' + (x.toi != null ? x.toi : '\u2013') + '</td><td>' + opportunity(x) + '</td>' + tail + '</tr>';
+      if (o) h += '<tr class="xrow"><td colspan="' + cols + '">' + playerCard(T, x, i + 1, goalP[x.pid]) + '</td></tr>' + shotLadder(x, T.r, cols);
+    });
+    h += '</tbody></table></div>';
+    if (all.length > 10) h += '<p><button type="button" class="linkbtn" data-xg="ball:' + (S.xgv.ball === '1' ? '0' : '1') + '">' + (S.xgv.ball === '1' ? 'Show the top 10' : 'Show all ' + all.length) + '</button></p>';
+    return h;
+  }
+  function matchupCards(T) {
+    const G = (T.games || []).slice().sort((a, b) => (a.start < b.start ? -1 : 1));
+    if (!G.length) return '<p class="empty">No games on this night.</p>';
+    const ranked = G.flatMap((g) => [g.sh, g.sa]).filter((v) => v != null).sort((a, b) => b - a), rk = (v) => (v == null ? '' : '#' + (ranked.indexOf(v) + 1) + ' of ' + ranked.length);
+    const M = S.M.nhl, full = {}; if (M) Object.keys(M.abbr).forEach((n) => { full[M.abbr[n]] = n; });
+    const nm = (a) => full[NHL_FIX[a] || a] || a, pc = (v) => Math.round(100 * v) + '%', B = T.board || [];
+    const top = (t) => B.filter((x) => x.team === t).slice(0, 2).map((x) => esc(x.name) + ' ' + x.xs.toFixed(1)).join(', ');
+    return '<p class="lede">Every game tonight: each team\'s projected shots on goal (the sum of its players\' expected shots), the win chance and goal total from the betting market, and each team\'s expected goals.</p><div class="mcards">' + G.map((g) => {
+      const tot = g.sh != null && g.sa != null ? g.sa + g.sh : null, sa = tot ? g.sa / tot : 0.5, edge = tot ? g.sh - g.sa : null;
+      return '<div class="mcard"><div class="mc-h"><div><b>' + esc(nm(g.away)) + ' at ' + esc(nm(g.home)) + '</b><small>' + esc(g.away + ' @ ' + g.home) + '</small></div><span>' + esc(fmtTime.format(new Date(g.start))) + '</span></div>' +
+        '<div class="mc-sog"><div class="t"><b>' + esc(g.away) + '</b><small>' + rk(g.sa) + '</small></div><b class="big">' + (g.sa != null ? g.sa.toFixed(1) : '\u2013') + '</b><div class="mid"><small>Projected</small><b>Team SOG</b>' + (edge != null ? '<small>' + esc(edge >= 0 ? g.home : g.away) + ' +' + Math.abs(edge).toFixed(1) + '</small>' : '') + '</div><b class="big">' + (g.sh != null ? g.sh.toFixed(1) : '\u2013') + '</b><div class="t r"><b>' + esc(g.home) + '</b><small>' + rk(g.sh) + '</small></div></div>' +
+        (tot ? '<div class="mc-share"><span>' + esc(g.away) + ' ' + pc(sa) + '</span><small>Projected shot share</small><span>' + esc(g.home) + ' ' + pc(1 - sa) + '</span></div><div class="mc-bar"><i style="width:' + (100 * sa).toFixed(1) + '%"></i></div>' : '') +
+        '<div class="mc-tiles"><div><span class="k">Game total shots</span><b>' + (tot ? tot.toFixed(1) : '\u2013') + '</b></div><div><span class="k">Win chance</span><b>' + (g.ph != null ? esc(g.away) + ' ' + pc(1 - g.ph) + ' \u00b7 ' + esc(g.home) + ' ' + pc(g.ph) : '\u2013') + '</b></div>' +
+        '<div><span class="k">Goals</span><b>' + (g.ou != null ? 'O/U ' + g.ou : '\u2013') + '</b>' + (g.xa != null ? '<small>' + esc(g.away) + ' ' + g.xa.toFixed(1) + ' \u00b7 ' + esc(g.home) + ' ' + g.xh.toFixed(1) + ' expected</small>' : '') + '</div>' +
+        '<div><span class="k">Puck drop</span><b>' + esc(fmtTime.format(new Date(g.start))) + '</b></div></div>' +
+        (B.length ? '<p class="mc-top"><span class="k">Top shooters</span> ' + esc(g.away) + ': ' + (top(g.away) || '\u2013') + ' \u00b7 ' + esc(g.home) + ': ' + (top(g.home) || '\u2013') + '</p>' : '') + '</div>';
+    }).join('') + '</div><p class="note">Win chance and goals come from the betting market (moneyline and total, vig removed). Expected goals split that total by the win chance. Projected team shots are ours.</p>';
+  }
+  function renderTop(segHtml, gamesView) {
     // Dec 24 (Keith): several nights (last graded, tonight, previews of the next game days); pick one with the day buttons
     const all = (S.top && (S.top.nights || [S.top])) || [], tdy = dayKey(new Date().toISOString());
     if (S.xgv.d == null || !all.some((n) => n.day === S.xgv.d)) S.xgv.d = (all.find((n) => n.day >= tdy) || all[all.length - 1] || {}).day;
@@ -1069,13 +1148,15 @@
     const today = T.day === tdy, done = !!T.graded, pre = T.status === 'preview', st = done ? ['Graded', 'Results from the box scores.'] : ST[T.status] || ST.today;
     h += '<p class="lede"><span class="count-pill" title="' + esc(st[1]) + '">' + st[0] + '</span> ' + esc(dayLbl(T.day)) + ' (' + (T.games || []).length + ' games): the 10 players with the most <b>expected shots on goal</b>, and the 10 likeliest <b>goal scorers</b>. Made ' + esc(fmtShort.format(new Date(T.made))) + ' at ' + esc(fmtTime.format(new Date(T.made))) + ' ET. ' + esc(st[1]) + (pre ? '' : ' ' + chip + ' means our chance beats the DraftKings price.') + '</p>';
     const got = (v, need) => (v == null ? '' : '<b class="' + (need != null ? (v >= need ? 'pos' : 'neg') : '') + '">' + v + '</b>');
+    if (gamesView) return h + matchupCards(T);
     if (!pre) h += pickCard(T, done, 'nhl');
     // Dec 27 (Keith): our picks stand out in the lists, and the lists show tonight's live counts
     const PK = T.picks || [], ourS = new Set(PK.filter((k) => k.kind === 'shots').map((k) => String(k.pid))), ourG = new Set(PK.filter((k) => k.kind === 'goal').map((k) => String(k.pid)));
     const our = (on) => (on ? ' <span class="ourpick">OUR PICK</span>' : ''), lvOn = !!(LIVE.nhl.stats && liveNight('nhl') === T && (liveDayParam || !done));
     const now = (x, kind, need) => { const lv = liveOf('nhl', { name: x.name, kind, need }); return '<td class="n">' + (lv ? '<b class="lvn lv-' + lv.st + '">' + lv.v + '</b>' : '\u2013') + '</td>'; };
     if (!pre && (!done || liveDayParam)) liveStart('nhl');
-    h += '<h3>Shots on goal: Top 10</h3><p class="note">The 10 players we expect to put the most shots on goal tonight, with our chance of 2+, 3+ and 4+. These are a list, not bets: the bets are on the cards above.</p><div class="tscroll"><table class="data"><thead><tr><th>#</th><th>Player</th><th>Game</th><th class="n">Expected shots</th><th class="n">2+</th><th class="n">3+</th><th class="n">4+</th><th class="n">DraftKings</th><th class="n">Our chance vs price</th>' + (done && !lvOn ? '<th class="n">Shots</th>' : '') + (lvOn ? '<th class="n">Now</th>' : '') + '</tr></thead><tbody>' +
+    if (T.board && T.board.length) h += sogBoard(T, done, lvOn, ourS);
+    else h += '<h3>Shots on goal: Top 10</h3><p class="note">The 10 players we expect to put the most shots on goal tonight, with our chance of 2+, 3+ and 4+. These are a list, not bets: the bets are on the cards above.</p><div class="tscroll"><table class="data"><thead><tr><th>#</th><th>Player</th><th>Game</th><th class="n">Expected shots</th><th class="n">2+</th><th class="n">3+</th><th class="n">4+</th><th class="n">DraftKings</th><th class="n">Our chance vs price</th>' + (done && !lvOn ? '<th class="n">Shots</th>' : '') + (lvOn ? '<th class="n">Now</th>' : '') + '</tr></thead><tbody>' +
       (T.shots || []).map((s, i) => '<tr class="' + (S.xgv.x === String(s.pid) ? 'xopen' : '') + (ourS.has(String(s.pid)) ? ' ours' : '') + '"><td>' + (i + 1) + '</td><td><button type="button" class="xbtn" data-xg="x:' + (S.xgv.x === String(s.pid) ? '' : s.pid) + '" aria-expanded="' + (S.xgv.x === String(s.pid)) + '" title="Chance of 1, 2, 3, 4, 5 and 6+ shots">' + esc(s.name) + ' <span aria-hidden="true">' + (S.xgv.x === String(s.pid) ? '\u25b4' : '\u25be') + '</span></button>' + our(ourS.has(String(s.pid))) + (s.value ? ' ' + chip : '') + '</td><td>' + esc(s.team + ' v ' + s.opp) + '</td><td class="n"><b>' + s.xs.toFixed(1) + '</b></td><td class="n">' + pc(s.p2) + '</td><td class="n"><b>' + pc(s.p3) + '</b></td><td class="n">' + pc(s.p4) + '</td><td class="n">' + (s.line ? s.line.need + '+ ' + esc(s.line.odds) : '\u2013') + '</td><td class="n">' + (s.line ? pc(s.line.p) + ' vs ' + pc(s.line.price) : '\u2013') + '</td>' + (done && !lvOn ? '<td class="n">' + got(s.sog, 3) + '</td>' : '') + (lvOn ? now(s, 'shots', (PK.find((k) => k.kind === 'shots' && String(k.pid) === String(s.pid)) || {}).need || 3) : '') + '</tr>' + (S.xgv.x === String(s.pid) ? shotLadder(s, T.r, done || lvOn ? 10 : 9) : '')).join('') + '</tbody></table></div>';
     const sv = T.shots_value || [];
     if (pre) h += '<p class="note">No prices yet, so no value picks. Goal chances are the model alone until game day, and they tend to run a little high without the price; the fair price is the odds where the bet breaks even.</p>';
@@ -1135,9 +1216,9 @@
   // Dec 26: Tonight = Top 10 (with the picks card) or every goal price; the Players / Teams / Goalies xG tables now live in the
   // Players and Teams tabs, which call this with the view and their own buttons (pre)
   function renderXg(force, pre) {
-    const X = S.xg, V = Object.assign({}, S.xgv, { v: force || (S.xgv.v === 'tonight' ? 'tonight' : 'top') }), views = [['top', 'Top 10'], ['tonight', 'All goal prices']];
+    const X = S.xg, V = Object.assign({}, S.xgv, { v: force || (S.xgv.v === 'tonight' || S.xgv.v === 'games' ? S.xgv.v : 'top') }), views = [['top', 'Picks & SOG'], ['games', 'Matchups'], ['tonight', 'All goal prices']];
     const segTop = '<div class="seg-ctl">' + views.map(([k, l]) => '<button type="button" data-xg="v:' + k + '" class="' + (V.v === k ? 'on' : '') + '" aria-pressed="' + (V.v === k) + '">' + l + '</button>').join('') + '</div>';
-    if (V.v === 'top') return renderTop(segTop);
+    if (V.v === 'top' || V.v === 'games') return renderTop(segTop, V.v === 'games');
     if (!X || !X.skaters) return (pre || '') + '<p class="empty">The expected-goals numbers have not loaded yet. Check back later today.</p>';
     const tonight = X.day === dayKey(new Date().toISOString()) && X.tonight.length;
     const seg = (key, opts) => '<div class="seg-ctl">' + opts.map(([k, l]) => '<button type="button" data-xg="' + key + ':' + k + '" class="' + (V[key] === k ? 'on' : '') + '" aria-pressed="' + (V[key] === k) + '">' + l + '</button>').join('') + '</div>';

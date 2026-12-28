@@ -1395,7 +1395,7 @@
   const PAL_SW = { gold: ['#FFC21A', '#172127'], live: ['#FF4F64', '#2A1F55'], arctic: ['#7FD3FF', '#1C4C7A'], ember: ['#FFB15C', '#7A2E12'], aurora: ['#6EF2C2', '#3B2A7A'], goldrush: ['#FFC93C', '#6B4E0E'] };
   const DEF_PAL = 'arctic';
   function palPicker() {
-    const box = document.querySelector('.hctl'); if (!box || document.querySelector('.pal')) return;
+    const box = document.querySelector('header.bar'); if (!box || document.querySelector('.pal')) return;   // top right of the page
     const d = document.createElement('div'); d.className = 'pal';
     d.innerHTML = '<button type="button" class="paltog" aria-expanded="false" aria-haspopup="true"><i class="sw"></i><span>Colors</span><b></b></button><div class="palmenu" role="menu" hidden>' +
       Object.keys(PALETTES).map((k) => '<button type="button" role="menuitemradio" data-pal="' + k + '"><i class="sw" style="--sw:' + PAL_SW[k][0] + ';--sw2:' + PAL_SW[k][1] + '"></i>' + PALETTES[k] + (k === DEF_PAL ? ' <small>default</small>' : k === 'gold' ? ' <small>no glow</small>' : '') + '</button>').join('') + '</div>';
@@ -1412,7 +1412,7 @@
     if (name === 'gold') document.documentElement.removeAttribute('data-palette'); else document.documentElement.setAttribute('data-palette', name);
     if (GLOW[name]) document.documentElement.setAttribute('data-glow', ''); else document.documentElement.removeAttribute('data-glow');
     document.querySelectorAll('[data-pal]').forEach((b) => { const on = b.dataset.pal === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    store.set('ss-pal2', name);
+    try { localStorage.setItem('rl-pal', name === 'gold' ? 'original' : name); } catch (e) {}   // shared with the Rox Locks page
     const tg = document.querySelector('.paltog'); if (tg) { tg.querySelector('b').textContent = PALETTES[name]; tg.querySelector('.sw').style.cssText = '--sw:' + PAL_SW[name][0] + ';--sw2:' + PAL_SW[name][1]; }
     if (announce) flash(PALETTES[name] + ' color scheme');
   }
@@ -1493,7 +1493,7 @@
   }
 
   async function start() {
-    palPicker(); setPalette(new URLSearchParams(location.search).get('colors') || store.get('ss-pal2') || DEF_PAL);
+    palPicker(); setPalette(new URLSearchParams(location.search).get('colors') || (() => { try { const v = localStorage.getItem('rl-pal'); return v === 'original' ? 'gold' : v; } catch (e) { return null; } })() || DEF_PAL);
     try { await loadAll(); } catch (err) { $('#view').innerHTML = '<p class="empty err">The data files did not load (' + esc(err.message) + '). Reload the page to try again.</p>'; return; }
     loadParlay();
     if (!readHash()) { const sv = store.get('kc-sp'); if (SPS.includes(sv)) S.sp = sv; }

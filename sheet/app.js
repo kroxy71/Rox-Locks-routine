@@ -1493,6 +1493,9 @@
   }
 
   async function start() {
+    // Dec 28 (Keith): inside the Rox Locks Stats & Matchups tab: no Sharp Sheet title or colour button (the page has its own), just the sport picker
+    try { if (/[?&]embed=1/.test(location.search) || window.self !== window.top) document.documentElement.classList.add('embed'); } catch (e) { document.documentElement.classList.add('embed'); }
+    window.addEventListener('storage', (e) => { if (e.key === 'rl-pal') setPalette(e.newValue === 'original' ? 'gold' : e.newValue || DEF_PAL); });
     palPicker(); setPalette(new URLSearchParams(location.search).get('colors') || (() => { try { const v = localStorage.getItem('rl-pal'); return v === 'original' ? 'gold' : v; } catch (e) { return null; } })() || DEF_PAL);
     try { await loadAll(); } catch (err) { $('#view').innerHTML = '<p class="empty err">The data files did not load (' + esc(err.message) + '). Reload the page to try again.</p>'; return; }
     loadParlay();

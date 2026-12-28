@@ -29,7 +29,7 @@
   --away: #3A4A54; --track: #22313A;
   --navbg: rgba(14, 21, 25, .9); --th: #131C21; --hover: #1E2A31; --footbg: #0A1014; --slipbg: rgba(23, 33, 39, .97);
 } }
-header.bar{position:relative}.pal{position:absolute;top:14px;right:max(14px,env(safe-area-inset-right,0px));z-index:40;display:inline-block}
+header.bar{position:relative;display:block;width:auto;height:auto;border-radius:0;background:linear-gradient(180deg,rgba(var(--glow),.07),transparent 90%)}html.embed header.bar{background:none;border-bottom:0}html.embed .logo,html.embed .pal{display:none}html.embed .bar-in{justify-content:flex-start;padding-block:12px 2px}.pal{position:absolute;top:14px;right:max(14px,env(safe-area-inset-right,0px));z-index:40;display:inline-block}
 .paltog{display:inline-flex;align-items:center;gap:7px;background:var(--pill);border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 6px;color:var(--ink);font:600 .8rem var(--f-body);cursor:pointer}
 .paltog span{font:700 .66rem var(--f-body);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .paltog b::after{content:" \25BE";opacity:.6}
@@ -366,4 +366,4 @@ b.lvn.lv-hit{color:var(--ok)}b.lvn.lv-one{color:var(--accent)}b.lvn.lv-miss{colo
 <div id="slip" class="slip" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="model.js?v=sg4"></script>
-<script src="app.js?v=sg21"></script>
+<script src="app.js?v=sg22"></script>

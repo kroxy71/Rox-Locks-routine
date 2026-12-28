@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1245.8,
- "at_risk": 150,
- "updated": "2026-12-27T17:11:47Z",
+ "bankroll": 1292.37,
+ "at_risk": 0,
+ "updated": "2026-12-28T16:01:23Z",
  "record": {
   "w": 97,
-  "l": 166,
+  "l": 167,
   "p": 1
  },
  "public_record": {
-  "w": 125,
-  "l": 61,
+  "w": 127,
+  "l": 62,
   "p": 0
  },
- "public_bankroll": 810.76,
+ "public_bankroll": 798.65,
  "kingcap_record": {
-  "w": 33,
+  "w": 35,
   "l": 31,
   "p": 1
  },
- "kingcap_profit": -113.53,
- "note": "KingCap's 7 picks arrived at 12:10 PM ET; yesterday was already graded this morning. Only the longshot today ($50): Hornets, Wizards and Bucks all win. No other bets: NFL, NBA and NHL had no side with edge of 1.5% or more (best: Browns +1.0%, Chiefs +0.8%, Wizards +0.8%), and no favorite was close enough to its price for a parlay. No NHL goal bet: the Goal Test file is still from Dec 26, so today's goal chances are missing. NBA ML singles cut back: beat 3, missed 9. No FanDuel or DraftKings price from SharpAPI for 76ers at Clippers. No college football today.",
+ "kingcap_profit": -76.44,
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded yesterday: own bets 0-1 (-$50.00), KingCap 2-0 (+$37.09), Smart 2-0 (+$59.48), public 2-1 (-$12.11). Closing lines: 8 legs, 5 bets updated; all time beat 61, even 43, missed 40.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -15888,8 +15888,8 @@
      "sp": "NHL",
      "game": "Colorado Avalanche @ Anaheim Ducks",
      "start": "2026-12-28T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Avalanche 3-4 (7 total)",
      "kind": "total",
      "sel": "Colorado Avalanche/Anaheim Ducks over 6.5",
      "ou": "over",
@@ -15899,7 +15899,13 @@
      "odds": -130,
      "book": "DraftKings",
      "model_p": 0.5471,
-     "implied_p": 0.5652
+     "implied_p": 0.5652,
+     "close": {
+      "odds": -148,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -130,
@@ -15910,9 +15916,10 @@
    "edge": -0.0181,
    "sources": "Total no-vig 55% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 55% vs DraftKings -130 (57%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 19.23,
+   "result": "Avalanche 3-4 (7 total)",
+   "clv": "beat"
   },
   {
    "id": "2026-12-27-k2",
@@ -15925,8 +15932,8 @@
      "sp": "NHL",
      "game": "Edmonton Oilers @ Columbus Blue Jackets",
      "start": "2026-12-27T23:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Oilers 4-3 (7 total)",
      "kind": "total",
      "sel": "Edmonton Oilers/Columbus Blue Jackets over 5.5",
      "ou": "over",
@@ -15936,7 +15943,13 @@
      "odds": -140,
      "book": "FanDuel",
      "model_p": 0.5552,
-     "implied_p": 0.5833
+     "implied_p": 0.5833,
+     "close": {
+      "odds": 114,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -140,
@@ -15947,9 +15960,10 @@
    "edge": -0.0281,
    "sources": "Total no-vig 56% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 56% vs FanDuel -140 (58%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 17.86,
+   "result": "Oilers 4-3 (7 total)",
+   "clv": "beat"
   },
   {
    "title": "Smart: Tampa Bay Buccaneers ML",
@@ -15966,8 +15980,14 @@
      "book": "FanDuel",
      "model_p": 0.647,
      "implied_p": 0.6324,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Buccaneers 26-9",
+     "close": {
+      "odds": -174,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -172,
@@ -15982,9 +16002,10 @@
    "placed": "2026-12-27T17:10:36Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 14.53,
+   "result": "Buccaneers 26-9",
+   "clv": "beat"
   },
   {
    "title": "2-leg Smart parlay: Tampa Bay Buccaneers + Colorado Avalanche/Anaheim Ducks over 6.5",
@@ -16001,15 +16022,21 @@
      "book": "FanDuel",
      "model_p": 0.647,
      "implied_p": 0.6324,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Buccaneers 26-9",
+     "close": {
+      "odds": -174,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
      "game": "Colorado Avalanche @ Anaheim Ducks",
      "start": "2026-12-28T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Avalanche 3-4 (7 total)",
      "kind": "total",
      "sel": "Colorado Avalanche/Anaheim Ducks over 6.5",
      "ou": "over",
@@ -16019,7 +16046,13 @@
      "odds": -130,
      "book": "DraftKings",
      "model_p": 0.5471,
-     "implied_p": 0.5652
+     "implied_p": 0.5652,
+     "close": {
+      "odds": -148,
+      "line": 6.5,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 180,
@@ -16034,9 +16067,10 @@
    "placed": "2026-12-27T17:10:36Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 44.95,
+   "result": "Buccaneers 26-9; Avalanche 3-4 (7 total)",
+   "clv": "beat"
   },
   {
    "id": "2026-12-27-5",
@@ -16058,8 +16092,14 @@
      "book": "FanDuel",
      "model_p": 0.2467,
      "implied_p": 0.241,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Hornets 129-123",
+     "close": {
+      "odds": 342,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NBA",
@@ -16073,8 +16113,14 @@
      "book": "FanDuel",
      "model_p": 0.2175,
      "implied_p": 0.2174,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Wizards 104-123",
+     "close": {
+      "odds": 313,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -16088,8 +16134,14 @@
      "book": "FanDuel",
      "model_p": 0.2764,
      "implied_p": 0.2703,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Bucks 92-113",
+     "close": {
+      "odds": 270,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 6963,
@@ -16100,9 +16152,10 @@
    "edge": 0.0007,
    "sources": "Hornets 24.7% vs FanDuel +315 (24.1%): market 23.3%, Kalshi/Polymarket 22.9%, ESPN 27.3%; Wizards 21.8% vs FanDuel +360 (21.7%): market 20.5%, Kalshi/Polymarket 20.7%, ESPN 20.3%; Bucks 27.6% vs FanDuel +270 (27.0%): market 26.4%, Kalshi/Polymarket 24.5%, ESPN 29.3%; sharp money on all three (share of money 13 to 19 points above share of bets); expected return 1.05",
    "why": "The only three non-NFL sides the model rates at or above their price today, all because of sharp money, combined for the daily shot; it is a very long shot that the model expects to win about once in 67 tries.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "Hornets 129-123; Wizards 104-123; Bucks 92-113",
+   "clv": "even"
   }
  ],
  "public": [
@@ -19281,9 +19334,9 @@
    "pct_bets": 90,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Heat 123-129"
   },
   {
    "id": "2026-12-27-p2",
@@ -19298,9 +19351,9 @@
    "pct_bets": 89,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 5.43,
+   "result": "Cavaliers 123-104"
   },
   {
    "id": "2026-12-27-p3",
@@ -19315,9 +19368,9 @@
    "pct_bets": 94,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 7.46,
+   "result": "Magic 113-92"
   }
  ],
  "days": [
@@ -20712,14 +20765,48 @@
    },
    "bankroll": 1245.8,
    "public_bankroll": 810.76
+  },
+  {
+   "date": "2026-12-27",
+   "bot": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -50
+   },
+   "public": {
+    "w": 2,
+    "l": 1,
+    "p": 0,
+    "profit": -12.11
+   },
+   "kingcap": {
+    "w": 2,
+    "l": 0,
+    "p": 0,
+    "profit": 37.09
+   },
+   "smart": {
+    "w": 2,
+    "l": 0,
+    "p": 0,
+    "profit": 59.48
+   },
+   "bankroll": 1292.37,
+   "public_bankroll": 798.65
   }
  ],
- "graded_at": "2026-12-27T16:01:21Z",
+ "graded_at": "2026-12-28T16:01:12Z",
  "smart_record": {
-  "w": 5,
+  "w": 7,
   "l": 22,
   "p": 0
  },
- "smart_profit": -257.39,
- "waiting": null
+ "smart_profit": -197.91,
+ "waiting": {
+  "until": "2026-12-28T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-28T16:01:23Z"
+ }
 }

@@ -882,7 +882,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-28a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-28b";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1167,7 +1167,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
         const f = $("stats").querySelector("iframe"), w = f && f.contentWindow;
         if (f) { if (sp && w && typeof w.ssOpen === "function") w.ssOpen(sp.toLowerCase()); return; }
         const nf = document.createElement("iframe");
-        nf.src = "sheet/index.html?v=" + encodeURIComponent(BUILD) + (sp ? "#" + sp.toLowerCase() + "-slate" : ""); nf.title = "Stats & Matchups";
+        nf.src = "sheet/index.html?embed=1&v=" + encodeURIComponent(BUILD) + (sp ? "#" + sp.toLowerCase() + "-slate" : ""); nf.title = "Stats & Matchups";
         $("stats").replaceChildren(nf); sizeStats();
       });
       if (!$("stats").firstElementChild) $("stats").append(el("p", "stats-wait", "Finding what's on right now…"));

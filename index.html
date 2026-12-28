@@ -804,7 +804,32 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
 .pb-more>summary{cursor:pointer;font:700 16px var(--f-body);color:var(--muted);padding:4px 0}
 .gc-cons{display:grid;gap:12px;margin-top:16px}
 @media (max-width:560px){.pb-view{margin-left:0}.pb-gt{font-size:18px}}
+
+/* Dec 28 (Keith): the whole site in the Sharp Sheet "Arctic" glow look by default; the 🎨 button (top right) switches to the
+   other glow schemes or back to the original Rox Locks colours. Glow schemes are always dark. */
+:root[data-glow]{color-scheme:dark;--ink:#FFFFFF;--muted:#A3A9B6;--head-ink:#FFFFFF;--good:#46E0B0;--mid:#E0B03A;--bad:#FF6B6B;--live-bg:#10283A;
+  --nfl:#5C7FD6;--nhl:#26A6B4;--nba:#F08A45;--mlb:#AB6BD6;--ncaaf:#B08463;--other:#8DA2AE;--chip-ink:#0E1519}
+:root[data-palette="arctic"]{--bg:#07090D;--surface:#12151B;--line:#232934;--accent:#7FD3FF;--accent-ink:#00131F;--head:#07090D;--gold:#7FD3FF;--live:#FF5C8A;--g1:radial-gradient(120% 140% at 0% 0%,#1C4C7A 0%,#142A44 38%,#12151B 75%);--g2:radial-gradient(120% 140% at 0% 100%,#1B5F70 0%,#123540 40%,#12151B 78%);--g3:radial-gradient(120% 140% at 100% 0%,#2E2F7A 0%,#1B1C44 40%,#12151B 78%)}
+:root[data-palette="live"]{--bg:#0A0A0D;--surface:#141418;--line:#26262E;--accent:#B9A6FF;--accent-ink:#140A33;--head:#0A0A0D;--gold:#B9A6FF;--live:#FF4F64;--g1:radial-gradient(120% 140% at 0% 0%,#3A2A78 0%,#241C4A 38%,#141418 75%);--g2:radial-gradient(120% 140% at 0% 100%,#1F6B5C 0%,#163C36 40%,#141418 78%);--g3:radial-gradient(120% 140% at 100% 0%,#5A2440 0%,#2C1724 40%,#141418 78%)}
+:root[data-palette="ember"]{--bg:#0B0807;--surface:#17120F;--line:#2E241E;--accent:#FFB15C;--accent-ink:#1F0E00;--head:#0B0807;--gold:#FFB15C;--live:#FF4545;--g1:radial-gradient(120% 140% at 0% 0%,#7A2E12 0%,#44190C 38%,#17120F 75%);--g2:radial-gradient(120% 140% at 0% 100%,#6B4A12 0%,#3C2A0C 40%,#17120F 78%);--g3:radial-gradient(120% 140% at 100% 0%,#6E1424 0%,#3E0C15 40%,#17120F 78%)}
+:root[data-palette="aurora"]{--bg:#06090A;--surface:#111618;--line:#212C2F;--accent:#6EF2C2;--accent-ink:#00170F;--head:#06090A;--gold:#6EF2C2;--live:#FF5FA2;--g1:radial-gradient(120% 140% at 0% 0%,#145C4C 0%,#0E3530 38%,#111618 75%);--g2:radial-gradient(120% 140% at 0% 100%,#3B2A7A 0%,#221A46 40%,#111618 78%);--g3:radial-gradient(120% 140% at 100% 0%,#1D4F6E 0%,#122D40 40%,#111618 78%)}
+:root[data-palette="goldrush"]{--bg:#0A0907;--surface:#16140F;--line:#2C281F;--accent:#FFC93C;--accent-ink:#1A1200;--head:#0A0907;--gold:#FFC93C;--live:#FF5A4F;--g1:radial-gradient(120% 140% at 0% 0%,#6B4E0E 0%,#3A2B09 38%,#16140F 75%);--g2:radial-gradient(120% 140% at 0% 100%,#5A3A14 0%,#33210C 40%,#16140F 78%);--g3:radial-gradient(120% 140% at 100% 0%,#2E3A1E 0%,#1A2112 40%,#16140F 78%)}
+:root[data-glow] .card,:root[data-glow] .tp,:root[data-glow] .bot,:root[data-glow] .sweat,:root[data-glow] .scr,:root[data-glow] .lk,:root[data-glow] .wo,:root[data-glow] .agbox,:root[data-glow] .state,:root[data-glow] .prof,:root[data-glow] .pp-game,:root[data-glow] .cap-card,:root[data-glow] .hit-card,:root[data-glow] .gm-note,:root[data-glow] .lv,:root[data-glow] .bot-list,:root[data-glow] .lb-wrap,:root[data-glow] .res-row,:root[data-glow] .kv,:root[data-glow] .bs-row,:root[data-glow] .tstrip,:root[data-glow] .pb-game,:root[data-glow] .gc-game,:root[data-glow] .sw-line,:root[data-glow] .cap-bet,:root[data-glow] .tkh-r{border-color:rgba(255,255,255,.07);border-radius:18px;background:var(--g1);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+:root[data-glow] .card:nth-of-type(3n+2),:root[data-glow] .tp:nth-of-type(3n+2),:root[data-glow] .bot:nth-of-type(3n+2),:root[data-glow] .sweat:nth-of-type(3n+2),:root[data-glow] .scr:nth-of-type(3n+2),:root[data-glow] .lk:nth-of-type(3n+2),:root[data-glow] .wo:nth-of-type(3n+2),:root[data-glow] .agbox:nth-of-type(3n+2),:root[data-glow] .state:nth-of-type(3n+2),:root[data-glow] .prof:nth-of-type(3n+2),:root[data-glow] .pp-game:nth-of-type(3n+2),:root[data-glow] .cap-card:nth-of-type(3n+2),:root[data-glow] .hit-card:nth-of-type(3n+2),:root[data-glow] .gm-note:nth-of-type(3n+2),:root[data-glow] .lv:nth-of-type(3n+2),:root[data-glow] .bot-list:nth-of-type(3n+2),:root[data-glow] .lb-wrap:nth-of-type(3n+2),:root[data-glow] .res-row:nth-of-type(3n+2),:root[data-glow] .kv:nth-of-type(3n+2),:root[data-glow] .bs-row:nth-of-type(3n+2),:root[data-glow] .tstrip:nth-of-type(3n+2),:root[data-glow] .pb-game:nth-of-type(3n+2),:root[data-glow] .gc-game:nth-of-type(3n+2),:root[data-glow] .sw-line:nth-of-type(3n+2),:root[data-glow] .cap-bet:nth-of-type(3n+2),:root[data-glow] .tkh-r:nth-of-type(3n+2){background:var(--g2)}
+:root[data-glow] .card:nth-of-type(3n),:root[data-glow] .tp:nth-of-type(3n),:root[data-glow] .bot:nth-of-type(3n),:root[data-glow] .sweat:nth-of-type(3n),:root[data-glow] .scr:nth-of-type(3n),:root[data-glow] .lk:nth-of-type(3n),:root[data-glow] .wo:nth-of-type(3n),:root[data-glow] .agbox:nth-of-type(3n),:root[data-glow] .state:nth-of-type(3n),:root[data-glow] .prof:nth-of-type(3n),:root[data-glow] .pp-game:nth-of-type(3n),:root[data-glow] .cap-card:nth-of-type(3n),:root[data-glow] .hit-card:nth-of-type(3n),:root[data-glow] .gm-note:nth-of-type(3n),:root[data-glow] .lv:nth-of-type(3n),:root[data-glow] .bot-list:nth-of-type(3n),:root[data-glow] .lb-wrap:nth-of-type(3n),:root[data-glow] .res-row:nth-of-type(3n),:root[data-glow] .kv:nth-of-type(3n),:root[data-glow] .bs-row:nth-of-type(3n),:root[data-glow] .tstrip:nth-of-type(3n),:root[data-glow] .pb-game:nth-of-type(3n),:root[data-glow] .gc-game:nth-of-type(3n),:root[data-glow] .sw-line:nth-of-type(3n),:root[data-glow] .cap-bet:nth-of-type(3n),:root[data-glow] .tkh-r:nth-of-type(3n){background:var(--g3)}
+:root[data-glow] header{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+:root[data-glow] .gc-pick,:root[data-glow] .slip,:root[data-glow] .gm-row:not(.gc-game){background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.07)}
+.palw{position:relative}
+.palmenu{position:absolute;z-index:60;top:calc(100% + 8px);right:0;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.5);text-align:left}
+.palmenu b.pt{display:block;font:700 12px var(--f-body);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:6px 10px 4px}
+.palmenu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:10px;padding:9px 10px;color:var(--ink);font:600 16px var(--f-body);cursor:pointer;text-align:left}
+.palmenu button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.palmenu button.on{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.palmenu small{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
+.palmenu .sw,.paltog .sw{display:inline-block;width:20px;height:20px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--sw) 0 55%,var(--sw2) 55% 100%);box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.paltog .sw{width:22px;height:22px}
 </style>
+<script>/* Dec 28: set the colour scheme before the page draws (no flash of the old colours) */(function(){try{var k=new URLSearchParams(location.search).get("colors")||localStorage.getItem("rl-pal")||"arctic";if(k!=="original"&&/^(arctic|live|ember|aurora|goldrush)$/.test(k)){document.documentElement.setAttribute("data-palette",k);document.documentElement.setAttribute("data-glow","")}}catch(e){document.documentElement.setAttribute("data-palette","arctic");document.documentElement.setAttribute("data-glow","")}})();</script>
 </head>
 <body>
 <header>
@@ -817,6 +842,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
         <span class="live" id="live" hidden><i aria-hidden="true"></i>Live</span>
         <button class="refresh bell" id="alerts" type="button" aria-pressed="false" aria-label="Picks alerts" title="Get an alert when KingCap's picks are in" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
         <button class="refresh xmas-btn" id="xmasBtn" type="button" aria-pressed="true" aria-label="Christmas decorations" title="Turn the Christmas decorations off" hidden>🎄</button>
+        <span class="palw"><button class="refresh paltog" id="palBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colors" title="Change the colors"><i class="sw"></i></button><span class="palmenu" id="palMenu" role="menu" hidden></span></span>
         <button class="refresh" id="refresh" type="button" aria-label="Refresh picks" title="Refresh picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
       </div>
     </div>
@@ -856,7 +882,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-26a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-28a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -6576,6 +6602,33 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
   setTimeout(fly, 6000); setInterval(fly, 300000);
   return { show(v){ shown = v; if (!v) sa.classList.remove("fly"); sa.style.display = v ? "" : "none"; } };
   }
+})();
+
+/* Dec 28 (Keith): colour schemes; Arctic is the default, the 🎨 button at the top right changes it (saved on this device) */
+(() => {
+  const P = { arctic: ["Arctic", "#7FD3FF", "#1C4C7A"], live: ["Live", "#FF4F64", "#2A1F55"], ember: ["Ember", "#FFB15C", "#7A2E12"], aurora: ["Aurora", "#6EF2C2", "#3B2A7A"], goldrush: ["Gold Rush", "#FFC93C", "#6B4E0E"], original: ["Original", "#FFC21A", "#172127"] };
+  const DEF = "arctic", KEY = "rl-pal", root = document.documentElement;
+  const btn = document.getElementById("palBtn"), menu = document.getElementById("palMenu");
+  let cur = new URLSearchParams(location.search).get("colors");
+  try { cur = cur || localStorage.getItem(KEY); } catch (e) {}
+  const set = (k, save) => {
+    if (!P[k]) k = DEF;
+    cur = k;
+    if (k === "original") { root.removeAttribute("data-palette"); root.removeAttribute("data-glow"); }
+    else { root.setAttribute("data-palette", k); root.setAttribute("data-glow", ""); }
+    if (save) try { localStorage.setItem(KEY, k); } catch (e) {}
+    const sw = btn && btn.querySelector(".sw"); if (sw) sw.style.cssText = "--sw:" + P[k][1] + ";--sw2:" + P[k][2];
+    if (btn) btn.title = "Colors: " + P[k][0];
+    if (menu) menu.querySelectorAll("[data-pal]").forEach(b => b.classList.toggle("on", b.dataset.pal === k));
+  };
+  if (menu) menu.innerHTML = '<b class="pt">Colors</b>' + Object.keys(P).map(k => '<button type="button" role="menuitemradio" data-pal="' + k + '"><i class="sw" style="--sw:' + P[k][1] + ';--sw2:' + P[k][2] + '"></i>' + P[k][0] + (k === DEF ? " <small>default</small>" : k === "original" ? " <small>no glow</small>" : "") + "</button>").join("");
+  set(cur);
+  if (!btn || !menu) return;
+  const shut = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  btn.addEventListener("click", e => { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", String(!menu.hidden)); });
+  menu.addEventListener("click", e => { const b = e.target.closest("[data-pal]"); if (b) { set(b.dataset.pal, true); shut(); } });
+  document.addEventListener("click", e => { if (!e.target.closest(".palw")) shut(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
 })();
 </script>
 </body>

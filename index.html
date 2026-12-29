@@ -853,9 +853,9 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
       <button class="tab" role="tab" id="tab-center" data-tab="center" aria-selected="false">Live</button>
       <button class="tab" role="tab" id="tab-results" data-tab="results" aria-selected="false">Results</button>
       <button class="tab" role="tab" id="tab-bot" data-tab="bot" aria-selected="false">Leaderboard</button>
-      <button class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false">Our Picks &amp; Stats</button>
+      <button class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false">Picks &amp; Stats</button>
     </div>
-    <div class="ssw" id="ssw" role="group" aria-label="Our Picks and Stats view"><button type="button" data-sub="props" aria-pressed="false">🔴 Live props</button><button type="button" data-sub="stats" aria-pressed="false">Our picks &amp; stats</button></div>
+    <div class="ssw" id="ssw" role="group" aria-label="Picks and Stats view"><button type="button" data-sub="props" aria-pressed="false">🔴 Live props</button><button type="button" data-sub="stats" aria-pressed="false">Picks &amp; stats</button></div>
   </div>
 </header>
 <main>
@@ -878,11 +878,11 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     props:  { name: "Live props", empty: "" },
     center: { name: "Live", empty: "" },   // Dec 28 (Keith): Game Center renamed Live
     bot:    { name: "Leaderboard", empty: "" },
-    stats:  { name: "Our Picks & Stats", empty: "" }   // Dec 28: was Stats & Matchups (our model picks live here)
+    stats:  { name: "Picks & Stats", empty: "" }   // Dec 28: was Stats & Matchups (our model picks live here)
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-28c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2026-12-29c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1052,7 +1052,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     new Promise(r => setTimeout(r, 2000, false))]).catch(() => false);
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
     st.selPicked = false; st.sel.picks = (st.lists.picks || [])[0] && st.lists.picks[0].key; st.resHits = false; st.resDay = ""; gb.day = "";
-    if (b.dataset.tab === "stats") { if (st.tab === "props" || st.tab === "stats") return; propsLiveNow().then(l => setTab(l ? "props" : "stats", true)); return; }
+    if (b.dataset.tab === "stats") { if (st.tab === "props" || st.tab === "stats") return; setTab("stats", true); return; }   // Dec 29 (Keith): always opens on Picks & stats
     setTab(b.dataset.tab, true);
   }));
   document.querySelectorAll("#ssw button").forEach(b => b.addEventListener("click", () => { if (st.tab !== b.dataset.sub) setTab(b.dataset.sub, true); }));
@@ -1162,12 +1162,12 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     if (on) {
       // Dec 12: opens on the sport that's live (or next up), every time the tab is tapped
       const n = st.statN = (st.statN || 0) + 1;
-      Promise.race([autoSport(["NFL", "NCAAF", "NBA", "NHL"]), new Promise(r => setTimeout(r, 4000, ""))]).catch(() => "").then(sp => {
+      Promise.resolve("NFL").then(sp => {   // Dec 29 (Keith): always NFL > Tonight > Picks & lists first
         if (n !== st.statN || st.tab !== "stats") return;
         const f = $("stats").querySelector("iframe"), w = f && f.contentWindow;
         if (f) { if (sp && w && typeof w.ssOpen === "function") w.ssOpen(sp.toLowerCase()); return; }
         const nf = document.createElement("iframe");
-        nf.src = "sheet/index.html?embed=1&v=" + encodeURIComponent(BUILD) + (sp ? "#" + sp.toLowerCase() + "-slate" : ""); nf.title = "Our Picks & Stats";
+        nf.src = "sheet/index.html?embed=1&v=" + encodeURIComponent(BUILD) + (sp ? "#" + sp.toLowerCase() + "-xg" : ""); nf.title = "Picks & Stats";
         $("stats").replaceChildren(nf); sizeStats();
       });
       if (!$("stats").firstElementChild) $("stats").append(el("p", "stats-wait", "Finding what's on right now…"));
@@ -1857,7 +1857,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     const d = st.gt; if (!d || !st.cap || !Array.isArray(st.cap.bets)) return;
     if (st.cap.gtAt === d.updated && st.cap.bets.some(b => b.capper === GT)) return;   // same file: keep what the page has graded since
     st.cap.gtAt = d.updated;
-    st.cap.cappers = Object.assign({}, st.cap.cappers, { [GT]: Object.assign({}, d.capper, { name: "Anytime goal bets" }) });   // Dec 19: shown under the Computer by this name
+    st.cap.cappers = Object.assign({}, st.cap.cappers, { [GT]: Object.assign({}, d.capper, { name: "Our anytime goals" }) });   // Dec 19: shown under the Computer by this name
     st.cap.bets = st.cap.bets.filter(b => b.capper !== GT).concat(d.bets.map(b => Object.assign({}, b, { capper: GT })));
     st.legs = null;
   }
@@ -1871,8 +1871,8 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
   }
   // Dec 19 (Keith): the Goal Test sits under the Computer as "Anytime goal bets": record since the Dec 18 restart, today's picks, recent days
   function goalPanel(){
-    const box = el("section", "bot gt-panel"), h = el("div", "bot-h"); box.setAttribute("aria-label", "Anytime goal bets");
-    h.append(el("b", null, "Anytime goal bets"), el("small", null, "our hockey model · $10 paper bets")); box.append(h);
+    const box = el("section", "bot gt-panel"), h = el("div", "bot-h"); box.setAttribute("aria-label", "Our anytime goals");
+    h.append(el("b", null, "Our anytime goals"), el("small", null, "our hockey model · one list, also on Picks & Stats · $10 paper bets")); box.append(h);
     const d = st.gt;
     if (!d || !st.cap || !Array.isArray(st.cap.bets)) { box.append(el("p", "bot-empty", "Loading the goal picks…")); return box; }
     const from = d.from || "", s = capperStats(GT, x => x >= from), done = s.w + s.l, today = todayET();
@@ -1900,14 +1900,14 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
   function goalJump(){
     const b = el("button", "gt-jump"); b.type = "button";
     const d = st.gt, ok = d && st.cap && Array.isArray(st.cap.bets);
-    b.append("🥅 Anytime Goal Bets");
+    b.append("🥅 Our Anytime Goals");
     if (ok) {
       const s = capperStats(GT, x => x >= (d.from || "")), today = todayET(), L = st.cap.bets.filter(x => x.capper === GT && x.date === today);
       if (s.w + s.l) b.append(el("span", "gt-j-r", " " + s.w + "-" + s.l + " " + capMoney(s.profit)));
       const lv = L.filter(x => x.res === "live").length, up = L.filter(x => x.res === "pending").length;
       if (lv) b.append(el("span", "gt-j-l", " · " + lv + " live")); else if (up) b.append(el("span", "gt-j-u", " · " + up + " today"));
     }
-    b.title = "Our anytime goal bets: see the picks and record";
+    b.title = "Our anytime goals: see the picks and record";
     b.addEventListener("click", e => { e.preventDefault(); const t = document.querySelector("#view .gt-panel") || document.querySelector(".gt-panel"); if (!t) return;
       t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); t.classList.add("pp-flash"); setTimeout(() => t.classList.remove("pp-flash"), 2200); });
     return b;
@@ -2975,7 +2975,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     row.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === row) { e.preventDefault(); flip(e); } });
   }
   function cleanSubject(s){
-    return s.replace(/^\[TEST\][^-]*-\s*/i, "Test · ").replace(/^KingCap's Picks for\s*/i, "Picks · ").replace(/^KingCap (Results Update|Morning Results)\s*-\s*/i, "Results · ").replace(/^(?:Rox the Line\s*\|\s*)?Daily ML Parlay(?:\s*&\s*Best Bets)?\s*[-|]\s*/i, "KingCap Parlays · ") || "Rox Locks";
+    return s.replace(/^\[TEST\][^-]*-\s*/i, "Test · ").replace(/^(?:KingCap's|Rox Locks) Picks for\s*/i, "Picks · ").replace(/^KingCap (Results Update|Morning Results)\s*-\s*/i, "Results · ").replace(/^(?:Rox the Line\s*\|\s*)?Daily ML Parlay(?:\s*&\s*Best Bets)?\s*[-|]\s*/i, "KingCap Parlays · ") || "Rox Locks";
   }
 
   // ---------- safe re-set of the email HTML (only known tags, no scripts, no images) ----------
@@ -4859,7 +4859,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
       const d = el("details", "gc-lost"); d.append(el("summary", null, lost.length + " pick" + (lost.length > 1 ? "s" : "") + " not matched to a game this day"));
       const ul = el("ul"); lost.forEach(it => ul.append(el("li", null, it.who + ": " + (it.p.label || "") + (it.par ? " (parlay leg)" : "")))); d.append(ul); box.append(d);
     }
-    box.append(el("p", "fine", "Picks from KingCap (data/history.json), the Rox Locks Computer and the Instagram/X cappers, graded live from ESPN. Over chance = how often games this season in the same spot (score after the last finished quarter or period against the DraftKings total) went over; NFL player props use the Live props study (Our Picks &amp; Stats). History, not a guarantee." + (c.at ? " Checked " + fmtTime(new Date(c.at)) + " ET." : "")));
+    box.append(el("p", "fine", "Picks from KingCap (data/history.json), the Rox Locks Computer and the Instagram/X cappers, graded live from ESPN. Over chance = how often games this season in the same spot (score after the last finished quarter or period against the DraftKings total) went over; NFL player props use the Live props study (Picks &amp; Stats). History, not a guarantee." + (c.at ? " Checked " + fmtTime(new Date(c.at)) + " ET." : "")));
   }
   function gcGoPick(gid, sw){
     const card = () => document.querySelector('.gc-game[data-gid="' + gid + '"]'); let cd = card();
@@ -5482,7 +5482,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     [["7", "7 days"], ["30", "30 days"], ["all", "Season"]].forEach(([k, t]) => { const b = el("button", "day sp-btn", t); b.type = "button"; b.setAttribute("aria-pressed", String(k === win));
       b.addEventListener("click", () => { st.hitWin = k; lsSet("rl-hitwin", k); const y0 = bar.getBoundingClientRect().top; render(); const nb = document.querySelector("#hit .sport-bar"); if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - y0); }); bar.append(b); });
     head.append(bar); box.append(head);
-    const all0 = allLegs(), all = all0.filter(l => !l.trial), legs = all.filter(l => graded(l) && inWin(l.d)), tlegs = all0.filter(l => l.trial && graded(l) && inWin(l.d));
+    const all0 = allLegs(), all = all0.filter(l => !l.trial), legs = all.filter(l => graded(l) && inWin(l.d)), tlegs = all0.filter(l => l.trial && l.src !== GT && graded(l) && inWin(l.d));   // Dec 29: our anytime goals are ours, not a capper on trial
     if (!st.hist) box.append(el("p", "fine", "KingCap's picks are still being graded from ESPN; his numbers fill in shortly."));
     if (!legs.length) { box.append(el("p", "fine", "No graded picks in this window yet.")); return box; }
     // --- who's hot / cold ---

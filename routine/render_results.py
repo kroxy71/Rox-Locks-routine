@@ -96,6 +96,37 @@ def txt_line(p):
     return '[%s] %s - %s (%s)' % (sp_key(p['sp']), title_of(p), word, p.get('detail', ''))
 
 
+def cards(a, live, new, today, outdir):
+    """Dec 29 (Keith): the results email is the same picture cards as the picks email, each pick green (hit) or red (miss).
+    KingCap first (every finished pick of each day reported), then Rox Locks (our picks; morning email only). No Pillow = no files."""
+    try:
+        import ourcard
+    except Exception as e:  # pragma: no cover
+        print('cards skipped:', e)
+        return []
+    for f in os.listdir(outdir):
+        if f.startswith('card_') and f.endswith('.png'):
+            os.remove(os.path.join(outdir, f))
+    days = sorted({p['d'] for p in new}, reverse=True)
+    y = (today - datetime.timedelta(days=1)).isoformat()
+    if a.mode == 'morning' and y not in days:
+        days.insert(0, y)
+    files = []
+    newk = {key_of(p) for p in new}
+    for d in days:
+        G = [dict(p, title=title_of(p)) for p in live if p['d'] == d and p['result'] in ('WIN', 'LOSS', 'PUSH', 'VOID')
+             and p['t'] != 'parlay' and (a.mode == 'morning' and d == y or key_of(p) in newk)]
+        secs, w, l = ourcard.kc_result_sections(G)
+        if secs:
+            files += ourcard.draw_paged(outdir, 'card_kc_res_%s' % d, 'KINGCAP', 'RESULTS %d-%d' % (w, l), d, secs, [], [])
+    if a.mode == 'morning':
+        repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        secs, w, l, u = ourcard.our_result_sections(repo, y)
+        if secs:
+            files += ourcard.draw_paged(outdir, 'card_rl_res', 'ROX LOCKS', 'RESULTS %d-%d' % (w, l), y, secs, [], ourcard.build(repo, today.isoformat())[2])
+    return files
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('graded')
@@ -202,11 +233,18 @@ def main():
     full = text_out + '\n' + '\n'.join('KCRES:' + k for k in keys)
     sent = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     w('subject.txt', subject)
-    w('email.html', html_out)
+    w('email_full.html', html_out)   # the old detailed email: the fallback when a send with pictures fails
+    files = cards(a, live, new, today, a.outdir)
+    if files:   # the cards go in the email; the page keeps the detailed copy (web.json)
+        from ourcard import card_email
+        w('email.html', card_email(a.outdir, files, summary if new else ''))
+    else:
+        w('email.html', html_out)
+        w('attachments.json', '[]')
     w('email.txt', full)
     w('web.json', json.dumps({'kind': 'results', 'subject': subject, 'sent': sent, 'html': html_out, 'text': text_out}, ensure_ascii=False))
     w('reported.json', json.dumps(keys))
-    print('Sent-ready results: %d hit, %d miss%s | subject: %s' % (len(hits), len(miss), (', %d push/void' % len(other)) if other else '', subject))
+    print('Sent-ready results: %d hit, %d miss%s | subject: %s | cards: %s' % (len(hits), len(miss), (', %d push/void' % len(other)) if other else '', subject, ' '.join(files) or 'none'))
 
 
 if __name__ == '__main__':

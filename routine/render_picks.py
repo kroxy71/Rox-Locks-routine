@@ -202,7 +202,7 @@ def cat_rows(picks):
 def render(d, tracker_html='', tracker_txt=''):
     date = datetime.date.fromisoformat(d['date'])
     ver = d.get('version') or ''
-    subject = "KingCap's Picks for %s" % date.strftime('%A, %b ') + '%d, %d' % (date.day, date.year)
+    subject = "Rox Locks Picks for %s" % date.strftime('%A, %b ') + '%d, %d' % (date.day, date.year)   # Dec 29 (Keith): was KingCap's Picks
     if ver:
         subject += ' (%s)' % ver
     subject = d.get('subject_prefix', '') + subject
@@ -327,26 +327,67 @@ def render(d, tracker_html='', tracker_txt=''):
     return subject, html_out, full_text, web_text, kc
 
 
+def cards(d, outdir, repo):
+    """Dec 29 (Keith): the email is picture cards, KingCap's first (by sport, his quote under each pick, leans on one card),
+    then ours (Rox Locks: the Sharp Sheet picks + our anytime goals). Returns (files, our_text, our_count); no Pillow = no files."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ourcard
+    except Exception as e:  # pragma: no cover
+        print('cards skipped:', e)
+        return [], '', 0
+    files = []
+    if not d.get('ours_only'):
+        secs = ourcard.kc_sections(d.get('picks', []))
+        lists = [('LEANS & MENTIONS (no firm pick)', d['leans'])] if d.get('leans') else []
+        ver = d.get('version') or ''
+        if secs or lists:
+            files += ourcard.draw_paged(outdir, 'card_kc', 'KINGCAP', 'PICKS' + ((' \u00b7 ' + ver.upper()) if ver else ''), d['date'], secs, lists, [])
+    picks, values, recs = ourcard.build(repo, d['date'])
+    secs = ourcard.our_sections(picks)
+    if secs:
+        files += ourcard.draw_paged(outdir, 'card_rl', 'ROX LOCKS', 'OUR PICKS', d['date'], secs, [], recs)
+    return files, (ourcard.text_section(d['date'], picks, values, recs) if picks else ''), len(picks)
+
+
 def main():
     path, outdir = sys.argv[1], sys.argv[2]
     d = json.load(open(path, encoding='utf-8'))
     here = os.path.dirname(os.path.abspath(__file__))
+    repo = sys.argv[sys.argv.index('--repo') + 1] if '--repo' in sys.argv else os.path.dirname(here)
     th = tt = ''
     if d.get('tracker'):
         tp = d['tracker']
         th = open(os.path.join(tp, 'tracker.html'), encoding='utf-8').read()
         tt = open(os.path.join(tp, 'tracker.txt'), encoding='utf-8').read()
+    if d.get('ours_only'):   # no KingCap stream today: our picks only (Keith, Dec 29); never published to the page
+        d = dict(d, version='Our picks', picks=[], slips=[], parlays=[], leans=[], videos=[], no_slips_note=False)
     subject, html_out, full_text, web_text, kc = render(d, th, tt)
     os.makedirs(outdir, exist_ok=True)
+    for f in os.listdir(outdir):   # old cards from an earlier render
+        if f.startswith('card_') and f.endswith('.png'):
+            os.remove(os.path.join(outdir, f))
     w = lambda n, s: open(os.path.join(outdir, n), 'w', encoding='utf-8', newline='\n').write(s)
+    files, our_txt, n_ours = cards(d, outdir, repo)
+    if d.get('ours_only'):
+        full_text = SITE_LINK_TEXT + '\n\n' + (our_txt or 'No picks of ours today.')
+    elif our_txt:   # ours go in the plain text too, before the KCDATA / Videos lines
+        cut = full_text.find('\nKCDATA:') if '\nKCDATA:' in full_text else full_text.rfind('\n')
+        full_text = full_text[:cut] + '\n\n' + our_txt + full_text[cut:]
     w('subject.txt', subject)
-    w('email.html', html_out)
+    w('email_full.html', html_out)   # the old detailed email: the fallback when a send with pictures fails
+    if files:   # the cards; the page keeps the detailed copy (web.json)
+        from ourcard import card_email
+        w('email.html', card_email(outdir, files))
+    else:
+        w('email.html', html_out)
+        w('attachments.json', '[]')
     w('email.txt', full_text)
     sent = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     web = {'kind': 'picks', 'subject': subject, 'sent': sent, 'html': html_out, 'text': web_text}
     w('web.json', json.dumps(web, ensure_ascii=False))
     print('subject:', subject)
-    print('html chars:', len(html_out), 'text chars:', len(full_text), 'KC lines:', len(kc))
+    print('html chars:', len(html_out), 'text chars:', len(full_text), 'KC lines:', len(kc), '| cards:', ' '.join(files) or 'none', '| our picks:', n_ours)
 
 
 if __name__ == '__main__':

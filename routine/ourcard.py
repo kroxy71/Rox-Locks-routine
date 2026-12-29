@@ -587,7 +587,7 @@ def draw_card(path, brand, sub, day, sections, lists, recs, empty='No picks toda
     for i, ln in enumerate(rl):
         dr.text((M, fy + 16 + 38 * i), ln, fill=TEXT, font=font(26))
     dr.text((M, fy + 22 + 40 * len(rl)), DISCLAIMER, fill=MUTED, font=font(23))
-    im.save(path)
+    save_small(im, path)
     return True
 
 
@@ -613,22 +613,87 @@ def draw_paged(out, name, brand, sub, day, sections, lists, recs, most=2300):
 SITE = 'https://tinyurl.com/RoxLocks'
 
 
+def save_small(im, path):
+    """Dec 29 (Keith): phones asked to download the big cards. Save them 810 wide (still sharp at the 400 px they are shown,
+    2x for phone screens) as 256-colour PNGs (FASTOCTREE keeps the sport colours exact): about 40% of the old size."""
+    from PIL import Image
+    im = im.convert('RGB')
+    if im.width > 810:
+        im = im.resize((810, round(im.height * 810 / im.width)), Image.LANCZOS)
+    im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(path, optimize=True)
+
+
+def draw_site_card(path):
+    """Dec 29 (Keith): an eye-catching banner for the website, linked to it in the email. Drawn on the cards' own canvas
+    (1080 wide, same background, the same M margins as the card rows) so it lines up exactly with the cards under it."""
+    from PIL import Image, ImageDraw
+    w, h, top = W, 360, 28
+    im = Image.new('RGB', (w, h), BG)
+    x0, y0, x1, y1 = M, top, W - M, h - top
+    pnl = Image.new('RGB', (x1 - x0, y1 - y0))
+    pd = ImageDraw.Draw(pnl)
+    for y in range(y1 - y0):   # deep navy to ice-blue glow
+        t = y / (y1 - y0)
+        pd.line([(0, y), (x1 - x0, y)], fill=(int(14 + 14 * t), int(30 + 38 * t), int(48 + 62 * t)))
+    for x in range(-200, x1 - x0, 90):   # faint diagonal stripes
+        pd.line([(x, y1 - y0), (x + 260, 0)], fill=(32, 62, 96), width=3)
+    mask = Image.new('L', pnl.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, pnl.size[0] - 1, pnl.size[1] - 1], radius=26, fill=255)
+    im.paste(pnl, (x0, y0), mask)
+    dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle([x0, y0, x1, y1], radius=26, outline=GOLD, width=4)
+    L = M + PAD + 10
+    fb = brand_font(92)
+    dr.text((L, y0 + 22), 'ROX LOCKS', font=fb, fill=GOLD)
+    tw = dr.textlength('ROX LOCKS', font=fb)
+    dr.text((L + tw + 22, y0 + 58), 'LIVE', font=brand_font(42), fill=ICE)
+    dr.text((L + 2, y0 + 136), 'Live scores  \u00b7  Picks tracker  \u00b7  Stats & projections', font=font(32, True), fill=TEXT)
+    bx0, by0, bx1, by1 = L, y0 + 194, L + 440, y0 + 266
+    dr.rounded_rectangle([bx0, by0, bx1, by1], radius=36, fill=GOLD)
+    fbt = brand_font(38)
+    lbl = 'OPEN THE WEBSITE  \u203a'
+    lw = dr.textlength(lbl, font=fbt)
+    dr.text(((bx0 + bx1 - lw) / 2, by0 + 13), lbl, font=fbt, fill='#13202B')
+    fu = font(30, True)
+    dr.text((x1 - PAD - 10 - dr.textlength('tinyurl.com/RoxLocks', font=fu), by0 + 18), 'tinyurl.com/RoxLocks', font=fu, fill=ICE)
+    save_small(im, path)
+    return path
+
+
 def card_email(outdir, files, note=''):
     """the email body (Dec 29, Keith): the website button, then every card image in order (KingCap first, Rox Locks under it),
     shown 400 px wide. Writes outdir/attachments.json: [{"path", "filename", "cid"}] in the same order (cid:att0, att1 ...)."""
-    att = [{'path': os.path.abspath(os.path.join(outdir, f)), 'filename': f, 'cid': 'att%d' % i} for i, f in enumerate(files)]
+    site = None
+    try:   # the website banner goes first, linked to the site; the plain button stays as the fallback
+        site = os.path.basename(draw_site_card(os.path.join(outdir, 'card_site.png')))
+    except Exception:
+        site = None
+    allf = ([site] if site else []) + list(files)
+    att = [{'path': os.path.abspath(os.path.join(outdir, f)), 'filename': f, 'cid': 'att%d' % i} for i, f in enumerate(allf)]
     json.dump(att, open(os.path.join(outdir, 'attachments.json'), 'w', encoding='utf-8'), indent=1)
-    h = ["<div style='font-family:Arial,sans-serif;font-size:14px;color:#222;max-width:440px'>",
-         "<p style='margin:0 0 12px' class='rl-site-link'><a href='%s' style='display:inline-block;background:#FFC21A;color:#13202B;"
-         "text-decoration:none;font-weight:bold;font-size:14px;padding:9px 18px;border-radius:8px;border:1px solid #E0A800'>"
-         "Try out the website &#8250;</a></p>" % SITE]
+    # Dec 29 (Keith): the images were staggered in some mail apps (the linked banner sat differently from the plain images,
+    # and the line breaks between them showed as spaces). Every image now sits in its own row of a one-column table, with no
+    # whitespace between tags, so they stack in one straight column everywhere.
+    IMG = ("<img src='cid:%s' width='400' alt='%s' style='width:400px;max-width:100%%;height:auto;display:block;border:0;"
+           "outline:none;text-decoration:none;border-radius:12px'>")
+    row = "<tr><td align='left' style='padding:0 0 12px 0;line-height:0;font-size:0'>%s</td></tr>"
+    h = ["<table role='presentation' cellpadding='0' cellspacing='0' border='0' width='400' style='width:400px;max-width:100%;"
+         "border-collapse:collapse;font-family:Arial,sans-serif'>"]
+    if site:
+        h.append(row % ("<a href='%s' class='rl-site-link' style='display:block;text-decoration:none;border:0'>%s</a>"
+                        % (SITE, IMG % ('att0', 'Rox Locks website: live scores, picks tracker, stats. Tap to open.'))))
+        att = att[1:]
+    else:
+        h.append("<tr><td align='left' style='padding:0 0 12px 0'><a href='%s' class='rl-site-link' style='display:inline-block;"
+                 "background:#FFC21A;color:#13202B;text-decoration:none;font-weight:bold;font-size:14px;padding:9px 18px;"
+                 "border-radius:8px;border:1px solid #E0A800'>Try out the website &#8250;</a></td></tr>" % SITE)
     if note:
-        h.append("<p style='font-size:13px;color:#444;margin:0 0 12px'>%s</p>" % E(note))
-    for x in att:
-        h.append("<img src='cid:%s' width='400' alt='%s' style='width:400px;max-width:100%%;height:auto;display:block;"
-                 "border-radius:12px;margin-bottom:12px'>" % (x['cid'], E(x['filename'].replace('.png', '').replace('_', ' '))))
-    h.append("<p style='font-size:11px;color:#777;margin-top:14px'>Tap an image to see it full size. %s</p></div>" % E(DISCLAIMER))
-    return '\n'.join(h)
+        h.append("<tr><td align='left' style='padding:0 0 12px 0;font-size:13px;line-height:18px;color:#444'>%s</td></tr>" % E(note))
+    for x in att:   # every card opens the website when tapped (a plain image opened the phone's viewer, which offered a download)
+        h.append(row % ("<a href='%s' style='display:block;text-decoration:none;border:0'>%s</a>"
+                        % (SITE, IMG % (x['cid'], E(x['filename'].replace('.png', '').replace('_', ' '))))))
+    h.append("<tr><td align='left' style='padding:2px 0 0 0;font-size:11px;line-height:15px;color:#777'>Tap any card to open the website. %s</td></tr></table>" % E(DISCLAIMER))
+    return ''.join(h)
 
 
 def main():

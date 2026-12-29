@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1292.37,
- "at_risk": 125,
- "updated": "2026-12-28T23:12:17Z",
+ "bankroll": 1213.38,
+ "at_risk": 0,
+ "updated": "2026-12-29T16:01:30Z",
  "record": {
   "w": 97,
-  "l": 167,
+  "l": 168,
   "p": 1
  },
  "public_record": {
-  "w": 127,
-  "l": 62,
+  "w": 130,
+  "l": 64,
   "p": 0
  },
- "public_bankroll": 798.65,
+ "public_bankroll": 776.2,
  "kingcap_record": {
-  "w": 35,
-  "l": 31,
+  "w": 36,
+  "l": 32,
   "p": 1
  },
- "kingcap_profit": -76.44,
- "note": "The 6:00 PM deadline passed without KingCap's picks; no capper backed a game side. Only the longshot today ($50 at risk). NBA ML singles cut back (closing prices: beat 3, missed 8, even 1). No NFL bet: both Giants and Lions rate below their price. No NBA single: best was Timberwolves +1.5% (4% needed). No NHL single: best was Oilers at +1.5%, but every source favors Washington and the line moved the other way. No parlay: only the Kings qualified as a leg. No goal prop: best was Vasily Podkolzin at +1.9% (NHL Prop King backs him; 4% needed). Web searches found previews for the NFL game only. Earlier bets were graded this morning.",
+ "kingcap_profit": -80.43,
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 4 bets: the computer's longshot lost (0-1, -$50.00), KingCap 1-1 -$3.99, Smart 0-1 -$25.00; public 3-2, -$22.45. closing lines: 8 legs, 3 bets updated; all time beat 62, even 45, missed 40.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -16177,8 +16177,14 @@
      "book": "FanDuel",
      "model_p": 0.2389,
      "implied_p": 0.2381,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Cavaliers 120-134",
+     "close": {
+      "odds": 311,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -16192,8 +16198,14 @@
      "book": "FanDuel",
      "model_p": 0.2623,
      "implied_p": 0.25,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Warriors 107-110",
+     "close": {
+      "odds": 263,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -16207,8 +16219,14 @@
      "book": "FanDuel",
      "model_p": 0.3427,
      "implied_p": 0.3279,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Timberwolves 113-101",
+     "close": {
+      "odds": 206,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     },
     {
      "sp": "NHL",
@@ -16222,8 +16240,14 @@
      "book": "FanDuel",
      "model_p": 0.4952,
      "implied_p": 0.4854,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Red Wings 6-2",
+     "close": {
+      "odds": 105,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NHL",
@@ -16237,8 +16261,14 @@
      "book": "FanDuel",
      "model_p": 0.4283,
      "implied_p": 0.4167,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Oilers 2-4",
+     "close": {
+      "odds": 142,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 25233,
@@ -16249,9 +16279,10 @@
    "edge": 0.0006,
    "sources": "Cavaliers 23.9% vs +320 (23.8%): market 22.9%, Kalshi/Polymarket 22.5%, ESPN 21.3%, sharp money (23% of money vs 10% of bets); Warriors 26.2% vs +300 (25.0%): market 24.2%, Kalshi/Polymarket 24.0%, ESPN 32.2%, sharp money (37% vs 22%); Timberwolves 34.3% vs +205 (32.8%): market 32.4%, Kalshi/Polymarket 32.8%, ESPN 49.7%, Edwards out; Red Wings 49.5% vs +106 (48.5%): market 46.6%, goalies Postava .938 (7 games) vs Ellis .885 +3%; Oilers 42.8% vs +140 (41.7%): market 39.7%, goalies Jarry .907 vs Thompson .892 +1.6%, sharp money (52% vs 42%)",
    "why": "Highest expected return on the board by the formula (1.15 per dollar, just ahead of a Lars Eller goal at +1100, 1.14), but it is close to a lottery ticket: all five are underdogs and the model expects it to win about once in 220 tries.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "Cavaliers 120-134; Warriors 107-110; Timberwolves 113-101; Red Wings 6-2; Oilers 2-4",
+   "clv": "beat"
   },
   {
    "id": "2026-12-28-k2",
@@ -16264,8 +16295,8 @@
      "sp": "NFL",
      "game": "New York Giants @ Detroit Lions",
      "start": "2026-12-29T01:15Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Giants 10-17 (27 total)",
      "kind": "total",
      "sel": "New York Giants/Detroit Lions over 50.5",
      "ou": "over",
@@ -16275,7 +16306,13 @@
      "odds": -112,
      "book": "FanDuel",
      "model_p": 0.5098,
-     "implied_p": 0.5283
+     "implied_p": 0.5283,
+     "close": {
+      "odds": -112,
+      "line": 50.5,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": -112,
@@ -16286,9 +16323,10 @@
    "edge": -0.0185,
    "sources": "Total no-vig 51% | KingCap Medium, 2 sites agree, 0 disagree",
    "why": "Model 51% vs FanDuel -112 (53%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Giants 10-17 (27 total)",
+   "clv": "even"
   },
   {
    "id": "2026-12-28-k3",
@@ -16301,8 +16339,8 @@
      "sp": "NBA",
      "game": "Minnesota Timberwolves @ Denver Nuggets",
      "start": "2026-12-29T03:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "33 PRA (25 pts, 4 reb, 4 ast)",
      "kind": "prop",
      "sel": "Jaden McDaniels pra over 28.5",
      "player": "Jaden McDaniels",
@@ -16324,9 +16362,9 @@
    "edge": -0.0353,
    "sources": "Prop no-vig 51% | KingCap High, 0 sites agree, 0 disagree",
    "why": "Model 51% vs DraftKings -119 (54%); KingCap confidence High.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 21.01,
+   "result": "33 PRA (25 pts, 4 reb, 4 ast)"
   },
   {
    "title": "2-leg Smart parlay: Winnipeg Jets + Toronto Raptors",
@@ -16343,8 +16381,14 @@
      "book": "FanDuel",
      "model_p": 0.5705,
      "implied_p": 0.5868,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Jets 0-5",
+     "close": {
+      "odds": -142,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     },
     {
      "sp": "NBA",
@@ -16358,8 +16402,14 @@
      "book": "DraftKings",
      "model_p": 0.6246,
      "implied_p": 0.6416,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Raptors 108-95",
+     "close": {
+      "odds": -179,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": 166,
@@ -16374,9 +16424,10 @@
    "placed": "2026-12-28T23:12:17Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Jets 0-5; Raptors 108-95",
+   "clv": "even"
   }
  ],
  "public": [
@@ -19606,9 +19657,9 @@
    "pct_bets": 90,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 6.17,
+   "result": "Celtics 134-120"
   },
   {
    "id": "2026-12-28-p2",
@@ -19623,9 +19674,9 @@
    "pct_bets": 78,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 6.67,
+   "result": "Suns 110-107"
   },
   {
    "id": "2026-12-28-p3",
@@ -19640,9 +19691,9 @@
    "pct_bets": 84,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Nuggets 101-113"
   },
   {
    "id": "2026-12-28-p4",
@@ -19657,9 +19708,9 @@
    "pct_bets": 85,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Sabres 2-6"
   },
   {
    "id": "2026-12-28-p5",
@@ -19674,9 +19725,9 @@
    "pct_bets": 58,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 14.71,
+   "result": "Capitals 4-2"
   }
  ],
  "days": [
@@ -21100,14 +21151,48 @@
    },
    "bankroll": 1292.37,
    "public_bankroll": 798.65
+  },
+  {
+   "date": "2026-12-28",
+   "bot": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -50
+   },
+   "public": {
+    "w": 3,
+    "l": 2,
+    "p": 0,
+    "profit": -22.45
+   },
+   "kingcap": {
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "profit": -3.99
+   },
+   "smart": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -25
+   },
+   "bankroll": 1213.38,
+   "public_bankroll": 776.2
   }
  ],
- "graded_at": "2026-12-28T16:01:12Z",
+ "graded_at": "2026-12-29T16:01:12Z",
  "smart_record": {
   "w": 7,
-  "l": 22,
+  "l": 23,
   "p": 0
  },
- "smart_profit": -197.91,
- "waiting": null
+ "smart_profit": -222.91,
+ "waiting": {
+  "until": "2026-12-29T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2026-12-29T16:01:30Z"
+ }
 }

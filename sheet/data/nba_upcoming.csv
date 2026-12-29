@@ -1,17 +1,13 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nba,401910207,2026-12-29T00:30Z,Toronto Raptors,New Orleans Pelicans,TOR -4.5,223.5,-184,+155
-nba,401910208,2026-12-29T01:00Z,Boston Celtics,Cleveland Cavaliers,BOS -10.5,222.5,-394,+311
-nba,401910209,2026-12-29T02:00Z,Phoenix Suns,Golden State Warriors,PHX -9.5,218.5,-398,+314
-nba,401910210,2026-12-29T03:30Z,Denver Nuggets,Minnesota Timberwolves,DEN -5.5,229.5,-215,+179
-nba,401910211,2026-12-30T00:00Z,Atlanta Hawks,Chicago Bulls,,,,
-nba,401910212,2026-12-30T00:00Z,Charlotte Hornets,Orlando Magic,,,,
-nba,401910213,2026-12-30T00:00Z,Indiana Pacers,LA Clippers,,,,
-nba,401910214,2026-12-30T01:00Z,Dallas Mavericks,Miami Heat,,,,
-nba,401910215,2026-12-30T01:00Z,Memphis Grizzlies,San Antonio Spurs,,,,
-nba,401910216,2026-12-30T01:00Z,Oklahoma City Thunder,Milwaukee Bucks,,,,
-nba,401910217,2026-12-30T03:00Z,Portland Trail Blazers,Brooklyn Nets,,,,
-nba,401910218,2026-12-30T03:00Z,Sacramento Kings,Philadelphia 76ers,,,,
-nba,401910219,2026-12-30T03:30Z,Los Angeles Lakers,Houston Rockets,,,,
+nba,401910211,2026-12-30T00:00Z,Atlanta Hawks,Chicago Bulls,ATL -5.5,232.5,-204,+170
+nba,401910212,2026-12-30T00:00Z,Charlotte Hornets,Orlando Magic,CHA -1.5,204.5,-115,-103
+nba,401910213,2026-12-30T00:00Z,Indiana Pacers,LA Clippers,IND -6.5,224.5,-277,+226
+nba,401910214,2026-12-30T01:00Z,Dallas Mavericks,Miami Heat,MIA -1.5,232.5,-101,-117
+nba,401910215,2026-12-30T01:00Z,Memphis Grizzlies,San Antonio Spurs,SA -4.5,217.5,+154,-184
+nba,401910216,2026-12-30T01:00Z,Oklahoma City Thunder,Milwaukee Bucks,OKC -12.5,224.5,-610,+452
+nba,401910217,2026-12-30T03:00Z,Portland Trail Blazers,Brooklyn Nets,POR -6.5,221.5,-251,+206
+nba,401910218,2026-12-30T03:00Z,Sacramento Kings,Philadelphia 76ers,PHI -8.5,227.5,+275,-343
+nba,401910219,2026-12-30T03:30Z,Los Angeles Lakers,Houston Rockets,HOU -3.5,225.5,+124,-147
 nba,401910220,2026-12-31T00:00Z,Detroit Pistons,New Orleans Pelicans,,,,
 nba,401910221,2026-12-31T00:30Z,Toronto Raptors,Washington Wizards,,,,
 nba,401910222,2026-12-31T01:00Z,Chicago Bulls,Boston Celtics,,,,
@@ -66,3 +62,8 @@ nba,401910270,2027-01-06T01:00Z,Chicago Bulls,Milwaukee Bucks,,,,
 nba,401910271,2027-01-06T01:00Z,Houston Rockets,Minnesota Timberwolves,,,,
 nba,401910272,2027-01-06T03:00Z,Denver Nuggets,Phoenix Suns,,,,
 nba,401910273,2027-01-06T03:00Z,Sacramento Kings,Detroit Pistons,,,,
+nba,401910274,2027-01-07T00:30Z,Brooklyn Nets,Utah Jazz,,,,
+nba,401910275,2027-01-07T00:30Z,Philadelphia 76ers,Oklahoma City Thunder,,,,
+nba,401910276,2027-01-07T01:00Z,New Orleans Pelicans,Portland Trail Blazers,,,,
+nba,401910277,2027-01-07T01:00Z,San Antonio Spurs,Indiana Pacers,,,,
+nba,401910278,2027-01-07T03:00Z,Golden State Warriors,New York Knicks,,,,

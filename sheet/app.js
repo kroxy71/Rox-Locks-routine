@@ -1190,9 +1190,9 @@
         (tot ? '<div class="mc-share"><span>' + esc(g.away) + ' ' + pc(sa) + '</span><small>Projected shot share</small><span>' + esc(g.home) + ' ' + pc(1 - sa) + '</span></div><div class="mc-bar"><i style="width:' + (100 * sa).toFixed(1) + '%"></i></div>' : '') +
         '<div class="mc-tiles"><div><span class="k">Game total shots</span><b>' + (tot ? tot.toFixed(1) : '\u2013') + '</b></div><div><span class="k">Win chance</span><b>' + (g.ph != null ? esc(g.away) + ' ' + pc(1 - g.ph) + ' \u00b7 ' + esc(g.home) + ' ' + pc(g.ph) : '\u2013') + '</b></div>' +
         '<div><span class="k">Goals</span><b>' + (g.ou != null ? 'O/U ' + g.ou : '\u2013') + '</b>' + (g.xa != null ? '<small>' + esc(g.away) + ' ' + g.xa.toFixed(1) + ' \u00b7 ' + esc(g.home) + ' ' + g.xh.toFixed(1) + ' expected</small>' : '') + '</div>' +
-        '<div><span class="k">Puck drop</span><b>' + esc(fmtTime.format(new Date(g.start))) + '</b></div></div>' +
-        (B.length ? '<p class="mc-top"><span class="k">Top shooters</span> ' + esc(g.away) + ': ' + (top(g.away) || '\u2013') + ' \u00b7 ' + esc(g.home) + ': ' + (top(g.home) || '\u2013') + '</p>' : '') + '</div>';
-    }).join('') + '</div><p class="note">Win chance and goals come from the betting market (moneyline and total, vig removed). Expected goals split that total by the win chance. Projected team shots are ours.</p>';
+        overTile('nhl', g) + '</div>' +
+        (B.length ? '<p class="mc-top"><span class="k">Top shooters</span> ' + esc(g.away) + ': ' + (top(g.away) || '\u2013') + ' \u00b7 ' + esc(g.home) + ': ' + (top(g.home) || '\u2013') + '</p>' : '') + mgButton(T, 'nhl', g) + '</div>';
+    }).join('') + '</div><p class="note">Win chance and goals come from the betting market (moneyline and total, vig removed). Expected goals split that total by the win chance. Projected team shots are ours. The over chance comes from those expected goals, so it stays close to the market\'s own view.</p>';
   }
   function renderTop(segHtml, gamesView) {
     // Dec 24 (Keith): several nights (last graded, tonight, previews of the next game days); pick one with the day buttons
@@ -1280,6 +1280,77 @@
     const ms = x.line.line + 0.5, e = (x.lad || []).find((r) => r[0] === ms), o = parseInt((e && e[2]) || x.line.odds, 10), d = o > 0 ? 1 + o / 100 : 1 + 100 / -o;
     const p = e ? e[1] : null; return p == null ? null : { ms, p, edge: p * d - 1, odds: (e && e[2]) || x.line.odds };
   }
+  // Dec 29 (Keith): every game card states the chance the game goes over / under the book total,
+  // and a button opens that game's best picks (our picks, the best props at each player's main line, value spots, the game bets)
+  const SD_TOT = { nfl: 10.3, ncaaf: 16.4, nba: 18.0 };
+  function overOf(sp, g) {
+    const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
+    const Phi = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
+    if (sp === 'nhl') {   // Poisson on both teams' expected goals
+      const L = g.ou, lam = (g.xa || 0) + (g.xh || 0); if (L == null || !(lam > 0)) return null;
+      let pm = Math.exp(-lam), cdf = [], c = 0; for (let k = 0; k <= Math.floor(L) + 1; k++) { c += pm; cdf.push(c); pm = pm * lam / (k + 1); }
+      const whole = L % 1 === 0, po = 1 - cdf[Math.floor(L)], pu = whole ? cdf[L - 1] : 1 - po;
+      return { L, po, pu, tot: lam };
+    }
+    const m = g.gm || {}, L = m.mt; if (L == null || m.tot == null) return null;
+    const sd = SD_TOT[sp] || 13, whole = L % 1 === 0;
+    const po = m.po != null ? m.po : whole ? 1 - Phi((L + 0.5 - m.tot) / sd) : 1 - Phi((L - m.tot) / sd);
+    const pu = m.pu != null ? m.pu : whole ? Phi((L - 0.5 - m.tot) / sd) : 1 - po;
+    return { L, po, pu, tot: m.tot };
+  }
+  function overTile(sp, g) {
+    const o = overOf(sp, g), pc = (v) => Math.round(100 * v) + '%';
+    if (!o) return '<div><span class="k">Over chance</span><b>\u2013</b><small>no book total yet</small></div>';
+    const push = 1 - o.po - o.pu, lean = o.po >= 0.55 ? 'o' : o.pu >= 0.55 ? 'u' : '';
+    return '<div class="ovt' + (lean ? ' lean' : '') + '"><span class="k">Over chance</span><b>Over ' + o.L + ': <span class="' + (lean === 'o' ? 'pos' : '') + '">' + pc(o.po) + '</span></b><small>Under ' + o.L + ': <span class="' + (lean === 'u' ? 'pos' : '') + '">' + pc(o.pu) + '</span>' + (push >= 0.005 ? ' \u00b7 push ' + pc(push) : '') + '</small></div>';
+  }
+  function gameValue(sp, g, T) {   // Value finder flags on this game: same start time, and the home team matches (or it is the only game then)
+    const V = S.value; if (!V) return [];
+    const M = S.M[sp], min = (t) => new Date(t).toISOString().slice(0, 16), at = (f) => min(f.start) === min(g.start);
+    const alone = (T.games || []).filter((e) => min(e.start) === min(g.start)).length === 1;
+    return (V.flags || []).concat(V.props || []).filter((f) => {
+      if (f.sport !== sp || !at(f)) return false;
+      const ab = M && M.abbr ? M.abbr[f.home] : null, gh = sp === 'nhl' ? NHL_FIX[g.home] || g.home : g.home;
+      return ab ? ab === gh : alone;
+    });
+  }
+  function gamePicksPanel(T, sp, g) {
+    const nhl = sp === 'nhl', nba = sp === 'nba', pc = (v) => Math.round(100 * v) + '%', id = String(g.id), teams = [g.away, g.home];
+    const edgeB = (e) => (e == null ? '' : ' <b class="' + (e >= 0 ? 'pos' : 'neg') + '">' + (e >= 0 ? '+' : '\u2212') + Math.round(100 * Math.abs(e)) + '% edge</b>');
+    const PK = (T.picks || []).filter((k) => (nhl ? (k.eid ? String(k.eid) === id : teams.includes(k.team)) : String(k.gid) === id));
+    const ourK = new Set(PK.map((k) => k.kind + ':' + k.pid));
+    let h = '<div class="mgp"><h4>Our picks on this game</h4>' + (PK.length ? (FBS(sp) ? '<p class="note"><b>On trial</b> (football picks are still being tested).</p>' : '') + '<ul class="pks">' + PK.map((k) => pickLine(k, sp)).join('') + '</ul>' : '<p class="note">' + (T.status === 'preview' ? 'Picks come on game day, with the prices.' : 'No official picks on this game: nothing here passed the rules.') + '</p>');
+    const rows = [];
+    if (nhl) {
+      (T.board || []).filter((x) => String(x.eid) === id).forEach((x) => { const b = bestLine(x); if (b && b.p != null) rows.push({ x, k: 'shots', p: b.p, e: b.edge, t: b.need + '+ shots on goal', o: b.odds, b: b.book }); });
+      (T.goals || []).filter((x) => teams.includes(x.team) && x.odds).sort((a, b) => b.p - a.p).slice(0, 2).forEach((x) => rows.push({ x, k: 'goal', p: x.p, e: x.price ? x.p / x.price - 1 : null, t: 'anytime goal', o: x.odds, b: 'draftkings', g: 1 }));
+    } else if (T.gp && T.gp[id]) {   // Dec 29: each game's own best props (saved by the job, beyond the top-10 lists)
+      const U = { pts: 'pts', reb: 'reb', ast: 'ast', threes: 'threes', rec: 'rec yds', rush: 'rush yds' };
+      T.gp[id].forEach((r) => rows.push({ x: r, k: r.k, p: r.p, e: r.e, t: r.k === 'td' ? 'anytime TD' : 'over ' + r.ln + ' ' + (U[r.k] || r.k), o: r.o, b: r.b, g: r.k === 'td' ? 1 : 0 }));
+    } else {
+      (nba ? NBA_LISTS : FB_LISTS).forEach(([k, , unit]) => (T[k] || []).filter((x) => String(x.gid) === id).forEach((x) => {
+        const r = fbLineRow(x); if (!r) return; const e = (x.lad || []).find((q) => q[0] === r.ms);
+        rows.push({ x, k, p: r.p, e: r.edge, t: 'over ' + x.line.line + ' ' + ({ points: 'pts', rebounds: 'reb', assists: 'ast', threes: 'threes', yards: k === 'rec' ? 'rec yds' : 'rush yds' }[unit] || unit), o: r.odds, b: (e && e[3]) || x.line.book });
+      }));
+      if (!nba) (T.td || []).filter((x) => String(x.gid) === id && x.odds).sort((a, b) => b.p - a.p).slice(0, 2).forEach((x) => rows.push({ x, k: 'td', p: x.p, e: x.price ? x.p / x.price - 1 : null, t: 'anytime TD', o: x.odds, b: x.book, g: 1 }));
+    }
+    const main = rows.filter((r) => !r.g).sort((a, b) => b.p - a.p).slice(0, 5), extra = rows.filter((r) => r.g);
+    const li = (r) => '<li><b>' + esc(r.x.name) + '</b> <small>' + esc(r.x.team) + '</small>' + (ourK.has(r.k + ':' + r.x.pid) ? ' <span class="ourpick">OUR PICK</span>' : '') + '<br>' + esc(r.t) + ' <b>' + esc(r.o) + '</b> <small>' + esc(BKS(r.b)) + '</small> \u00b7 our chance <b>' + pc(r.p) + '</b>' + edgeB(r.e) + '</li>';
+    h += '<h4>Best props in this game</h4>' + (main.length ? '<p class="note">Each player\'s main book line, likeliest first. Green edge = our chance beats the price.</p><ul class="mgl">' + main.map(li).join('') + '</ul>' : '<p class="note">No book lines for this game yet.</p>') +
+      (extra.length ? '<h4>' + (nhl ? 'Likeliest goal scorers' : 'Likeliest TD scorers') + '</h4><ul class="mgl">' + extra.map(li).join('') + '</ul>' : '');
+    const VS = nhl ? (T.shots_value || []).filter((x) => String(x.eid) === id) : [], VF = gameValue(sp, g, T);
+    if (VS.length || VF.length) h += '<h4>\ud83d\udcb2 Value spots</h4><ul class="mgl">' + VS.map((x) => '<li><b>' + esc(x.name) + '</b> ' + x.value.need + '+ shots <b>' + esc(x.value.odds) + '</b> \u00b7 our ' + pc(x.value.p) + ' vs price ' + pc(x.value.price) + '</li>').join('') +
+      VF.map((f) => '<li><b>' + esc(f.player ? f.player + ' ' + (f.pick || '') : f.market === 'h2h' ? f.pick + ' to win' : f.market === 'spreads' ? f.pick + ' ' + (f.point > 0 ? '+' : '') + f.point : f.pick + ' ' + f.point) + '</b> <b>' + esc(f.odds) + '</b> <small>' + esc(f.book) + '</small> \u00b7 ' + Math.round(1000 * f.edge) / 10 + '% over Pinnacle\'s fair price</li>').join('') + '</ul>';
+    const o = overOf(sp, g), ph = nhl ? g.ph : (g.gm || {}).ph, gb = [];
+    if (o) gb.push((o.po >= o.pu ? 'Over ' : 'Under ') + o.L + ': <b>' + pc(Math.max(o.po, o.pu)) + '</b>' + (Math.max(o.po, o.pu) < 0.55 ? ' <small>(close to a coin flip)</small>' : ''));
+    if (ph != null) gb.push(esc(ph >= 0.5 ? g.home : g.away) + ' to win: <b>' + pc(Math.max(ph, 1 - ph)) + '</b>');
+    if (gb.length) h += '<h4>Game bets</h4><ul class="mgl">' + gb.map((x) => '<li>' + x + '</li>').join('') + '</ul>';
+    return h + '</div>';
+  }
+  function mgButton(T, sp, g) {
+    const open = S.xgv.mg === String(g.id);
+    return '<button type="button" class="mgbtn" data-xg="mg:' + (open ? '' : esc(g.id)) + '" aria-expanded="' + open + '">\ud83c\udfaf Best picks for this game <span aria-hidden="true">' + (open ? '\u25b4' : '\u25be') + '</span></button>' + (open ? gamePicksPanel(T, sp, g) : '');
+  }
   function fbMatchups(T, sp) {
     const G = (T.games || []).slice().sort((a, b) => (a.start < b.start ? -1 : 1)), pc = (v) => Math.round(100 * v) + '%', nba = sp === 'nba';
     if (!G.length) return '<p class="empty">No games on this day.</p>';
@@ -1292,10 +1363,10 @@
       return '<div class="mcard"><div class="mc-h"><div><b>' + esc(g.away + ' at ' + g.home) + '</b>' + (g.locked ? '<small>\ud83d\udd12 picks locked</small>' : '') + '</div><span>' + esc(fmtTime.format(new Date(g.start))) + '</span></div>' +
         '<div class="mc-sog"><div class="t"><b>' + esc(g.away) + '</b><small>' + (ph != null ? pc(1 - ph) + ' to win' : '') + '</small></div><b class="big">' + (m.as != null ? m.as.toFixed(1) : '\u2013') + '</b><div class="mid"><small>Projected</small><b>Score</b>' + (m.hs != null ? '<small>' + esc(m.hs >= m.as ? g.home : g.away) + ' by ' + Math.abs(m.hs - m.as).toFixed(1) + '</small>' : '') + '</div><b class="big">' + (m.hs != null ? m.hs.toFixed(1) : '\u2013') + '</b><div class="t r"><b>' + esc(g.home) + '</b><small>' + (ph != null ? pc(ph) + ' to win' : '') + '</small></div></div>' +
         (ph != null ? '<div class="mc-share"><span>' + esc(g.away) + ' ' + pc(1 - ph) + '</span><small>Win chance</small><span>' + esc(g.home) + ' ' + pc(ph) + '</span></div><div class="mc-bar"><i style="width:' + (100 * (1 - ph)).toFixed(1) + '%"></i></div>' : '') +
-        '<div class="mc-tiles"><div><span class="k">Projected total</span><b>' + (m.tot != null ? m.tot.toFixed(1) : '\u2013') + '</b></div><div><span class="k">Book total</span><b>' + (m.mt != null ? m.mt : '\u2013') + '</b>' + (diff != null && Math.abs(diff) >= 0.5 ? '<small>we lean ' + (diff > 0 ? 'over' : 'under') + ' by ' + Math.abs(diff).toFixed(1) + '</small>' : '') + '</div>' +
+        '<div class="mc-tiles"><div><span class="k">Projected total</span><b>' + (m.tot != null ? m.tot.toFixed(1) : '\u2013') + '</b>' + (diff != null ? '<small>ours vs book ' + (diff >= 0 ? '+' : '\u2212') + Math.abs(diff).toFixed(1) + '</small>' : '') + '</div><div><span class="k">Book total</span><b>' + (m.mt != null ? m.mt : '\u2013') + '</b></div>' + overTile(sp, g) +
         '<div><span class="k">' + (nba ? 'Tip-off' : 'Kickoff') + '</span><b>' + esc(fmtTime.format(new Date(g.start))) + '</b></div></div>' +
-        '<p class="mc-top"><span class="k">Top players</span> ' + esc(g.away) + ': ' + tops(g, g.away) + ' \u00b7 ' + esc(g.home) + ': ' + tops(g, g.home) + '</p></div>';
-    }).join('') + '</div><p class="note">The projected total leans on the book\'s total (the market is hard to beat), so a big lean is rare and worth a look, not a bet by itself.</p>';
+        '<p class="mc-top"><span class="k">Top players</span> ' + esc(g.away) + ': ' + tops(g, g.away) + ' \u00b7 ' + esc(g.home) + ': ' + tops(g, g.home) + '</p>' + mgButton(T, sp, g) + '</div>';
+    }).join('') + '</div><p class="note">Over chance: our chance the game goes over the book\'s total. Our projected total leans on the book\'s (the market is hard to beat), so most games read 45-55%; a game at 55%+ is worth a look, not a bet by itself.</p>';
   }
   function renderTopFb(sp) {
     const TT = topOf(sp), tdy = dayKey(new Date().toISOString()), all = three((TT && (TT.nights || [TT])) || [], tdy), fb = FBS(sp), nba = sp === 'nba';

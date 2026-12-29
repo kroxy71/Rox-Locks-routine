@@ -1106,6 +1106,24 @@
     const d = x.toi - x.toi_l, l = d >= 1 ? ['Big gain', 'up'] : d >= 0.4 ? ['Minor gain', 'up'] : d <= -1 ? ['Big loss', 'dn'] : d <= -0.4 ? ['Minor loss', 'dn'] : ['Stable', ''];
     return '<span class="opp ' + l[1] + '" title="Recent ice time ' + x.toi + ' min vs ' + x.toi_l + ' min over the longer run">' + l[0] + '</span>';
   }
+  // Dec 29 (Keith): Heat Check = tonight's projection vs his usual (season SOG a game), with the main reasons
+  function heat(x) {
+    const H = x.hist || {};
+    if (!H.gp || H.gp < 5) return null;
+    const base = H.sog / H.gp, d = x.xs - base, pc = base > 0 ? d / base : 0;
+    const lv = pc >= 0.15 ? ['\ud83d\udd25 Hot', 'h2', 2] : pc >= 0.05 ? ['Warm', 'h1', 1] : pc <= -0.15 ? ['\u2744\ufe0f Cold', 'c2', -2] : pc <= -0.05 ? ['Cool', 'c1', -1] : ['Steady', 'h0', 0];
+    const why = [];   // [sign, text]: only reasons pointing the same way as the label are shown
+    if (x.toi != null && x.toi_l != null && Math.abs(x.toi - x.toi_l) >= 0.5) why.push([x.toi > x.toi_l ? 1 : -1, 'ice time ' + (x.toi > x.toi_l ? '+' : '\u2212') + Math.abs(x.toi - x.toi_l).toFixed(1) + ' min']);
+    if (x.sar && (x.sar <= 8 || x.sar >= 25)) why.push(x.sar <= 8 ? [1, 'soft matchup (opp #' + x.sar + ' in shots allowed)'] : [-1, 'tough matchup (opp #' + x.sar + ' in shots allowed)']);
+    if (H.last && H.last.length >= 5) { const l10 = H.last.reduce((a, v) => a + v, 0) / H.last.length; if (Math.abs(l10 - base) >= 0.5) why.push([l10 > base ? 1 : -1, 'last ' + H.last.length + ' avg ' + l10.toFixed(1)]); }
+    if (x.ppu === 1) why.push([1, 'PP1']);
+    const sg = Math.sign(d), keep = why.filter((w) => (lv[2] === 0 ? w[0] !== 1 || w[1] !== 'PP1' : w[0] === sg)).map((w) => w[1]);
+    return { base, d, pc, label: lv[0], cls: lv[1], lvl: lv[2], why: keep.slice(0, 2).join(', ') };
+  }
+  function heatChip(x, full) {
+    const t = heat(x); if (!t) return '<small>\u2013</small>';
+    return '<span class="heat ' + t.cls + '" title="Tonight ' + x.xs.toFixed(2) + ' vs his usual ' + t.base.toFixed(2) + ' SOG a game">' + t.label + ' <small>' + (t.d >= 0 ? '+' : '\u2212') + Math.abs(t.d).toFixed(2) + '</small></span>' + (full && t.why ? '<small class="hwhy">' + esc(t.why) + '</small>' : '');
+  }
   const sarChip = (x) => (x.sar ? '<span class="sar ' + (x.sar <= 8 ? 'up' : x.sar >= 25 ? 'dn' : '') + '" title="Rank of ' + esc(x.opp) + ' in shots allowed: #1 allows the most">opp #' + x.sar + ' shots allowed</span>' : '');
   function matchupTxt(T, x) { const g = (T.games || []).find((e) => e.id === x.eid), home = g ? g.home === x.team : null; return esc(x.team + (home === false ? ' @ ' : ' vs ') + x.opp) + (home == null ? '' : ' \u00b7 ' + (home ? 'Home' : 'Away')); }
   function playerCard(T, x, rank, gp) {
@@ -1117,7 +1135,7 @@
       (seas != null ? '<div class="pcx-avg"><div><span class="k">Vs season average</span><b>' + lab + '</b><small>Season rate ' + seas.toFixed(2) + ' SOG a game, ' + H.gp + ' games' + (l10 != null ? '; last 10: ' + l10.toFixed(1) : '') + (H.l20 && H.l20.length ? '; last 20: ' + (H.l20.reduce((a, v) => a + v, 0) / H.l20.length).toFixed(1) : '') + '</small></div><b class="' + (df >= 0 ? 'pos' : 'neg') + '">' + (df >= 0 ? '+' : '\u2212') + Math.abs(df).toFixed(2) + ' SOG (' + (df >= 0 ? '+' : '\u2212') + Math.abs(100 * df / seas).toFixed(1) + '%)</b></div>' : '') +
       '<div class="pcx-grid">' + cell('Matchup', matchupTxt(T, x)) + cell('Position', esc(pos)) + cell('Power play', x.ppu ? 'PP' + x.ppu + (x.ppm != null ? ' <small>' + x.ppm + ' min</small>' : '') : '\u2013') +
       cell('Expected TOI', x.toi != null ? x.toi + ' min' : '\u2013') + cell('Opponent shots allowed', x.sar ? '#' + x.sar + ' <small>' + (x.oppsa >= 1 ? '+' : '\u2212') + Math.abs(Math.round(100 * (x.oppsa - 1))) + '% vs avg</small>' : '\u2013') + cell('Goal probability', gp != null ? pct(gp) : '\u2013') +
-      cell('2+ / 3+ / 4+ shots', pct(x.p2) + ' / ' + pct(x.p3) + ' / ' + pct(x.p4)) + cell('Season SOG / game', seas != null ? seas.toFixed(2) : '\u2013') + cell('Ice time trend', opportunity(x) || '\u2013') + '</div>' +
+      cell('2+ / 3+ / 4+ shots', pct(x.p2) + ' / ' + pct(x.p3) + ' / ' + pct(x.p4)) + cell('Season SOG / game', seas != null ? seas.toFixed(2) : '\u2013') + cell('Heat Check', heat(x) ? heatChip(x, true) : '\u2013') + cell('Ice time trend', opportunity(x) || '\u2013') + '</div>' +
       (bl ? '<div class="pcx-line"><span class="k">Best available line</span><b>' + bl.need + '+ shots ' + esc(bl.odds) + '</b> <small>' + esc(BOOKN[bl.book] || bl.book) + (bl.edge != null ? ' \u00b7 <span class="' + (bl.edge >= 0 ? 'pos' : 'neg') + '">' + (bl.edge >= 0 ? '+' : '\u2212') + Math.abs(100 * bl.edge).toFixed(1) + '% edge</span>' : '') + '</small>' +
         (B.length ? '<details class="allbooks"><summary>Compare all books</summary><table class="data mini"><thead><tr><th>Bet</th><th>Book</th><th class="n">Price</th><th class="n">Needs</th></tr></thead><tbody>' + B.map((b) => '<tr><td>' + b[0] + '+ shots</td><td>' + esc(BOOKN[b[1]] || b[1]) + '</td><td class="n">' + esc(b[2]) + '</td><td class="n">' + pct(am2p(b[2])) + '</td></tr>').join('') + '</tbody></table></details>' : '') + '</div>' : '') +
       '</div>';
@@ -1126,25 +1144,32 @@
   function atLeast(mu, k, r) { const R = r || 19, q = R / (R + mu); let pm = Math.pow(q, R), cum = 0; for (let i = 0; i < k; i++) { cum += pm; pm = pm * (i + R) / (i + 1) * (1 - q); } return 1 - cum; }
   function sogBoard(T, done, lvOn, ourS) {
     // Dec 28 (Keith): three rankings: most shots, most likely to reach his line, best value against the books
-    const srt = ['xs', 'likely', 'value'].includes(S.xgv.bs) ? S.xgv.bs : 'xs';
+    const srt = ['xs', 'likely', 'value', 'hot', 'cold'].includes(S.xgv.bs) ? S.xgv.bs : 'xs';
     const base = (T.board || []).map((x, i) => Object.assign({}, x, { _rk: i + 1, _bl: bestLine(x) }));
-    const all = srt === 'xs' ? base : srt === 'likely' ? base.filter((x) => x._bl && x._bl.p != null).sort((a, b) => b._bl.p - a._bl.p) : base.filter((x) => x._bl && x._bl.edge != null).sort((a, b) => b._bl.edge - a._bl.edge);
+    const HB = (x) => { const t = heat(x); return t ? t.d : null; };
+    const all = srt === 'xs' ? base : srt === 'hot' ? base.filter((x) => HB(x) != null).sort((a, b) => HB(b) - HB(a)) : srt === 'cold' ? base.filter((x) => HB(x) != null && x.xs >= 1.5).sort((a, b) => HB(a) - HB(b)) : srt === 'likely' ? base.filter((x) => x._bl && x._bl.p != null).sort((a, b) => b._bl.p - a._bl.p) : base.filter((x) => x._bl && x._bl.edge != null).sort((a, b) => b._bl.edge - a._bl.edge);
     const open = S.xgv.bx || '', n = S.xgv.ball === '1' ? all.length : 10, goalP = {};
     (T.goals || []).forEach((g) => { goalP[g.pid] = g.p; });
     if (S.xg && S.xg.day === T.day) (S.xg.tonight || []).forEach((o) => { if (goalP[o.id] == null) goalP[o.id] = o.p; });
     const pct = (v) => Math.round(100 * v) + '%', cols = 12 + (lvOn || done ? 1 : 0);
-    const sb = '<div class="seg-ctl">' + [['xs', 'Most shots'], ['likely', 'Most likely'], ['value', 'Best value']].map(([k, l]) => '<button type="button" data-xg="bs:' + k + '" class="' + (srt === k ? 'on' : '') + '" aria-pressed="' + (srt === k) + '">' + l + '</button>').join('') + '</div>';
-    const why = { xs: 'Ranked by expected shots on goal.', likely: 'Ranked by the chance he reaches his main betting line (the likeliest bets, whatever the number).', value: 'Ranked by how much our chance beats the best price for his main line. A big projection isn\'t always the best bet.' }[srt];
-    let h = '<h3>SOG Projections</h3><div class="toolbar">' + sb + '</div><p class="note"><b>' + why + '</b> Every player\'s expected shots on goal tonight, with his chance of 2+ to 5+. <b>Best line</b> is the best price we found for his main line, and the edge is how much our chance beats it. <b>Opp</b> ranks his opponent by shots allowed (#1 allows the most). <b>Ice time</b> compares his recent minutes with his longer run. Tap a player for his full card.</p><div class="tscroll"><table class="data board"><thead><tr><th>#</th><th>Player</th><th>Matchup</th><th class="n">SOG</th><th class="n">2+</th><th class="n">3+</th><th class="n">4+</th><th class="n">5+</th><th>Best line</th><th>PP</th><th class="n">TOI</th><th>Ice time</th>' + (lvOn ? '<th class="n">Now</th>' : done ? '<th class="n">Shots</th>' : '') + '</tr></thead><tbody>';
+    const sb = '<div class="seg-ctl">' + [['xs', 'Most shots'], ['likely', 'Most likely'], ['value', 'Best value'], ['hot', '\ud83d\udd25 Heating up'], ['cold', '\u2744\ufe0f Cooling off']].map(([k, l]) => '<button type="button" data-xg="bs:' + k + '" class="' + (srt === k ? 'on' : '') + '" aria-pressed="' + (srt === k) + '">' + l + '</button>').join('') + '</div>';
+    const why = { xs: 'Ranked by expected shots on goal.', likely: 'Ranked by the chance he reaches his main betting line (the likeliest bets, whatever the number).', value: 'Ranked by how much our chance beats the best price for his main line. A big projection isn\'t always the best bet.', hot: 'Ranked by how far tonight\'s projection is above his usual shots a game (more ice time, a soft matchup, a hot run). A hotter number alone doesn\'t make a better bet: check the line.', cold: 'Ranked by how far tonight\'s projection is below his usual shots a game (players projected 1.5+ shots). Worth a look before betting his over.' }[srt];
+    const lg = [['Proj. SOG', 'Shots on goal we expect him to get tonight.'], ['2+ to 5+', 'His chance of getting at least that many shots. The outlined one is his main betting line.'],
+      ['Best line', 'The best sportsbook price for his main line (3+ \u2212120 means over 2.5 shots at \u2212120), the book, and our edge: green means our chance beats the price.'],
+      ['PP', 'Power-play unit. PP1 is the top unit and gets the most chances.'], ['TOI', 'Time on ice: minutes we expect him to play.'],
+      ['Heat Check', 'Tonight vs his usual shots a game: \ud83d\udd25 Hot (15%+ above), Warm, Steady, Cool, \u2744\ufe0f Cold (15%+ below), with the main reasons. Already in the projection.']];
+    let h = '<h3>SOG Projections</h3><div class="toolbar">' + sb + '</div><p class="note"><b>' + why + '</b> Tap a player for his full card.</p>' +
+      '<dl class="blegend">' + lg.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>').join('') + '</dl>' +
+      '<div class="tscroll"><table class="data board"><thead><tr><th>#</th><th>Player</th><th>Matchup</th><th class="c" title="Shots on goal we expect tonight">Proj.<br>SOG</th><th class="c" title="Chance of 2+ shots">2+</th><th class="c" title="Chance of 3+ shots">3+</th><th class="c" title="Chance of 4+ shots">4+</th><th class="c" title="Chance of 5+ shots">5+</th><th class="c">Best line</th><th class="c" title="Power-play unit">PP</th><th class="c" title="Time on ice (minutes)">TOI<br><small>min</small></th><th class="c">Heat Check</th>' + (lvOn ? '<th class="c">Now</th>' : done ? '<th class="c">Shots</th>' : '') + '</tr></thead><tbody>';
     all.slice(0, n).forEach((x, i) => {
       const o = open === String(x.pid), bl = x._bl, ours = ourS.has(String(x.pid)), pos = nhlPos(x.name) || (x.d ? 'D' : '');
       let tail = '';
-      if (lvOn) { const pk = (T.picks || []).find((k) => k.kind === 'shots' && String(k.pid) === String(x.pid)); const lv = liveOf('nhl', { name: x.name, kind: 'shots', need: pk ? pk.need : 3 }); tail = '<td class="n">' + (lv ? '<b class="lvn lv-' + lv.st + '">' + lv.v + '</b>' : '\u2013') + '</td>'; }
-      else if (done) tail = '<td class="n">' + (x.sog == null ? '\u2013' : '<b>' + x.sog + '</b>') + '</td>';
+      if (lvOn) { const pk = (T.picks || []).find((k) => k.kind === 'shots' && String(k.pid) === String(x.pid)); const lv = liveOf('nhl', { name: x.name, kind: 'shots', need: pk ? pk.need : 3 }); tail = '<td class="c">' + (lv ? '<b class="lvn lv-' + lv.st + '">' + lv.v + '</b>' : '\u2013') + '</td>'; }
+      else if (done) tail = '<td class="c">' + (x.sog == null ? '\u2013' : '<b>' + x.sog + '</b>') + '</td>';
       h += '<tr class="brow' + (o ? ' xopen' : '') + (ours ? ' ours' : '') + '"><td>#' + (i + 1) + (srt !== 'xs' ? '<small class="rk2" title="Rank by expected shots">#' + x._rk + ' SOG</small>' : '') + '</td><td><button type="button" class="xbtn bplayer" data-xg="bx:' + (o ? '' : x.pid) + '" aria-expanded="' + o + '">' + headshot(x) + '<span><b>' + esc(x.name) + '</b><small>' + esc(x.team + (pos ? ' \u00b7 ' + pos : '')) + '</small></span></button>' + (ours ? ' <span class="ourpick">OUR PICK</span>' : '') + '</td>' +
-        '<td>' + matchupTxt(T, x) + '<br>' + sarChip(x) + '</td><td class="n"><b class="bsog">' + x.xs.toFixed(2) + '</b></td>' + [2, 3, 4, 5].map((k) => '<td class="n' + (bl && bl.need === k ? ' bline' : '') + '">' + pct(atLeast(x.xs, k, T.r)) + '</td>').join('') +
-        '<td>' + (bl ? '<b>' + bl.need + '+ ' + esc(bl.odds) + '</b><small class="bk">' + esc(BOOKN[bl.book] || bl.book) + '</small>' + (bl.edge != null ? '<small class="' + (bl.edge >= 0 ? 'pos' : 'neg') + '">' + (bl.edge >= 0 ? '+' : '\u2212') + Math.abs(100 * bl.edge).toFixed(1) + '% edge</small>' : '') : '<small>no line yet</small>') + '</td>' +
-        '<td>' + (x.ppu ? 'PP' + x.ppu : '\u2013') + '</td><td class="n">' + (x.toi != null ? x.toi : '\u2013') + '</td><td>' + opportunity(x) + '</td>' + tail + '</tr>';
+        '<td>' + matchupTxt(T, x) + '<br>' + sarChip(x) + '</td><td class="c"><b class="bsog">' + x.xs.toFixed(2) + '</b></td>' + [2, 3, 4, 5].map((k) => '<td class="c' + (bl && bl.need === k ? ' bline' : '') + '">' + pct(atLeast(x.xs, k, T.r)) + '</td>').join('') +
+        '<td class="c">' + (bl ? '<b>' + bl.need + '+ ' + esc(bl.odds) + '</b><small class="bk">' + esc(BOOKN[bl.book] || bl.book) + '</small>' + (bl.edge != null ? '<small class="' + (bl.edge >= 0 ? 'pos' : 'neg') + '">' + (bl.edge >= 0 ? '+' : '\u2212') + Math.abs(100 * bl.edge).toFixed(1) + '% edge</small>' : '') : '<small>no line yet</small>') + '</td>' +
+        '<td class="c">' + (x.ppu ? 'PP' + x.ppu : '\u2013') + '</td><td class="c">' + (x.toi != null ? x.toi : '\u2013') + '</td><td class="c">' + heatChip(x, true) + '</td>' + tail + '</tr>';
       if (o) h += '<tr class="xrow"><td colspan="' + cols + '">' + playerCard(T, x, x._rk, goalP[x.pid]) + '</td></tr>' + shotLadder(x, T.r, cols);
     });
     h += '</tbody></table></div>';

@@ -1,12 +1,12 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1213.38,
- "at_risk": 175,
- "updated": "2026-12-30T00:15:11Z",
+ "bankroll": 1214.72,
+ "at_risk": 0,
+ "updated": "2026-12-30T16:01:35Z",
  "record": {
   "w": 97,
-  "l": 168,
+  "l": 169,
   "p": 1
  },
  "public_record": {
@@ -16,12 +16,12 @@
  },
  "public_bankroll": 776.2,
  "kingcap_record": {
-  "w": 36,
-  "l": 32,
+  "w": 40,
+  "l": 33,
   "p": 1
  },
- "kingcap_profit": -80.43,
- "note": "Only the longshot today ($50 at risk). The 6:00 PM ET deadline passed without KingCap's picks (38 capper bets were in). No moneyline singles in any sport: none had 3 sources and an edge of 0.015 or more. Closest were Houston Cougars +1.2% (college), Kraken +1.0% and Sharks +0.9% (NHL), Rockets +0.2% (NBA). No parlay: no side at 65% or better was priced close enough. No goal prop: best edge was Artturi Lehkonen +2.9%, needs 4%. No NFL games today. NBA ML singles cut back: beat 3, missed 8. No public bets because the longshot is a goal scorer, not a moneyline. Nothing was pending to grade.",
+ "kingcap_profit": -29.09,
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 6: the Computer 0-1, -$50.00 (the L'Heureux longshot, 0 goals); KingCap 4-1, +$51.34. No new bets yet. Closing lines: 1 legs, 1 bets updated; all time beat 62, even 46, missed 40.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -16450,8 +16450,8 @@
      "book": "DraftKings",
      "model_p": 0.091,
      "implied_p": 0.0625,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals"
     }
    ],
    "odds": 1500,
@@ -16462,9 +16462,9 @@
    "edge": 0.0285,
    "sources": "Goal Test model 9.1% vs DraftKings +1500 (6.3%), FanDuel +800 (11.1%); the model number is from this morning, when DraftKings had him at +850; 1 goal on 9 shots in 8 games, about 8 minutes a night; projected on the fourth line tonight; no expert backs him. Next best: Ty Dellandrea (Sharks) 7.5% at DraftKings +1800, expected return 1.43",
    "why": "Highest expected return of today's long shots by the formula (1.46 per dollar), but DraftKings moved him from +850 to +1500 since the model ran this morning, so the true chance is probably lower; even the model expects him to miss about 10 times in 11.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "0 goals"
   },
   {
    "id": "2026-12-29-k2",
@@ -16477,8 +16477,8 @@
      "sp": "NBA",
      "game": "Chicago Bulls @ Atlanta Hawks",
      "start": "2026-12-30T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "40 PRA (18 pts, 15 reb, 7 ast)",
      "kind": "prop",
      "sel": "Dyson Daniels pra over 25.5",
      "player": "Dyson Daniels",
@@ -16500,9 +16500,9 @@
    "edge": -0.0337,
    "sources": "Prop no-vig 49% | KingCap High, 0 sites agree, 0 disagree",
    "why": "Model 49% vs DraftKings -109 (52%); KingCap confidence High.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 22.94,
+   "result": "40 PRA (18 pts, 15 reb, 7 ast)"
   },
   {
    "id": "2026-12-29-k3",
@@ -16515,8 +16515,8 @@
      "sp": "NBA",
      "game": "Miami Heat @ Dallas Mavericks",
      "start": "2026-12-30T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "10 assists",
      "kind": "prop",
      "sel": "Cooper Flagg assists over 9.5",
      "player": "Cooper Flagg",
@@ -16538,9 +16538,9 @@
    "edge": -0.0316,
    "sources": "Prop no-vig 48% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 48% vs DraftKings -105 (51%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 23.81,
+   "result": "10 assists"
   },
   {
    "id": "2026-12-29-k4",
@@ -16553,8 +16553,8 @@
      "sp": "NBA",
      "game": "Orlando Magic @ Charlotte Hornets",
      "start": "2026-12-30T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "0 threes",
      "kind": "prop",
      "sel": "Desmond Bane threes over 3.5",
      "player": "Desmond Bane",
@@ -16576,9 +16576,9 @@
    "edge": -0.0344,
    "sources": "Prop no-vig 49% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 49% vs DraftKings -112 (53%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "0 threes"
   },
   {
    "id": "2026-12-29-k5",
@@ -16591,8 +16591,8 @@
      "sp": "NBA",
      "game": "Milwaukee Bucks @ Oklahoma City Thunder",
      "start": "2026-12-30T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "3 threes",
      "kind": "prop",
      "sel": "Jared McCain threes over 2.5",
      "player": "Jared McCain",
@@ -16614,9 +16614,9 @@
    "edge": -0.0398,
    "sources": "Prop no-vig 59% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 59% vs DraftKings -172 (63%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 14.53,
+   "result": "3 threes"
   },
   {
    "id": "2026-12-29-k6",
@@ -16629,8 +16629,8 @@
      "sp": "NHL",
      "game": "Vegas Golden Knights @ Chicago Blackhawks",
      "start": "2026-12-30T01:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Golden Knights 5-2",
      "kind": "ml",
      "sel": "Vegas Golden Knights ML",
      "team": "Vegas Golden Knights",
@@ -16638,7 +16638,13 @@
      "odds": -166,
      "book": "FanDuel",
      "model_p": 0.6005,
-     "implied_p": 0.6241
+     "implied_p": 0.6241,
+     "close": {
+      "odds": -166,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "even"
     }
    ],
    "odds": -166,
@@ -16649,9 +16655,10 @@
    "edge": -0.0236,
    "sources": "Market 60%, Kalshi/Polymarket 60% | KingCap Medium, 3 sites agree, 1 disagree",
    "why": "Model 60% vs FanDuel -166 (62%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 15.06,
+   "result": "Golden Knights 5-2",
+   "clv": "even"
   }
  ],
  "public": [
@@ -21404,14 +21411,48 @@
    },
    "bankroll": 1213.38,
    "public_bankroll": 776.2
+  },
+  {
+   "date": "2026-12-29",
+   "bot": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -50
+   },
+   "public": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "kingcap": {
+    "w": 4,
+    "l": 1,
+    "p": 0,
+    "profit": 51.34
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 1214.72,
+   "public_bankroll": 776.2
   }
  ],
- "graded_at": "2026-12-29T16:01:12Z",
+ "graded_at": "2026-12-30T16:01:35Z",
  "smart_record": {
   "w": 7,
   "l": 23,
   "p": 0
  },
  "smart_profit": -222.91,
- "waiting": null
+ "waiting": {
+  "until": "2026-12-30T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 8,
+  "at": "2026-12-30T16:01:35Z"
+ }
 }

@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1214.72,
- "at_risk": 125,
- "updated": "2026-12-30T21:37:38Z",
+ "at_risk": 175,
+ "updated": "2026-12-30T22:07:21Z",
  "record": {
   "w": 97,
   "l": 169,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": -29.09,
- "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 6: the Computer 0-1, -$50.00 (the L'Heureux longshot, 0 goals); KingCap 4-1, +$51.34. No new bets yet. Closing lines: 1 legs, 1 bets updated; all time beat 62, even 46, missed 40.",
+ "note": "Only the longshot today ($50 on Matt Savoie, Oilers, to score at +800). No other bet qualified: no moneyline in the NBA, NHL or college football had the 1.5-point edge (best: Bulls +1.0, Pelicans +0.7); no parlay, since only the Pistons, Raptors and Celtics rate 65% or better and all three cost too much; no goal prop reached the 4-point edge (closest: Alex Laferriere, Kings, 3.5). No NFL games today. NBA ML singles cut back: beat 3, missed 8 closing lines in 30 days. No public comparison bet, because the card has no moneyline. Raptors-Wizards was priced from FanDuel alone. Earlier bets were already graded this morning: the Computer 0-1, -$50.00; KingCap 4-1, +$51.34.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -16852,6 +16852,43 @@
    "status": "pending",
    "profit": null,
    "result": ""
+  },
+  {
+   "id": "2026-12-30-1",
+   "date": "2026-12-30",
+   "placed": "2026-12-30T22:07:21Z",
+   "cat": "longshot",
+   "title": "Matt Savoie anytime goal",
+   "call": "Going for it: Matt Savoie (Oilers) scores a goal (+800) - $50 pays $450.00",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Edmonton Oilers @ Boston Bruins",
+     "start": "2026-12-31T00:30Z",
+     "sel": "Matt Savoie anytime goal",
+     "team": "Edmonton Oilers",
+     "opp": "Boston Bruins",
+     "player": "Matt Savoie",
+     "odds": 800,
+     "book": "DraftKings",
+     "model_p": 0.141,
+     "implied_p": 0.1111,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 800,
+   "book": "DraftKings",
+   "stake": 50,
+   "to_win": 400.0,
+   "model_p": 0.141,
+   "edge": 0.0299,
+   "sources": "Goal Test model 14.1% vs DraftKings +800 (11.1%), FanDuel +575 (14.8%); DraftKings was +700 when the model ran this morning; 0 goals on 4 shots in 5 games this season, about 9 minutes a night, RotoWire has him on the second power play; no expert backs him. Next best: Zach Benson (Sabres) 31.0% at FanDuel +260, too short for the long shot",
+   "why": "Highest expected return of today's long shots (1.27 per dollar) because DraftKings pays far more than FanDuel, but the model has only 5 games of him this season and expects him to miss about 6 times in 7.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -21642,10 +21679,5 @@
   "p": 0
  },
  "smart_profit": -222.91,
- "waiting": {
-  "until": "2026-12-30T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 8,
-  "at": "2026-12-30T16:01:35Z"
- }
+ "waiting": null
 }

@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1213.38,
- "at_risk": 150,
- "updated": "2026-12-29T23:40:02Z",
+ "at_risk": 175,
+ "updated": "2026-12-30T00:15:11Z",
  "record": {
   "w": 97,
   "l": 168,
@@ -16614,6 +16614,41 @@
    "edge": -0.0398,
    "sources": "Prop no-vig 59% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 59% vs DraftKings -172 (63%); KingCap confidence Medium.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
+  },
+  {
+   "id": "2026-12-29-k6",
+   "date": "2026-12-29",
+   "placed": "2026-12-30T00:15:09Z",
+   "cat": "kingcap",
+   "title": "KingCap: Vegas Golden Knights ML",
+   "legs": [
+    {
+     "sp": "NHL",
+     "game": "Vegas Golden Knights @ Chicago Blackhawks",
+     "start": "2026-12-30T01:00Z",
+     "status": "pending",
+     "result": "",
+     "kind": "ml",
+     "sel": "Vegas Golden Knights ML",
+     "team": "Vegas Golden Knights",
+     "opp": "Chicago Blackhawks",
+     "odds": -166,
+     "book": "FanDuel",
+     "model_p": 0.6005,
+     "implied_p": 0.6241
+    }
+   ],
+   "odds": -166,
+   "book": "FanDuel",
+   "stake": 25,
+   "to_win": 15.06,
+   "model_p": 0.6005,
+   "edge": -0.0236,
+   "sources": "Market 60%, Kalshi/Polymarket 60% | KingCap Medium, 3 sites agree, 1 disagree",
+   "why": "Model 60% vs FanDuel -166 (62%); KingCap confidence Medium.",
    "status": "pending",
    "profit": null,
    "result": ""

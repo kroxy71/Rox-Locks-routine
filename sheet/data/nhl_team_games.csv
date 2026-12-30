@@ -1221,15 +1221,37 @@ nhl,401893011,2026-12-28T01:00Z,Colorado Avalanche,Anaheim Ducks,0,3,4,38.0,9.0,
 nhl,401893011,2026-12-28T01:00Z,Anaheim Ducks,Colorado Avalanche,1,4,3,25.0,21.0,13.0,4.0,11.0,0.0,3.0,45.3,6.0
 nhl,401893012,2026-12-28T19:00Z,Vegas Golden Knights,Minnesota Wild,0,3,4,20.0,23.0,14.0,2.0,15.0,1.0,2.0,50.9,4.0
 nhl,401893012,2026-12-28T19:00Z,Minnesota Wild,Vegas Golden Knights,1,4,3,28.0,28.0,19.0,4.0,16.0,1.0,2.0,49.1,4.0
-nhl,401893013,2026-12-29T00:00Z,Detroit Red Wings,Buffalo Sabres,0,6,2,25.0,17.0,13.0,4.0,5.0,0.0,3.0,54.2,8.0
-nhl,401893013,2026-12-29T00:00Z,Buffalo Sabres,Detroit Red Wings,1,2,6,29.0,16.0,17.0,4.0,19.0,0.0,4.0,45.8,6.0
+nhl,401893013,2026-12-29T00:00Z,Detroit Red Wings,Buffalo Sabres,0,6,2,25.0,17.0,13.0,4.0,5.0,0.0,3.0,57.6,8.0
+nhl,401893013,2026-12-29T00:00Z,Buffalo Sabres,Detroit Red Wings,1,2,6,29.0,16.0,17.0,4.0,19.0,0.0,4.0,42.4,6.0
 nhl,401893014,2026-12-29T00:00Z,Nashville Predators,Florida Panthers,0,2,3,32.0,14.0,15.0,4.0,9.0,1.0,3.0,50.7,13.0
 nhl,401893014,2026-12-29T00:00Z,Florida Panthers,Nashville Predators,1,3,2,44.0,22.0,10.0,1.0,9.0,1.0,4.0,49.3,11.0
-nhl,401893015,2026-12-29T00:00Z,Edmonton Oilers,Washington Capitals,0,2,4,24.0,29.0,18.0,5.0,12.0,1.0,2.0,35.4,12.0
-nhl,401893015,2026-12-29T00:00Z,Washington Capitals,Edmonton Oilers,1,4,2,30.0,17.0,9.0,3.0,19.0,1.0,3.0,64.6,8.0
-nhl,401893016,2026-12-29T00:00Z,Tampa Bay Lightning,Carolina Hurricanes,0,2,6,17.0,27.0,12.0,6.0,18.0,1.0,2.0,45.6,13.0
-nhl,401893016,2026-12-29T00:00Z,Carolina Hurricanes,Tampa Bay Lightning,1,6,2,31.0,12.0,9.0,4.0,16.0,1.0,4.0,54.4,9.0
+nhl,401893015,2026-12-29T00:00Z,Edmonton Oilers,Washington Capitals,0,2,4,24.0,29.0,17.0,5.0,12.0,1.0,2.0,35.4,12.0
+nhl,401893015,2026-12-29T00:00Z,Washington Capitals,Edmonton Oilers,1,4,2,31.0,17.0,9.0,3.0,19.0,1.0,3.0,64.6,8.0
+nhl,401893016,2026-12-29T00:00Z,Tampa Bay Lightning,Carolina Hurricanes,0,2,6,17.0,27.0,11.0,6.0,18.0,1.0,2.0,45.6,13.0
+nhl,401893016,2026-12-29T00:00Z,Carolina Hurricanes,Tampa Bay Lightning,1,6,2,32.0,12.0,9.0,4.0,16.0,1.0,4.0,54.4,9.0
 nhl,401893017,2026-12-29T01:00Z,San Jose Sharks,Winnipeg Jets,0,5,0,19.0,9.0,14.0,7.0,23.0,1.0,4.0,44.6,22.0
 nhl,401893017,2026-12-29T01:00Z,Winnipeg Jets,San Jose Sharks,1,0,5,29.0,21.0,4.0,2.0,11.0,0.0,6.0,55.4,21.0
-nhl,401893018,2026-12-29T02:30Z,Los Angeles Kings,Vancouver Canucks,0,3,2,27.0,19.0,14.0,3.0,12.0,0.0,2.0,54.5,16.0
-nhl,401893018,2026-12-29T02:30Z,Vancouver Canucks,Los Angeles Kings,1,2,3,18.0,17.0,12.0,2.0,15.0,0.0,3.0,45.5,14.0
+nhl,401893018,2026-12-29T02:30Z,Los Angeles Kings,Vancouver Canucks,0,3,2,27.0,20.0,14.0,3.0,12.0,0.0,2.0,54.5,16.0
+nhl,401893018,2026-12-29T02:30Z,Vancouver Canucks,Los Angeles Kings,1,2,3,18.0,16.0,12.0,2.0,15.0,0.0,3.0,45.5,14.0
+nhl,401893019,2026-12-30T00:00Z,Columbus Blue Jackets,Montreal Canadiens,0,4,3,27.0,15.0,18.0,5.0,14.0,0.0,2.0,48.1,2.0
+nhl,401893019,2026-12-30T00:00Z,Montreal Canadiens,Columbus Blue Jackets,1,3,4,38.0,28.0,10.0,3.0,10.0,1.0,1.0,51.9,4.0
+nhl,401893020,2026-12-30T00:00Z,Dallas Stars,Ottawa Senators,0,2,5,27.0,25.0,8.0,4.0,16.0,0.0,3.0,63.0,4.0
+nhl,401893020,2026-12-30T00:00Z,Ottawa Senators,Dallas Stars,1,5,2,25.0,29.0,16.0,4.0,15.0,1.0,2.0,37.0,6.0
+nhl,401893021,2026-12-30T00:00Z,Nashville Predators,Tampa Bay Lightning,0,5,4,36.0,25.0,12.0,4.0,16.0,0.0,3.0,57.6,2.0
+nhl,401893021,2026-12-30T00:00Z,Tampa Bay Lightning,Nashville Predators,1,4,5,29.0,23.0,18.0,2.0,16.0,0.0,1.0,42.4,6.0
+nhl,401893022,2026-12-30T00:00Z,Detroit Red Wings,New York Rangers,0,4,5,26.0,22.0,12.0,7.0,21.0,0.0,2.0,50.0,10.0
+nhl,401893022,2026-12-30T00:00Z,New York Rangers,Detroit Red Wings,1,5,4,26.0,19.0,17.0,4.0,12.0,2.0,4.0,50.0,6.0
+nhl,401893023,2026-12-30T00:00Z,Carolina Hurricanes,Pittsburgh Penguins,0,7,4,31.0,13.0,9.0,4.0,10.0,0.0,1.0,42.6,4.0
+nhl,401893023,2026-12-30T00:00Z,Pittsburgh Penguins,Carolina Hurricanes,1,4,7,21.0,17.0,10.0,3.0,10.0,0.0,2.0,57.4,2.0
+nhl,401893024,2026-12-30T01:00Z,Vegas Golden Knights,Chicago Blackhawks,0,5,2,20.0,27.0,22.0,4.0,10.0,0.0,2.0,47.8,6.0
+nhl,401893024,2026-12-30T01:00Z,Chicago Blackhawks,Vegas Golden Knights,1,2,5,30.0,13.0,12.0,3.0,10.0,0.0,2.0,52.2,6.0
+nhl,401893025,2026-12-30T01:00Z,San Jose Sharks,Calgary Flames,0,1,5,21.0,26.0,6.0,8.0,11.0,0.0,4.0,56.9,21.0
+nhl,401893025,2026-12-30T01:00Z,Calgary Flames,San Jose Sharks,1,5,1,25.0,25.0,13.0,5.0,18.0,1.0,5.0,43.1,12.0
+nhl,401893026,2026-12-30T02:00Z,St. Louis Blues,Colorado Avalanche,0,3,5,27.0,21.0,15.0,4.0,15.0,0.0,3.0,60.7,10.0
+nhl,401893026,2026-12-30T02:00Z,Colorado Avalanche,St. Louis Blues,1,5,3,31.0,11.0,11.0,1.0,14.0,2.0,5.0,39.3,6.0
+nhl,401893027,2026-12-30T02:00Z,New Jersey Devils,Utah Mammoth,0,2,5,17.0,21.0,13.0,5.0,23.0,0.0,2.0,54.4,15.0
+nhl,401893027,2026-12-30T02:00Z,Utah Mammoth,New Jersey Devils,1,5,2,33.0,27.0,7.0,4.0,14.0,0.0,4.0,45.6,11.0
+nhl,401893028,2026-12-30T02:40Z,Philadelphia Flyers,Seattle Kraken,0,1,3,25.0,24.0,9.0,4.0,11.0,0.0,3.0,51.0,10.0
+nhl,401893028,2026-12-30T02:40Z,Seattle Kraken,Philadelphia Flyers,1,3,1,35.0,20.0,12.0,1.0,8.0,2.0,4.0,49.0,8.0
+nhl,401893029,2026-12-30T03:00Z,Toronto Maple Leafs,Anaheim Ducks,0,5,2,29.0,23.0,11.0,7.0,20.0,1.0,3.0,55.2,4.0
+nhl,401893029,2026-12-30T03:00Z,Anaheim Ducks,Toronto Maple Leafs,1,2,5,33.0,29.0,12.0,1.0,16.0,0.0,1.0,44.8,8.0

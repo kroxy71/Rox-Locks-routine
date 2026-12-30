@@ -1,17 +1,17 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nfl,401873156,2027-01-01T01:15Z,Cincinnati Bengals,Baltimore Ravens,CIN -8.5,51.5,-465,+360
-nfl,401873160,2027-01-02T21:30Z,Jacksonville Jaguars,Washington Commanders,JAX -7,45.5,-304,+248
-nfl,401873158,2027-01-03T01:00Z,Los Angeles Chargers,Kansas City Chiefs,KC -7,43.5,+271,-337
-nfl,401873164,2027-01-03T18:00Z,Atlanta Falcons,New Orleans Saints,NO -3,44.5,+134,-159
-nfl,401873162,2027-01-03T18:00Z,Cleveland Browns,Indianapolis Colts,CLE -4.5,40.5,-227,+189
-nfl,401873165,2027-01-03T18:00Z,Dallas Cowboys,New York Giants,DAL -3,53.5,-159,+134
-nfl,401873166,2027-01-03T18:00Z,Tennessee Titans,Pittsburgh Steelers,PIT -1.5,37.5,+105,-124
-nfl,401873161,2027-01-03T18:00Z,Miami Dolphins,Buffalo Bills,BUF -17.5,43.5,+900,-1600
-nfl,401873163,2027-01-03T18:00Z,New York Jets,Minnesota Vikings,MIN -4.5,37.5,+175,-210
-nfl,401873159,2027-01-03T18:00Z,Tampa Bay Buccaneers,Los Angeles Rams,LAR -3.5,40.5,+159,-189
-nfl,401873167,2027-01-03T18:00Z,Carolina Panthers,Seattle Seahawks,SEA -3,45.5,+145,-172
-nfl,401873168,2027-01-03T21:05Z,Arizona Cardinals,Las Vegas Raiders,LV -5.5,46.5,+223,-272
-nfl,401873169,2027-01-03T21:25Z,Chicago Bears,Detroit Lions,CHI -4.5,51.5,-217,+180
-nfl,401873170,2027-01-03T21:25Z,San Francisco 49ers,Philadelphia Eagles,SF -17.5,41.5,-1580,+900
-nfl,401873157,2027-01-04T01:20Z,New England Patriots,Denver Broncos,DEN -3,38.5,+130,-153
-nfl,401873171,2027-01-05T01:15Z,Green Bay Packers,Houston Texans,GB -3.5,42.5,-179,+150
+nfl,401873156,2027-01-01T01:15Z,Cincinnati Bengals,Baltimore Ravens,CIN -10.5,51.5,-516,+394
+nfl,401873160,2027-01-02T21:30Z,Jacksonville Jaguars,Washington Commanders,JAX -6.5,43.5,-293,+239
+nfl,401873158,2027-01-03T01:00Z,Los Angeles Chargers,Kansas City Chiefs,KC -7.5,43.5,+310,-391
+nfl,401873164,2027-01-03T18:00Z,Atlanta Falcons,New Orleans Saints,NO -3,44.5,+130,-154
+nfl,401873162,2027-01-03T18:00Z,Cleveland Browns,Indianapolis Colts,CLE -4.5,40.5,-228,+189
+nfl,401873165,2027-01-03T18:00Z,Dallas Cowboys,New York Giants,DAL -3.5,53.5,-184,+155
+nfl,401873166,2027-01-03T18:00Z,Tennessee Titans,Pittsburgh Steelers,PIT -2.5,37.5,+116,-137
+nfl,401873161,2027-01-03T18:00Z,Miami Dolphins,Buffalo Bills,BUF -17.5,43.5,+770,-1260
+nfl,401873163,2027-01-03T18:00Z,New York Jets,Minnesota Vikings,MIN -4.5,37.5,+171,-204
+nfl,401873159,2027-01-03T18:00Z,Tampa Bay Buccaneers,Los Angeles Rams,LAR -3.5,40.5,+163,-195
+nfl,401873167,2027-01-03T18:00Z,Carolina Panthers,Seattle Seahawks,SEA -3.5,45.5,+154,-183
+nfl,401873168,2027-01-03T21:05Z,Arizona Cardinals,Las Vegas Raiders,LV -6,46.5,+221,-269
+nfl,401873169,2027-01-03T21:25Z,Chicago Bears,Detroit Lions,CHI -5.5,49.5,-226,+188
+nfl,401873170,2027-01-03T21:25Z,San Francisco 49ers,Philadelphia Eagles,SF -16.5,40.5,-1520,+880
+nfl,401873157,2027-01-04T01:20Z,New England Patriots,Denver Broncos,DEN -2.5,38.5,+120,-142
+nfl,401873171,2027-01-05T01:15Z,Green Bay Packers,Houston Texans,GB -3.5,41.5,-177,+149

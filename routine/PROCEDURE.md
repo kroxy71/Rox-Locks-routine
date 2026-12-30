@@ -72,6 +72,8 @@ Finish with `Sent morning results: <the line render_results printed>` plus `push
 
 KingCap usually goes live about 5:00 PM ET (weekday 5:00-5:35) and streams 50-90 minutes, often with the 7 PM games close behind, so speed after the stream ends matters.
 
+**X video waiting first (Dec 30 2026, Keith: he went live early, 3:11 PM):** before step 1, if `/tmp/rl/data/xvideos.json` has a video from today that is not in `state.json` "videos", process it right away, without starting the recorder: step 5 with `livecap.py vod x<id>`, then steps 5C-10 (version `Final`, or `Update` if a picks email for today already exists). Then: if this run started before 16:40 ET (a manual run), finish here, because the scheduled 4:45 PM run does the evening watch; otherwise carry on with step 1 as normal.
+
 1. **Start the live recorder** as soon as `/tmp/kc/venv.ok` exists:
    ```
    cd /tmp/rl && nohup $PY routine/livecap.py watch --out /tmp/kc --until 20:00 --run weekday --extend > /tmp/kc/livecap.log 2>&1 &

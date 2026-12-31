@@ -187,6 +187,18 @@ def main():
         r = subprocess.run([sys.executable, os.path.join(HERE, 'kcbets.py'), a.kcbets] + (['--dry'] if a.dry else []),
                            cwd=REPO, capture_output=True, text=True, encoding='utf-8')
         print((r.stdout or r.stderr or 'kcbets: no output').strip()[-600:])
+    # 4a. Dec 31 (Keith): our two $20 parlays from the picks email (render_picks.py wrote parlays.json beside web.json),
+    # kept by date so the next morning's results email grades the same ones. Final / Update emails only, never Early.
+    if a.web and not a.partial:
+        try:
+            pj = json.load(open(os.path.join(os.path.dirname(os.path.abspath(a.web)), 'parlays.json'), encoding='utf-8'))
+            if pj.get('date') and pj.get('parlays'):
+                ops = [e for e in load('our_parlays.json', []) if e.get('date') != pj['date']]
+                save('our_parlays.json', (ops + [{'date': pj['date'], 'parlays': pj['parlays'], 'saved': now.isoformat()}])[-60:])
+                print('parlays saved:', len(pj['parlays']))
+        except (OSError, ValueError, AttributeError):
+            pass
+
     # 4b. Smart bets: once a day, from the Final (or Update) picks, never an Early email
     if a.smart and not a.partial:
         r = subprocess.run([sys.executable, os.path.join(HERE, 'smartbets.py'), a.smart] + (['--dry'] if a.dry else []),

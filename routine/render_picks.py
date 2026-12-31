@@ -345,6 +345,19 @@ def cards(d, outdir, repo):
             files += ourcard.draw_paged(outdir, 'card_kc', 'KINGCAP', 'PICKS' + ((' \u00b7 ' + ver.upper()) if ver else ''), d['date'], secs, lists, [])
     picks, values, recs = ourcard.build(repo, d['date'])
     secs = ourcard.our_sections(picks)
+    pls = ourcard.make_parlays(picks)          # Dec 31 (Keith): two $20 parlays from our picks, saved for the next morning's grading
+    try:                                       # and the YOLO: our picks + KingCap's + the cappers', 6+ legs, +300 or more
+        yo = ourcard.make_yolo(d['date'], picks, [] if d.get('ours_only') else d.get('picks', []),
+                               ourcard.load(os.path.join(repo, 'data', 'cappers.json'), {}))
+        if yo:
+            pls.append(yo)
+    except Exception as e:  # pragma: no cover
+        print('yolo skipped:', e)
+    ps = ourcard.parlay_section(pls)
+    if ps:
+        secs.append(ps)
+    with open(os.path.join(outdir, 'parlays.json'), 'w', encoding='utf-8') as f:
+        json.dump({'date': d['date'], 'parlays': pls}, f, ensure_ascii=False)
     if secs:
         files += ourcard.draw_paged(outdir, 'card_rl', 'ROX LOCKS', 'OUR PICKS', d['date'], secs, [], recs)
     return files, (ourcard.text_section(d['date'], picks, values, recs) if picks else ''), len(picks)

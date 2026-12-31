@@ -1,12 +1,12 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1214.72,
- "at_risk": 175,
- "updated": "2026-12-30T22:07:21Z",
+ "bankroll": 1126.44,
+ "at_risk": 0,
+ "updated": "2026-12-31T16:01:28Z",
  "record": {
   "w": 97,
-  "l": 169,
+  "l": 170,
   "p": 1
  },
  "public_record": {
@@ -16,12 +16,12 @@
  },
  "public_bankroll": 776.2,
  "kingcap_record": {
-  "w": 40,
-  "l": 33,
+  "w": 41,
+  "l": 35,
   "p": 1
  },
- "kingcap_profit": -29.09,
- "note": "Only the longshot today ($50 on Matt Savoie, Oilers, to score at +800). No other bet qualified: no moneyline in the NBA, NHL or college football had the 1.5-point edge (best: Bulls +1.0, Pelicans +0.7); no parlay, since only the Pistons, Raptors and Celtics rate 65% or better and all three cost too much; no goal prop reached the 4-point edge (closest: Alex Laferriere, Kings, 3.5). No NFL games today. NBA ML singles cut back: beat 3, missed 8 closing lines in 30 days. No public comparison bet, because the card has no moneyline. Raptors-Wizards was priced from FanDuel alone. Earlier bets were already graded this morning: the Computer 0-1, -$50.00; KingCap 4-1, +$51.34.",
+ "kingcap_profit": -65.58,
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 6 (2-4, -$88.28): the Computer 0-1, -$50.00; KingCap 1-2, -$36.49; Smart 1-1, -$1.79. Closing lines: 5 legs, 4 bets updated; all time beat 66, even 46, missed 40. Holiday slate: 13 of today's 22 games start before the next betting check at 5:00 PM ET, so they will be missed unless Keith starts a run by hand earlier.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -16671,8 +16671,8 @@
      "sp": "NHL",
      "game": "Buffalo Sabres @ Florida Panthers",
      "start": "2026-12-31T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Panthers 4-3",
      "kind": "ml",
      "sel": "Florida Panthers ML",
      "team": "Florida Panthers",
@@ -16680,7 +16680,13 @@
      "odds": -185,
      "book": "DraftKings",
      "model_p": 0.6446,
-     "implied_p": 0.6491
+     "implied_p": 0.6491,
+     "close": {
+      "odds": -198,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -185,
@@ -16691,9 +16697,10 @@
    "edge": -0.0045,
    "sources": "Market 63%, Kalshi/Polymarket 64%, goalies Markstrom 0.902 (Confirmed) vs Luukkonen 0.888 (Confirmed) +1.5 pts | KingCap Medium, 4 sites agree, 0 disagree",
    "why": "Model 64% vs DraftKings -185 (65%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 13.51,
+   "result": "Panthers 4-3",
+   "clv": "beat"
   },
   {
    "id": "2026-12-30-k2",
@@ -16706,8 +16713,8 @@
      "sp": "NHL",
      "game": "Seattle Kraken @ Vancouver Canucks",
      "start": "2026-12-31T02:30Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "Canucks 3-1",
      "kind": "ml",
      "sel": "Seattle Kraken ML",
      "team": "Seattle Kraken",
@@ -16715,7 +16722,13 @@
      "odds": -115,
      "book": "FanDuel",
      "model_p": 0.5167,
-     "implied_p": 0.5349
+     "implied_p": 0.5349,
+     "close": {
+      "odds": -118,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -115,
@@ -16726,9 +16739,10 @@
    "edge": -0.0182,
    "sources": "Market 51%, Kalshi/Polymarket 52% | KingCap Medium, 0 sites agree, 1 disagree",
    "why": "Model 52% vs FanDuel -115 (53%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Canucks 3-1",
+   "clv": "beat"
   },
   {
    "id": "2026-12-30-k3",
@@ -16741,8 +16755,8 @@
      "sp": "NBA",
      "game": "New Orleans Pelicans @ Detroit Pistons",
      "start": "2026-12-31T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "lost",
+     "result": "21 pra",
      "kind": "prop",
      "sel": "Ausar Thompson pra over 25.5",
      "player": "Ausar Thompson",
@@ -16764,9 +16778,9 @@
    "edge": -0.0337,
    "sources": "Prop no-vig 49% | KingCap Medium, 0 sites agree, 0 disagree",
    "why": "Model 49% vs DraftKings -109 (52%); KingCap confidence Medium.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "21 pra"
   },
   {
    "title": "Smart: Washington Wizards ML",
@@ -16783,8 +16797,14 @@
      "book": "FanDuel",
      "model_p": 0.2942,
      "implied_p": 0.2778,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "Raptors 113-100",
+     "close": {
+      "odds": 237,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": 260,
@@ -16799,9 +16819,10 @@
    "placed": "2026-12-30T21:37:38Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Raptors 113-100",
+   "clv": "beat"
   },
   {
    "title": "2-leg Smart parlay: Florida Panthers + Detroit Pistons",
@@ -16810,8 +16831,8 @@
      "sp": "NHL",
      "game": "Buffalo Sabres @ Florida Panthers",
      "start": "2026-12-31T00:00Z",
-     "status": "pending",
-     "result": "",
+     "status": "won",
+     "result": "Panthers 4-3",
      "kind": "ml",
      "sel": "Florida Panthers ML",
      "team": "Florida Panthers",
@@ -16819,7 +16840,13 @@
      "odds": -185,
      "book": "DraftKings",
      "model_p": 0.6446,
-     "implied_p": 0.6491
+     "implied_p": 0.6491,
+     "close": {
+      "odds": -198,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     },
     {
      "sp": "NBA",
@@ -16833,8 +16860,14 @@
      "book": "DraftKings",
      "model_p": 0.7917,
      "implied_p": 0.7988,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Pistons 115-97",
+     "close": {
+      "odds": -448,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "beat"
     }
    ],
    "odds": -108,
@@ -16849,9 +16882,10 @@
    "placed": "2026-12-30T21:37:38Z",
    "cat": "smart",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 23.21,
+   "result": "Panthers 4-3; Pistons 115-97",
+   "clv": "beat"
   },
   {
    "id": "2026-12-30-1",
@@ -16874,8 +16908,8 @@
      "book": "DraftKings",
      "model_p": 0.141,
      "implied_p": 0.1111,
-     "status": "pending",
-     "result": ""
+     "status": "lost",
+     "result": "0 goals"
     }
    ],
    "odds": 800,
@@ -16886,9 +16920,9 @@
    "edge": 0.0299,
    "sources": "Goal Test model 14.1% vs DraftKings +800 (11.1%), FanDuel +575 (14.8%); DraftKings was +700 when the model ran this morning; 0 goals on 4 shots in 5 games this season, about 9 minutes a night, RotoWire has him on the second power play; no expert backs him. Next best: Zach Benson (Sabres) 31.0% at FanDuel +260, too short for the long shot",
    "why": "Highest expected return of today's long shots (1.27 per dollar) because DraftKings pays far more than FanDuel, but the model has only 5 games of him this season and expects him to miss about 6 times in 7.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -50,
+   "result": "0 goals"
   }
  ],
  "public": [
@@ -21670,14 +21704,48 @@
    },
    "bankroll": 1214.72,
    "public_bankroll": 776.2
+  },
+  {
+   "date": "2026-12-30",
+   "bot": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -50
+   },
+   "public": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "kingcap": {
+    "w": 1,
+    "l": 2,
+    "p": 0,
+    "profit": -36.49
+   },
+   "smart": {
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "profit": -1.79
+   },
+   "bankroll": 1126.44,
+   "public_bankroll": 776.2
   }
  ],
- "graded_at": "2026-12-30T16:01:35Z",
+ "graded_at": "2026-12-31T16:01:28Z",
  "smart_record": {
-  "w": 7,
-  "l": 23,
+  "w": 8,
+  "l": 24,
   "p": 0
  },
- "smart_profit": -222.91,
- "waiting": null
+ "smart_profit": -224.7,
+ "waiting": {
+  "until": "2026-12-31T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 4,
+  "at": "2026-12-31T16:01:28Z"
+ }
 }

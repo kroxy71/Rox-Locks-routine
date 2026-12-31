@@ -2,12 +2,12 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1126.44,
- "at_risk": 0,
- "updated": "2026-12-31T16:01:28Z",
+ "at_risk": 50,
+ "updated": "2026-12-31T23:05:18Z",
  "record": {
   "w": 97,
   "l": 170,
-  "p": 1
+  "p": 0
  },
  "public_record": {
   "w": 130,
@@ -18,10 +18,10 @@
  "kingcap_record": {
   "w": 41,
   "l": 35,
-  "p": 1
+  "p": 0
  },
  "kingcap_profit": -65.58,
- "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 6 (2-4, -$88.28): the Computer 0-1, -$50.00; KingCap 1-2, -$36.49; Smart 1-1, -$1.79. Closing lines: 5 legs, 4 bets updated; all time beat 66, even 46, missed 40. Holiday slate: 13 of today's 22 games start before the next betting check at 5:00 PM ET, so they will be missed unless Keith starts a run by hand earlier.",
+ "note": "No KingCap picks in the repo by the 6:00 PM ET deadline; went ahead with 39 capper bets as input. Only the longshot today ($50 at risk): 15 of 22 games had already started, and none of the other 7 qualified. NFL: Bengals -610 is too short and overpriced (edge -3.2%), Ravens +500 is outside the single odds range. College football: Baylor +145 was closest (edge +0.8%, needs 1.5%). NBA and NHL: no side had a positive edge. Parlays: only the Lakers qualified as a leg. Goal props: best edge 1.6% (Backlund), needs 4%. No public comparison bets, since no moneyline was bet. No sport is cut back on closing prices.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -16923,6 +16923,43 @@
    "status": "lost",
    "profit": -50,
    "result": "0 goals"
+  },
+  {
+   "id": "2026-12-31-1",
+   "date": "2026-12-31",
+   "placed": "2026-12-31T23:05:18Z",
+   "cat": "longshot",
+   "title": "Mikael Backlund anytime goal",
+   "call": "Going for it: Mikael Backlund (Flames) scores a goal (+430) - $50 pays $265.00",
+   "legs": [
+    {
+     "sp": "NHL",
+     "kind": "atg",
+     "game": "Winnipeg Jets @ Calgary Flames",
+     "start": "2027-01-01T01:00Z",
+     "sel": "Mikael Backlund anytime goal",
+     "team": "Calgary Flames",
+     "opp": "Winnipeg Jets",
+     "player": "Mikael Backlund",
+     "odds": 430,
+     "book": "FanDuel",
+     "model_p": 0.205,
+     "implied_p": 0.1887,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 430,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 215.0,
+   "model_p": 0.205,
+   "edge": 0.0163,
+   "sources": "Goal Test model 20.5% vs FanDuel +430 (18.9%), DraftKings +380 (20.8%); DraftKings was +360 when the model ran this morning; Jets goalie Stuart Skinner confirmed (.891 save rate); no expert backs him. Next best: Oskar Bäck (Stars) +1000, return 1.01 per dollar; Baylor, Rangers and Thunder parlay +828, 1.00",
+   "why": "Highest expected return of today's long shots (1.09 per dollar) because FanDuel pays more than DraftKings, but the edge is small and the model expects him to miss about 4 times in 5.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -21171,7 +21208,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 1,
+    "p": 0,
     "profit": 59.75
    },
    "smart": {
@@ -21275,7 +21312,7 @@
    "bot": {
     "w": 0,
     "l": 4,
-    "p": 1,
+    "p": 0,
     "profit": -150
    },
    "public": {
@@ -21742,10 +21779,5 @@
   "p": 0
  },
  "smart_profit": -224.7,
- "waiting": {
-  "until": "2026-12-31T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 4,
-  "at": "2026-12-31T16:01:28Z"
- }
+ "waiting": null
 }

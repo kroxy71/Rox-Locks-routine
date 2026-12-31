@@ -7,7 +7,7 @@
  "record": {
   "w": 97,
   "l": 170,
-  "p": 0
+  "p": 1
  },
  "public_record": {
   "w": 130,
@@ -18,7 +18,7 @@
  "kingcap_record": {
   "w": 41,
   "l": 35,
-  "p": 0
+  "p": 1
  },
  "kingcap_profit": -65.58,
  "note": "No KingCap picks in the repo by the 6:00 PM ET deadline; went ahead with 39 capper bets as input. Only the longshot today ($50 at risk): 15 of 22 games had already started, and none of the other 7 qualified. NFL: Bengals -610 is too short and overpriced (edge -3.2%), Ravens +500 is outside the single odds range. College football: Baylor +145 was closest (edge +0.8%, needs 1.5%). NBA and NHL: no side had a positive edge. Parlays: only the Lakers qualified as a leg. Goal props: best edge 1.6% (Backlund), needs 4%. No public comparison bets, since no moneyline was bet. No sport is cut back on closing prices.",
@@ -21208,7 +21208,7 @@
    "kingcap": {
     "w": 3,
     "l": 0,
-    "p": 0,
+    "p": 1,
     "profit": 59.75
    },
    "smart": {
@@ -21312,7 +21312,7 @@
    "bot": {
     "w": 0,
     "l": 4,
-    "p": 0,
+    "p": 1,
     "profit": -150
    },
    "public": {

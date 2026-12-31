@@ -43,6 +43,7 @@
     // Dec 28 (Keith): college football and NBA Tonight, the same format
     jobs.push(fetch('data/ncaaf_top10.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['topncaaf', 'top', x]));
     jobs.push(fetch('../data/nhl_picks.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['gpicks', 'gpicks', x]));   // Dec 29 (Keith): our anytime goals, the one goal list (main page file)
+    jobs.push(fetch('../data/our_parlays.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['parlays', 'parlays', x]));   // Dec 31 (Keith): the email's $20 parlays
     jobs.push(fetch('data/value.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['value', 'value', x]));   // Dec 28: value scanner (Pinnacle fair price vs other books)
     jobs.push(fetch('data/nba_top10.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['topnba', 'top', x]));   // Dec 27: NFL Tonight (TD, yards)
     jobs.push(optCsv('dimers.csv').then((rows) => ['dimers', 'dimers', rows]));
@@ -64,6 +65,7 @@
       else if (sp === 'topnba') S.topNba = rows;
       else if (sp === 'value') S.value = rows;
       else if (sp === 'gpicks') S.gpicks = rows;
+      else if (sp === 'parlays') S.parlays = Array.isArray(rows) ? rows : [];
       else if (sp === 'slog') S.slog = Array.isArray(rows) ? rows : [];
       else if (sp === 'bpi') { S.bpi = {}; rows.forEach((r) => { S.bpi[String(r.game_id)] = { h: +r.home_pct, a: +r.away_pct }; }); }
       else if (sp === 'dimers') {
@@ -1028,7 +1030,7 @@
       : 'Our chance ' + pc(k.p) + ' vs the price\'s ' + pc(k.price) + '. ' + (k.kind === 'td' ? 'Scored' : 'Reached it') + ' in ' + fr(k.r5 || [0, 0]) + ', ' + fr(k.r10 || [0, 0]) + (k.rs ? ', and ' + k.rs[0] + ' of ' + k.rs[1] + ' games this season' : '') + (k.inj ? '. Listed ' + k.inj : '');
     const when = sp !== 'nhl' && k.start ? ' \u00b7 ' + fmtTime.format(new Date(k.start)) : '';
     const id = k.kind + '|' + (k.pid || k.name), fresh = lv && LIVE[sp].fresh && Date.now() - (LIVE[sp].fresh[id] || 0) < 9000;
-    return '<li class="pk' + (lv ? ' lv-' + lv.st : '') + (fresh ? ' justhit' : '') + '"><div class="pk-h"><b>' + esc(k.name) + '</b> <span class="pk-g">' + esc(k.team + (k.opp ? (k.home === false ? ' @ ' : ' v ') + k.opp : '')) + when + '</span></div><div class="pk-b"><span class="pk-bet">' + bet + '</span> <span class="pk-o">' + esc(k.odds) + '</span> <small>' + esc(BOOKN[k.book] || k.book || '') + '</small>' + res + liveBadge(lv, k) + '</div><div class="pk-w">' + esc(why) + '.</div></li>';
+    return '<li class="pk' + (lv ? ' lv-' + lv.st : '') + (fresh ? ' justhit' : '') + '"><div class="pk-h"><b>' + esc(k.name) + '</b> <span class="pk-g">' + esc(k.team + (k.opp ? (k.home === false ? ' @ ' : ' v ') + k.opp : '')) + when + '</span></div><div class="pk-b"><span class="pk-bet">' + bet + '</span> <span class="pk-o">' + esc(k.odds) + '</span> <small>' + esc(BOOKN[k.book] || k.book || '') + '</small>' + (pay20(k.odds) ? ' <span class="pk-pay">$' + STAKE + ' pays ' + money(pay20(k.odds)) + '</span>' : '') + res + liveBadge(lv, k) + '</div><div class="pk-w">' + esc(why) + '.</div></li>';
   }
   function pickCard(T, done, sp) {
     sp = sp || 'nhl';
@@ -1044,12 +1046,13 @@
     let h = '<section class="card pcard"><div class="pc-h"><h2>Tonight\'s picks <span class="ourpick big">OUR PICKS</span></h2><span>' + stat + '</span>' + cnt + '</div>';
     if (!P.length) return h + '<p class="note">No bets pass the rules tonight. That happens: the prices are close to our numbers.</p></section>';
     h += nhlCards(L, T, sp);
+    if (sp === 'nhl' || sp === 'nba') h += parlayCard(T.day);
     return h + (T.pick_rules ? '<details class="note"><summary>How they are picked</summary>' + esc(T.pick_rules) + ' Each pick is graded the next morning in Accuracy, 1 unit a bet.' + (liveOn || !done ? ' During the games they update live from ESPN\'s box scores.' : '') + '</details>' : '') + '</section>';
   }
   // Dec 28 (Keith): hockey picks as cards of 3-4 players: most likely SOG and anytime goal every night, SOG value on nights with 8+ games
   const NHL_CARDS = [
-    ['likely', '\ud83c\udfaf Most likely SOG', 'Our safest shots-on-goal bets: the players likeliest to reach their number tonight. Short prices (about -250 to +100), where our chance still beats the book\'s and his real games back it up.'],
-    ['goal', '\ud83d\udea8 Our anytime goals', 'The same list as the main page: up to 5 players a night where our goal model beats the price by 3%+, at +400 or shorter. Goal bets miss more often than they hit, so this card is about the payout.'],
+    ['likely', '\ud83c\udfaf Most SOG\'s', 'Our safest shots-on-goal bets: the players likeliest to reach their number tonight. Short prices (about -250 to +100), where our chance still beats the book\'s and his real games back it up.'],
+    ['goal', '\ud83d\udea8 Anytime goals', 'The same list as the main page: up to 5 players a night where our goal model beats the price by 3%+, at +400 or shorter. Goal bets miss more often than they hit, so this card is about the payout.'],
     ['value', '\ud83d\udcb2 SOG value', 'Longer shots bets (about +100 to +400) where our chance beats the price by 6% or more. They hit less often than the most likely card but pay more when they do. Only on nights with 8+ games.']];
   // Dec 28: the same cards for football and the NBA
   const FB_CARDS = [
@@ -1059,7 +1062,22 @@
   const NBA_CARDS = [
     ['likely', '\ud83c\udfaf Most likely', 'Our safest points, rebounds and assists bets: short prices (about -250 to +100) where our chance beats the book\'s and his real games back it up.'],
     ['threes', '\ud83c\udfc0 Threes', 'Made-threes bets where our chance beats the price and his shooting this season backs it up. Threes swing a lot, so expect some misses.'],
-    ['value', '\ud83d\udcb2 Value', 'Longer bets (about +100 to +400) where our chance beats the price by 6% or more. Only on nights with 6+ games.']];
+    ['value', '\ud83d\udcb2 Value bets', 'Longer bets (about +100 to +400) where our chance beats the price by 6% or more. Only on nights with 6+ games.']];
+  // Dec 31 (Keith): every pick as a simulated $20 bet; the NBA "most likely" card named after the stats in it (like the email)
+  const STAKE = 20, pay20 = (o) => { const a = parseInt(String(o).replace('\u2212', '-'), 10); if (!a) return null; const d = a > 0 ? 1 + a / 100 : 1 + 100 / -a; return STAKE * d; };
+  const money = (x) => (Math.abs(x - Math.round(x)) < 0.005 ? '$' + Math.round(x) : '$' + x.toFixed(2));
+  const NBA_STATN = { pts: 'Points', reb: 'Rebounds', ast: 'Assists', threes: 'Threes' };
+  function nbaLikelyTitle(G) { const ks = [...new Set(G.map((k) => NBA_STATN[k.kind] || k.kind))]; return '\ud83c\udfaf ' + (!ks.length ? 'Points' : ks.length <= 2 ? ks.join(' & ') : 'Points, rebounds & assists'); }
+  function parlayCard(day) {
+    const E = (S.parlays || []).find((e) => e.date === day);
+    if (!E || !(E.parlays || []).length) return '<div class="plc"><h4>\ud83c\udfb2 Tonight\'s parlays <span class="pc-s">$20 each</span></h4><p class="note">Our two parlays and the YOLO come with tonight\'s Rox Locks Picks email and show here once it is out.</p></div>';
+    const NM = { '2-leg': 'Safer 2-leg', '3-leg': 'Bigger 3-leg', yolo: 'YOLO' };
+    return '<div class="plc"><h4>\ud83c\udfb2 Tonight\'s parlays <span class="pc-s">$20 each, the same as the email</span></h4><div class="pl-grid">' + E.parlays.map((p) =>
+      '<div class="pl1 pl-' + esc(p.kind) + '"><div class="pl-h"><b>' + esc(NM[p.kind] || p.kind) + (p.kind === 'yolo' ? ' ' + p.legs.length + '-leg' : '') + '</b><span class="pl-o">' + esc(p.odds) + '</span></div>' +
+      '<div class="pl-s">' + Math.round(100 * p.p) + '% chance by our numbers \u00b7 <b>$' + (p.stake || STAKE) + ' pays ' + money(p.pays) + '</b></div><ul class="pl-legs">' +
+      p.legs.map((l) => '<li><span class="spdot sp-' + esc(l.sp) + '"></span><b>' + esc(l.name) + '</b> <span class="pk-bet">' + esc(l.bet) + '</span> <span class="pk-o">' + esc(l.odds) + '</span>' + (l.src ? ' <small>' + esc(l.src.join(' + ')) + '</small>' : '') + '</li>').join('') + '</ul></div>').join('') +
+      '</div><p class="note">The YOLO mixes our picks with KingCap\'s and the cappers\' bets that night (agreement counts). Parlays are graded in the next morning\'s results email.</p></div>';
+  }
   const CARDS_OF = (sp) => (sp === 'nba' ? NBA_CARDS : FBS(sp) ? FB_CARDS : NHL_CARDS);
   function cardRec(tier, sp) {
     if (tier === 'goal' && (sp || 'nhl') === 'nhl' && S.gpicks && Array.isArray(S.gpicks.bets)) {   // Dec 29: our anytime goals' record (since its Dec 18 restart), as on the main page
@@ -1079,6 +1097,7 @@
     const trial = FBS(sp) ? '<p class="note"><b>On trial.</b> Football picks started 3-15 (NFL) and 1-5 (college), so we\'re testing them on this season\'s past games before they count. Not in the Rox Locks Picks email until they pass.</p>' : '';   // Dec 29 (Keith)
     return trial + '<div class="pcards">' + CARDS_OF(sp).filter(([t]) => t !== 'value' || big || L.some((k) => k.tier === t)).map(([t, l, d]) => {
       const G = L.filter((k) => k.tier === t);
+      if (sp === 'nba' && t === 'likely' && G.length) l = nbaLikelyTitle(G);
       return '<div class="pc1 pc-' + t + '"><h4>' + l + '</h4><p class="pc-d">' + esc(d) + '</p>' + (G.length ? '<ul class="pks">' + G.map((k) => pickLine(k, sp)).join('') + '</ul>' : '<p class="note">' + (t === 'goal' && !(T.goals || []).length ? 'No goal prices yet tonight, so no goal bets.' : 'Nothing passes the rules tonight: the prices are close to our numbers.') + '</p>') + cardRec(t, sp) + '</div>';
     }).join('') + '</div>';
   }
@@ -1124,6 +1143,8 @@
     const t = heat(x); if (!t) return '<small>\u2013</small>';
     return '<span class="heat ' + t.cls + '" title="Tonight ' + x.xs.toFixed(2) + ' vs his usual ' + t.base.toFixed(2) + ' SOG a game">' + t.label + ' <small>' + (t.d >= 0 ? '+' : '\u2212') + Math.abs(t.d).toFixed(2) + '</small></span>' + (full && t.why ? '<small class="hwhy">' + esc(t.why) + '</small>' : '');
   }
+  // Dec 31 (Keith): the opponent's penalties (rank 1 = hands out the most power plays) and the team's power play (rank 1 = most PP goals)
+  const penChip = (x) => (x.openr && x.openr <= 8 ? ' <span class="sar up" title="' + esc(x.opp) + ' ranks #' + x.openr + ' for power plays handed out (last 60 days)">opp #' + x.openr + ' in penalties</span>' : '');
   const sarChip = (x) => (x.sar ? '<span class="sar ' + (x.sar <= 8 ? 'up' : x.sar >= 25 ? 'dn' : '') + '" title="Rank of ' + esc(x.opp) + ' in shots allowed: #1 allows the most">opp #' + x.sar + ' shots allowed</span>' : '');
   function matchupTxt(T, x) { const g = (T.games || []).find((e) => e.id === x.eid), home = g ? g.home === x.team : null; return esc(x.team + (home === false ? ' @ ' : ' vs ') + x.opp) + (home == null ? '' : ' \u00b7 ' + (home ? 'Home' : 'Away')); }
   function playerCard(T, x, rank, gp) {
@@ -1135,6 +1156,7 @@
       (seas != null ? '<div class="pcx-avg"><div><span class="k">Vs season average</span><b>' + lab + '</b><small>Season rate ' + seas.toFixed(2) + ' SOG a game, ' + H.gp + ' games' + (l10 != null ? '; last 10: ' + l10.toFixed(1) : '') + (H.l20 && H.l20.length ? '; last 20: ' + (H.l20.reduce((a, v) => a + v, 0) / H.l20.length).toFixed(1) : '') + '</small></div><b class="' + (df >= 0 ? 'pos' : 'neg') + '">' + (df >= 0 ? '+' : '\u2212') + Math.abs(df).toFixed(2) + ' SOG (' + (df >= 0 ? '+' : '\u2212') + Math.abs(100 * df / seas).toFixed(1) + '%)</b></div>' : '') +
       '<div class="pcx-grid">' + cell('Matchup', matchupTxt(T, x)) + cell('Position', esc(pos)) + cell('Power play', x.ppu ? 'PP' + x.ppu + (x.ppm != null ? ' <small>' + x.ppm + ' min</small>' : '') : '\u2013') +
       cell('Expected TOI', x.toi != null ? x.toi + ' min' : '\u2013') + cell('Opponent shots allowed', x.sar ? '#' + x.sar + ' <small>' + (x.oppsa >= 1 ? '+' : '\u2212') + Math.abs(Math.round(100 * (x.oppsa - 1))) + '% vs avg</small>' : '\u2013') + cell('Goal probability', gp != null ? pct(gp) : '\u2013') +
+      cell('Opponent penalties', x.openr ? '#' + x.openr + ' <small>most power plays handed out</small>' : '\u2013') + cell('Team power play', x.tppr ? '#' + x.tppr + ' <small>in PP goals</small>' : '\u2013') +
       cell('2+ / 3+ / 4+ shots', pct(x.p2) + ' / ' + pct(x.p3) + ' / ' + pct(x.p4)) + cell('Season SOG / game', seas != null ? seas.toFixed(2) : '\u2013') + cell('Heat Check', heat(x) ? heatChip(x, true) : '\u2013') + cell('Ice time trend', opportunity(x) || '\u2013') + '</div>' +
       (bl ? '<div class="pcx-line"><span class="k">Best available line</span><b>' + bl.need + '+ shots ' + esc(bl.odds) + '</b> <small>' + esc(BOOKN[bl.book] || bl.book) + (bl.edge != null ? ' \u00b7 <span class="' + (bl.edge >= 0 ? 'pos' : 'neg') + '">' + (bl.edge >= 0 ? '+' : '\u2212') + Math.abs(100 * bl.edge).toFixed(1) + '% edge</span>' : '') + '</small>' +
         (B.length ? '<details class="allbooks"><summary>Compare all books</summary><table class="data mini"><thead><tr><th>Bet</th><th>Book</th><th class="n">Price</th><th class="n">Needs</th></tr></thead><tbody>' + B.map((b) => '<tr><td>' + b[0] + '+ shots</td><td>' + esc(BOOKN[b[1]] || b[1]) + '</td><td class="n">' + esc(b[2]) + '</td><td class="n">' + pct(am2p(b[2])) + '</td></tr>').join('') + '</tbody></table></details>' : '') + '</div>' : '') +
@@ -1167,7 +1189,7 @@
       if (lvOn) { const pk = (T.picks || []).find((k) => k.kind === 'shots' && String(k.pid) === String(x.pid)); const lv = liveOf('nhl', { name: x.name, kind: 'shots', need: pk ? pk.need : 3 }); tail = '<td class="c">' + (lv ? '<b class="lvn lv-' + lv.st + '">' + lv.v + '</b>' : '\u2013') + '</td>'; }
       else if (done) tail = '<td class="c">' + (x.sog == null ? '\u2013' : '<b>' + x.sog + '</b>') + '</td>';
       h += '<tr class="brow' + (o ? ' xopen' : '') + (ours ? ' ours' : '') + '"><td>#' + (i + 1) + (srt !== 'xs' ? '<small class="rk2" title="Rank by expected shots">#' + x._rk + ' SOG</small>' : '') + '</td><td><button type="button" class="xbtn bplayer" data-xg="bx:' + (o ? '' : x.pid) + '" aria-expanded="' + o + '">' + headshot(x) + '<span><b>' + esc(x.name) + '</b><small>' + esc(x.team + (pos ? ' \u00b7 ' + pos : '')) + '</small></span></button>' + (ours ? ' <span class="ourpick">OUR PICK</span>' : '') + '</td>' +
-        '<td>' + matchupTxt(T, x) + '<br>' + sarChip(x) + '</td><td class="c"><b class="bsog">' + x.xs.toFixed(2) + '</b></td>' + [2, 3, 4, 5].map((k) => '<td class="c' + (bl && bl.need === k ? ' bline' : '') + '">' + pct(atLeast(x.xs, k, T.r)) + '</td>').join('') +
+        '<td>' + matchupTxt(T, x) + '<br>' + sarChip(x) + penChip(x) + '</td><td class="c"><b class="bsog">' + x.xs.toFixed(2) + '</b></td>' + [2, 3, 4, 5].map((k) => '<td class="c' + (bl && bl.need === k ? ' bline' : '') + '">' + pct(atLeast(x.xs, k, T.r)) + '</td>').join('') +
         '<td class="c">' + (bl ? '<b>' + bl.need + '+ ' + esc(bl.odds) + '</b><small class="bk">' + esc(BOOKN[bl.book] || bl.book) + '</small>' + (bl.edge != null ? '<small class="' + (bl.edge >= 0 ? 'pos' : 'neg') + '">' + (bl.edge >= 0 ? '+' : '\u2212') + Math.abs(100 * bl.edge).toFixed(1) + '% edge</small>' : '') : '<small>no line yet</small>') + '</td>' +
         '<td class="c">' + (x.ppu ? 'PP' + x.ppu : '\u2013') + '</td><td class="c">' + (x.toi != null ? x.toi : '\u2013') + '</td><td class="c">' + heatChip(x, true) + '</td>' + tail + '</tr>';
       if (o) h += '<tr class="xrow"><td colspan="' + cols + '">' + playerCard(T, x, x._rk, goalP[x.pid]) + '</td></tr>' + shotLadder(x, T.r, cols);

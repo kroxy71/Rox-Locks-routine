@@ -353,6 +353,11 @@ b.lvn.lv-hit{color:var(--ok)}b.lvn.lv-one{color:var(--accent)}b.lvn.lv-miss{colo
 @keyframes lvIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @keyframes lvDot{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){li.pk.lv-one,li.pk.justhit,.lpop,.lvcount .dot{animation:none}}
+.siren{display:inline-block;width:.9em;height:.9em;margin-right:.35em;vertical-align:-.08em;border-radius:50% 50% 3px 3px;background:#ff1a1a;box-shadow:0 0 10px 4px rgba(255,26,26,.85);border-bottom:3px solid #222}
+.lpop.goal{background:#a30000;border-color:#ff4d4d}.lpop.goal b,.lpop.goal span{color:#fff}
+@keyframes sirenFlash{0%,49%{background:#ff1a1a;box-shadow:0 0 14px 6px rgba(255,26,26,.95)}50%,100%{background:#4a0000;box-shadow:0 0 2px 0 rgba(255,0,0,.25)}}
+@keyframes goalPopFlash{0%,49%{border-color:#ff4d4d;box-shadow:0 0 0 4px rgba(255,40,40,.7),0 8px 30px rgba(0,0,0,.45)}50%,100%{border-color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.45)}}
+@media (prefers-reduced-motion:no-preference){.siren{animation:sirenFlash .6s steps(1) infinite}.lpop.goal{animation:lvIn .35s ease-out,goalPopFlash .6s steps(1) infinite}}
 </style>
 
 <header class="bar">
@@ -375,4 +380,4 @@ b.lvn.lv-hit{color:var(--ok)}b.lvn.lv-one{color:var(--accent)}b.lvn.lv-miss{colo
 <div id="slip" class="slip" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="model.js?v=sg4"></script>
-<script src="app.js?v=sg34"></script>
+<script src="app.js?v=sg35"></script>

@@ -378,7 +378,7 @@ def main():
     subject, html_out, full_text, web_text, kc = render(d, th, tt)
     os.makedirs(outdir, exist_ok=True)
     for f in os.listdir(outdir):   # old cards from an earlier render
-        if f.startswith('card_') and f.endswith('.png'):
+        if f.startswith('card_') and f.endswith(('.png', '.gif')):
             os.remove(os.path.join(outdir, f))
     w = lambda n, s: open(os.path.join(outdir, n), 'w', encoding='utf-8', newline='\n').write(s)
     files, our_txt, n_ours = cards(d, outdir, repo)

@@ -314,6 +314,12 @@ dialog.pc::backdrop{background:rgba(0,0,0,.5)}
 .tk-x{flex:none;width:44px;min-height:44px;background:none;border:0;color:inherit;font-size:18px;cursor:pointer}
 @keyframes tkFlash{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 65%,transparent)}}
 @media (prefers-reduced-motion:no-preference){.cap-bet.tk-hit,.cap-bet.tk-one,.tk-pop{animation:tkFlash 1s ease-in-out infinite}}
+/* Jan 1 2027 (Keith): red flashing police light on anytime-goal hits (about 1.7 flashes a second, under the 3-a-second seizure limit; steady red with reduced motion) */
+.siren{display:inline-block;flex:none;width:.9em;height:.9em;margin-right:.35em;vertical-align:-.08em;border-radius:50% 50% 3px 3px;background:#ff1a1a;box-shadow:0 0 10px 4px rgba(255,26,26,.85);border-bottom:3px solid #222}
+.tk-pop.goal-pop{background:#a30000;color:#fff;border:2px solid #ff4d4d}.tk-pop.goal-pop .mut{color:#ffd9d9}
+@keyframes sirenFlash{0%,49%{background:#ff1a1a;box-shadow:0 0 14px 6px rgba(255,26,26,.95)}50%,100%{background:#4a0000;box-shadow:0 0 2px 0 rgba(255,0,0,.25)}}
+@keyframes goalPopFlash{0%,49%{border-color:#ff4d4d;box-shadow:0 0 0 4px rgba(255,40,40,.7),0 8px 28px rgba(0,0,0,.45)}50%,100%{border-color:#fff;box-shadow:0 0 0 0 transparent,0 8px 28px rgba(0,0,0,.45)}}
+@media (prefers-reduced-motion:no-preference){.siren{animation:sirenFlash .6s steps(1) infinite}.tk-pop.goal-pop{animation:goalPopFlash .6s steps(1) infinite}}
 .cap-bet .who{font-size:14.5px;color:var(--muted);grid-column:1}
 .cap-bet summary .who-b,.who-b{font-size:inherit;font-weight:700;color:var(--ink)} .cap-bet .who .src-tag{font-size:13.5px}
 .cap-bet summary .form{grid-column:1/-1}
@@ -882,7 +888,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
   };
   // Dec 7: Games became Game Center; the Cappers and Bet Slip tabs were removed (old links and saved tabs land here)
   const TAB_OLD = { games: "center", cappers: "center", slip: "picks" };
-  const BUILD = "2026-12-29c";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
+  const BUILD = "2027-01-01a";   // bump on every index.html change; open pages compare this with the published copy and reload themselves
   const st = { tab: "picks", lists: {}, err: null, sel: {}, msgs: {}, checked: null, loaded: false, slips: {} };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -2673,7 +2679,8 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
   function popW(){ let w = $("tkPops"); if (!w) { w = el("div", "tk-pops"); w.id = "tkPops"; w.setAttribute("role", "status"); document.body.append(w); } return w; }
   function popAdd(cls, title, line, sub, go, ms){
     const w = popW(), p = el("div", "tk-pop " + cls), b = el("button", "tk-go"), c = el("button", "tk-x", "✕"); b.type = c.type = "button"; c.setAttribute("aria-label", "Close");
-    b.append(el("b", null, title), el("span", null, line)); if (sub) b.append(el("span", "mut", sub));
+    const tb = el("b", null, title); if (/\bgoal-pop\b/.test(cls)) { const sr = el("span", "siren"); sr.setAttribute("aria-hidden", "true"); tb.prepend(sr); }
+    b.append(tb, el("span", null, line)); if (sub) b.append(el("span", "mut", sub));
     b.addEventListener("click", go); c.addEventListener("click", () => p.remove()); p.append(b, c); p._go = go; w.insertBefore(p, w.querySelector(".tk-more")); setTimeout(() => p.remove(), ms);
     // Dec 18 (Keith): busy nights: 3 cards at most; older ones fold into one pill instead of piling up
     const cards = () => Array.from(w.children).filter(x => !x.classList.contains("tk-more"));
@@ -4937,7 +4944,7 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
   }
   const scorerBy = x => "Picked by " + x.by.map(z => z.who + (z.odds ? " " + z.odds : "") + (z.trial ? " (trial)" : "")).join(", ") + (x.by.length === 1 && x.by[0].par ? " · leg of a " + x.by[0].par + "-leg parlay" : "");
   const scorerGo = x => { popW().replaceChildren(); gb.day = todayET(); gc.jump = x.g.id; gc.fold[x.g.id] = false; if (st.tab === "center") render(); else setTab("center", true); };
-  const scorer = { first: true };
+  const scorer = { first: true, at: {} };   // at: when each hit first popped on this page (the hit row keeps its police light 15 minutes)
   // after every refresh of today's data: one pop-up per scorer, day and device; what was in before the page opened comes as one
   async function scorerCheck(day){
     if (day !== todayET()) return;
@@ -4951,9 +4958,10 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     const title = x => (x.goal ? "🚨 ANYTIME GOAL" : "🏈 ANYTIME TD") + " SCORED BY " + String(x.name).toUpperCase();
     const ng = fresh.filter(x => x.goal).length, nt = fresh.length - ng;
     const pops = fresh.length > (first ? 1 : 3)
-      ? [{ t: [ng ? "🚨 " + ng + " ANYTIME GOAL" + (ng > 1 ? "S" : "") : "", nt ? "🏈 " + nt + " ANYTIME TD" + (nt > 1 ? "S" : "") : ""].filter(Boolean).join(" · ") + " HIT", l: fresh.slice(0, 6).map(x => x.name).join(", ") + (fresh.length > 6 ? " and " + (fresh.length - 6) + " more" : ""), s: "Tap to see who picked them", go: () => { popW().replaceChildren(); gb.day = todayET(); gc.jump = "scr"; if (st.tab === "center") render(); else setTab("center", true); }, tag: "all" }]
-      : fresh.slice().reverse().map(x => ({ t: title(x), l: scorerBy(x), s: gameText(x.g), go: () => scorerGo(x), tag: x.key }));
-    pops.forEach(p => popAdd("tk-hit scr-pop", p.t, p.l, p.s, p.go, 20000));
+      ? [{ t: [ng ? "🚨 " + ng + " ANYTIME GOAL" + (ng > 1 ? "S" : "") : "", nt ? "🏈 " + nt + " ANYTIME TD" + (nt > 1 ? "S" : "") : ""].filter(Boolean).join(" · ") + " HIT", l: fresh.slice(0, 6).map(x => x.name).join(", ") + (fresh.length > 6 ? " and " + (fresh.length - 6) + " more" : ""), s: "Tap to see who picked them", go: () => { popW().replaceChildren(); gb.day = todayET(); gc.jump = "scr"; if (st.tab === "center") render(); else setTab("center", true); }, tag: "all", goal: ng > 0 }]
+      : fresh.slice().reverse().map(x => ({ t: title(x), l: scorerBy(x), s: gameText(x.g), go: () => scorerGo(x), tag: x.key, goal: x.goal }));
+    const now = Date.now(); fresh.forEach(x => { scorer.at[x.key] = now; });
+    pops.forEach(p => popAdd("tk-hit scr-pop" + (p.goal ? " goal-pop" : ""), p.t, p.l, p.s, p.go, 20000));
     if (!sweat.on) return;   // same switch as Live Sweat's alerts
     sweatBeep();
     if (!("Notification" in window) || Notification.permission !== "granted") return;
@@ -4971,7 +4979,9 @@ body[data-tab="picks"] #bot,body[data-tab="picks"] #side{display:none}
     L.forEach(x => {
       const row = el("button", "sweat-row scr-row"), by = el("span", "sweat-by"), s = el("span", "sweat-t"); row.type = "button";
       x.by.forEach(z => by.append(srcStyle(el("span", "gc-who", z.who + (z.odds ? " " + z.odds : "")), z.src)));
-      s.append(el("b", null, "✓ " + x.name + " " + (x.goal ? (x.n > 1 ? x.n + " goals" : "goal") : (x.n > 1 ? x.n + " TDs" : "TD"))), el("span", "mut", (x.per ? x.per + " · " : "") + gameText(x.g)));
+      const hb = el("b", null, "✓ " + x.name + " " + (x.goal ? (x.n > 1 ? x.n + " goals" : "goal") : (x.n > 1 ? x.n + " TDs" : "TD")));
+      if (x.goal && scorer.at[x.key] && Date.now() - scorer.at[x.key] < 15 * 60000) { const sr = el("span", "siren"); sr.setAttribute("aria-hidden", "true"); hb.prepend(sr); }
+      s.append(hb, el("span", "mut", (x.per ? x.per + " · " : "") + gameText(x.g)));
       row.append(s, by); if (x.by.every(z => z.trial)) row.append(el("span", "hit-tag trial sweat-tr", "TRIAL"));
       row.addEventListener("click", () => scorerGo(x)); ul.append(row);
     });

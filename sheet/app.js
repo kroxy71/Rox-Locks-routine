@@ -998,14 +998,15 @@
       const lv = liveOf(sp, k), id = k.kind + '|' + (k.pid || k.name); if (!lv || lv.st !== 'hit' || seen[id]) return;
       seen[id] = 1; if (first) return;
       L.fresh[id] = Date.now();
-      if (NEED1(k)) popUp((sp === 'nhl' ? '\ud83d\udea8 GOAL! ' : '\ud83c\udfc8 TOUCHDOWN! ') + k.name, (sp === 'nhl' ? 'Anytime goal ' : 'Anytime TD ') + (k.odds || '') + ' \u2705 HIT');
+      if (NEED1(k)) popUp((sp === 'nhl' ? '\ud83d\udea8 GOAL! ' : '\ud83c\udfc8 TOUCHDOWN! ') + k.name, (sp === 'nhl' ? 'Anytime goal ' : 'Anytime TD ') + (k.odds || '') + ' \u2705 HIT', sp === 'nhl');
       else popUp('\u2705 HIT: ' + k.name, k.need + '+ ' + UNIT[k.kind] + ' ' + (k.odds || '') + ' (has ' + lv.v + ')');
     });
     try { sessionStorage.setItem(key, JSON.stringify(seen)); } catch (e) { /* ignore */ }
   }
-  function popUp(title, sub) {
+  // Jan 1 2027 (Keith): an anytime GOAL hit gets a red flashing police light (goal = true)
+  function popUp(title, sub, goal) {
     let box = document.getElementById('lpops'); if (!box) { box = document.createElement('div'); box.id = 'lpops'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
-    const d = document.createElement('div'); d.className = 'lpop'; d.innerHTML = '<b>' + esc(title) + '</b><span>' + esc(sub) + '</span>'; box.appendChild(d);
+    const d = document.createElement('div'); d.className = 'lpop' + (goal ? ' goal' : ''); d.innerHTML = '<b>' + (goal ? '<span class="siren" aria-hidden="true"></span>' : '') + esc(title) + '</b><span>' + esc(sub) + '</span>'; box.appendChild(d);
     setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 600); }, 7000);
   }
   function liveBadge(lv, k) {

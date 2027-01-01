@@ -105,7 +105,7 @@ def cards(a, live, new, today, outdir):
         print('cards skipped:', e)
         return []
     for f in os.listdir(outdir):
-        if f.startswith('card_') and f.endswith('.png'):
+        if f.startswith('card_') and f.endswith(('.png', '.gif')):
             os.remove(os.path.join(outdir, f))
     days = sorted({p['d'] for p in new}, reverse=True)
     y = (today - datetime.timedelta(days=1)).isoformat()

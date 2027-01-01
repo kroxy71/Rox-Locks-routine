@@ -707,6 +707,8 @@ def kc_result_sections(graded, kcpicks=None):
                                                   (o + ' ' + book) if o else ''] if x),
                'notes': notes, 'tag': CONV_WORD.get(conv, 'MEDIUM'), 'tagcol': CONV_COL.get(conv, MUTED),
                'rsub': '', 'rsubcol': MUTED}
+        if st == 'hit' and g.get('t') == 'atg':
+            row['siren'] = True
         groups.setdefault(sp, []).append((order[st], _res_right(row, st)))
     secs = [{'sp': sp, 'rows': [x for _, x in sorted(groups[sp], key=lambda t: t[0])]}
             for sp in sorted(groups, key=lambda k: SP_ORDER.index(k) if k in SP_ORDER else 99)]
@@ -756,6 +758,8 @@ def our_result_sections(repo, day):
                'notes': ['Our chance was %d%%' % round(100 * b['p'])] if b.get('p') else [],
                'tag': '%+.2fu' % un, 'tagcol': HIT_C if st == 'hit' else MISS_C, 'rsub': res20(b.get('odds'), st == 'hit'),
                'rsubcol': HIT_C if st == 'hit' else MISS_C}
+        if st == 'hit':
+            row['siren'] = True
         out.setdefault(('NHL', 'goal'), []).append(_res_right(row, st))
         kinds.setdefault(('NHL', 'goal'), []).append('goal')
     keys = sorted(out, key=lambda k: (SP_ORDER.index(k[0]) if k[0] in SP_ORDER else 99, {'likely': 0, 'threes': 1, 'goal': 1, 'td': 1, 'value': 2}.get(k[1], 5)))
@@ -899,6 +903,8 @@ def _row(dr, y, r, sp):
     fr = font(52, True) if big else font(34, True)
     ox = R - dr.textlength(o, font=fr)
     dr.text((ox, y + (48 if big else 58)), o, fill=r.get('rcol', GOOD), font=fr)
+    if r.get('siren'):                # Jan 1 2027 (Keith): a police light beside an anytime-goal hit; it flashes in the GIF card
+        _siren(dr, ox - 32 - 21 - 56, y + 78)
     if r.get('state') in ('hit', 'miss'):   # a drawn check / cross (fonts often lack the symbols)
         cx, cy, rr, col = ox - 32, y + 80, 21, r['rcol']
         dr.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=col, width=4)
@@ -920,6 +926,23 @@ def _row(dr, y, r, sp):
             dr.text((L, ny + 2 + NOTE_H * nl), ln, fill='#c4d4e6', font=font(F_NOTE))
             nl += 1
     return y + h + GAP
+
+
+SIREN_ON = [True]   # which frame draw_card is drawing (the GIF has the light on, then off)
+
+
+def _siren(dr, cx, cy):
+    """a police light centred on (cx, cy): red dome on a dark base; bright with a glow when on, dark red when off"""
+    on = SIREN_ON[0]
+    if on:
+        for g, a in ((40, '#5a1010'), (32, '#8a1414')):
+            dr.ellipse((cx - g, cy - g - 6, cx + g, cy + g - 6), fill=a)
+    dome = '#ff2020' if on else '#4a0000'
+    dr.pieslice((cx - 25, cy - 34, cx + 25, cy + 16), 180, 360, fill=dome)
+    dr.rectangle((cx - 25, cy - 9, cx + 25, cy + 6), fill=dome)
+    if on:
+        dr.ellipse((cx - 13, cy - 25, cx - 2, cy - 14), fill='#ffd0d0')
+    dr.rounded_rectangle((cx - 32, cy + 6, cx + 32, cy + 22), radius=5, fill='#222a33')
 
 
 def _list_card(dr, y, title, items, col):
@@ -966,6 +989,30 @@ def draw_card(path, brand, sub, day, sections, lists, recs, empty='No picks toda
     except Exception:
         return False
     H = max(600, _measure(sections, lists) - 40 + (40 * len(recs and wrap(dr0(), 'Record: ' + '  \u00b7  '.join(recs), font(26), W - 2 * M) or [])))
+    if any(r.get('siren') for s in sections for r in s['rows']):
+        # Jan 1 2027 (Keith): an anytime-goal hit on the card -> a 2-frame animated GIF (the light flashes; Gmail plays GIFs).
+        # Too big (over 1 MB) -> the usual PNG with the light on.
+        frames = []
+        for on in (True, False):
+            SIREN_ON[0] = on
+            frames.append(_draw_one(H, brand, sub, day, sections, lists, recs, empty))
+        SIREN_ON[0] = True
+        gif = os.path.splitext(path)[0] + '.gif'
+        try:
+            save_gif(frames, gif)
+            if os.path.getsize(gif) <= 1024 * 1024:
+                return gif
+            os.remove(gif)
+        except Exception as e:  # pragma: no cover
+            print('siren gif skipped:', e)
+        save_small(frames[0], path)
+        return path
+    save_small(_draw_one(H, brand, sub, day, sections, lists, recs, empty), path)
+    return path
+
+
+def _draw_one(H, brand, sub, day, sections, lists, recs, empty):
+    from PIL import Image, ImageDraw
     im = Image.new('RGB', (W, H), BG)
     dr = ImageDraw.Draw(im)
     y = _header(dr, im, brand, sub, day)
@@ -983,8 +1030,7 @@ def draw_card(path, brand, sub, day, sections, lists, recs, empty='No picks toda
     for i, ln in enumerate(rl):
         dr.text((M, fy + 16 + 38 * i), ln, fill=TEXT, font=font(26))
     dr.text((M, fy + 22 + 40 * len(rl)), DISCLAIMER, fill=MUTED, font=font(23))
-    save_small(im, path)
-    return True
+    return im
 
 
 def draw_paged(out, name, brand, sub, day, sections, lists, recs, most=2300):
@@ -1004,13 +1050,25 @@ def draw_paged(out, name, brand, sub, day, sections, lists, recs, most=2300):
             nm = 'PICKS' if len(pages) == 1 else 'PICK %d/%d' % (i + 1, len(pages))
         else:
             nm = sub + ('' if len(pages) == 1 else ' \u00b7 %d/%d' % (i + 1, len(pages)))
-        if draw_card(os.path.join(out, fn), brand, nm, day, pg,
-                     lists if last else [], recs if last else []):
-            made.append(fn)
+        wrote = draw_card(os.path.join(out, fn), brand, nm, day, pg,
+                          lists if last else [], recs if last else [])
+        if wrote:
+            made.append(os.path.basename(wrote) if isinstance(wrote, str) else fn)
     return made
 
 
 SITE = 'https://tinyurl.com/RoxLocks'
+
+
+def save_gif(frames, path, ms=350):
+    """frames -> looping GIF, 810 wide, one shared 256-colour palette (the same look as save_small's PNGs)"""
+    from PIL import Image
+    fr = [f.convert('RGB') for f in frames]
+    if fr[0].width > 810:
+        fr = [f.resize((810, round(f.height * 810 / f.width)), Image.LANCZOS) for f in fr]
+    q0 = fr[0].quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+    qs = [q0] + [f.quantize(palette=q0, dither=Image.Dither.NONE) for f in fr[1:]]
+    qs[0].save(path, save_all=True, append_images=qs[1:], duration=ms, loop=0, disposal=1)
 
 
 def save_small(im, path):
@@ -1069,7 +1127,8 @@ def card_email(outdir, files, note=''):
     except Exception:
         site = None
     allf = ([site] if site else []) + list(files)
-    att = [{'path': os.path.abspath(os.path.join(outdir, f)), 'filename': f, 'cid': 'att%d' % i} for i, f in enumerate(allf)]
+    att = [{'path': os.path.abspath(os.path.join(outdir, f)), 'filename': f, 'cid': 'att%d' % i,
+            'mimeType': 'image/gif' if f.endswith('.gif') else 'image/png'} for i, f in enumerate(allf)]
     json.dump(att, open(os.path.join(outdir, 'attachments.json'), 'w', encoding='utf-8'), indent=1)
     # Dec 29 (Keith): the images were staggered in some mail apps (the linked banner sat differently from the plain images,
     # and the line breaks between them showed as spaces). Every image now sits in its own row of a one-column table, with no
@@ -1091,7 +1150,7 @@ def card_email(outdir, files, note=''):
         h.append("<tr><td align='left' style='padding:0 0 12px 0;font-size:13px;line-height:18px;color:#444'>%s</td></tr>" % E(note))
     for x in att:   # every card opens the website when tapped (a plain image opened the phone's viewer, which offered a download)
         h.append(row % ("<a href='%s' style='display:block;text-decoration:none;border:0'>%s</a>"
-                        % (SITE, IMG % (x['cid'], E(x['filename'].replace('.png', '').replace('_', ' '))))))
+                        % (SITE, IMG % (x['cid'], E(os.path.splitext(x['filename'])[0].replace('_', ' '))))))
     h.append("<tr><td align='left' style='padding:2px 0 0 0;font-size:11px;line-height:15px;color:#777'>Tap any card to open the website. %s</td></tr></table>" % E(DISCLAIMER))
     return ''.join(h)
 

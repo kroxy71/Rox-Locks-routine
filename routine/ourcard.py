@@ -31,7 +31,16 @@ ON_TRIAL = ('nfl', 'ncaaf')
 BOOK = {'draftkings': 'DraftKings', 'fanduel': 'FanDuel', 'betmgm': 'BetMGM', 'williamhill_us': 'Caesars', 'betrivers': 'BetRivers',
         'fanatics': 'Fanatics', 'espnbet': 'ESPN BET', 'betonlineag': 'BetOnline', 'lowvig': 'LowVig', 'pinnacle': 'Pinnacle'}
 STAT = {'shots': 'shots on goal', 'pts': 'points', 'reb': 'rebounds', 'ast': 'assists', 'threes': 'made threes',
-        'rush': 'rushing yards', 'rec': 'receiving yards', 'td': 'anytime TD'}
+        'rush': 'rushing yards', 'rec': 'receiving yards', 'td': 'anytime TD', 'pass': 'passing yards', 'rr': 'rush + rec yards'}
+
+
+def pname(p):
+    """the row's name: the player, or for a game bet (Jan 1 2027: football moneylines / totals once they pass the backtest) the team or game"""
+    if p.get('kind') == 'ml':
+        return p.get('team', '')
+    if p.get('kind') == 'total':
+        return '%s @ %s' % (p.get('away', ''), p.get('home', ''))
+    return p.get('name', '')
 TIER = {'likely': 'MOST LIKELY', 'threes': 'THREES', 'value': 'VALUE', 'goal': 'ANYTIME GOAL'}
 DISCLAIMER = 'For entertainment. 21+. No guarantee. Gamble responsibly: 1-800-GAMBLER.'
 E = html.escape
@@ -57,6 +66,10 @@ def bet_text(p):
         return 'Anytime goal'
     if k == 'td':
         return 'Anytime TD'
+    if k == 'ml':
+        return 'Moneyline (to win)'
+    if k == 'total':
+        return '%s %s points' % ('Over' if p.get('side') == 'over' else 'Under', p.get('line'))
     if isinstance(need, (int, float)):
         return 'Over %s %s' % (('%g' % (need - 0.5)), STAT.get(k, k))
     return STAT.get(k, k)
@@ -125,7 +138,7 @@ def build(repo, day, nhl_day=None):
         for p in src or []:
             if p.get('kind') == 'goal':
                 continue          # goals come from the one goal list
-            picks.append(dict(p, sp=sp))
+            picks.append(dict(p, sp=sp, name=pname(p)))
         t = (d.get('record') or {}).get('tot') or {}
         if sp == 'nhl':
             recs.append(rec_line('NHL shots picks', t.get('pick_shots_n'), t.get('pick_shots_hits', 0), t.get('pick_shots_profit', 0)))
@@ -367,6 +380,31 @@ def our_sections(picks):
     return [{'sp': k[0], 'title': '%s - %s' % (SP_NAME.get(k[0], k[0]), sec_title(k[0], k[1], kinds[k])), 'rows': out[k]} for k in keys]
 
 
+# ---------- pre-game sims (Jan 1 2027, Keith): one line per game we have picks on ----------
+def sim_section(repo, day, picks, most=8):
+    rows, seen = [], set()
+    want = {(p.get('sp'), str(p.get('gid') or p.get('eid') or '')) for p in picks}
+    for sp in SPORTS + ('nfl', 'ncaaf'):    # football's picks aren't in the email yet, but its game sims are (up to 4 a sport, soonest first)
+        d = load(os.path.join(repo, 'sheet', 'data', '%s_top10.json' % sp), {}) or {}
+        if d.get('day') != day:
+            continue
+        fb = sp in ('nfl', 'ncaaf') and sp not in SPORTS
+        n_sp = 0
+        for g in sorted(d.get('games') or [], key=lambda g: g.get('start') or ''):
+            s_ = (g.get('gm') or {}).get('sim') if sp == 'nhl' else g.get('sim')
+            gid = str(g.get('id') or g.get('gid') or '')
+            if not s_ or not s_.get('story') or (sp, gid) in seen or (not fb and (sp, gid) not in want) or (fb and (n_sp >= 4 or g.get('state') == 'post')):
+                continue
+            n_sp += 1
+            seen.add((sp, gid))
+            bits = s_['story'].split(' \u00b7 ')
+            rows.append({'label': '%s \u00b7 %s @ %s' % (sp.upper(), g.get('away', ''), g.get('home', '')), 'name': bits[0], 'bet': '',
+                         'sub': ' \u00b7 '.join(bits[1:3]), 'notes': [' \u00b7 '.join(bits[3:])] if len(bits) > 3 else [],
+                         'right': '', 'rcol': TEXT, 'rsub': '', 'rsubcol': TEXT, 'tag': 'SIM', 'tagcol': ICE})
+    rows = rows[:most]
+    return {'sp': 'SIM', 'title': 'GAME SIMS - WHAT OUR MODEL SEES', 'rows': rows} if rows else None
+
+
 # ---------- parlays (Dec 31, Keith): two a night from our picks, a $20 bet each, graded the next morning ----------
 def game_key(p):
     return '%s:%s' % (p.get('sp'), p.get('gid') or p.get('eid') or '-'.join(sorted(x for x in (p.get('team'), p.get('opp')) if x)) or p.get('name'))
@@ -418,7 +456,7 @@ def make_parlays(picks):
 PARLAY_NAME = {'2-leg': 'SAFER 2-LEG PARLAY', '3-leg': 'BIGGER 3-LEG PARLAY', 'yolo': 'YOLO PARLAY'}
 
 # ---------- the YOLO parlay (Dec 31, Keith): our picks + KingCap's + the cappers', 6+ legs, +300 or more ----------
-KC_STAT = {'shots': 'sog', 'pts': 'points', 'reb': 'rebounds', 'ast': 'assists', 'threes': 'threes', 'rec': 'recYds', 'rush': 'rushYds'}
+KC_STAT = {'shots': 'sog', 'pts': 'points', 'reb': 'rebounds', 'ast': 'assists', 'threes': 'threes', 'rec': 'recYds', 'rush': 'rushYds', 'pass': 'passYds'}
 CAP_STAT = {'sog': 'sog', 'shots': 'sog', 'pts': 'points', 'points': 'points', 'reb': 'rebounds', 'rebounds': 'rebounds', 'ast': 'assists',
             'assists': 'assists', 'threes': 'threes', '3pm': 'threes', 'pra': 'pra', 'recyds': 'recYds', 'rushyds': 'rushYds', 'rec': 'rec',
             'passyds': 'passYds', 'pts_nhl': 'points'}
@@ -623,7 +661,7 @@ def parlay_results(repo, day, parlays):
             if n.get('day') == day:
                 for p in n.get('picks') or []:
                     if p.get('hit') is not None:
-                        hit[(sp, p.get('name'), p.get('kind'), p.get('need'))] = bool(p['hit'])
+                        hit[(sp, pname(p), p.get('kind'), p.get('need'))] = bool(p['hit'])
     for b in (load(os.path.join(repo, 'data', 'nhl_picks.json'), {}) or {}).get('bets') or []:
         if b.get('date') == day and b.get('res') in ('win', 'loss'):
             hit[('nhl', b.get('title', '').replace(' anytime goal', ''), 'goal', 1)] = b['res'] == 'win'
@@ -728,6 +766,7 @@ def our_result_sections(repo, day):
             for p in n.get('picks') or []:
                 if p.get('kind') == 'goal' or p.get('hit') is None:
                     continue
+                p = dict(p, name=pname(p))
                 st = 'hit' if p['hit'] else 'miss'
                 un = units(p.get('odds'), p['hit'])
                 hits += st == 'hit'
@@ -735,7 +774,8 @@ def our_result_sections(repo, day):
                 u += un or 0
                 need = p.get('need')
                 got = p.get('got')
-                n1 = ('Got %s %s (needed %s)' % (got, STAT.get(p.get('kind'), p.get('kind')), need)) if got is not None and need else ''
+                n1 = ('Got %s %s (needed %s)' % (got, STAT.get(p.get('kind'), p.get('kind')), need)) if got is not None and need else \
+                     ('Final %s' % got) if got is not None and p.get('kind') in ('ml', 'total') else ''
                 n2 = 'Our chance was %d%%' % round(100 * p['p']) if p.get('p') else ''
                 row = {'label': ('%s %s' % (odds_s(p.get('odds')), BOOK.get(p.get('book'), ''))).strip(), 'name': p.get('name', ''), 'bet': bet_text(p),
                        'sub': '%s \u00b7 %s %s' % (bet_text(p), odds_s(p.get('odds')), BOOK.get(p.get('book'), '')), 'notes': [x for x in (n1, n2) if x],
@@ -1197,6 +1237,9 @@ def main():
         if secs or lists:
             made += draw_paged(a.out, 'card_kc', 'KINGCAP', 'PICKS', kd.get('date') or day, secs, lists, [])
     secs = our_sections(picks)
+    sm = sim_section(a.repo, day, picks)
+    if sm:
+        secs.append(sm)
     pls = make_parlays(picks)
     yo = make_yolo(day, picks, (load(a.kc, {}) or {}).get('picks') if a.kc else None, load(os.path.join(a.repo, 'data', 'cappers.json'), {}))
     if yo:

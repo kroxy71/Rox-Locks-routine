@@ -44,6 +44,7 @@
     jobs.push(fetch('data/ncaaf_top10.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['topncaaf', 'top', x]));
     jobs.push(fetch('../data/nhl_picks.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['gpicks', 'gpicks', x]));   // Dec 29 (Keith): our anytime goals, the one goal list (main page file)
     jobs.push(fetch('../data/our_parlays.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['parlays', 'parlays', x]));   // Dec 31 (Keith): the email's $20 parlays
+    jobs.push(fetch('data/backtest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['btsum', 'btsum', x]));   // Jan 1 2027 (Keith): every model's backtest
     jobs.push(fetch('data/value.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['value', 'value', x]));   // Dec 28: value scanner (Pinnacle fair price vs other books)
     jobs.push(fetch('data/nba_top10.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => ['topnba', 'top', x]));   // Dec 27: NFL Tonight (TD, yards)
     jobs.push(optCsv('dimers.csv').then((rows) => ['dimers', 'dimers', rows]));
@@ -66,6 +67,7 @@
       else if (sp === 'value') S.value = rows;
       else if (sp === 'gpicks') S.gpicks = rows;
       else if (sp === 'parlays') S.parlays = Array.isArray(rows) ? rows : [];
+      else if (sp === 'btsum') S.btsum = rows;
       else if (sp === 'slog') S.slog = Array.isArray(rows) ? rows : [];
       else if (sp === 'bpi') { S.bpi = {}; rows.forEach((r) => { S.bpi[String(r.game_id)] = { h: +r.home_pct, a: +r.away_pct }; }); }
       else if (sp === 'dimers') {
@@ -962,7 +964,8 @@
             o.eid = e.id;
             if (sp === 'nhl') { if (v('shotsTotal') != null) o.sog = v('shotsTotal'); if (v('goals') != null) o.g = v('goals'); }
             else if (sp === 'nba') { if (v('points') != null) { o.pts = v('points'); o.reb = v('rebounds'); o.ast = v('assists'); o.threes = v('threePointFieldGoalsMade-threePointFieldGoalsAttempted') || 0; } }
-            else { if (v('receivingYards') != null) { o.rec = v('receivingYards'); o.rtd = v('receivingTouchdowns'); } if (v('rushingYards') != null) { o.rush = v('rushingYards'); o.utd = v('rushingTouchdowns'); }
+            else { if (v('passingYards') != null) o.pass = v('passingYards');
+              if (v('receivingYards') != null) { o.rec = v('receivingYards'); o.rtd = v('receivingTouchdowns'); } if (v('rushingYards') != null) { o.rush = v('rushingYards'); o.utd = v('rushingTouchdowns'); }
               if (v('kickReturnTouchdowns') != null) o.ktd = v('kickReturnTouchdowns'); if (v('puntReturnTouchdowns') != null) o.ptd = v('puntReturnTouchdowns');
               o.td = (o.rtd || 0) + (o.utd || 0) + (o.ktd || 0) + (o.ptd || 0); }
             if (id) L.byId[id] = o;
@@ -983,13 +986,13 @@
     const L = LIVE[sp]; if (!L.stats) return null;
     const s = (sp !== 'nhl' && k.pid && L.byId[k.pid]) || L.stats[nkey(k.name)]; if (!s) return null;
     const g = L.games[s.eid] || {}, kind = k.kind || (sp === 'nhl' ? 'shots' : 'td');
-    const v = sp === 'nhl' ? (kind === 'goal' ? s.g : s.sog) : sp === 'nba' ? s[kind] : kind === 'td' ? s.td : kind === 'rec' ? s.rec : s.rush;
+    const v = sp === 'nhl' ? (kind === 'goal' ? s.g : s.sog) : sp === 'nba' ? s[kind] : kind === 'td' ? s.td : kind === 'rec' ? s.rec : kind === 'pass' ? s.pass : kind === 'rr' ? (s.rush != null || s.rec != null ? (s.rush || 0) + (s.rec || 0) : undefined) : s.rush;
     if (v == null) return g.st === 'post' ? { st: 'miss', v: 0, short: g.short } : null;
     const need = NEED1(k) ? 1 : k.need || 1, out = { v, short: g.short };
     if (v >= need) out.st = 'hit'; else if (g.st === 'post') out.st = 'miss'; else if (g.st === 'in') out.st = (sp === 'nhl' ? kind === 'shots' && need - v === 1 : sp === 'nba' ? need - v <= (kind === 'pts' ? 3 : 1) : kind !== 'td' && need - v <= 10) ? 'one' : 'live'; else return null;
     return out;
   }
-  const UNIT = { shots: 'SOG', goal: 'G', td: 'TD', rec: 'rec yds', rush: 'rush yds', pts: 'pts', reb: 'reb', ast: 'ast', threes: '3PM' };
+  const UNIT = { shots: 'SOG', goal: 'G', td: 'TD', rec: 'rec yds', rush: 'rush yds', pass: 'pass yds', rr: 'rush+rec yds', pts: 'pts', reb: 'reb', ast: 'ast', threes: '3PM' };
   function livePops(sp, T) {
     const L = LIVE[sp], key = 'ss-pop-' + sp + '-' + T.day; let seen = {};
     try { seen = JSON.parse(sessionStorage.getItem(key) || '{}'); } catch (e) { /* ignore */ }
@@ -1019,6 +1022,7 @@
   // hit rates), locked at the final look, graded the next morning (Accuracy). Dec 27: NFL picks too, and live states
   const BOOKN = { draftkings: 'DraftKings', fanduel: 'FanDuel', betmgm: 'BetMGM', caesars: 'Caesars', fanatics: 'Fanatics', betrivers: 'BetRivers', espnbet: 'ESPN BET', thescorebet: 'theScore', bet365: 'bet365', hardrock: 'Hard Rock' };
   const BETN = { shots: (k) => k.need + '+ shots on goal', goal: () => 'Anytime goal', td: () => 'Anytime TD', rec: (k) => k.need + '+ receiving yards', rush: (k) => k.need + '+ rushing yards',
+    pass: (k) => k.need + '+ passing yards', rr: (k) => k.need + '+ rush + rec yards', ml: (k) => k.team + ' to win', total: (k) => (k.side === 'over' ? 'Over ' : 'Under ') + k.line + ' points',
     pts: (k) => k.need + '+ points', reb: (k) => k.need + '+ rebounds', ast: (k) => k.need + '+ assists', threes: (k) => k.need + '+ threes made' };
   function pickLine(k, sp) {
     sp = sp || 'nhl';
@@ -1036,22 +1040,29 @@
   // Dec 31 (Keith): hockey game picks, a paper trial: totals where our model's own chance beats the best price by 5%+, and the 3 likeliest winners as leans
   const GP_CARDS = [['total', '\ud83d\udcca Totals (trial)', 'Over or under the book total where our model\'s own goal total says the price is off by 5%+. Up to 3 a night.'],
     ['lean', '\ud83c\udfd2 Moneyline leans', 'The 3 likeliest winners tonight by our chance. Likeliest, not value: they are usually favourites.']];
-  function gameLine(k) {
+  // Jan 1 2027 (Keith): football game picks too (totals, moneyline value and leans), the same trial
+  const GP_CARDS_FB = [['total', '\ud83d\udcca Totals (trial)', 'Over or under the book total where our model\'s own projected total says the price is off by 5%+. Up to 3 a day.'],
+    ['ml', '\ud83d\udcb5 Moneyline value (trial)', 'Teams our own ratings give a better chance than the best price by 5%+ (priced -250 to +250). Usually underdogs: the market disagrees with us.'],
+    ['lean', '\ud83c\udfc8 Moneyline leans', 'The 3 likeliest winners by our blended chance. Likeliest, not value: they are usually favourites, handy as parlay legs.']];
+  const GPC = (sp) => (FBS(sp) ? GP_CARDS_FB : GP_CARDS), GPU = (sp) => (FBS(sp) ? 'points' : 'goals');
+  function gameLine(k, unit) {
+    unit = unit || k._u || 'goals';
     const pc = (v) => Math.round(100 * v) + '%', g = k.away + ' @ ' + k.home;
-    const bet = k.kind === 'ml' ? esc(k.team) + ' to win' : (k.side === 'over' ? 'Over ' : 'Under ') + k.line + ' goals';
-    const res = k.hit == null ? (k.got != null ? ' <span class="count-pill">push</span>' : '') : ' <b class="' + (k.hit ? 'pos' : 'neg') + '">' + (k.hit ? '\u2705 ' : '\u274c ') + esc(k.kind === 'ml' ? k.got + ' final' : k.got + ' goals') + '</b>';
-    const why = 'Our chance ' + pc(k.p) + ' vs the price\'s ' + pc(k.price) + (k.kind === 'total' && k.tot ? ' (our total ' + k.tot.toFixed(1) + ' goals)' : '');
+    const bet = k.kind === 'ml' ? esc(k.team) + ' to win' : (k.side === 'over' ? 'Over ' : 'Under ') + k.line + ' ' + unit;
+    const res = k.hit == null ? (k.got != null ? ' <span class="count-pill">push</span>' : '') : ' <b class="' + (k.hit ? 'pos' : 'neg') + '">' + (k.hit ? '\u2705 ' : '\u274c ') + esc(k.kind === 'ml' ? k.got + ' final' : k.got + ' ' + unit) + '</b>';
+    const why = 'Our chance ' + pc(k.p) + ' vs the price\'s ' + pc(k.price) + (k.kind === 'total' && k.tot ? ' (our total ' + k.tot.toFixed(1) + ' ' + unit + ')' : '');
     return '<li class="pk"><div class="pk-h"><b>' + bet + '</b> <span class="pk-g">' + esc(g) + (k.day ? ' \u00b7 ' + esc(fmtShort.format(new Date(k.day + 'T12:00:00Z'))) : '') + '</span></div><div class="pk-b"><span class="pk-o">' + esc(k.odds) + '</span> <small>' + esc(BOOKN[k.book] || k.book || '') + '</small>' + res + '</div><div class="pk-w">' + why + '</div></li>';
   }
   const gpRec = (L) => { const d = (a) => { a = parseInt(String(a).replace('\u2212', '-'), 10); return a > 0 ? 1 + a / 100 : 1 + 100 / -a; }, G = L.filter((k) => k.hit != null), w = G.filter((k) => k.hit).length; return { n: G.length, w, u: G.reduce((x, k) => x + (k.hit ? d(k.odds) - 1 : -1), 0) }; };
   const gpUnits = (u) => '<b class="' + (u >= 0 ? 'pos' : 'neg') + '">' + (u >= 0 ? '+' : '\u2212') + Math.abs(u).toFixed(2) + 'u</b>';
-  function gameCard(T) {
+  function gameCard(T, sp) {
+    sp = sp || 'nhl';
     const P = T.game_picks; if (!P) return '';
-    const R = ((topOf('nhl') || {}).record || {}).game_picks || [];
-    return '<div class="plc gpc"><h4>\ud83c\udfd2 Game picks <span class="ourpick">TRIAL</span> <span class="pc-s">moneylines and totals, their own record, not in the email</span></h4><div class="pcards">' + GP_CARDS.map(([t, l, d]) => {
+    const R = ((topOf(sp) || {}).record || {}).game_picks || [], u = GPU(sp);
+    return '<div class="plc gpc"><h4>' + (FBS(sp) ? '\ud83c\udfc8' : '\ud83c\udfd2') + ' Game picks <span class="ourpick">TRIAL</span> <span class="pc-s">moneylines and totals, their own record, not in the email</span></h4><div class="pcards">' + GPC(sp).map(([t, l, d]) => {
       const G = P.filter((k) => k.tier === t), r = gpRec(R.filter((k) => k.tier === t));
-      return '<div class="pc1 pc-' + t + '"><h4>' + l + '</h4><p class="pc-d">' + esc(d) + '</p>' + (G.length ? '<ul class="pks">' + G.map(gameLine).join('') + '</ul>' : '<p class="note">' + (t === 'total' ? 'No total passes the rule tonight.' : 'No prices yet.') + '</p>') + (r.n ? '<p class="pc-r">So far: ' + r.w + '-' + (r.n - r.w) + ', ' + gpUnits(r.u) + '</p>' : '') + '</div>';
-    }).join('') + '</div>' + (T.game_rules ? '<details class="note"><summary>How game picks work</summary>' + esc(T.game_rules) + ' Graded the next morning from the final scores (overtime and shootouts count, a total landing on the line is a push).</details>' : '') + '</div>';
+      return '<div class="pc1 pc-' + t + '"><h4>' + l + '</h4><p class="pc-d">' + esc(d) + '</p>' + (G.length ? '<ul class="pks">' + G.map((k) => gameLine(k, u)).join('') + '</ul>' : '<p class="note">' + (t === 'lean' ? 'No prices yet.' : 'Nothing passes the rule today.') + '</p>') + (r.n ? '<p class="pc-r">So far: ' + r.w + '-' + (r.n - r.w) + ', ' + gpUnits(r.u) + '</p>' : '') + '</div>';
+    }).join('') + '</div>' + (T.game_rules ? '<details class="note"><summary>How game picks work</summary>' + esc(T.game_rules) + ' Graded the next morning from the final scores (overtime' + (FBS(sp) ? '' : ' and shootouts') + ' count' + (FBS(sp) ? 's' : '') + ', a total landing on the line is a push).</details>' : '') + '</div>';
   }
   function pickCard(T, done, sp) {
     sp = sp || 'nhl';
@@ -1065,10 +1076,10 @@
     if (liveOn) { const c = { hit: 0, one: 0, live: 0, miss: 0 }; L.forEach((k) => { if (k._live) c[k._live.st]++; }); const pend = L.length - c.hit - c.miss; const allF = Object.values(LIVE[sp].games || {}).every((g) => g.st === 'post'); cnt = '<span class="lvcount">' + (allF ? 'Results:' : '<i class="dot" aria-hidden="true"></i> Live:') + ' <b class="pos">' + c.hit + ' hit</b>' + (c.one ? ', <b class="gold">' + c.one + ' one to go</b>' : '') + ', ' + pend + ' to go' + (c.miss ? ', ' + c.miss + ' missed' : '') + '</span>'; }
     const stat = done ? 'Graded: ' + won + ' of ' + gr + ' hit' : nfl ? (T.status === 'final' ? 'Final: every game\'s picks are locked' : 'Each game\'s picks lock about an hour before its ' + (sp === 'nba' ? 'tip-off' : 'kickoff') + '; until then they are redone every half hour') : T.status === 'final' ? 'Final: locked at the last look before puck drop' : 'Not final yet: redone every hour until about an hour before the first puck drop';
     let h = '<section class="card pcard"><div class="pc-h"><h2>Tonight\'s picks <span class="ourpick big">OUR PICKS</span></h2><span>' + stat + '</span>' + cnt + '</div>';
-    if (!P.length) return h + '<p class="note">No bets pass the rules tonight. That happens: the prices are close to our numbers.</p>' + (sp === 'nhl' ? gameCard(T) : '') + '</section>';
+    if (!P.length) return h + '<p class="note">No bets pass the rules tonight. That happens: the prices are close to our numbers.</p>' + (sp === 'nhl' || FBS(sp) ? gameCard(T, sp) : '') + '</section>';
     h += nhlCards(L, T, sp);
     if (sp === 'nhl' || sp === 'nba') h += parlayCard(T.day);
-    if (sp === 'nhl') h += gameCard(T);
+    if (sp === 'nhl' || FBS(sp)) h += gameCard(T, sp);
     return h + (T.pick_rules ? '<details class="note"><summary>How they are picked</summary>' + esc(T.pick_rules) + ' Each pick is graded the next morning in Accuracy, 1 unit a bet.' + (liveOn || !done ? ' During the games they update live from ESPN\'s box scores.' : '') + '</details>' : '') + '</section>';
   }
   // Dec 28 (Keith): hockey picks as cards of 3-4 players: most likely SOG and anytime goal every night, SOG value on nights with 8+ games
@@ -1080,7 +1091,8 @@
   const FB_CARDS = [
     ['likely', '\ud83c\udfaf Most likely', 'Our safest yardage bets: short prices (about -250 to +100) where our chance beats the book\'s and his real games back it up.'],
     ['td', '\ud83c\udfc8 Anytime TD', 'Players we give a 25%+ chance to score, where our chance beats the price and he has been scoring. TD bets miss more often than they hit, so this card is about the payout.'],
-    ['value', '\ud83d\udcb2 Value', 'Longer yardage bets (about +100 to +400) where our chance beats the price by 6% or more. They hit less often but pay more.']];
+    ['value', '\ud83d\udcb2 Value', 'Longer yardage bets (about +100 to +400) where our chance beats the price by 6% or more. They hit less often but pay more.'],
+    ['game', '\ud83c\udfdf\ufe0f Game bets', 'Moneylines and totals where our own model beats the best price by 5%+. Only bet types that passed the backtest at closing prices show here.']];
   const NBA_CARDS = [
     ['likely', '\ud83c\udfaf Most likely', 'Our safest points, rebounds and assists bets: short prices (about -250 to +100) where our chance beats the book\'s and his real games back it up.'],
     ['threes', '\ud83c\udfc0 Threes', 'Made-threes bets where our chance beats the price and his shooting this season backs it up. Threes swing a lot, so expect some misses.'],
@@ -1117,10 +1129,10 @@
     sp = sp || 'nhl';
     const n = (T.games || []).length, big = sp === 'nhl' ? n >= 8 : sp === 'nba' ? n >= 6 : true;
     const trial = FBS(sp) ? '<p class="note"><b>On trial.</b> Football picks started 3-15 (NFL) and 1-5 (college), so we\'re testing them on this season\'s past games before they count. Not in the Rox Locks Picks email until they pass.</p>' : '';   // Dec 29 (Keith)
-    return trial + '<div class="pcards">' + CARDS_OF(sp).filter(([t]) => t !== 'value' || big || L.some((k) => k.tier === t)).map(([t, l, d]) => {
+    return trial + '<div class="pcards">' + CARDS_OF(sp).filter(([t]) => (t !== 'value' || big || L.some((k) => k.tier === t)) && (t !== 'game' || L.some((k) => k.tier === t))).map(([t, l, d]) => {
       const G = L.filter((k) => k.tier === t);
       if (sp === 'nba' && t === 'likely' && G.length) l = nbaLikelyTitle(G);
-      return '<div class="pc1 pc-' + t + '"><h4>' + l + '</h4><p class="pc-d">' + esc(d) + '</p>' + (G.length ? '<ul class="pks">' + G.map((k) => pickLine(k, sp)).join('') + '</ul>' : '<p class="note">' + (t === 'goal' && !(T.goals || []).length ? 'No goal prices yet tonight, so no goal bets.' : 'Nothing passes the rules tonight: the prices are close to our numbers.') + '</p>') + cardRec(t, sp) + '</div>';
+      return '<div class="pc1 pc-' + t + '"><h4>' + l + '</h4><p class="pc-d">' + esc(d) + '</p>' + (G.length ? '<ul class="pks">' + G.map((k) => (k.tier === 'game' ? gameLine(k, GPU(sp)) : pickLine(k, sp))).join('') + '</ul>' : '<p class="note">' + (t === 'goal' && !(T.goals || []).length ? 'No goal prices yet tonight, so no goal bets.' : 'Nothing passes the rules tonight: the prices are close to our numbers.') + '</p>') + cardRec(t, sp) + '</div>';
     }).join('') + '</div>';
   }
   // Dec 28 (Keith): SOG Projections board, a player panel on tap, and game matchup cards (projected team shots, win chance, total)
@@ -1234,9 +1246,22 @@
         (tot ? '<div class="mc-share"><span>' + esc(g.away) + ' ' + pc(sa) + '</span><small>Projected shot share</small><span>' + esc(g.home) + ' ' + pc(1 - sa) + '</span></div><div class="mc-bar"><i style="width:' + (100 * sa).toFixed(1) + '%"></i></div>' : '') +
         '<div class="mc-tiles"><div><span class="k">Game total shots</span><b>' + (tot ? tot.toFixed(1) : '\u2013') + '</b></div><div><span class="k">Win chance</span><b>' + (g.ph != null ? esc(g.away) + ' ' + pc(1 - g.ph) + ' \u00b7 ' + esc(g.home) + ' ' + pc(g.ph) : '\u2013') + '</b></div>' +
         '<div><span class="k">Goals</span><b>' + (g.ou != null ? 'O/U ' + g.ou : '\u2013') + '</b>' + (g.xa != null ? '<small>' + esc(g.away) + ' ' + g.xa.toFixed(1) + ' \u00b7 ' + esc(g.home) + ' ' + g.xh.toFixed(1) + ' expected</small>' : '') + '</div>' +
-        overTile('nhl', g) + ourTile(g) + '</div>' +
+        overTile('nhl', g) + ourTile(g) + '</div>' + simBox('nhl', g) +
         (B.length ? '<p class="mc-top"><span class="k">Top shooters</span> ' + esc(g.away) + ': ' + (top(g.away) || '\u2013') + ' \u00b7 ' + esc(g.home) + ': ' + (top(g.home) || '\u2013') + '</p>' : '') + mgButton(T, 'nhl', g) + '</div>';
     }).join('') + '</div><p class="note">Win chance and goals come from the betting market (moneyline and total, vig removed). Expected goals split that total by the win chance. Projected team shots are ours. The over chance comes from those expected goals, so it stays close to the market\'s own view. <b>Our model</b> is our own team ratings and starting goalies (not blended with the market): it is what the game picks trial uses.</p>';
+  }
+  // Jan 1 2027 (Keith): the pre-game simulation on every Matchups card. Football: 10,000 runs of the game (score and each top player's yards
+  // move together); hockey: every possible score from the goal model, with its chance
+  const SIMU = { pass: 'pass yds', rec: 'rec yds', rush: 'rush yds', rr: 'rush+rec yds' };
+  function simBox(sp, g) {
+    const s = sp === 'nhl' ? (g.gm || {}).sim : g.sim; if (!s || !s.story) return '';
+    const pc = (v) => Math.round(100 * v) + '%';
+    let more = '';
+    if (sp === 'nhl') more = (s.top || []).length ? '<p class="note">Likeliest final scores (' + esc(g.home) + ' first): ' + s.top.slice(0, 4).map((t) => t[0] + '-' + t[1] + ' ' + pc(t[2])).join(' \u00b7 ') + '. ' + (s.scorers || []).map((x) => esc(x.name) + ' scores ' + pc(x.p)).join(', ') + '</p>' : '';
+    else if ((s.players || []).length) more = '<table class="data mini"><thead><tr><th>Player</th><th class="n">Sim median</th><th class="n">Middle half</th><th class="n">TD</th></tr></thead><tbody>' +
+      s.players.map((x) => '<tr><td><b>' + esc(x.name) + '</b> <small>' + esc(x.team) + '</small></td><td class="n">' + x.med + ' <small>' + esc(SIMU[x.k] || '') + '</small></td><td class="n">' + x.lo + '\u2013' + x.hi + '</td><td class="n">' + (x.td != null ? pc(x.td) : '\u2013') + '</td></tr>').join('') + '</tbody></table>';
+    return '<details class="simb"><summary><span class="k">\ud83c\udfb2 Game sim</span> ' + esc(s.story) + '</summary>' + more +
+      '<p class="note">' + (sp === 'nhl' ? 'Every possible score from our goal model (scaled to the blended total), with overtime going 51% to the home team.' : 'The game played ' + (s.n || 10000).toLocaleString() + ' times from our game line. Each player\'s yards rise and fall with his team\'s simulated points. "Middle half" = half the runs landed in this range.') + ' A picture of what is likely, not a pick.</p></details>';
   }
   function ourTile(g) {   // Dec 31 (Keith): our own model next to the market's numbers
     const m = g.gm; if (!m) return '';
@@ -1295,7 +1320,7 @@
   }
   // Dec 28 (Keith): NFL, college football and NBA Tonight in one: picks cards, the lists (with chance columns and three rankings),
   // Matchups (every game's win chance, projected score and total, and its top players), live grading during the games
-  const FB_LISTS = [['rec', 'Receiving yards', 'yards'], ['rush', 'Rushing yards', 'yards']];
+  const FB_LISTS = [['rec', 'Receiving yards', 'yards'], ['rush', 'Rushing yards', 'yards'], ['rr', 'Rush + receiving yards', 'yards'], ['pass', 'Passing yards', 'yards']];   // Jan 1 2027: + rush/rec, passing
   // Dec 29 (Keith): the NHL board format for NBA / NFL / college: headshots, Heat Check, legend, centered columns
   const ESPN_LG = { nba: 'nba', nfl: 'nfl', ncaaf: 'college-football' };
   const espnShot = (sp, x) => '<img class="hs" loading="lazy" alt="" src="https://a.espncdn.com/i/headshots/' + ESPN_LG[sp] + '/players/full/' + esc(x.pid) + '.png" onerror="this.style.visibility=\'hidden\'">';
@@ -1374,12 +1399,12 @@
       (T.board || []).filter((x) => String(x.eid) === id).forEach((x) => { const b = bestLine(x); if (b && b.p != null) rows.push({ x, k: 'shots', p: b.p, e: b.edge, t: b.need + '+ shots on goal', o: b.odds, b: b.book }); });
       (T.goals || []).filter((x) => teams.includes(x.team) && x.odds).sort((a, b) => b.p - a.p).slice(0, 2).forEach((x) => rows.push({ x, k: 'goal', p: x.p, e: x.price ? x.p / x.price - 1 : null, t: 'anytime goal', o: x.odds, b: 'draftkings', g: 1 }));
     } else if (T.gp && T.gp[id]) {   // Dec 29: each game's own best props (saved by the job, beyond the top-10 lists)
-      const U = { pts: 'pts', reb: 'reb', ast: 'ast', threes: 'threes', rec: 'rec yds', rush: 'rush yds' };
+      const U = { pts: 'pts', reb: 'reb', ast: 'ast', threes: 'threes', rec: 'rec yds', rush: 'rush yds', pass: 'pass yds', rr: 'rush+rec yds' };
       T.gp[id].forEach((r) => rows.push({ x: r, k: r.k, p: r.p, e: r.e, t: r.k === 'td' ? 'anytime TD' : 'over ' + r.ln + ' ' + (U[r.k] || r.k), o: r.o, b: r.b, g: r.k === 'td' ? 1 : 0 }));
     } else {
       (nba ? NBA_LISTS : FB_LISTS).forEach(([k, , unit]) => (T[k] || []).filter((x) => String(x.gid) === id).forEach((x) => {
         const r = fbLineRow(x); if (!r) return; const e = (x.lad || []).find((q) => q[0] === r.ms);
-        rows.push({ x, k, p: r.p, e: r.edge, t: 'over ' + x.line.line + ' ' + ({ points: 'pts', rebounds: 'reb', assists: 'ast', threes: 'threes', yards: k === 'rec' ? 'rec yds' : 'rush yds' }[unit] || unit), o: r.odds, b: (e && e[3]) || x.line.book });
+        rows.push({ x, k, p: r.p, e: r.edge, t: 'over ' + x.line.line + ' ' + ({ points: 'pts', rebounds: 'reb', assists: 'ast', threes: 'threes', yards: UNIT[k] || 'yds' }[unit] || unit), o: r.odds, b: (e && e[3]) || x.line.book });
       }));
       if (!nba) (T.td || []).filter((x) => String(x.gid) === id && x.odds).sort((a, b) => b.p - a.p).slice(0, 2).forEach((x) => rows.push({ x, k: 'td', p: x.p, e: x.price ? x.p / x.price - 1 : null, t: 'anytime TD', o: x.odds, b: x.book, g: 1 }));
     }
@@ -1394,8 +1419,8 @@
     if (o) gb.push((o.po >= o.pu ? 'Over ' : 'Under ') + o.L + ': <b>' + pc(Math.max(o.po, o.pu)) + '</b>' + (Math.max(o.po, o.pu) < 0.55 ? ' <small>(close to a coin flip)</small>' : ''));
     if (ph != null) gb.push(esc(ph >= 0.5 ? g.home : g.away) + ' to win: <b>' + pc(Math.max(ph, 1 - ph)) + '</b>');
     if (gb.length) h += '<h4>Game bets</h4><ul class="mgl">' + gb.map((x) => '<li>' + x + '</li>').join('') + '</ul>';
-    const GPk = nhl ? (T.game_picks || []).filter((k) => String(k.gid) === id) : [];
-    if (GPk.length) h += '<h4>\ud83c\udfd2 Game picks (trial)</h4><ul class="pks">' + GPk.map(gameLine).join('') + '</ul>';
+    const GPk = (T.game_picks || []).filter((k) => String(k.gid) === id);
+    if (GPk.length) h += '<h4>' + (nhl ? '\ud83c\udfd2' : '\ud83c\udfc8') + ' Game picks (trial)</h4><ul class="pks">' + GPk.map((k) => gameLine(k, GPU(sp))).join('') + '</ul>';
     return h + '</div>';
   }
   function mgButton(T, sp, g) {
@@ -1405,7 +1430,7 @@
   function fbMatchups(T, sp) {
     const G = (T.games || []).slice().sort((a, b) => (a.start < b.start ? -1 : 1)), pc = (v) => Math.round(100 * v) + '%', nba = sp === 'nba';
     if (!G.length) return '<p class="empty">No games on this day.</p>';
-    const tops = (g, t) => { const L = nba ? [['pts', 'pts'], ['reb', 'reb'], ['ast', 'ast']] : [['rec', 'rec yds'], ['rush', 'rush yds']]; const out = [];
+    const tops = (g, t) => { const L = nba ? [['pts', 'pts'], ['reb', 'reb'], ['ast', 'ast']] : [['pass', 'pass yds'], ['rec', 'rec yds'], ['rush', 'rush yds']]; const out = [];
       L.forEach(([k, u]) => { const x = (T[k] || []).find((r) => r.gid === g.id && r.team === t); if (x) out.push(esc(x.name) + ' ' + x.mu + ' ' + u); });
       if (!nba) { const x = (T.td || []).find((r) => r.gid === g.id && r.team === t); if (x) out.push(esc(x.name) + ' TD ' + pc(x.p)); }
       return out.slice(0, 3).join(', ') || '\u2013'; };
@@ -1416,7 +1441,7 @@
         (ph != null ? '<div class="mc-share"><span>' + esc(g.away) + ' ' + pc(1 - ph) + '</span><small>Win chance</small><span>' + esc(g.home) + ' ' + pc(ph) + '</span></div><div class="mc-bar"><i style="width:' + (100 * (1 - ph)).toFixed(1) + '%"></i></div>' : '') +
         '<div class="mc-tiles"><div><span class="k">Projected total</span><b>' + (m.tot != null ? m.tot.toFixed(1) : '\u2013') + '</b>' + (diff != null ? '<small>ours vs book ' + (diff >= 0 ? '+' : '\u2212') + Math.abs(diff).toFixed(1) + '</small>' : '') + '</div><div><span class="k">Book total</span><b>' + (m.mt != null ? m.mt : '\u2013') + '</b></div>' + overTile(sp, g) +
         '<div><span class="k">' + (nba ? 'Tip-off' : 'Kickoff') + '</span><b>' + esc(fmtTime.format(new Date(g.start))) + '</b></div></div>' +
-        '<p class="mc-top"><span class="k">Top players</span> ' + esc(g.away) + ': ' + tops(g, g.away) + ' \u00b7 ' + esc(g.home) + ': ' + tops(g, g.home) + '</p>' + mgButton(T, sp, g) + '</div>';
+        simBox(sp, g) + '<p class="mc-top"><span class="k">Top players</span> ' + esc(g.away) + ': ' + tops(g, g.away) + ' \u00b7 ' + esc(g.home) + ': ' + tops(g, g.home) + '</p>' + mgButton(T, sp, g) + '</div>';
     }).join('') + '</div><p class="note">Over chance: our chance the game goes over the book\'s total. Our projected total leans on the book\'s (the market is hard to beat), so most games read 45-55%; a game at 55%+ is worth a look, not a bet by itself.</p>';
   }
   function renderTopFb(sp) {
@@ -1432,7 +1457,7 @@
     if (fv === 'games') return h + fbMatchups(T, sp);
     const done = !!T.graded, pre = T.status === 'preview', st = done ? ['Graded', 'Results from the box scores.'] : pre ? ['Preview', 'Made before game day. Prices and picks come on game day.'] : T.status === 'final' ? ['Final', 'Every game\'s picks are locked.'] : ['Updating', 'Redone every half hour with the latest prices and injury news; each game locks about an hour before it starts.'];
     const G = T.games || [], gl = G.map((g) => esc(g.away + ' @ ' + g.home) + ' ' + esc(fmtTime.format(new Date(g.start))) + (g.locked ? ' \ud83d\udd12' : '')).join(' \u00b7 ');
-    h += '<p class="lede"><span class="count-pill" title="' + esc(st[1]) + '">' + st[0] + '</span> ' + esc(dayLbl(T.day)) + ' (' + G.length + ' game' + (G.length === 1 ? '' : 's') + '): ' + (nba ? 'the 10 players with the most projected <b>points</b>, <b>rebounds</b>, <b>assists</b> and <b>threes</b>' : 'the 10 likeliest <b>touchdown scorers</b> and the 10 players with the most projected <b>receiving</b> and <b>rushing yards</b>') + '. Made ' + esc(fmtShort.format(new Date(T.made))) + ' at ' + esc(fmtTime.format(new Date(T.made))) + ' ET. ' + esc(st[1]) + '</p><p class="note">' + gl + '</p>';
+    h += '<p class="lede"><span class="count-pill" title="' + esc(st[1]) + '">' + st[0] + '</span> ' + esc(dayLbl(T.day)) + ' (' + G.length + ' game' + (G.length === 1 ? '' : 's') + '): ' + (nba ? 'the 10 players with the most projected <b>points</b>, <b>rebounds</b>, <b>assists</b> and <b>threes</b>' : 'the 10 likeliest <b>touchdown scorers</b> and the 10 players with the most projected <b>receiving</b>, <b>rushing</b>, <b>rush + receiving</b> and <b>passing yards</b>') + '. Made ' + esc(fmtShort.format(new Date(T.made))) + ' at ' + esc(fmtTime.format(new Date(T.made))) + ' ET. ' + esc(st[1]) + '</p><p class="note">' + gl + '</p>';
     if (!pre) h += pickCard(T, done, sp) + valueBoard(sp);
     const PK = T.picks || [], ours = (kind) => new Set(PK.filter((k) => k.kind === kind).map((k) => k.pid)), oT = ours('td');
     const our = (on) => (on ? ' <span class="ourpick">OUR PICK</span>' : ''), lvOn = !!(LIVE[sp].stats && liveNight(sp) === T && (liveDayParam || !done));
@@ -1581,13 +1606,34 @@
     if (r.flags) h += '<p class="note">Record so far (all sports, 1 unit a flag): ' + (r.graded ? r.wins + '-' + r.losses + ', <b class="' + (r.units >= 0 ? 'pos' : 'neg') + '">' + (r.units >= 0 ? '+' : '') + r.units + 'u</b> (we expected +' + r.exp_units + 'u)' : 'nothing graded yet') + (r.clv_n ? '; beat the closing price ' + r.clv_pos + ' of ' + r.clv_n + ' times' : '') + '. Beating the closing price again and again is the real test of an edge; we\'ll judge it after 2\u20133 weeks. Paper bets only.</p>';
     return h + '</section>';
   }
+  // Jan 1 2027 (Keith): "backtest everything": every model's walk-forward test, refreshed weekly (backtest_all.py -> data/backtest.json)
+  const INP = { ts: 'target share', ts_tr: 'target share trend', cs: 'carry share', cs_tr: 'carry share trend', form: 'recent form', snap: 'snap share', snap_tr: 'snap trend', dvp: 'defense vs position', marg: 'expected score gap', imp: 'team expected points', qbchg: 'QB change' };
+  function backtestCard(sp) {
+    const B = S.btsum; if (!B) return '';
+    const pc1 = (v) => (v == null ? '\u2013' : (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(1) + '%');
+    const row = (l, x) => '<tr><td>' + l + '</td><td class="n">' + x.n + '</td><td class="n">' + x.w + '-' + x.l + (x.push ? '-' + x.push : '') + '</td><td class="n"><b class="' + ((x.roi || 0) >= 0 ? 'pos' : 'neg') + '">' + pc1(x.roi) + '</b></td>' + (x.half1 !== undefined ? '<td class="n">' + pc1(x.half1) + ' / ' + pc1(x.half2) + '</td><td class="n">' + (x.range ? pc1(x.range[0]) + ' to ' + pc1(x.range[1]) : '\u2013') + '</td><td class="c">' + (x.pass ? '<span class="ourpick">PASS</span>' : '<span class="count-pill">TRIAL</span>') + '</td>' : '') + '</tr>';
+    let h = '<h3 id="backtests">Backtests</h3><p class="note">Each model replayed on games already played, fit only on the games before each one (walk-forward), at closing prices. Rebuilt every Monday. Updated ' + esc(fmtShort.format(new Date(B.made))) + '.</p>';
+    if (FBS(sp)) {
+      const G = (B.football_games || {})[sp], P = (B.football_props || {})[sp];
+      if (G) h += '<h4 class="sub">Moneyline and totals (' + G.games.toLocaleString() + ' games)</h4><div class="tscroll"><table class="data"><thead><tr><th>Bet</th><th class="n">Bets</th><th class="n">Record</th><th class="n">Profit</th><th class="n">1st / 2nd half</th><th class="n">Likely range</th><th class="c">Status</th></tr></thead><tbody>' +
+        row('Moneyline', G.gate.ml) + row('Totals', G.gate.total) + '</tbody></table></div><p class="note">Rule: our own model\'s chance beats the closing price by 5%+. ' + esc(B.rules.gate) + ' Win-chance accuracy (log loss, lower is better): market ' + G.logloss_win.market + ', our model alone ' + G.logloss_win.model + ', blended ' + G.logloss_win.blend + '. The betting market is hard to beat, so game picks stay a paper trial until one passes.' + (sp === 'nfl' ? ' NFL: seasons 2021 to now.' : ' College: this season.') + '</p>';
+      if (P) h += '<h4 class="sub">Player props: old chances vs the new model</h4><div class="tscroll"><table class="data"><thead><tr><th>Market</th><th class="n">Test bets</th><th class="n">Old</th><th class="n">New</th><th class="n">Better by</th><th>Inputs kept</th></tr></thead><tbody>' +
+        [['pass', 'Passing yards'], ['rec', 'Receiving yards'], ['rush', 'Rushing yards'], ['rr', 'Rush + receiving yards'], ['td', 'Anytime TD']].filter(([k]) => P[k]).map(([k, l]) => { const x = P[k], d = 100 * (x.old - x.new) / x.old;
+          return '<tr><td>' + l + '</td><td class="n">' + x.n.toLocaleString() + '</td><td class="n">' + x.old.toFixed(4) + '</td><td class="n"><b>' + x.new.toFixed(4) + '</b></td><td class="n"><b class="' + (d >= 0 ? 'pos' : 'neg') + '">' + d.toFixed(1) + '%</b></td><td>' + esc(x.kept.map((f) => INP[f] || f).join(', ') || 'none') + '</td></tr>'; }).join('') +
+        '</tbody></table></div><p class="note">' + esc(B.rules.props) + ' Prop prices have only been saved since Dec 27, so this shows the chances got more accurate; whether they beat the books builds in the record above.</p>';
+    } else if (sp === 'nhl' && B.hockey) {
+      const H = B.hockey;
+      h += '<div class="tscroll"><table class="data"><thead><tr><th>Bet</th><th class="n">Bets</th><th class="n">Record</th><th class="n">Profit</th></tr></thead><tbody>' + row('Moneyline (our model)', H.ml) + row('Totals (our model)', H.total) + '</tbody></table></div><p class="note">' + esc(H.note) + ' ' + H.games + ' games. Win-chance accuracy (log loss): market ' + H.logloss_win.market + ', blended ' + H.logloss_win.blend + ', our model alone ' + H.logloss_win.model + '. Shots and goal picks have their own back-tests above.</p>';
+    } else return '';
+    return h;
+  }
   function renderNhlAcc() {
     const nfl = S.sp !== 'nhl', T0 = topOf(S.sp), R = (T0 && T0.record) || {}, o = R.tot || {}, P = R.picks || [], pc = (v) => Math.round(100 * v) + '%';
     const units = (v) => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(2) + 'u', cls = (v) => (v >= 0 ? 'pos' : 'neg');
     const dec = (a) => { a = parseInt(a, 10); return a > 0 ? 1 + a / 100 : 1 + 100 / -a; }, rec = (L) => { const w = L.filter((k) => k.hit).length; return { n: L.length, w, pr: L.reduce((s, k) => s + (k.hit ? dec(k.odds) - 1 : -1), 0), exp: L.reduce((s, k) => s + k.p, 0) }; };
     const CARDS = CARDS_OF(S.sp).map(([t, l]) => [t, l]), afv = String(S.xgv.af || '').split('.'), af = afv[0] === S.sp && CARDS.some(([t]) => t === afv[1]) ? afv[1] : '';
     let h = '<div class="hero"><h2>How did our picks do?<span>Every pick on the cards, graded from the box scores, 1 unit a bet</span></h2></div>';
-    if (!P.length) return h + '<p class="empty">Nothing graded yet. The first ' + ({ nfl: 'NFL picks card is Dec 27', nhl: 'picks card is Dec 26', nba: 'NBA picks card is Dec 28', ncaaf: 'college football picks card is Dec 28' }[S.sp]) + '; it is graded the night of the games, after midnight.</p>' + (R.proj ? projAccFb(R.proj, S.sp) : '');
+    if (!P.length) return backtestCard(S.sp) + h + '<p class="empty">Nothing graded yet. The first ' + ({ nfl: 'NFL picks card is Dec 27', nhl: 'picks card is Dec 26', nba: 'NBA picks card is Dec 28', ncaaf: 'college football picks card is Dec 28' }[S.sp]) + '; it is graded the night of the games, after midnight.</p>' + (R.proj ? projAccFb(R.proj, S.sp) : '');
     const all = rec(P);
     h += '<p class="lede">All picks: <b>' + all.w + '-' + (all.n - all.w) + '</b> (' + pc(all.w / all.n) + '), <b class="' + cls(all.pr) + '">' + units(all.pr) + '</b> over ' + (R.nights || 0) + (nfl ? ' game day' : ' night') + (R.nights === 1 ? '' : 's') + '. Tap a card to see its picks.</p>';
     h += '<div class="pcards">' + CARDS.map(([t, l]) => { const L = P.filter((k) => k.tier === t), r = L.length ? rec(L) : null;
@@ -1608,17 +1654,17 @@
         (!nfl && !af && !L.some((k) => k.tier === 'goal') ? '<p class="note">No anytime goal card this night: the goal prices didn\'t reach the page.</p>' : '');
       return '<details class="pday"' + (i < (af ? 5 : 1) ? ' open' : '') + '><summary><b>' + esc(fmtShort.format(new Date(d + 'T12:00:00Z'))) + '</b> ' + r.w + '-' + (r.n - r.w) + ' <span class="' + cls(r.pr) + '">' + units(r.pr) + '</span></summary>' + body + '</details>'; }).join('');
     // by bet size
-    const by = S.sp === 'nba' ? NBA_LISTS.map(([L, title]) => [title, P.filter((k) => k.kind === L)]) : nfl ? [['Anytime TD', P.filter((k) => k.kind === 'td')], ['Receiving yards', P.filter((k) => k.kind === 'rec')], ['Rushing yards', P.filter((k) => k.kind === 'rush')]] : [2, 3, 4, 5].map((n) => [n + '+ shots', P.filter((k) => k.kind === 'shots' && k.need === n)]).concat([['Anytime goal', P.filter((k) => k.kind === 'goal')]]);
+    const by = S.sp === 'nba' ? NBA_LISTS.map(([L, title]) => [title, P.filter((k) => k.kind === L)]) : nfl ? [['Anytime TD', P.filter((k) => k.kind === 'td')], ['Receiving yards', P.filter((k) => k.kind === 'rec')], ['Rushing yards', P.filter((k) => k.kind === 'rush')], ['Rush + receiving yards', P.filter((k) => k.kind === 'rr')], ['Passing yards', P.filter((k) => k.kind === 'pass')], ['Moneyline', P.filter((k) => k.kind === 'ml')], ['Game totals', P.filter((k) => k.kind === 'total')]] : [2, 3, 4, 5].map((n) => [n + '+ shots', P.filter((k) => k.kind === 'shots' && k.need === n)]).concat([['Anytime goal', P.filter((k) => k.kind === 'goal')]]);
     // Dec 28 (Keith): tap a bet to see who hit their mark
     const bbOpen = S.xgv.bb || '', gotU = (k) => (k.kind === 'goal' ? ' G' : k.kind === 'shots' ? ' shots' : k.kind === 'td' ? ' TD' : UNIT[k.kind] && S.sp === 'nba' ? ' ' + UNIT[k.kind] : ' yds');
     h += '<h3>By bet</h3><p class="note">Tap a bet to see who hit their mark.</p><div class="tscroll"><table class="data"><thead><tr><th>Bet</th><th class="n">Bets</th><th class="n">Won</th><th class="n">Hit rate</th><th class="n">We expected</th><th class="n">Profit</th></tr></thead><tbody>' +
       by.filter(([, L]) => L.length).map(([l, L]) => { const r = rec(L), key = S.sp + '.' + l.replace(/[^a-z0-9]/gi, ''), open = bbOpen === key;
         const list = open ? '<tr class="xrow"><td colspan="6"><ul class="hitlist">' + L.slice().sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : (b.hit ? 1 : 0) - (a.hit ? 1 : 0))).map((k) => '<li class="' + (k.hit ? 'pos' : 'neg') + '">' + (k.hit ? '\u2705' : '\u274c') + ' <b>' + esc(k.name) + '</b> <small>' + esc(k.team || '') + '</small> ' + esc((BETN[k.kind] || BETN.shots)(k)) + ' ' + esc(k.odds || '') + ' <span class="hl-got">got ' + (k.got == null ? '\u2013' : k.got) + gotU(k) + '</span> <small>' + esc(fmtShort.format(new Date(k.day + 'T12:00:00Z'))) + '</small></li>').join('') + '</ul></td></tr>' : '';
         return '<tr class="bbrow' + (open ? ' xopen' : '') + '"><td><button type="button" class="xbtn" data-xg="bb:' + (open ? '' : key) + '" aria-expanded="' + open + '">' + l + ' <span aria-hidden="true">' + (open ? '\u25b4' : '\u25be') + '</span></button></td><td class="n">' + r.n + '</td><td class="n">' + r.w + '-' + (r.n - r.w) + '</td><td class="n"><b>' + pc(r.w / r.n) + '</b></td><td class="n">' + pc(r.exp / r.n) + '</td><td class="n"><b class="' + cls(r.pr) + '">' + units(r.pr) + '</b></td></tr>' + list; }).join('') + '</tbody></table></div>';
-    if (!nfl && (R.game_picks || []).length) {   // Dec 31 (Keith): the game picks trial, its own record
-      h += '<h3>Game picks (trial)</h3><p class="note">Moneyline leans and totals, not part of the cards above or the email. 1 unit a bet at the price shown.</p><div class="pcards">' + GP_CARDS.map(([t, l]) => {
+    if ((S.sp === 'nhl' || FBS(S.sp)) && (R.game_picks || []).length) {   // Dec 31 (Keith): the game picks trial, its own record (Jan 1: football too)
+      h += '<h3>Game picks (trial)</h3><p class="note">Moneylines and totals, not part of the cards above or the email. 1 unit a bet at the price shown.</p><div class="pcards">' + GPC(S.sp).map(([t, l]) => {
         const L = R.game_picks.filter((k) => k.tier === t), r = gpRec(L);
-        return '<div class="pc1 pc-' + t + '"><h4>' + l + (r.n ? ' <span class="pc-s">' + r.w + '-' + (r.n - r.w) + ' ' + gpUnits(r.u) + '</span>' : '') + '</h4>' + (L.length ? '<ul class="pks">' + L.slice(0, 15).map(gameLine).join('') + '</ul>' : '<p class="note">None graded yet.</p>') + '</div>';
+        return '<div class="pc1 pc-' + t + '"><h4>' + l + (r.n ? ' <span class="pc-s">' + r.w + '-' + (r.n - r.w) + ' ' + gpUnits(r.u) + '</span>' : '') + '</h4>' + (L.length ? '<ul class="pks">' + L.slice(0, 15).map((k) => gameLine(k, GPU(S.sp))).join('') + '</ul>' : '<p class="note">None graded yet.</p>') + '</div>';
       }).join('') + '</div>';
     }
     if (!nfl && R.proj) h += projAcc(R.proj);
@@ -1626,7 +1672,7 @@
     if (R.nights && FBS(S.sp)) h += '<h3>Top 10 lists</h3><ul class="plain"><li>TD list: ' + (o.td_hits || 0) + ' scored of ' + (o.td_n || 0) + ' (we expected ' + (o.td_expected || 0).toFixed(1) + ')</li><li>Receiving: ' + (o.rec_n ? (o.rec_yds / o.rec_n).toFixed(1) : '0') + ' yards a player (we projected ' + (o.rec_n ? (o.rec_expected / o.rec_n).toFixed(1) : '0') + '); rushing: ' + (o.rush_n ? (o.rush_yds / o.rush_n).toFixed(1) : '0') + ' (we projected ' + (o.rush_n ? (o.rush_expected / o.rush_n).toFixed(1) : '0') + ')</li></ul>';
     else if (R.nights && !nfl) h += '<h3>Top 10 lists</h3><ul class="plain"><li>Top 10 shooters: <b>' + (o.top_n ? (o.top_shots / o.top_n).toFixed(2) : '0') + '</b> shots each (we expected ' + (o.top_n ? (o.top_expected / o.top_n).toFixed(2) : '0') + '), ' + (o.top_n ? pc(o.top_3plus / o.top_n) : '0%') + ' got 3+</li>' +
       '<li>Goal list: ' + (o.goal_hits || 0) + ' scored of ' + (o.goal_n || 0) + ' (we expected ' + (o.goal_expected || 0).toFixed(1) + ')</li></ul>';
-    return h + '<p class="note">Bets are 1 unit at the price on the card (the best price we had). A player who didn\'t play is no bet. "We expected" is the average of our chances: if the hit rate keeps landing near it, our chances are honest.</p>';
+    return h + backtestCard(S.sp) + '<p class="note">Bets are 1 unit at the price on the card (the best price we had). A player who didn\'t play is no bet. "We expected" is the average of our chances: if the hit rate keeps landing near it, our chances are honest.</p>';
   }
 
   /* ---------- Games ---------- */

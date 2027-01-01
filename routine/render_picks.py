@@ -345,6 +345,12 @@ def cards(d, outdir, repo):
             files += ourcard.draw_paged(outdir, 'card_kc', 'KINGCAP', 'PICKS' + ((' \u00b7 ' + ver.upper()) if ver else ''), d['date'], secs, lists, [])
     picks, values, recs = ourcard.build(repo, d['date'])
     secs = ourcard.our_sections(picks)
+    try:                                       # Jan 1 2027 (Keith): the pre-game sim line for each game we have picks on
+        sm = ourcard.sim_section(repo, d['date'], picks)
+        if sm:
+            secs.append(sm)
+    except Exception as e:  # pragma: no cover
+        print('sims skipped:', e)
     pls = ourcard.make_parlays(picks)          # Dec 31 (Keith): two $20 parlays from our picks, saved for the next morning's grading
     try:                                       # and the YOLO: our picks + KingCap's + the cappers', 6+ legs, +300 or more
         yo = ourcard.make_yolo(d['date'], picks, [] if d.get('ours_only') else d.get('picks', []),

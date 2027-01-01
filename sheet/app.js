@@ -1020,7 +1020,7 @@
 
   // Dec 26 (Keith): tonight's picks, as if selling them: picked by rules (model chance vs the price, checked against his real
   // hit rates), locked at the final look, graded the next morning (Accuracy). Dec 27: NFL picks too, and live states
-  const BOOKN = { draftkings: 'DraftKings', fanduel: 'FanDuel', betmgm: 'BetMGM', caesars: 'Caesars', fanatics: 'Fanatics', betrivers: 'BetRivers', espnbet: 'ESPN BET', thescorebet: 'theScore', bet365: 'bet365', hardrock: 'Hard Rock' };
+  const BOOKN = { draftkings: 'DraftKings', fanduel: 'FanDuel', betmgm: 'BetMGM', caesars: 'Caesars', fanatics: 'Fanatics', betrivers: 'BetRivers', espnbet: 'ESPN BET', espn: 'ESPN line', thescorebet: 'theScore', bet365: 'bet365', hardrock: 'Hard Rock' };
   const BETN = { shots: (k) => k.need + '+ shots on goal', goal: () => 'Anytime goal', td: () => 'Anytime TD', rec: (k) => k.need + '+ receiving yards', rush: (k) => k.need + '+ rushing yards',
     pass: (k) => k.need + '+ passing yards', rr: (k) => k.need + '+ rush + rec yards', ml: (k) => k.team + ' to win', total: (k) => (k.side === 'over' ? 'Over ' : 'Under ') + k.line + ' points',
     pts: (k) => k.need + '+ points', reb: (k) => k.need + '+ rebounds', ast: (k) => k.need + '+ assists', threes: (k) => k.need + '+ threes made' };

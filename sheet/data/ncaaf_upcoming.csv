@@ -1,12 +1,8 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-ncaaf,401874429,2026-12-31T17:00Z,Nebraska Cornhuskers,Florida Gators,FLA -2.5,47.5,+114,-135
-ncaaf,401874396,2026-12-31T19:00Z,UCLA Bruins,SMU Mustangs,UCLA -10,48.5,-355,+280
-ncaaf,401874430,2026-12-31T20:45Z,Ole Miss Rebels,USC Trojans,MISS -3.5,68.5,-180,+150
-ncaaf,401874431,2027-01-01T00:30Z,Missouri Tigers,Baylor Bears,MIZ -2.5,42.5,-142,+120
-ncaaf,401874320,2027-01-01T17:00Z,Notre Dame Fighting Irish,Iowa Hawkeyes,ND -10,43.5,-395,+310
+ncaaf,401874320,2027-01-01T17:00Z,Notre Dame Fighting Irish,Iowa Hawkeyes,ND -10.5,44.5,-395,+310
 ncaaf,401874342,2027-01-01T21:00Z,Georgia Bulldogs,BYU Cougars,UGA -17.5,49.5,-900,+600
 ncaaf,401874321,2027-01-02T01:00Z,Wake Forest Demon Deacons,Texas Longhorns,TEX -3.5,43.5,+145,-175
-ncaaf,401874432,2027-01-02T17:00Z,Wisconsin Badgers,Oklahoma Sooners,OU -2.5,38.5,+120,-142
-ncaaf,401874433,2027-01-02T20:30Z,Louisiana Tech Bulldogs,Memphis Tigers,MEM -10.5,55.5,+320,-410
+ncaaf,401874432,2027-01-02T17:00Z,Wisconsin Badgers,Oklahoma Sooners,OU -2.5,38.5,+114,-135
+ncaaf,401874433,2027-01-02T20:30Z,Louisiana Tech Bulldogs,Memphis Tigers,MEM -10.5,54.5,+330,-425
 ncaaf,401923399,2027-01-02T21:30Z,North Dakota State Bison,Ohio Bobcats,NDSU -10,44.5,-395,+310
 ncaaf,401874395,2027-01-03T00:30Z,LSU Tigers,Iowa State Cyclones,LSU -7,52.5,-278,+225

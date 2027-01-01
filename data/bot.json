@@ -2,8 +2,8 @@
  "version": 1,
  "start": 1000,
  "bankroll": 1341.44,
- "at_risk": 0,
- "updated": "2027-01-01T16:01:30Z",
+ "at_risk": 50,
+ "updated": "2027-01-01T23:03:45Z",
  "record": {
   "w": 98,
   "l": 170,
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": -65.58,
- "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 1 (1-0, +$215.00): Mikael Backlund scored twice, so the +430 longshot won. No KingCap or Smart bets were pending. Closing lines: 0 new legs; all time beat 66, even 46, missed 40.",
+ "note": "Only the longshot today: Mavericks ML +520, $50 at risk. The 6:00 PM ET deadline passed without KingCap's picks; the cappers' picks were read, but none was on the winner of an NBA game still to play. NBA: no single had enough edge at odds from -250 to +200, and only one favorite (Celtics) qualified as a parlay leg. NHL and college football: today's games had started or were about to, so no goal bet. NFL: no games today. No sport is cut back on closing prices. Nothing new to grade (graded this morning).",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -16960,6 +16960,42 @@
    "status": "won",
    "profit": 215.0,
    "result": "2 goals"
+  },
+  {
+   "id": "2027-01-01-1",
+   "date": "2027-01-01",
+   "placed": "2027-01-01T23:03:45Z",
+   "cat": "longshot",
+   "title": "Mavericks ML",
+   "call": "Going for it: the Mavericks win at Houston (+520) - $50 pays $310.00",
+   "legs": [
+    {
+     "sp": "NBA",
+     "kind": "ml",
+     "game": "Dallas Mavericks @ Houston Rockets",
+     "start": "2027-01-02T01:30Z",
+     "sel": "Dallas Mavericks ML",
+     "team": "Dallas Mavericks",
+     "opp": "Houston Rockets",
+     "odds": 520,
+     "book": "FanDuel",
+     "model_p": 0.176,
+     "implied_p": 0.1613,
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "odds": 520,
+   "book": "FanDuel",
+   "stake": 50,
+   "to_win": 260.0,
+   "model_p": 0.176,
+   "edge": 0.0147,
+   "sources": "Market 15.6%, Kalshi 14.5%, Polymarket 15.5%, ESPN 21.9%, OddsShark 117-105 Houston; sharp money on Dallas (15% of bets, 52% of money); line moved from Houston -16.5 to -13.5. Kyrie Irving, P.J. Washington and Dereck Lively are out and Cooper Flagg is doubtful. FanDuel +520, DraftKings +510.",
+   "why": "Best expected return of today's long shots (1.09 per dollar) because 52% of the money but only 15% of the bets are on Dallas; that signal is most of the edge, and the model still expects Dallas to lose about 5 times in 6.",
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "public": [
@@ -20260,6 +20296,23 @@
    "status": "won",
    "profit": 14.71,
    "result": "Capitals 4-2"
+  },
+  {
+   "id": "2027-01-01-p1",
+   "date": "2027-01-01",
+   "sp": "NBA",
+   "game": "Dallas Mavericks @ Houston Rockets",
+   "start": "2027-01-02T01:30Z",
+   "sel": "Houston Rockets ML",
+   "team": "Houston Rockets",
+   "opp": "Dallas Mavericks",
+   "odds": -720,
+   "pct_bets": 85,
+   "source": "ScoresAndOdds",
+   "stake": 25,
+   "status": "pending",
+   "profit": null,
+   "result": ""
   }
  ],
  "days": [
@@ -21808,10 +21861,5 @@
   "p": 0
  },
  "smart_profit": -224.7,
- "waiting": {
-  "until": "2027-01-01T23:00:00Z",
-  "kingcap": 0,
-  "cappers": 0,
-  "at": "2027-01-01T16:01:30Z"
- }
+ "waiting": null
 }

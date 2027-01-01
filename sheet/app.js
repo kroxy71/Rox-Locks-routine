@@ -1032,6 +1032,26 @@
     const id = k.kind + '|' + (k.pid || k.name), fresh = lv && LIVE[sp].fresh && Date.now() - (LIVE[sp].fresh[id] || 0) < 9000;
     return '<li class="pk' + (lv ? ' lv-' + lv.st : '') + (fresh ? ' justhit' : '') + '"><div class="pk-h"><b>' + esc(k.name) + '</b> <span class="pk-g">' + esc(k.team + (k.opp ? (k.home === false ? ' @ ' : ' v ') + k.opp : '')) + when + '</span></div><div class="pk-b"><span class="pk-bet">' + bet + '</span> <span class="pk-o">' + esc(k.odds) + '</span> <small>' + esc(BOOKN[k.book] || k.book || '') + '</small>' + (pay20(k.odds) ? ' <span class="pk-pay">$' + STAKE + ' pays ' + money(pay20(k.odds)) + '</span>' : '') + res + liveBadge(lv, k) + '</div><div class="pk-w">' + esc(why) + '.</div></li>';
   }
+  // Dec 31 (Keith): hockey game picks, a paper trial: totals where our model's own chance beats the best price by 5%+, and the 3 likeliest winners as leans
+  const GP_CARDS = [['total', '\ud83d\udcca Totals (trial)', 'Over or under the book total where our model\'s own goal total says the price is off by 5%+. Up to 3 a night.'],
+    ['lean', '\ud83c\udfd2 Moneyline leans', 'The 3 likeliest winners tonight by our chance. Likeliest, not value: they are usually favourites.']];
+  function gameLine(k) {
+    const pc = (v) => Math.round(100 * v) + '%', g = k.away + ' @ ' + k.home;
+    const bet = k.kind === 'ml' ? esc(k.team) + ' to win' : (k.side === 'over' ? 'Over ' : 'Under ') + k.line + ' goals';
+    const res = k.hit == null ? (k.got != null ? ' <span class="count-pill">push</span>' : '') : ' <b class="' + (k.hit ? 'pos' : 'neg') + '">' + (k.hit ? '\u2705 ' : '\u274c ') + esc(k.kind === 'ml' ? k.got + ' final' : k.got + ' goals') + '</b>';
+    const why = 'Our chance ' + pc(k.p) + ' vs the price\'s ' + pc(k.price) + (k.kind === 'total' && k.tot ? ' (our total ' + k.tot.toFixed(1) + ' goals)' : '');
+    return '<li class="pk"><div class="pk-h"><b>' + bet + '</b> <span class="pk-g">' + esc(g) + (k.day ? ' \u00b7 ' + esc(fmtShort.format(new Date(k.day + 'T12:00:00Z'))) : '') + '</span></div><div class="pk-b"><span class="pk-o">' + esc(k.odds) + '</span> <small>' + esc(BOOKN[k.book] || k.book || '') + '</small>' + res + '</div><div class="pk-w">' + why + '</div></li>';
+  }
+  const gpRec = (L) => { const d = (a) => { a = parseInt(String(a).replace('\u2212', '-'), 10); return a > 0 ? 1 + a / 100 : 1 + 100 / -a; }, G = L.filter((k) => k.hit != null), w = G.filter((k) => k.hit).length; return { n: G.length, w, u: G.reduce((x, k) => x + (k.hit ? d(k.odds) - 1 : -1), 0) }; };
+  const gpUnits = (u) => '<b class="' + (u >= 0 ? 'pos' : 'neg') + '">' + (u >= 0 ? '+' : '\u2212') + Math.abs(u).toFixed(2) + 'u</b>';
+  function gameCard(T) {
+    const P = T.game_picks; if (!P) return '';
+    const R = ((topOf('nhl') || {}).record || {}).game_picks || [];
+    return '<div class="plc gpc"><h4>\ud83c\udfd2 Game picks <span class="ourpick">TRIAL</span> <span class="pc-s">moneylines and totals, their own record, not in the email</span></h4><div class="pcards">' + GP_CARDS.map(([t, l, d]) => {
+      const G = P.filter((k) => k.tier === t), r = gpRec(R.filter((k) => k.tier === t));
+      return '<div class="pc1 pc-' + t + '"><h4>' + l + '</h4><p class="pc-d">' + esc(d) + '</p>' + (G.length ? '<ul class="pks">' + G.map(gameLine).join('') + '</ul>' : '<p class="note">' + (t === 'total' ? 'No total passes the rule tonight.' : 'No prices yet.') + '</p>') + (r.n ? '<p class="pc-r">So far: ' + r.w + '-' + (r.n - r.w) + ', ' + gpUnits(r.u) + '</p>' : '') + '</div>';
+    }).join('') + '</div>' + (T.game_rules ? '<details class="note"><summary>How game picks work</summary>' + esc(T.game_rules) + ' Graded the next morning from the final scores (overtime and shootouts count, a total landing on the line is a push).</details>' : '') + '</div>';
+  }
   function pickCard(T, done, sp) {
     sp = sp || 'nhl';
     const P = T.picks;
@@ -1044,9 +1064,10 @@
     if (liveOn) { const c = { hit: 0, one: 0, live: 0, miss: 0 }; L.forEach((k) => { if (k._live) c[k._live.st]++; }); const pend = L.length - c.hit - c.miss; const allF = Object.values(LIVE[sp].games || {}).every((g) => g.st === 'post'); cnt = '<span class="lvcount">' + (allF ? 'Results:' : '<i class="dot" aria-hidden="true"></i> Live:') + ' <b class="pos">' + c.hit + ' hit</b>' + (c.one ? ', <b class="gold">' + c.one + ' one to go</b>' : '') + ', ' + pend + ' to go' + (c.miss ? ', ' + c.miss + ' missed' : '') + '</span>'; }
     const stat = done ? 'Graded: ' + won + ' of ' + gr + ' hit' : nfl ? (T.status === 'final' ? 'Final: every game\'s picks are locked' : 'Each game\'s picks lock about an hour before its ' + (sp === 'nba' ? 'tip-off' : 'kickoff') + '; until then they are redone every half hour') : T.status === 'final' ? 'Final: locked at the last look before puck drop' : 'Not final yet: redone every hour until about an hour before the first puck drop';
     let h = '<section class="card pcard"><div class="pc-h"><h2>Tonight\'s picks <span class="ourpick big">OUR PICKS</span></h2><span>' + stat + '</span>' + cnt + '</div>';
-    if (!P.length) return h + '<p class="note">No bets pass the rules tonight. That happens: the prices are close to our numbers.</p></section>';
+    if (!P.length) return h + '<p class="note">No bets pass the rules tonight. That happens: the prices are close to our numbers.</p>' + (sp === 'nhl' ? gameCard(T) : '') + '</section>';
     h += nhlCards(L, T, sp);
     if (sp === 'nhl' || sp === 'nba') h += parlayCard(T.day);
+    if (sp === 'nhl') h += gameCard(T);
     return h + (T.pick_rules ? '<details class="note"><summary>How they are picked</summary>' + esc(T.pick_rules) + ' Each pick is graded the next morning in Accuracy, 1 unit a bet.' + (liveOn || !done ? ' During the games they update live from ESPN\'s box scores.' : '') + '</details>' : '') + '</section>';
   }
   // Dec 28 (Keith): hockey picks as cards of 3-4 players: most likely SOG and anytime goal every night, SOG value on nights with 8+ games
@@ -1212,9 +1233,14 @@
         (tot ? '<div class="mc-share"><span>' + esc(g.away) + ' ' + pc(sa) + '</span><small>Projected shot share</small><span>' + esc(g.home) + ' ' + pc(1 - sa) + '</span></div><div class="mc-bar"><i style="width:' + (100 * sa).toFixed(1) + '%"></i></div>' : '') +
         '<div class="mc-tiles"><div><span class="k">Game total shots</span><b>' + (tot ? tot.toFixed(1) : '\u2013') + '</b></div><div><span class="k">Win chance</span><b>' + (g.ph != null ? esc(g.away) + ' ' + pc(1 - g.ph) + ' \u00b7 ' + esc(g.home) + ' ' + pc(g.ph) : '\u2013') + '</b></div>' +
         '<div><span class="k">Goals</span><b>' + (g.ou != null ? 'O/U ' + g.ou : '\u2013') + '</b>' + (g.xa != null ? '<small>' + esc(g.away) + ' ' + g.xa.toFixed(1) + ' \u00b7 ' + esc(g.home) + ' ' + g.xh.toFixed(1) + ' expected</small>' : '') + '</div>' +
-        overTile('nhl', g) + '</div>' +
+        overTile('nhl', g) + ourTile(g) + '</div>' +
         (B.length ? '<p class="mc-top"><span class="k">Top shooters</span> ' + esc(g.away) + ': ' + (top(g.away) || '\u2013') + ' \u00b7 ' + esc(g.home) + ': ' + (top(g.home) || '\u2013') + '</p>' : '') + mgButton(T, 'nhl', g) + '</div>';
-    }).join('') + '</div><p class="note">Win chance and goals come from the betting market (moneyline and total, vig removed). Expected goals split that total by the win chance. Projected team shots are ours. The over chance comes from those expected goals, so it stays close to the market\'s own view.</p>';
+    }).join('') + '</div><p class="note">Win chance and goals come from the betting market (moneyline and total, vig removed). Expected goals split that total by the win chance. Projected team shots are ours. The over chance comes from those expected goals, so it stays close to the market\'s own view. <b>Our model</b> is our own team ratings and starting goalies (not blended with the market): it is what the game picks trial uses.</p>';
+  }
+  function ourTile(g) {   // Dec 31 (Keith): our own model next to the market's numbers
+    const m = g.gm; if (!m) return '';
+    const pc = (v) => Math.round(100 * v) + '%';
+    return '<div class="ovt"><span class="k">Our model</span><b>' + esc(g.away) + ' ' + pc(1 - m.mhm) + ' \u00b7 ' + esc(g.home) + ' ' + pc(m.mhm) + '</b><small>' + m.totm.toFixed(1) + ' goals' + (m.po != null && g.ou != null ? ' \u00b7 over ' + g.ou + ': ' + pc(m.po) : '') + '</small></div>';
   }
   function renderTop(segHtml, gamesView) {
     // Dec 24 (Keith): several nights (last graded, tonight, previews of the next game days); pick one with the day buttons
@@ -1367,6 +1393,8 @@
     if (o) gb.push((o.po >= o.pu ? 'Over ' : 'Under ') + o.L + ': <b>' + pc(Math.max(o.po, o.pu)) + '</b>' + (Math.max(o.po, o.pu) < 0.55 ? ' <small>(close to a coin flip)</small>' : ''));
     if (ph != null) gb.push(esc(ph >= 0.5 ? g.home : g.away) + ' to win: <b>' + pc(Math.max(ph, 1 - ph)) + '</b>');
     if (gb.length) h += '<h4>Game bets</h4><ul class="mgl">' + gb.map((x) => '<li>' + x + '</li>').join('') + '</ul>';
+    const GPk = nhl ? (T.game_picks || []).filter((k) => String(k.gid) === id) : [];
+    if (GPk.length) h += '<h4>\ud83c\udfd2 Game picks (trial)</h4><ul class="pks">' + GPk.map(gameLine).join('') + '</ul>';
     return h + '</div>';
   }
   function mgButton(T, sp, g) {
@@ -1586,6 +1614,12 @@
       by.filter(([, L]) => L.length).map(([l, L]) => { const r = rec(L), key = S.sp + '.' + l.replace(/[^a-z0-9]/gi, ''), open = bbOpen === key;
         const list = open ? '<tr class="xrow"><td colspan="6"><ul class="hitlist">' + L.slice().sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : (b.hit ? 1 : 0) - (a.hit ? 1 : 0))).map((k) => '<li class="' + (k.hit ? 'pos' : 'neg') + '">' + (k.hit ? '\u2705' : '\u274c') + ' <b>' + esc(k.name) + '</b> <small>' + esc(k.team || '') + '</small> ' + esc((BETN[k.kind] || BETN.shots)(k)) + ' ' + esc(k.odds || '') + ' <span class="hl-got">got ' + (k.got == null ? '\u2013' : k.got) + gotU(k) + '</span> <small>' + esc(fmtShort.format(new Date(k.day + 'T12:00:00Z'))) + '</small></li>').join('') + '</ul></td></tr>' : '';
         return '<tr class="bbrow' + (open ? ' xopen' : '') + '"><td><button type="button" class="xbtn" data-xg="bb:' + (open ? '' : key) + '" aria-expanded="' + open + '">' + l + ' <span aria-hidden="true">' + (open ? '\u25b4' : '\u25be') + '</span></button></td><td class="n">' + r.n + '</td><td class="n">' + r.w + '-' + (r.n - r.w) + '</td><td class="n"><b>' + pc(r.w / r.n) + '</b></td><td class="n">' + pc(r.exp / r.n) + '</td><td class="n"><b class="' + cls(r.pr) + '">' + units(r.pr) + '</b></td></tr>' + list; }).join('') + '</tbody></table></div>';
+    if (!nfl && (R.game_picks || []).length) {   // Dec 31 (Keith): the game picks trial, its own record
+      h += '<h3>Game picks (trial)</h3><p class="note">Moneyline leans and totals, not part of the cards above or the email. 1 unit a bet at the price shown.</p><div class="pcards">' + GP_CARDS.map(([t, l]) => {
+        const L = R.game_picks.filter((k) => k.tier === t), r = gpRec(L);
+        return '<div class="pc1 pc-' + t + '"><h4>' + l + (r.n ? ' <span class="pc-s">' + r.w + '-' + (r.n - r.w) + ' ' + gpUnits(r.u) + '</span>' : '') + '</h4>' + (L.length ? '<ul class="pks">' + L.slice(0, 15).map(gameLine).join('') + '</ul>' : '<p class="note">None graded yet.</p>') + '</div>';
+      }).join('') + '</div>';
+    }
     if (!nfl && R.proj) h += projAcc(R.proj);
     if (nfl && R.proj) h += projAccFb(R.proj, S.sp);
     if (R.nights && FBS(S.sp)) h += '<h3>Top 10 lists</h3><ul class="plain"><li>TD list: ' + (o.td_hits || 0) + ' scored of ' + (o.td_n || 0) + ' (we expected ' + (o.td_expected || 0).toFixed(1) + ')</li><li>Receiving: ' + (o.rec_n ? (o.rec_yds / o.rec_n).toFixed(1) : '0') + ' yards a player (we projected ' + (o.rec_n ? (o.rec_expected / o.rec_n).toFixed(1) : '0') + '); rushing: ' + (o.rush_n ? (o.rush_yds / o.rush_n).toFixed(1) : '0') + ' (we projected ' + (o.rush_n ? (o.rush_expected / o.rush_n).toFixed(1) : '0') + ')</li></ul>';

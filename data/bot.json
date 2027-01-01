@@ -1,11 +1,11 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1126.44,
- "at_risk": 50,
- "updated": "2026-12-31T23:05:18Z",
+ "bankroll": 1341.44,
+ "at_risk": 0,
+ "updated": "2027-01-01T16:01:30Z",
  "record": {
-  "w": 97,
+  "w": 98,
   "l": 170,
   "p": 1
  },
@@ -21,7 +21,7 @@
   "p": 1
  },
  "kingcap_profit": -65.58,
- "note": "No KingCap picks in the repo by the 6:00 PM ET deadline; went ahead with 39 capper bets as input. Only the longshot today ($50 at risk): 15 of 22 games had already started, and none of the other 7 qualified. NFL: Bengals -610 is too short and overpriced (edge -3.2%), Ravens +500 is outside the single odds range. College football: Baylor +145 was closest (edge +0.8%, needs 1.5%). NBA and NHL: no side had a positive edge. Parlays: only the Lakers qualified as a leg. Goal props: best edge 1.6% (Backlund), needs 4%. No public comparison bets, since no moneyline was bet. No sport is cut back on closing prices.",
+ "note": "Waiting for KingCap's picks (bets by 6:00 PM ET). Graded 1 (1-0, +$215.00): Mikael Backlund scored twice, so the +430 longshot won. No KingCap or Smart bets were pending. Closing lines: 0 new legs; all time beat 66, even 46, missed 40.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -16945,8 +16945,8 @@
      "book": "FanDuel",
      "model_p": 0.205,
      "implied_p": 0.1887,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "2 goals"
     }
    ],
    "odds": 430,
@@ -16957,9 +16957,9 @@
    "edge": 0.0163,
    "sources": "Goal Test model 20.5% vs FanDuel +430 (18.9%), DraftKings +380 (20.8%); DraftKings was +360 when the model ran this morning; Jets goalie Stuart Skinner confirmed (.891 save rate); no expert backs him. Next best: Oskar Bäck (Stars) +1000, return 1.01 per dollar; Baylor, Rangers and Thunder parlay +828, 1.00",
    "why": "Highest expected return of today's long shots (1.09 per dollar) because FanDuel pays more than DraftKings, but the edge is small and the model expects him to miss about 4 times in 5.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 215.0,
+   "result": "2 goals"
   }
  ],
  "public": [
@@ -21770,14 +21770,48 @@
    },
    "bankroll": 1126.44,
    "public_bankroll": 776.2
+  },
+  {
+   "date": "2026-12-31",
+   "bot": {
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "profit": 215.0
+   },
+   "public": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 1341.44,
+   "public_bankroll": 776.2
   }
  ],
- "graded_at": "2026-12-31T16:01:28Z",
+ "graded_at": "2027-01-01T16:01:30Z",
  "smart_record": {
   "w": 8,
   "l": 24,
   "p": 0
  },
  "smart_profit": -224.7,
- "waiting": null
+ "waiting": {
+  "until": "2027-01-01T23:00:00Z",
+  "kingcap": 0,
+  "cappers": 0,
+  "at": "2027-01-01T16:01:30Z"
+ }
 }

@@ -1,20 +1,14 @@
 sport,game_id,date,home,away,spread_detail,over_under,home_ml,away_ml
-nba,401910235,2027-01-01T22:00Z,Washington Wizards,San Antonio Spurs,SA -12.5,217.5,+522,-740
-nba,401910236,2027-01-02T00:30Z,Detroit Pistons,Orlando Magic,DET -7.5,211.5,-246,+203
-nba,401910237,2027-01-02T00:30Z,Toronto Raptors,LA Clippers,TOR -8.5,217.5,-326,+262
-nba,401910238,2027-01-02T01:00Z,Milwaukee Bucks,Philadelphia 76ers,PHI -11.5,226.5,+446,-610
-nba,401910239,2027-01-02T01:30Z,Houston Rockets,Dallas Mavericks,HOU -14.5,220.5,-850,+585
-nba,401910240,2027-01-02T02:30Z,Utah Jazz,Boston Celtics,BOS -8.5,225.5,+270,-336
-nba,401910241,2027-01-02T18:00Z,Charlotte Hornets,Cleveland Cavaliers,,,,
-nba,401910242,2027-01-02T22:00Z,Denver Nuggets,New York Knicks,,,,
-nba,401910243,2027-01-03T00:00Z,Indiana Pacers,Minnesota Timberwolves,,,,
-nba,401910244,2027-01-03T00:00Z,New Orleans Pelicans,Miami Heat,,,,
-nba,401910245,2027-01-03T00:30Z,Atlanta Hawks,Dallas Mavericks,,,,
-nba,401910246,2027-01-03T01:00Z,Chicago Bulls,Los Angeles Lakers,,,,
-nba,401910247,2027-01-03T01:00Z,Oklahoma City Thunder,Utah Jazz,,,,
-nba,401910248,2027-01-03T01:30Z,Golden State Warriors,Brooklyn Nets,,,,
-nba,401910249,2027-01-03T02:00Z,Phoenix Suns,Sacramento Kings,,,,
-nba,401910250,2027-01-03T03:00Z,Portland Trail Blazers,Boston Celtics,,,,
+nba,401910241,2027-01-02T18:00Z,Charlotte Hornets,Cleveland Cavaliers,CLE -3.5,217.5,+124,-147
+nba,401910242,2027-01-02T22:00Z,Denver Nuggets,New York Knicks,DEN -4.5,225.5,-191,+160
+nba,401910243,2027-01-03T00:00Z,Indiana Pacers,Minnesota Timberwolves,MIN -3.5,226.5,+124,-147
+nba,401910244,2027-01-03T00:00Z,New Orleans Pelicans,Miami Heat,MIA -6.5,231.5,+205,-249
+nba,401910245,2027-01-03T00:30Z,Atlanta Hawks,Dallas Mavericks,ATL -6.5,224.5,-237,+196
+nba,401910246,2027-01-03T01:00Z,Chicago Bulls,Los Angeles Lakers,LAL -7.5,233.5,+231,-283
+nba,401910247,2027-01-03T01:00Z,Oklahoma City Thunder,Utah Jazz,OKC -11.5,230.5,-620,+453
+nba,401910248,2027-01-03T01:30Z,Golden State Warriors,Brooklyn Nets,GS -7.5,225.5,-322,+260
+nba,401910249,2027-01-03T02:00Z,Phoenix Suns,Sacramento Kings,PHX -13.5,225.5,-670,+483
+nba,401910250,2027-01-03T03:00Z,Portland Trail Blazers,Boston Celtics,BOS -1.5,221.5,+104,-124
 nba,401910251,2027-01-03T22:00Z,Denver Nuggets,Detroit Pistons,,,,
 nba,401910252,2027-01-03T22:30Z,Milwaukee Bucks,Charlotte Hornets,,,,
 nba,401910253,2027-01-03T23:00Z,Orlando Magic,Memphis Grizzlies,,,,
@@ -69,3 +63,11 @@ nba,401910301,2027-01-10T00:00Z,Indiana Pacers,Milwaukee Bucks,,,,
 nba,401910302,2027-01-10T01:30Z,Golden State Warriors,Chicago Bulls,,,,
 nba,401910303,2027-01-10T03:00Z,Portland Trail Blazers,Charlotte Hornets,,,,
 nba,401910304,2027-01-10T03:30Z,LA Clippers,Boston Celtics,,,,
+nba,401910305,2027-01-10T20:00Z,Atlanta Hawks,San Antonio Spurs,,,,
+nba,401910306,2027-01-10T23:00Z,Detroit Pistons,Utah Jazz,,,,
+nba,401910307,2027-01-10T23:00Z,Miami Heat,New Orleans Pelicans,,,,
+nba,401910308,2027-01-10T23:00Z,Orlando Magic,Oklahoma City Thunder,,,,
+nba,401910309,2027-01-10T23:00Z,Toronto Raptors,Philadelphia 76ers,,,,
+nba,401910310,2027-01-10T23:00Z,Memphis Grizzlies,Dallas Mavericks,,,,
+nba,401910311,2027-01-11T00:00Z,Phoenix Suns,Chicago Bulls,,,,
+nba,401910312,2027-01-11T02:00Z,Sacramento Kings,Charlotte Hornets,,,,

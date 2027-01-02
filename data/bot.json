@@ -1,27 +1,27 @@
 {
  "version": 1,
  "start": 1000,
- "bankroll": 1341.44,
- "at_risk": 50,
- "updated": "2027-01-01T23:03:45Z",
+ "bankroll": 1601.44,
+ "at_risk": 0,
+ "updated": "2027-01-02T15:01:12Z",
  "record": {
-  "w": 98,
+  "w": 99,
   "l": 170,
   "p": 1
  },
  "public_record": {
   "w": 130,
-  "l": 64,
+  "l": 65,
   "p": 0
  },
- "public_bankroll": 776.2,
+ "public_bankroll": 751.2,
  "kingcap_record": {
   "w": 41,
   "l": 35,
   "p": 1
  },
  "kingcap_profit": -65.58,
- "note": "Only the longshot today: Mavericks ML +520, $50 at risk. The 6:00 PM ET deadline passed without KingCap's picks; the cappers' picks were read, but none was on the winner of an NBA game still to play. NBA: no single had enough edge at odds from -250 to +200, and only one favorite (Celtics) qualified as a parlay leg. NHL and college football: today's games had started or were about to, so no goal bet. NFL: no games today. No sport is cut back on closing prices. Nothing new to grade (graded this morning).",
+ "note": "Waiting for KingCap's picks (bets by 11:00 AM ET). Graded 1 (1-0, +$260.00): the Mavericks longshot at +520 won, 114-104 at Houston; the public side (Rockets) lost $25. Closing lines: 1 legs, 1 bets updated; all time beat 66, even 46, missed 41.",
  "bets": [
   {
    "id": "2026-11-08-1",
@@ -16981,8 +16981,14 @@
      "book": "FanDuel",
      "model_p": 0.176,
      "implied_p": 0.1613,
-     "status": "pending",
-     "result": ""
+     "status": "won",
+     "result": "Mavericks 114-104",
+     "close": {
+      "odds": 530,
+      "line": null,
+      "book": "DraftKings"
+     },
+     "clv": "missed"
     }
    ],
    "odds": 520,
@@ -16993,9 +16999,10 @@
    "edge": 0.0147,
    "sources": "Market 15.6%, Kalshi 14.5%, Polymarket 15.5%, ESPN 21.9%, OddsShark 117-105 Houston; sharp money on Dallas (15% of bets, 52% of money); line moved from Houston -16.5 to -13.5. Kyrie Irving, P.J. Washington and Dereck Lively are out and Cooper Flagg is doubtful. FanDuel +520, DraftKings +510.",
    "why": "Best expected return of today's long shots (1.09 per dollar) because 52% of the money but only 15% of the bets are on Dallas; that signal is most of the edge, and the model still expects Dallas to lose about 5 times in 6.",
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "won",
+   "profit": 260.0,
+   "result": "Mavericks 114-104",
+   "clv": "missed"
   }
  ],
  "public": [
@@ -20310,9 +20317,9 @@
    "pct_bets": 85,
    "source": "ScoresAndOdds",
    "stake": 25,
-   "status": "pending",
-   "profit": null,
-   "result": ""
+   "status": "lost",
+   "profit": -25,
+   "result": "Rockets 104-114"
   }
  ],
  "days": [
@@ -21852,14 +21859,48 @@
    },
    "bankroll": 1341.44,
    "public_bankroll": 776.2
+  },
+  {
+   "date": "2027-01-01",
+   "bot": {
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "profit": 260.0
+   },
+   "public": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "profit": -25
+   },
+   "kingcap": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "smart": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "profit": 0
+   },
+   "bankroll": 1601.44,
+   "public_bankroll": 751.2
   }
  ],
- "graded_at": "2027-01-01T16:01:30Z",
+ "graded_at": "2027-01-02T15:01:12Z",
  "smart_record": {
   "w": 8,
   "l": 24,
   "p": 0
  },
  "smart_profit": -224.7,
- "waiting": null
+ "waiting": {
+  "until": "2027-01-02T16:00:00Z",
+  "kingcap": 0,
+  "cappers": 5,
+  "at": "2027-01-02T15:01:12Z"
+ }
 }
